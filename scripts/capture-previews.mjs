@@ -297,9 +297,8 @@ const browser = cdpUrl
 function normalizeTargetUrl(urlStr) {
   try {
     const parsed = new URL(urlStr);
-    const host = parsed.hostname.replace(/^www\./i, '').toLowerCase();
     const pathname = parsed.pathname.replace(/\/+$/, '') || '/';
-    return `${host}${pathname}${parsed.search}`;
+    return `${parsed.origin}${pathname}${parsed.search}${parsed.hash}`;
   } catch {
     return '';
   }
@@ -403,8 +402,12 @@ async function captureOne(item) {
       await page.waitForLoadState('networkidle', { timeout: 6_000 }).catch(() => {});
     }
 
-    await dismissCookieOverlays(page);
-    check = await readPageSummary();
+    // Restrict cookie-overlay clicks and DOM mutations strictly to isolated
+    // contexts owned by this capture script — never mutate a reused user tab.
+    if (!reusedTab) {
+      await dismissCookieOverlays(page);
+      check = await readPageSummary();
+    }
 
     if (CHALLENGE_RE.test(check.title) || CHALLENGE_RE.test(check.text) || check.textLen < 40) {
       manifest[item.id] = { status: 'fallback', reason: 'gated-or-empty' };
