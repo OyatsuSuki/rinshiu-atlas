@@ -26,6 +26,8 @@ const onlySet = onlyArg
         .filter(Boolean),
     )
   : null;
+const cdpArg = process.argv.find((arg) => arg.startsWith('--cdp='));
+const cdpUrl = cdpArg ? cdpArg.slice('--cdp='.length).trim() : null;
 
 const CHALLENGE_RE =
   /just a moment|请稍候|checking your browser|attention required|verify you are human|are you a robot|client challenge|captcha|cloudflare|access denied|403 forbidden|404 not found|enable javascript and cookies|bot protection|ddos-guard|anubis|web page blocked/i;
@@ -262,63 +264,100 @@ async function dismissCookieOverlays(page) {
   await page.waitForTimeout(350);
 }
 
-const browser = await chromium.launch({
-  executablePath: '/usr/bin/google-chrome-stable',
-  args: ['--no-sandbox', '--disable-dev-shm-usage'],
-});
+const browser = cdpUrl
+  ? await chromium.connectOverCDP(cdpUrl)
+  : await chromium.launch({
+      executablePath: '/usr/bin/google-chrome-stable',
+      args: ['--no-sandbox', '--disable-dev-shm-usage'],
+    });
+
+function normalizeHost(urlStr) {
+  try {
+    return new URL(urlStr).hostname.replace(/^www\./i, '').toLowerCase();
+  } catch {
+    return '';
+  }
+}
 
 async function captureOne(item) {
   const webpPath = path.join(outDir, `${item.id}.webp`);
   const pngPath = path.join(tmpDir, `${item.id}.png`);
-  const context = await browser.newContext({
-    viewport: { width: 1280, height: 800 },
-    ignoreHTTPSErrors: true,
-    locale: 'en-US',
-  });
-  const page = await context.newPage();
+  let context = null;
+  let page = null;
+  let reusedTab = false;
+  let ownsContext = false;
+
+  if (cdpUrl) {
+    const targetHost = normalizeHost(item.url);
+    const openPages = browser.contexts().flatMap((c) => c.pages());
+    page = openPages.find((p) => normalizeHost(p.url()) === targetHost) ?? null;
+    if (page) {
+      reusedTab = true;
+      await page.bringToFront().catch(() => {});
+      await page.setViewportSize({ width: 1280, height: 800 }).catch(() => {});
+    } else {
+      context = browser.contexts()[0] ?? (await browser.newContext({ viewport: { width: 1280, height: 800 } }));
+      page = await context.newPage();
+      await page.setViewportSize({ width: 1280, height: 800 }).catch(() => {});
+    }
+  } else {
+    context = await browser.newContext({
+      viewport: { width: 1280, height: 800 },
+      ignoreHTTPSErrors: true,
+      locale: 'en-US',
+    });
+    ownsContext = true;
+    page = await context.newPage();
+  }
 
   try {
-    const response = await page.goto(item.url, {
-      waitUntil: 'domcontentloaded',
-      timeout: 30_000,
-    });
-    const status = response?.status() ?? 0;
-    if (status >= 400) {
-      manifest[item.id] = { status: 'fallback', reason: `http-${status}` };
-      fallback += 1;
-      console.log(`FALLBACK [${item.id}] HTTP ${status}`);
-      return;
-    }
+    if (!reusedTab) {
+      const response = await page.goto(item.url, {
+        waitUntil: 'domcontentloaded',
+        timeout: 30_000,
+      });
+      const status = response?.status() ?? 0;
+      if (status >= 400) {
+        manifest[item.id] = { status: 'fallback', reason: `http-${status}` };
+        fallback += 1;
+        console.log(`FALLBACK [${item.id}] HTTP ${status}`);
+        return;
+      }
 
-    // Wait for normal page/SPA hydration (never bypassing challenges; check for challenges immediately after load)
-    await page.waitForLoadState('networkidle', { timeout: 12_000 }).catch(() => {});
-    await page.waitForTimeout(2200);
+      // Wait for normal page/SPA hydration (never bypassing challenges; check for challenges immediately after load)
+      await page.waitForLoadState('networkidle', { timeout: 12_000 }).catch(() => {});
+      await page.waitForTimeout(2200);
+    }
 
     const readPageSummary = () =>
       page.evaluate(() => {
-        const collectText = (node) => {
-          let out = '';
-          if (node instanceof Element) {
-            if (node.shadowRoot) out += ' ' + collectText(node.shadowRoot);
-            for (const child of node.childNodes) {
-              if (child.nodeType === Node.TEXT_NODE) {
-                const parentTag = node.tagName;
-                if (parentTag !== 'SCRIPT' && parentTag !== 'STYLE' && parentTag !== 'NOSCRIPT') {
-                  out += ' ' + (child.textContent || '');
-                }
-              } else if (child instanceof Element) {
-                out += ' ' + collectText(child);
-              }
-            }
-          } else if (node instanceof ShadowRoot) {
-            for (const child of node.childNodes) {
-              if (child instanceof Element) out += ' ' + collectText(child);
-              else if (child.nodeType === Node.TEXT_NODE) out += ' ' + (child.textContent || '');
-            }
-          }
-          return out;
+        const isVisible = (el) => {
+          if (!(el instanceof Element)) return false;
+          const tag = el.tagName;
+          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEMPLATE') return false;
+          const style = getComputedStyle(el);
+          if (style.display === 'none' || style.visibility === 'hidden' || style.opacity === '0') return false;
+          const rect = el.getBoundingClientRect();
+          return rect.width > 0 || rect.height > 0;
         };
-        const raw = collectText(document.body || document.documentElement).replace(/\s+/g, ' ').trim();
+        const collectRendered = (root) => {
+          if (!root) return '';
+          let out = root instanceof HTMLElement ? root.innerText || '' : '';
+          const walkShadow = (scope) => {
+            for (const el of scope.querySelectorAll('*')) {
+              if (!el.shadowRoot || !isVisible(el)) continue;
+              for (const child of el.shadowRoot.children) {
+                if (child instanceof HTMLElement && isVisible(child)) {
+                  out += ' ' + (child.innerText || '');
+                }
+              }
+              walkShadow(el.shadowRoot);
+            }
+          };
+          walkShadow(root);
+          return out.replace(/\s+/g, ' ').trim();
+        };
+        const raw = collectRendered(document.body || document.documentElement);
         return {
           title: document.title || '',
           text: raw.slice(0, 1400),
@@ -335,10 +374,9 @@ async function captureOne(item) {
     }
 
     // If a legitimate scholarly web app (e.g. BoxView) is still initializing its UI, allow one brief hydration wait
-    if (/is loading|initializing components/i.test(check.text)) {
+    if (!reusedTab && /is loading|initializing components/i.test(check.text)) {
       await page.waitForTimeout(5500);
       await page.waitForLoadState('networkidle', { timeout: 6_000 }).catch(() => {});
-      check = await readPageSummary();
     }
 
     await dismissCookieOverlays(page);
@@ -361,7 +399,7 @@ async function captureOne(item) {
         '-i',
         pngPath,
         '-vf',
-        'scale=800:500:flags=lanczos',
+        'scale=800:500:flags=lanczos:force_original_aspect_ratio=increase,crop=800:500:0:0',
         '-c:v',
         'libwebp',
         '-quality',
@@ -378,17 +416,18 @@ async function captureOne(item) {
       capturedAt: new Date().toISOString().slice(0, 10),
     };
     captured += 1;
-    console.log(`CAPTURED [${item.id}] -> /previews/${item.id}.webp`);
+    console.log(`CAPTURED [${item.id}]${reusedTab ? ' (reused CDP tab)' : ''} -> /previews/${item.id}.webp`);
   } catch (err) {
     manifest[item.id] = { status: 'fallback', reason: 'timeout-or-error' };
     fallback += 1;
     console.log(`FALLBACK [${item.id}] error: ${err instanceof Error ? err.message.split('\n')[0] : String(err)}`);
   } finally {
-    await context.close();
+    if (ownsContext && context) await context.close();
+    else if (!reusedTab && page) await page.close();
   }
 }
 
-const CONCURRENCY = 5;
+const CONCURRENCY = cdpUrl ? 1 : 5;
 for (let i = 0; i < items.length; i += CONCURRENCY) {
   await Promise.all(items.slice(i, i + CONCURRENCY).map(captureOne));
 }
