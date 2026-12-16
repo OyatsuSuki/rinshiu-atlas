@@ -310,7 +310,6 @@ async function captureOne(item) {
   let context = null;
   let page = null;
   let reusedTab = false;
-  let ownsContext = false;
 
   if (cdpUrl && reuseOpenTab) {
     const targetKey = normalizeTargetUrl(item.url);
@@ -318,8 +317,6 @@ async function captureOne(item) {
     page = openPages.find((p) => targetKey && normalizeTargetUrl(p.url()) === targetKey) ?? null;
     if (page) {
       reusedTab = true;
-      await page.bringToFront().catch(() => {});
-      await page.setViewportSize({ width: 1280, height: 800 }).catch(() => {});
     }
   }
 
@@ -329,7 +326,6 @@ async function captureOne(item) {
       ignoreHTTPSErrors: true,
       locale: 'en-US',
     });
-    ownsContext = true;
     page = await context.newPage();
   }
 
@@ -449,8 +445,7 @@ async function captureOne(item) {
     fallback += 1;
     console.log(`FALLBACK [${item.id}] error: ${err instanceof Error ? err.message.split('\n')[0] : String(err)}`);
   } finally {
-    if (ownsContext && context) await context.close();
-    else if (!reusedTab && page) await page.close();
+    await context?.close();
   }
 }
 
