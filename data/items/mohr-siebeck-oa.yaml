@@ -1,0 +1,51 @@
+id: mohr-siebeck-oa
+catalogNo: 27
+title: Mohr Siebeck Open Access
+titleLang: de
+localizedTitle:
+  zh: Mohr Siebeck 开放获取书目
+  ja: Mohr Siebeck オープンアクセス
+abbreviations: []
+aliases:
+  - Mohr Siebeck
+  - 德语神学哲学法学出版社
+summary:
+  zh: 德国老牌学术出版社 Mohr Siebeck 的开放获取专区，涵盖哲学、神学、法学与历史领域可免费下载的电子专著与期刊。
+  en: Open Access section of German academic publisher Mohr Siebeck covering philosophy, theology, law, and history.
+  de: Open-Access-Angebot von Mohr Siebeck für Philosophie, Theologie, Rechtswissenschaft und Geschichte.
+  fr: Section Open Access de l’éditeur allemand Mohr Siebeck en philosophie, théologie, droit et histoire.
+  ja: ドイツの老舗学術出版社 Mohr Siebeck のオープンアクセス専区。哲学・神学・法学・歴史学の無料電子版を収録。
+links:
+  - url: https://www.mohrsiebeck.com/open-access/
+    label:
+      zh: Mohr Siebeck 开放获取页
+      en: Open Access Portal
+      de: Open-Access-Übersicht
+      fr: Portail Open Access
+      ja: OA 専用ページ
+    purpose:
+      zh: 直达免费开放获取的书籍与期刊列表
+      en: Direct entry to freely downloadable OA titles
+    primary: true
+  - url: https://www.mohrsiebeck.com/
+    label:
+      zh: 出版社官网
+      en: Publisher Homepage
+      de: Verlagsseite
+      fr: Site de l’éditeur
+      ja: 出版社トップ
+access: partial-oa
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+languages:
+  - de
+  - en
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

@@ -1,0 +1,49 @@
+id: hume-texts-online
+catalogNo: 16
+title: Hume Texts Online
+titleLang: en
+localizedTitle:
+  zh: 休谟著作电子版
+  ja: ヒューム著作オンライン版
+abbreviations:
+  - HTO
+  - T
+  - EHU
+  - EPM
+aliases:
+  - 休谟
+  - David Hume
+  - 自然宗教对话录
+  - 人性论
+summary:
+  zh: 休谟主要著作开放电子版，支持逐句比对生前历次刊印的文字改动，另附《自然宗教对话录》手稿影印。
+  en: Open digital edition of David Hume’s major works allowing comparison across historical printings, plus manuscript facsimiles of the Dialogues Concerning Natural Religion.
+  de: Digitale Ausgabe der Hauptwerke David Humes mit Vergleich historischer Druckfassungen sowie Handschriftenfaksimiles der Dialogues.
+  fr: Édition numérique des œuvres majeures de David Hume avec comparaison des éditions successives et fac-similés manuscrits des Dialogues.
+  ja: デイヴィッド・ヒューム主要著作のデジタル版。生前各版の異同対照や『自然宗教に関する対話』の草稿影印を閲覧可能。
+links:
+  - url: https://davidhume.org/
+    label:
+      zh: 打开 Hume Texts Online
+      en: Open Hume Texts Online
+      de: Hume Texts öffnen
+      fr: Ouvrir Hume Texts Online
+      ja: Hume Texts Online を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - variant-compare
+  - facsimile
+  - citation-locator
+languages:
+  - en
+subjects:
+  - philosophy
+  - early-modern
+  - hume
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

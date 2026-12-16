@@ -1,0 +1,46 @@
+id: jacobi-woerterbuch-online
+catalogNo: 6
+title: Jacobi-Wörterbuch Online
+titleLang: de
+localizedTitle:
+  zh: 雅可比在线词典
+  en: Jacobi Dictionary Online
+  ja: ヤコービ・オンライン辞典
+abbreviations:
+  - JWO
+aliases:
+  - 雅可比
+  - Jacobi
+  - 萨克森科学院
+  - 概念词典
+summary:
+  zh: 萨克森科学院编纂的雅可比概念词典，结合著作、书信与笔记阐释术语，附原文出处及论争与研究文献。
+  en: Saxon Academy of Sciences online dictionary explaining Jacobi’s philosophical concepts across works, letters, and notes with primary citations and debate context.
+  de: Online-Wörterbuch der Sächsischen Akademie der Wissenschaften zu Jacobis Begriffen aus Werken, Briefen und Notizen samt Quellenbelegen.
+  fr: Dictionnaire en ligne de l’Académie de Saxe analysant les concepts de Jacobi à partir de ses œuvres, lettres et notes.
+  ja: ザクセン科学アカデミー編のヤコービ概念辞典。著作・書簡・ノートから用語を解説し、原典出典や論争・研究文献を併記。
+links:
+  - url: https://jwo.saw-leipzig.de/
+    label:
+      zh: 查阅雅可比词典
+      en: Open JWO
+      de: JWO öffnen
+      fr: Ouvrir JWO
+      ja: JWO を開く
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - lexicon-search
+  - citation-locator
+languages:
+  - de
+subjects:
+  - philosophy
+  - german-idealism
+  - jacobi
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

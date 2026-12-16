@@ -1,0 +1,46 @@
+id: springerlink
+catalogNo: 35
+title: SpringerLink
+titleLang: en
+localizedTitle:
+  zh: SpringerLink（含 J.B. Metzler / Palgrave）
+  ja: SpringerLink（Metzler・Palgrave を含む）
+abbreviations: []
+aliases:
+  - Springer
+  - J.B. Metzler
+  - Metzler
+  - Palgrave
+  - Palgrave Macmillan
+  - Open Access
+summary:
+  zh: Springer 学术出版平台，检索 J.B. Metzler 与 Palgrave Macmillan 的哲学及人文开放获取图书与手册可勾选 Open Access。
+  en: Springer scholarly platform hosting J.B. Metzler and Palgrave Macmillan books and journals; filter by Open Access for free philosophy titles.
+  de: Publikationsplattform von Springer inkl. J.B. Metzler und Palgrave Macmillan; über den Open-Access-Filter frei nutzbare Titel.
+  fr: Plateforme Springer regroupant notamment J.B. Metzler et Palgrave Macmillan, avec filtre Open Access.
+  ja: Springer の学術プラットフォーム。J.B. Metzler や Palgrave Macmillan の哲学書・ハンドブックの OA 版を検索可能。
+links:
+  - url: https://link.springer.com/
+    label:
+      zh: 访问 SpringerLink
+      en: Open SpringerLink
+      de: SpringerLink öffnen
+      fr: Ouvrir SpringerLink
+      ja: SpringerLink を開く
+    primary: true
+access: partial-oa
+kind:
+  - oa-books-publisher
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - download
+languages:
+  - en
+  - de
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

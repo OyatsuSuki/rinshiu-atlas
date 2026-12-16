@@ -1,0 +1,48 @@
+id: leibniz-edition
+catalogNo: 7
+title: Leibniz-Edition (Akademie-Ausgabe)
+titleLang: de
+localizedTitle:
+  zh: 莱布尼茨著作与通信全集总目
+  en: Leibniz Academy Edition Portal
+  ja: ライプニッツ全集（アカデミー版）総目録
+abbreviations:
+  - A
+aliases:
+  - 莱布尼茨
+  - Leibniz
+  - Sämtliche Schriften und Briefe
+  - 预刊稿
+summary:
+  zh: 《莱布尼茨著作与通信全集》各系列总目，支持检索手稿目录、下载已出版卷册，并阅读部分尚未正式出版的预刊稿。
+  en: "Master portal for Leibniz’s Sämtliche Schriften und Briefe: browse manuscript catalogs, download published volumes, and read pre-publication drafts."
+  de: Gesamtverzeichnis der Leibniz-Akademieausgabe mit Handschriftenkatalog, Downloads erschienener Bände und Vorauseditionen.
+  fr: "Portail général de l’édition académique de Leibniz : catalogues de manuscrits, volumes publiés téléchargeables et prépublications."
+  ja: 『ライプニッツ著作・書簡全集』各シリーズの総目録。草稿目録検索、既刊巻のダウンロード、未刊巻の先行公開版（Vorausedition）の閲覧が可能。
+links:
+  - url: https://www.leibnizedition.de/de/
+    label:
+      zh: 莱布尼茨全集总目
+      en: Leibniz Edition Portal
+      de: Leibniz-Edition
+      fr: Portail Leibniz-Edition
+      ja: ライプニッツ全集公式
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+languages:
+  - de
+  - fr
+  - la
+subjects:
+  - philosophy
+  - early-modern
+  - leibniz
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

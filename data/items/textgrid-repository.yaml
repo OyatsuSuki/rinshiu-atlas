@@ -1,0 +1,43 @@
+id: textgrid-repository
+catalogNo: 43
+title: TextGrid Repository
+titleLang: en
+localizedTitle:
+  zh: TextGrid 人文电子文本仓储
+  ja: TextGrid 人文電子テキストリポジトリ
+abbreviations:
+  - TG
+aliases:
+  - Digitale Bibliothek
+  - TEI 文本库
+  - 德语文学哲学电子文本
+summary:
+  zh: 德国人文数字基础设施长期保存的开源电子文本仓储，收录大量德语文学、哲学与历史 TEI 文本（含 Digitale Bibliothek 经典语料）。
+  en: Long-term open repository of TEI-encoded German literature, philosophy, and humanities texts (including the Digitale Bibliothek corpus).
+  de: Langzeitarchiv für offene TEI-Volltexte aus deutscher Literatur, Philosophie und Geisteswissenschaften.
+  fr: Dépôt pérenne de textes numériques encodés en TEI pour la littérature, la philosophie et les sciences humaines allemandes.
+  ja: ドイツの人文デジタル基盤が運用する TEI 電子テキスト長期保存庫。ドイツ文学・哲学の豊富なテキストを収録。
+links:
+  - url: https://textgridrep.org/
+    label:
+      zh: 检索 TextGrid
+      en: Search TextGrid
+      de: TextGrid durchsuchen
+      fr: Chercher dans TextGrid
+      ja: TextGrid を検索
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - full-text
+  - download
+languages:
+  - de
+  - mul
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

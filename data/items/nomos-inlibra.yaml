@@ -1,0 +1,58 @@
+id: nomos-inlibra
+catalogNo: 26
+title: Nomos & Inlibra
+titleLang: de
+localizedTitle:
+  zh: Nomos 出版社与 Inlibra 电子书库
+  ja: Nomos 出版社・Inlibra 電子書庫
+abbreviations:
+  - Nomos
+aliases:
+  - Inlibra
+  - Nomos eLibrary
+  - 德语哲学出版社
+  - Ergo
+  - Alber
+summary:
+  zh: 德国重要人文社科与哲学出版集团（含 Karl Alber 等品牌）书店与 Inlibra 电子书平台，提供大量科研资助的 OA 专著下载。
+  en: Major German humanities and philosophy publisher (including Verlag Karl Alber) and its Inlibra digital library featuring funded Open Access titles.
+  de: Deutscher Fachverlag (u. a. Verlag Karl Alber) mit der digitalen Plattform Inlibra und zahlreichen Open-Access-Titeln.
+  fr: Éditeur allemand majeur en philosophie et sciences humaines (dont Karl Alber) et sa plateforme numérique Inlibra comportant des titres en OA.
+  ja: ドイツの人文・哲学系主要出版社（Karl Alber 等を含む）および電子書庫 Inlibra。研究助成による OA 専門書が多数公開。
+links:
+  - url: https://www.inlibra.com/de/
+    label:
+      zh: Inlibra 电子书库
+      en: Inlibra eLibrary
+      de: Inlibra eLibrary
+      fr: Bibliothèque Inlibra
+      ja: Inlibra 電子書庫
+    purpose:
+      zh: 在电子书库筛选 Open Access 书刊直接阅读下载
+      en: Filter and download Open Access e-books on Inlibra
+    primary: true
+  - url: https://www.nomos-shop.de/
+    label:
+      zh: Nomos 官网书目
+      en: Nomos Shop Catalog
+      de: Nomos-Shop
+      fr: Catalogue Nomos
+      ja: Nomos 公式目録
+    purpose:
+      zh: 查询书目信息与关联开放获取版
+      en: Browse publisher catalog and OA editions
+access: partial-oa
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+languages:
+  - de
+  - en
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

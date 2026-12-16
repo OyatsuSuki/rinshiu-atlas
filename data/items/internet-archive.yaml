@@ -1,0 +1,56 @@
+id: internet-archive
+catalogNo: 51
+title: Internet Archive
+titleLang: en
+localizedTitle:
+  zh: 互联网档案馆（旧注疏本与公版书库）
+  ja: インターネット・アーカイブ（古注釈書・公版書庫）
+abbreviations:
+  - IA
+aliases:
+  - archive.org
+  - 旧注疏本
+  - 公版扫描书
+  - 全集旧版
+summary:
+  zh: 全球最大非营利数字档案馆，查找古典学旧注疏本、19–20 世纪初公版哲学全集与多语种旧刊扫描件的重要补充库。
+  en: Global non-profit digital archive invaluable for public-domain classical commentaries, 19th-century collected editions, and historical multilingual scans.
+  de: Weltweites gemeinnütziges Digitalarchiv für gemeinfreie Kommentare, ältere Gesamtausgaben und historische Scans.
+  fr: Archive numérique mondiale à but non lucratif précieuse pour les commentaires anciens, éditions du XIXe siècle et ouvrages du domaine public.
+  ja: 世界最大の非営利デジタルアーカイブ。古典の旧注釈書、19〜20世紀初頭のパブリックドメイン全集スキャン探索に有用。
+notes:
+  zh: 公版书可直接阅读下载；部分受版权保护的馆藏仅支持免费注册后的限时借阅。
+  en: Public-domain scans download freely; copyrighted items require free registration for controlled digital lending.
+  de: Gemeinfreie Scans sind frei ladbar; urheberrechtlich geschützte Titel erfordern eine kostenlose Ausleih-Registrierung.
+  fr: Les ouvrages du domaine public sont librement téléchargeables ; les titres sous droits nécessitent un prêt gratuit avec compte.
+  ja: パブリックドメイン資料は無料ダウンロード可。著作権保護書籍は無料アカウントでの貸出閲覧制です。
+links:
+  - url: https://archive.org/
+    label:
+      zh: 检索 Internet Archive
+      en: Search Internet Archive
+      de: Internet Archive öffnen
+      fr: Chercher sur Archive.org
+      ja: Internet Archive を開く
+    primary: true
+access: partial-oa
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - full-text
+  - download
+languages:
+  - mul
+  - en
+  - de
+  - fr
+  - la
+  - grc
+subjects:
+  - philosophy
+  - humanities
+  - ancient-medieval
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

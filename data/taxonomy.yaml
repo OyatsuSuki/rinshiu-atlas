@@ -1,0 +1,394 @@
+kind:
+  - id: digital-edition
+    label:
+      zh: 原典数字版
+      en: Digital Editions
+      de: Digitale Editionen
+      fr: Éditions numériques
+      ja: 原典デジタル版
+  - id: lexicon-correspondence
+    label:
+      zh: 辞书与书信
+      en: Lexica & Letters
+      de: Wörterbücher & Briefe
+      fr: Dictionnaires & lettres
+      ja: 辞典・書簡
+  - id: oa-books-publisher
+    label:
+      zh: 开放图书与出版社
+      en: OA Books & Publishers
+      de: OA-Bücher & Verlage
+      fr: Livres OA & éditeurs
+      ja: OA書籍・出版社
+  - id: digital-archive
+    label:
+      zh: 数字馆藏与影印
+      en: Digital Archives
+      de: Digitale Sammlungen
+      fr: Archives numériques
+      ja: デジタル館蔵・影印
+  - id: encyclopedia-papers
+    label:
+      zh: 百科与论文
+      en: Encyclopedias & Papers
+      de: Enzyklopädien & Aufsätze
+      fr: Encyclopédies & articles
+      ja: 百科・論文
+  - id: index-bibliography
+    label:
+      zh: 书目与索引
+      en: Indexes & Bibliographies
+      de: Verzeichnisse & Indizes
+      fr: Index & bibliographies
+      ja: 書目・索引
+
+capabilities:
+  - id: full-text
+    label:
+      zh: 全文阅读
+      en: Full Text
+      de: Volltext
+      fr: Texte intégral
+      ja: 全文閲覧
+  - id: facsimile
+    label:
+      zh: 原书与手稿影印
+      en: Facsimiles & Scans
+      de: Faksimiles & Digitalisate
+      fr: Fac-similés & scans
+      ja: 原書・草稿影印
+  - id: variant-compare
+    label:
+      zh: 版本与异文对照
+      en: Variant Comparison
+      de: Text- & Variantenvergleich
+      fr: Comparaison d’éditions
+      ja: 異文・版対照
+  - id: download
+    label:
+      zh: 文件下载
+      en: Download (PDF / TEI)
+      de: Download (PDF / TEI)
+      fr: Téléchargement (PDF / TEI)
+      ja: ダウンロード
+  - id: lexicon-search
+    label:
+      zh: 词形与辞书检索
+      en: Lexicon & Lemmata
+      de: Begriffs- & Wortsuche
+      fr: Lexique & lemmes
+      ja: 語形・辞典検索
+  - id: citation-locator
+    label:
+      zh: 标准卷页定位
+      en: Canonical Pagination
+      de: Zitierstellen-Suche
+      fr: Pagination canonique
+      ja: 標準巻頁参照
+  - id: metadata-index
+    label:
+      zh: 书目与通信索引
+      en: Metadata & Indexes
+      de: Metadaten & Register
+      fr: Métadonnées & index
+      ja: 書誌・書簡索引
+
+languages:
+  - id: de
+    label:
+      zh: 德语
+      en: German
+      de: Deutsch
+      fr: Allemand
+      ja: ドイツ語
+  - id: en
+    label:
+      zh: 英语
+      en: English
+      de: Englisch
+      fr: Anglais
+      ja: 英語
+  - id: fr
+    label:
+      zh: 法语
+      en: French
+      de: Französisch
+      fr: Français
+      ja: フランス語
+  - id: ja
+    label:
+      zh: 日语
+      en: Japanese
+      de: Japanisch
+      fr: Japonais
+      ja: 日本語
+  - id: la
+    label:
+      zh: 拉丁语
+      en: Latin
+      de: Latein
+      fr: Latin
+      ja: ラテン語
+  - id: grc
+    label:
+      zh: 古希腊语
+      en: Ancient Greek
+      de: Altgriechisch
+      fr: Grec ancien
+      ja: 古典ギリシア語
+  - id: da
+    label:
+      zh: 丹麦语
+      en: Danish
+      de: Dänisch
+      fr: Danois
+      ja: デンマーク語
+  - id: nl
+    label:
+      zh: 荷兰语
+      en: Dutch
+      de: Niederländisch
+      fr: Néerlandais
+      ja: オランダ語
+  - id: zh
+    label:
+      zh: 中文
+      en: Chinese
+      de: Chinesisch
+      fr: Chinois
+      ja: 中国語
+  - id: mul
+    label:
+      zh: 多语种
+      en: Multilingual
+      de: Mehrsprachig
+      fr: Multilingue
+      ja: 多言語
+
+access:
+  - id: open
+    label:
+      zh: 完全开放
+      en: Open Access
+      de: Frei zugänglich
+      fr: Accès libre
+      ja: 完全公開
+  - id: partial-oa
+    label:
+      zh: 部分 OA
+      en: Partial OA
+      de: Teilweise OA
+      fr: OA partiel
+      ja: 一部 OA
+  - id: free-registration
+    label:
+      zh: 需免费注册
+      en: Free Registration
+      de: Kostenlose Registrierung
+      fr: Inscription gratuite
+      ja: 無料登録制
+  - id: index-only
+    label:
+      zh: 仅索引
+      en: Index Only
+      de: Nur Index
+      fr: Index seul
+      ja: 索引のみ
+  - id: community-channel
+    label:
+      zh: 社区渠道
+      en: Community Channels
+      de: Community-Kanäle
+      fr: Canaux communautaires
+      ja: コミュニティ経路
+
+subjects:
+  - id: philosophy
+    featured: true
+    label:
+      zh: 哲学综合
+      en: Philosophy
+      de: Philosophie
+      fr: Philosophie
+      ja: 哲学全般
+  - id: german-idealism
+    featured: true
+    label:
+      zh: 德国观念论
+      en: German Idealism
+      de: Deutscher Idealismus
+      fr: Idéalisme allemand
+      ja: ドイツ観念論
+  - id: kant
+    featured: true
+    nativeName: Immanuel Kant
+    label:
+      zh: 康德
+      en: Kant
+      de: Kant
+      fr: Kant
+      ja: カント
+    editorialNote:
+      zh: 核对康德二手文献引文时，通常按学院版（AA）卷页或反思编号（R）定位。日常速查卷页与讲义首选 Kant Atlas；需要核对按印本页码组织的第 1–23 卷纯文本可查波恩康德语料库；关注学院版修订进度与晚年遗稿（Opus postumum）整理请看 BBAW 项目页。
+      en: Secondary literature normally cites Kant by Akademie-Ausgabe (AA) volume/page or Reflexionen number (R). Use Kant Atlas for fast pagination/R-number lookup, Bonner Kant-Korpus for page-structured Vols. 1–23 text, and BBAW for ongoing revisions and Opus postumum.
+      de: Sekundärliteratur zitiert Kant meist nach der Akademie-Ausgabe (AA) oder Reflexionen (R). Kant Atlas eignet sich für schnelle Stellen- und R-Suche, das Bonner Kant-Korpus für seitengetreuen Text der Bde. 1–23, und die BBAW-Seite für laufende Revisionen und das Opus postumum.
+      fr: La littérature secondaire cite Kant selon l’Akademie-Ausgabe (AA) ou les Réflexions (R). Privilégiez Kant Atlas pour la recherche rapide par pagination, le Bonner Kant-Korpus pour le texte des tomes 1–23, et la BBAW pour les révisions et l’Opus postumum.
+      ja: カント研究文献は通常アカデミー版（AA）の巻頁や遺稿番号（R）で引用されます。巻頁・R番号の即時検索には Kant Atlas、第1〜23巻の頁単位テキスト確認にはボン・カント・コーパス、改訂状況や遺稿（Opus postumum）の確認には BBAW プロジェクトをご活用ください。
+  - id: schelling
+    featured: true
+    nativeName: Friedrich Wilhelm Joseph Schelling
+    label:
+      zh: 谢林
+      en: Schelling
+      de: Schelling
+      fr: Schelling
+      ja: シェリング
+    editorialNote:
+      zh: 对读谢林《世界时代》（Die Weltalter）时需留意：1811 年本与 1813 年本导言前两句相同、从第三句才开始分歧；Edition Deutscher Idealismus 的遗稿栏取自巴伐利亚科学院（BAdW）整理项目的同源重排，核对交叉参照与规范引文格式建议回到 BAdW 原站。
+      en: When collating Schelling’s Die Weltalter, note that the 1811 and 1813 drafts share the first two sentences and diverge from the third. Edition Deutscher Idealismus republishes BAdW’s Nachlass transcriptions in a cleaner layout; return to BAdW for authoritative citation notes and apparatus.
+      de: Beim Vergleich der Weltalter-Fassungen (1811 vs. 1813) stimmen die ersten beiden Sätze überein; die Abweichung beginnt ab dem dritten Satz. Der Nachlass-Bereich der Edition Deutscher Idealismus übernimmt Transkriptionen der BAdW—für verbindliche Zitierhinweise empfiehlt sich der Rückgriff auf das BAdW-Portal.
+      fr: Pour comparer les versions de Die Weltalter (1811 et 1813), les deux premières phrases sont identiques et divergent à la troisième. La section Nachlass d’Edition Deutscher Idealismus reprend les transcriptions de la BAdW ; revenez au portail BAdW pour les références canoniques.
+      ja: シェリング『世界時代』（Die Weltalter）の1811年版と1813年版は序論の最初の2文が同一で、第3文から分岐します。Edition Deutscher Idealismus の遺稿欄はバイエルン科学アカデミー（BAdW）版の同源データを用いているため、厳密な引用形式の確認は BAdW 原サイトを推奨します。
+  - id: hegel
+    featured: true
+    nativeName: Georg Wilhelm Friedrich Hegel
+    label:
+      zh: 黑格尔
+      en: Hegel
+      de: Hegel
+      fr: Hegel
+      ja: ヘーゲル
+  - id: fichte
+    featured: true
+    nativeName: Johann Gottlieb Fichte
+    label:
+      zh: 费希特
+      en: Fichte
+      de: Fichte
+      fr: Fichte
+      ja: フィヒテ
+  - id: jacobi
+    nativeName: Friedrich Heinrich Jacobi
+    label:
+      zh: 雅可比
+      en: Jacobi
+      de: Jacobi
+      fr: Jacobi
+      ja: ヤコービ
+  - id: leibniz
+    nativeName: Gottfried Wilhelm Leibniz
+    label:
+      zh: 莱布尼茨
+      en: Leibniz
+      de: Leibniz
+      fr: Leibniz
+      ja: ライプニッツ
+  - id: schleiermacher
+    nativeName: Friedrich Schleiermacher
+    label:
+      zh: 施莱尔马赫
+      en: Schleiermacher
+      de: Schleiermacher
+      fr: Schleiermacher
+      ja: シュライアーマッハー
+  - id: marx-engels
+    featured: true
+    nativeName: Karl Marx & Friedrich Engels
+    label:
+      zh: 马克思与恩格斯
+      en: Marx & Engels
+      de: Marx & Engels
+      fr: Marx & Engels
+      ja: マルクス・エンゲルス
+    editorialNote:
+      zh: "核对马恩引文时务必区分 MEW（蓝皮《马克思恩格斯全集》）与 MEGA（历史考证版）：两套书的卷次与页码互不通用。日常检索著作文本可用 MEW digital，查手稿、异文与书信考证请用 MEGAdigital。"
+      en: "Always distinguish between MEW (Marx-Engels-Werke) and MEGA (historical-critical edition): volume and page numbers are not interchangeable. Use MEW digital for quick reading and MEGAdigital for manuscripts, variants, and letters."
+      de: "Bei Zitaten stets zwischen MEW und MEGA unterscheiden: Band- und Seitenzahlen sind nicht deckungsgleich. MEW digital eignet sich für schnelle Lektüre, MEGAdigital für Handschriften, Varianten und Briefe."
+      fr: "Distinguez toujours les références MEW et MEGA : leurs tomes et paginations ne coïncident pas. Utilisez MEW digital pour la lecture courante et MEGAdigital pour les manuscrits, variantes et correspondances."
+      ja: "引用照合の際は MEW（著作集）と MEGA（歴史批判版）を厳密に区別してください。両者の巻数・頁数は互換性がありません。通読には MEW digital、草稿・異文・書簡の考証には MEGAdigital が適しています。"
+  - id: nietzsche
+    featured: true
+    nativeName: Friedrich Nietzsche
+    label:
+      zh: 尼采
+      en: Nietzsche
+      de: Nietzsche
+      fr: Nietzsche
+      ja: ニーチェ
+  - id: wittgenstein
+    nativeName: Ludwig Wittgenstein
+    label:
+      zh: 维特根斯坦
+      en: Wittgenstein
+      de: Wittgenstein
+      fr: Wittgenstein
+      ja: ウィトゲンシュタイン
+  - id: arendt
+    nativeName: Hannah Arendt
+    label:
+      zh: 阿伦特
+      en: Hannah Arendt
+      de: Hannah Arendt
+      fr: Hannah Arendt
+      ja: ハンナ・アーレント
+  - id: hume
+    nativeName: David Hume
+    label:
+      zh: 休谟
+      en: Hume
+      de: Hume
+      fr: Hume
+      ja: ヒューム
+  - id: kierkegaard
+    nativeName: Søren Kierkegaard
+    label:
+      zh: 克尔凯郭尔
+      en: Kierkegaard
+      de: Kierkegaard
+      fr: Kierkegaard
+      ja: キルケゴール
+  - id: spinoza
+    nativeName: Baruch Spinoza
+    label:
+      zh: 斯宾诺莎
+      en: Spinoza
+      de: Spinoza
+      fr: Spinoza
+      ja: スピノザ
+  - id: aquinas
+    nativeName: Thomas Aquinas
+    label:
+      zh: 阿奎那
+      en: Thomas Aquinas
+      de: Thomas von Aquin
+      fr: Thomas d’Aquin
+      ja: トマス・アクィナス
+  - id: early-modern
+    label:
+      zh: 近代早期哲学
+      en: Early Modern Philosophy
+      de: Frühe Neuzeit
+      fr: Philosophie moderne
+      ja: 近世哲学
+  - id: ancient-medieval
+    label:
+      zh: 古典与中世纪
+      en: Ancient & Medieval
+      de: Antike & Mittelalter
+      fr: Antiquité & Moyen Âge
+      ja: 古代・中世
+  - id: contemporary-philosophy
+    label:
+      zh: 现当代哲学
+      en: Contemporary Philosophy
+      de: Gegenwartsphilosophie
+      fr: Philosophie contemporaine
+      ja: 現代哲学
+  - id: humanities
+    featured: true
+    label:
+      zh: 人文社科综合
+      en: Humanities & Social Sciences
+      de: Geisteswissenschaften
+      fr: Sciences humaines
+      ja: 人文社会科学全般

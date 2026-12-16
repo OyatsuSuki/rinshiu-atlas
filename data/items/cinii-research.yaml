@@ -1,0 +1,46 @@
+id: cinii-research
+catalogNo: 48
+title: CiNii Research
+titleLang: en
+localizedTitle:
+  zh: CiNii Research 日本学术论文与博论检索
+  ja: CiNii Research（日本学術論文・博士論文検索）
+abbreviations:
+  - CiNii
+aliases:
+  - 日本论文检索
+  - NII
+  - 博士论文
+  - 大学纪要
+summary:
+  zh: 日本国立信息学研究所（NII）学术文献综合检索入口，一站查日本各大学纪要论文、博士论文与高校机构知识库全文。
+  en: Japan’s National Institute of Informatics (NII) discovery platform indexing university bulletins, doctoral dissertations, and institutional repositories.
+  de: Japanisches Wissenschaftsportal (NII) für Universitätszeitschriften, Dissertationen und Hochschulrepositorien.
+  fr: Portail de recherche du NII recensant articles universitaires, thèses de doctorat et archives institutionnelles japonaises.
+  ja: 国立情報学研究所（NII）の学術情報検索基盤。日本の大学紀要、博士論文、機関リポジトリ本文を横断検索可能。
+links:
+  - url: https://cir.nii.ac.jp/
+    label:
+      zh: 检索 CiNii Research
+      en: Search CiNii Research
+      de: CiNii Research öffnen
+      fr: Chercher sur CiNii
+      ja: CiNii Research を開く
+    primary: true
+access: partial-oa
+kind:
+  - encyclopedia-papers
+  - index-bibliography
+capabilities:
+  - metadata-index
+  - full-text
+  - download
+languages:
+  - ja
+  - en
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

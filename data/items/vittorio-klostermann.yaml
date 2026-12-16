@@ -1,0 +1,42 @@
+id: vittorio-klostermann
+catalogNo: 33
+title: Vittorio Klostermann
+titleLang: de
+localizedTitle:
+  zh: Vittorio Klostermann 出版社
+  ja: ヴィットリオ・クロスターマン出版社
+abbreviations:
+  - GA
+aliases:
+  - Klostermann
+  - 海德格尔全集出版社
+  - 哲学专著
+summary:
+  zh: 德国哲学与法学重镇 Vittorio Klostermann 出版社官网，可检索书目并免费阅读部分资助开放的哲学研究书刊。
+  en: German philosophy publisher Vittorio Klostermann offering catalog search and a growing selection of open-access philosophy books and journals.
+  de: Deutscher Philosophie- und Wissenschaftsverlag Vittorio Klostermann mit einer Auswahl frei zugänglicher Open-Access-Titel.
+  fr: Éditeur philosophique allemand Vittorio Klostermann proposant un catalogue de référence et une sélection de titres en accès libre.
+  ja: ドイツの重要哲学出版社クロスターマン公式。一部の助成付きオープンアクセス研究書・雑誌を無料で閲覧可能。
+links:
+  - url: https://www.klostermann.de/
+    label:
+      zh: 访问 Klostermann
+      en: Open Klostermann
+      de: Klostermann öffnen
+      fr: Ouvrir Klostermann
+      ja: Klostermann を開く
+    primary: true
+access: partial-oa
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+languages:
+  - de
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

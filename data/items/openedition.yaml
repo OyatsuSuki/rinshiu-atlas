@@ -1,0 +1,67 @@
+id: openedition
+catalogNo: 25
+title: OpenEdition Books & Journals
+titleLang: fr
+localizedTitle:
+  zh: OpenEdition 法语人文开放书刊平台
+  ja: OpenEdition 人文社会科学書籍・雑誌基盤
+abbreviations:
+  - OE
+aliases:
+  - 法语哲学书
+  - 法文期刊
+  - OpenEdition Books
+  - OpenEdition Journals
+summary:
+  zh: 法语人文社科核心开放出版平台，涵盖 OpenEdition Books 与 Journals，大量学术图书与期刊支持在线分章免费阅读。
+  en: Flagship French humanities and social sciences publishing portal (Books & Journals); thousands of volumes offer free chapter-by-chapter HTML reading.
+  de: Zentrale französische Publikationsplattform für Geistes- und Sozialwissenschaften (Bücher & Zeitschriften) mit freiem HTML-Volltext.
+  fr: Plateforme de référence en sciences humaines et sociales (livres et revues), offrant la lecture libre en HTML de très nombreux ouvrages.
+  ja: フランス語圏の人文社会科学を代表するオープン出版基盤。書籍・学術誌ともにウェブ上での章別無料閲覧が充実。
+notes:
+  zh: Freemium 模式下部分书籍的整本 PDF/EPUB 需付费或机构订阅，但网页端通常仍可分章免费阅读全文。
+  en: Under OpenEdition Freemium, PDF/EPUB downloads for some books require payment or institutional access, while full HTML chapters remain free online.
+  de: Im Freemium-Modell sind PDF/EPUB-Downloads teils kostenpflichtig, die HTML-Kapitel jedoch frei lesbar.
+  fr: En mode Freemium, le PDF/EPUB peut être payant alors que le texte intégral en HTML reste librement lisible chapitre par chapitre.
+  ja: 一部書籍はPDFダウンロードが有料・機関限定ですが、HTML版の章別全文は無料で読めるケースが多いです。
+links:
+  - url: https://books.openedition.org/
+    label:
+      zh: OpenEdition 图书
+      en: OpenEdition Books
+      de: OpenEdition Books
+      fr: OpenEdition Books
+      ja: OpenEdition 書籍
+    purpose:
+      zh: 检索与分章阅读开放学术专著
+      en: Search and read scholarly books online
+    primary: true
+  - url: https://journals.openedition.org/
+    label:
+      zh: OpenEdition 期刊
+      en: OpenEdition Journals
+      de: OpenEdition Journals
+      fr: OpenEdition Journals
+      ja: OpenEdition 雑誌
+    purpose:
+      zh: 浏览与检索数百家法语及欧洲人文社科期刊
+      en: Browse hundreds of humanities and social science journals
+    primary: true
+access: partial-oa
+kind:
+  - oa-books-publisher
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - download
+languages:
+  - fr
+  - en
+  - de
+  - mul
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

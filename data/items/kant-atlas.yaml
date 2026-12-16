@@ -1,0 +1,59 @@
+id: kant-atlas
+catalogNo: 2
+title: Kant Atlas
+titleLang: en
+localizedTitle:
+  zh: 康德学院版全集电子版
+  ja: カント・アトラス（アカデミー版全集）
+abbreviations:
+  - AA
+  - R
+  - KrV
+aliases:
+  - 康德
+  - Immanuel Kant
+  - Akademie-Ausgabe
+  - AA 4:421
+  - R 5552
+  - 反思
+  - 讲义
+summary:
+  zh: 康德学院版全集电子版，收录著作、通信、遗稿与讲义，支持直接用学院版卷页（如 AA 4:421）与反思编号（R 5552）定位。
+  en: Digital edition of Kant’s Akademie-Ausgabe covering works, correspondence, Nachlass, and lectures, searchable directly by AA volume/page or Reflexionen number.
+  de: Digitale Ausgabe der Kant-Akademieausgabe (Werke, Briefe, Nachlass, Vorlesungen) mit direkter Suche nach AA-Band/Seite und Reflexionsnummer (R).
+  fr: Édition numérique de l’Akademie-Ausgabe de Kant (œuvres, lettres, inédits, cours), interrogeable directement par pagination AA ou numéro de Réflexion (R).
+  ja: カント・アカデミー版全集のデジタル版（著作・書簡・遺稿・講義）。AA巻頁（例：AA 4:421）や遺稿番号（R 5552）による直接照会に最適。
+notes:
+  zh: 由 Laura Benzenberg 与 Giuliano Infantino 共同编辑，读二手文献核对 AA 卷页或反思编号引文极为方便。
+  en: Co-edited by Laura Benzenberg and Giuliano Infantino; especially convenient for verifying AA pagination and R-number citations in secondary literature.
+  de: Herausgegeben von Laura Benzenberg und Giuliano Infantino; besonders hilfreich beim Prüfen von AA-Stellen und Reflexionsnummern.
+  fr: Coédité par Laura Benzenberg et Giuliano Infantino ; très pratique pour vérifier les références AA et R dans la littérature secondaire.
+  ja: Laura Benzenberg と Giuliano Infantino の共同編集。研究文献の AA 巻頁・R番号引用の照合に非常に便利です。
+links:
+  - url: https://kantatlas.com/
+    label:
+      zh: 打开 Kant Atlas
+      en: Open Kant Atlas
+      de: Kant Atlas öffnen
+      fr: Ouvrir Kant Atlas
+      ja: Kant Atlas を開く
+    purpose:
+      zh: 按篇名、字词、AA 卷页或 R 编号查询康德全集
+      en: Search Kant works by title, term, AA page, or R number
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - citation-locator
+languages:
+  - de
+  - la
+subjects:
+  - philosophy
+  - german-idealism
+  - kant
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

@@ -1,0 +1,41 @@
+id: wallstein-oa
+catalogNo: 31
+title: Wallstein Verlag Open Access
+titleLang: de
+localizedTitle:
+  zh: Wallstein 出版社开放书目
+  ja: Wallstein 出版社オープンアクセス目録
+abbreviations: []
+aliases:
+  - Wallstein
+  - 哥廷根出版社
+  - 德语思想史
+summary:
+  zh: 德国 Wallstein 出版社开放获取专页，收录哲学、思想史、文学与历史研究领域的免费电子图书。
+  en: Open Access catalog of German publisher Wallstein Verlag featuring free e-books in philosophy, intellectual history, and literature.
+  de: Open-Access-Programm des Wallstein Verlags mit kostenlosen E-Books aus Philosophie, Ideengeschichte und Literaturwissenschaft.
+  fr: Catalogue Open Access de l’éditeur allemand Wallstein (philosophie, histoire intellectuelle, littérature).
+  ja: ドイツ Wallstein 出版社のオープンアクセス一覧。哲学・思想史・文学研究の無料電子書を収録。
+links:
+  - url: https://www.wallstein-verlag.de/open-access.html
+    label:
+      zh: Wallstein 开放书目
+      en: Wallstein Open Access
+      de: Open-Access-Titel
+      fr: Titres Open Access
+      ja: Wallstein OA 一覧
+    primary: true
+access: open
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+languages:
+  - de
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

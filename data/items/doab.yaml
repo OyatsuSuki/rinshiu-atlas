@@ -1,0 +1,45 @@
+id: doab
+catalogNo: 23
+title: Directory of Open Access Books (DOAB)
+titleLang: en
+localizedTitle:
+  zh: DOAB 开放获取图书总目录
+  ja: DOAB オープンアクセス書籍総目録
+abbreviations:
+  - DOAB
+aliases:
+  - 开放图书目录
+  - OAPEN 配套目录
+summary:
+  zh: 全球开放获取同行评审学术图书总目录，跨数百家学术出版社检索开放图书，并顺着目录跳转至实际下载源。
+  en: Global discovery index of peer-reviewed open-access books across hundreds of scholarly publishers, linking directly to host download pages.
+  de: Weltweites Verzeichnis begutachteter Open-Access-Bücher aus hunderten Wissenschaftsverlagen mit Links zum Volltext.
+  fr: Répertoire mondial des livres académiques en accès libre, reliant vers les plateformes de téléchargement des éditeurs.
+  ja: 世界中の査読付きオープンアクセス学術書を横断検索できる総目録。検索結果から各出版社・書庫のダウンロード先へ移動可能。
+links:
+  - url: https://www.doabooks.org/
+    label:
+      zh: 检索 DOAB 目录
+      en: Search DOAB
+      de: DOAB durchsuchen
+      fr: Chercher sur DOAB
+      ja: DOAB を検索
+    primary: true
+access: open
+kind:
+  - oa-books-publisher
+  - index-bibliography
+capabilities:
+  - metadata-index
+  - download
+languages:
+  - en
+  - de
+  - fr
+  - mul
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

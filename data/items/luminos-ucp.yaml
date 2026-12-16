@@ -1,0 +1,42 @@
+id: luminos-ucp
+catalogNo: 38
+title: Luminos (University of California Press)
+titleLang: en
+localizedTitle:
+  zh: 加州大学出版社 Luminos 开放书系
+  ja: Luminos（カリフォルニア大学出版局 OA）
+abbreviations:
+  - UCP
+aliases:
+  - 加州大学出版社
+  - UC Press
+  - Luminos
+summary:
+  zh: 加州大学出版社旗舰开放获取专著计划，全线人文社科英文学术图书均可免费下载 PDF/EPUB。
+  en: University of California Press’s flagship open-access monograph program offering free PDF/EPUB downloads across the humanities.
+  de: Open-Access-Monografienprogramm der University of California Press mit kostenlosen PDF/EPUB-Ausgaben.
+  fr: Programme de monographies en libre accès de University of California Press (téléchargement gratuit PDF/EPUB).
+  ja: カリフォルニア大学出版局のオープンアクセス専門書プログラム。人文社会系タイトルの PDF/EPUB を無料配布。
+links:
+  - url: https://www.luminosoa.org/
+    label:
+      zh: 浏览 Luminos 书系
+      en: Browse Luminos
+      de: Luminos öffnen
+      fr: Parcourir Luminos
+      ja: Luminos を開く
+    primary: true
+access: open
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+languages:
+  - en
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

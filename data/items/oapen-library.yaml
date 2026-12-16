@@ -1,0 +1,45 @@
+id: oapen-library
+catalogNo: 22
+title: OAPEN Library
+titleLang: en
+localizedTitle:
+  zh: OAPEN 开放获取学术书库
+  ja: OAPEN オープンアクセス学術書庫
+abbreviations:
+  - OAPEN
+aliases:
+  - 开放图书
+  - OA 专著
+  - PDF 免费下载
+summary:
+  zh: 欧洲主力开放获取同行评审学术图书托管书库，可直接检索并免费下载数万册人文社科专著与论文集 PDF。
+  en: Major repository hosting tens of thousands of peer-reviewed open-access academic books and monographs for direct free PDF download.
+  de: Zentrales Repositorium für begutachtete Open-Access-Monografien und Sammelbände mit direktem kostenlosem PDF-Download.
+  fr: Entrepôt majeur de livres académiques évalués par les pairs en accès libre, avec téléchargement PDF direct.
+  ja: 査読付きオープンアクセス学術書を直接ホストする欧州の主要書庫。人文社会系の専門書PDFを無料で直接入手可能。
+links:
+  - url: https://library.oapen.org/
+    label:
+      zh: 访问 OAPEN 书库
+      en: Open OAPEN Library
+      de: OAPEN Library öffnen
+      fr: Ouvrir OAPEN Library
+      ja: OAPEN 書庫を開く
+    primary: true
+access: open
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+languages:
+  - en
+  - de
+  - fr
+  - mul
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

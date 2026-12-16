@@ -1,0 +1,56 @@
+id: schelling-nachlass-badw
+catalogNo: 5
+title: Schelling Nachlass-Edition (BAdW)
+titleLang: de
+localizedTitle:
+  zh: 巴伐利亚科学院谢林遗稿整理项目
+  en: Schelling Nachlass Edition (BAdW)
+  ja: バイエルン科学アカデミー シェリング遺稿版
+abbreviations:
+  - SW
+  - WA
+  - BAdW
+aliases:
+  - 谢林
+  - Schelling
+  - 世界时代
+  - Die Weltalter
+  - 慕尼黑手稿
+  - 柏林讲义
+summary:
+  zh: 巴伐利亚科学院谢林遗稿数字版，收录慕尼黑与柏林时期手稿、讲义、笔记与日记，含《世界时代》1811/1813/SW 多版本。
+  en: Bavarian Academy of Sciences digital edition of Schelling’s Munich and Berlin manuscripts, lectures, notebooks, diaries, and multiple Die Weltalter drafts.
+  de: Digitale Nachlass-Edition der Bayerischen Akademie der Wissenschaften (Münchner/Berliner Manuskripte, Vorlesungen, Tagebücher, Weltalter-Fassungen).
+  fr: Édition numérique de l’Académie de Bavière réunissant manuscrits, cours, carnets et versions de Die Weltalter de Schelling.
+  ja: バイエルン科学アカデミーのシェリング遺稿整理プロジェクト。ミュンヘン・ベルリン期の草稿・講義・日記、『世界時代』1811/1813/SW各版を収録。
+notes:
+  zh: 《世界时代》提供 1811 年本、1813 年本、单张残稿及旧全集（SW）等多个本子与草稿；需要核对规范引文格式（Zitierhinweis）与交叉参照时以此原站为准。
+  en: Includes the 1811, 1813, fragment, and SW versions of Die Weltalter; consult this authoritative source for citation guidelines (Zitierhinweis) and cross-references.
+  de: Enthält Druck I (1811), Druck II (1813), Einzelfragmente und SW-Fassung der Weltalter samt maßgeblichen Zitierhinweisen.
+  fr: Inclut les versions de 1811, 1813 et SW de Die Weltalter ; source de référence pour les règles de citation.
+  ja: 『世界時代』は1811年版・1813年版・旧全集（SW）版・草稿群を収録。正確な引用形式（Zitierhinweis）の確認はこちらが基準となります。
+links:
+  - url: https://schelling.badw.de/start
+    label:
+      zh: 谢林遗稿整理项目
+      en: Schelling Nachlass Portal
+      de: Zur Nachlass-Edition
+      fr: Portail Nachlass
+      ja: 遺稿プロジェクト入口
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - variant-compare
+  - citation-locator
+languages:
+  - de
+subjects:
+  - philosophy
+  - german-idealism
+  - schelling
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

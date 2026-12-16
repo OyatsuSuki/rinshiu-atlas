@@ -1,0 +1,46 @@
+id: gallica-bnf
+catalogNo: 45
+title: Gallica (BnF)
+titleLang: fr
+localizedTitle:
+  zh: 法国国家图书馆 Gallica 数字馆藏
+  en: Gallica · Bibliothèque nationale de France
+  ja: フランス国立図書館 Gallica
+abbreviations:
+  - BnF
+aliases:
+  - 法国国家图书馆
+  - 法文古籍扫描
+  - 旧书影印
+summary:
+  zh: 法国国家图书馆开放数字馆藏，收录数百万册法文及欧洲旧书、期刊、报刊与手稿的高清扫描件及 OCR 文本。
+  en: Digital library of the Bibliothèque nationale de France housing millions of digitized historical books, journals, newspapers, and manuscripts.
+  de: Digitale Bibliothek der Bibliothèque nationale de France mit Millionen historischer Bücher, Zeitschriften und Handschriften.
+  fr: Bibliothèque numérique de la Bibliothèque nationale de France réunissant des millions d’imprimés anciens, revues et manuscrits.
+  ja: フランス国立図書館のデジタル書庫。数百万点に及ぶ古書・学術誌・新聞・写本の高精細スキャンと OCR テキストを公開。
+links:
+  - url: https://gallica.bnf.fr/
+    label:
+      zh: 检索 Gallica
+      en: Search Gallica
+      de: Gallica durchsuchen
+      fr: Chercher dans Gallica
+      ja: Gallica を検索
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - full-text
+  - download
+languages:
+  - fr
+  - la
+  - mul
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

@@ -1,0 +1,54 @@
+id: schwabe-online
+catalogNo: 30
+title: Schwabe & Schwabe online
+titleLang: de
+localizedTitle:
+  zh: Schwabe 出版社与在线库（《哲学历史词典》）
+  ja: Schwabe 出版社・オンライン庫
+abbreviations:
+  - HWPh
+aliases:
+  - 哲学历史词典
+  - Historisches Wörterbuch der Philosophie
+  - 瑞士出版社
+summary:
+  zh: 瑞士学术名社 Schwabe 官网及在线平台，《哲学历史词典》（HWPh）出版方，含大量瑞士基金资助的开放获取哲学专著。
+  en: Swiss academic publisher Schwabe (publisher of the Historisches Wörterbuch der Philosophie) and its online library with SNSF-funded OA books.
+  de: Schweizer Traditionsverlag Schwabe (u. a. Historisches Wörterbuch der Philosophie) mit Online-Plattform und Open-Access-Monografien.
+  fr: Éditeur académique suisse Schwabe (éditeur du Historisches Wörterbuch der Philosophie) et sa plateforme en ligne avec livres OA.
+  ja: スイスの名門学術出版社 Schwabe（『哲学歴史辞典』HWPh 刊行元）とオンライン書庫。スイス科学財団助成の OA 書籍を多数公開。
+links:
+  - url: https://www.schwabeonline.ch/
+    label:
+      zh: Schwabe online 电子库
+      en: Schwabe online Library
+      de: Schwabe online
+      fr: Schwabe online
+      ja: Schwabe online 電子庫
+    purpose:
+      zh: 检索并阅读开放获取电子书与工具书
+      en: Search and read digital and OA publications
+    primary: true
+  - url: https://www.schwabe.ch/
+    label:
+      zh: Schwabe 出版社官网
+      en: Schwabe Publisher Home
+      de: Schwabe Verlag
+      fr: Site Schwabe
+      ja: Schwabe 公式サイト
+access: partial-oa
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+languages:
+  - de
+  - fr
+  - en
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

@@ -1,0 +1,43 @@
+id: fwf-ebook-library
+catalogNo: 24
+title: FWF E-Book Library
+titleLang: de
+localizedTitle:
+  zh: 奥地利科学基金开放图书库
+  en: Austrian Science Fund (FWF) E-Book Library
+  ja: オーストリア科学基金（FWF）電子書庫
+abbreviations:
+  - FWF
+aliases:
+  - 奥地利科学基金
+  - 德语开放图书
+summary:
+  zh: 奥地利科学基金（FWF）资助出版的开放获取学术图书专库，收录大量德语与英语哲学及人文研究新著。
+  en: Open-access e-book collection funded by the Austrian Science Fund (FWF), rich in recent German and English philosophy and humanities monographs.
+  de: Open-Access-E-Book-Bibliothek des Österreichischen Wissenschaftsfonds (FWF) mit zahlreichen deutsch- und englischsprachigen Forschungsmonografien.
+  fr: Bibliothèque numérique en accès libre financée par le Fonds autrichien pour la science (FWF), riche en monographies germanophones.
+  ja: オーストリア科学基金（FWF）の助成で刊行されたオープンアクセス学術書ライブラリ。ドイツ語圏の新刊研究書が豊富。
+links:
+  - url: https://www.fwf.ac.at/entdecken/fwf-e-book-library
+    label:
+      zh: 浏览 FWF 开放图书
+      en: Browse FWF E-Books
+      de: FWF E-Book-Library
+      fr: Parcourir FWF E-Books
+      ja: FWF 電子書庫を開く
+    primary: true
+access: open
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+languages:
+  - de
+  - en
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

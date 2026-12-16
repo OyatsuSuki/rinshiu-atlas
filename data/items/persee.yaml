@@ -1,0 +1,44 @@
+id: persee
+catalogNo: 46
+title: Persée
+titleLang: fr
+localizedTitle:
+  zh: Persée 法语人文期刊过刊库
+  ja: Persée（フランス人文社会学術誌アーカイブ）
+abbreviations: []
+aliases:
+  - Persee
+  - 法文人文期刊
+  - 过刊免费 PDF
+summary:
+  zh: 法国开放科学过刊数字化门户，免费提供大量法语哲学、古典学、历史学与人文社科核心期刊的过刊全文与 PDF。
+  en: French open-access portal digitizing back issues of core humanities, philosophy, classics, and social science journals with free full-text PDFs.
+  de: Französisches Open-Access-Portal für Retrodigitalisate geistes- und sozialwissenschaftlicher Fachzeitschriften.
+  fr: Portail public donnant accès gratuitement aux archives rétrospectives de grandes revues scientifiques en sciences humaines et sociales.
+  ja: フランス語圏の哲学・古典学・歴史学など人文社会系主要学術誌のバックナンバーを全文無料公開するアーカイブ。
+links:
+  - url: https://www.persee.fr/
+    label:
+      zh: 检索 Persée 期刊库
+      en: Search Persée
+      de: Persée durchsuchen
+      fr: Chercher sur Persée
+      ja: Persée を検索
+    primary: true
+access: open
+kind:
+  - digital-archive
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - facsimile
+  - download
+languages:
+  - fr
+  - en
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

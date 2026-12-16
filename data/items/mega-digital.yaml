@@ -1,0 +1,55 @@
+id: mega-digital
+catalogNo: 10
+title: MEGAdigital
+titleLang: de
+localizedTitle:
+  zh: 马克思恩格斯历史考证版数字平台（MEGA）
+  ja: MEGA デジタル（歴史批判版）
+abbreviations:
+  - MEGA
+  - MEGA2
+aliases:
+  - 马克思
+  - 恩格斯
+  - Marx
+  - Engels
+  - 资本论手稿
+  - BBAW
+summary:
+  zh: 《马克思恩格斯全集》历史考证版（MEGA）网上公开部分，涵盖《资本论》及其手稿、书信与异文考证。
+  en: Public online portal of the historical-critical Marx-Engels-Gesamtausgabe (MEGA), including Capital manuscripts and correspondence.
+  de: Online-Portal der historisch-kritischen Marx-Engels-Gesamtausgabe (MEGA) mit Kapital-Manuskripten und Briefen.
+  fr: Portail numérique de l’édition historico-critique MEGA, incluant les manuscrits du Capital et la correspondance.
+  ja: 『マルクス・エンゲルス全集』歴史批判版（MEGA）の公開デジタル版。『資本論』草稿群や書簡を収録。
+notes:
+  zh: 仅包含 MEGA 已上网公开的卷册；引用卷页与 MEW 互不通用。
+  en: Covers the portions of MEGA released online; volume/page numbers differ from MEW.
+  de: Umfasst die online freigegebenen Teile der MEGA; Zitierstellen sind nicht mit MEW identisch.
+  fr: Couvre les volumes MEGA mis en ligne ; pagination distincte des MEW.
+  ja: オンライン公開済みの巻を収録。MEW とは巻数・頁数が異なります。
+links:
+  - url: https://megadigital.bbaw.de/
+    label:
+      zh: 打开 MEGAdigital
+      en: Open MEGAdigital
+      de: MEGAdigital öffnen
+      fr: Ouvrir MEGAdigital
+      ja: MEGAdigital を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - variant-compare
+  - citation-locator
+languages:
+  - de
+  - en
+  - fr
+subjects:
+  - philosophy
+  - marx-engels
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

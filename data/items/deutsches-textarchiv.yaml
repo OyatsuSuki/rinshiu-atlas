@@ -1,0 +1,48 @@
+id: deutsches-textarchiv
+catalogNo: 42
+title: Deutsches Textarchiv (DTA)
+titleLang: de
+localizedTitle:
+  zh: 德语历史文本档案（DTA）
+  en: German Text Archive (DTA)
+  ja: ドイツ語歴史テキストアーカイブ（DTA）
+abbreviations:
+  - DTA
+aliases:
+  - 德语历史词例
+  - 概念史语料库
+  - BBAW
+  - 图文对照
+summary:
+  zh: 柏林—勃兰登堡科学院建设的德语历史语料库（16–20 世纪），支持概念史词例检索并与原书高清影印逐页对照。
+  en: BBAW historical corpus of German texts (16th–20th c.) enabling conceptual-history word-usage queries paired side by side with original page scans.
+  de: Historisches Textkorpus der BBAW (16.–20. Jh.) zur diachronen Wort- und Begriffsrecherche direkt neben dem Original-Scan.
+  fr: Corpus historique de la langue allemande (XVIe–XXe s.) permettant des recherches lexicales face aux fac-similés originaux.
+  ja: BBAW 構築の16〜20世紀ドイツ語歴史コーパス。概念史・語用例検索に加え、原本影印との対照閲覧が可能。
+links:
+  - url: https://www.deutschestextarchiv.de/
+    label:
+      zh: 打开 DTA 档案库
+      en: Open DTA
+      de: DTA öffnen
+      fr: Ouvrir DTA
+      ja: DTA を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - facsimile
+  - lexicon-search
+  - download
+languages:
+  - de
+subjects:
+  - philosophy
+  - humanities
+  - german-idealism
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

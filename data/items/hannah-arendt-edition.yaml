@@ -1,0 +1,47 @@
+id: hannah-arendt-edition
+catalogNo: 15
+title: Hannah Arendt Critical Edition
+titleLang: en
+localizedTitle:
+  zh: 汉娜·阿伦特历史批判全集
+  de: "Hannah Arendt: Kritische Gesamtausgabe"
+  ja: ハンナ・アーレント歴史批判全集
+abbreviations:
+  - HA-KGA
+aliases:
+  - 阿伦特
+  - Hannah Arendt
+  - 德英自译对照
+  - 异文
+summary:
+  zh: 阿伦特历史批判版数字全集，可并排对照手稿、打字稿与异文，并支持将阿伦特本人的德英双语自译版本并置阅读。
+  en: Historical-critical digital edition of Hannah Arendt enabling side-by-side comparison of manuscripts, typescripts, variants, and Arendt’s own German/English self-translations.
+  de: Historisch-kritische digitale Gesamtausgabe Hannah Arendts mit Variantenvergleich von Manuskripten, Typoskripten und deutsch-englischen Selbstübersetzungen.
+  fr: Édition numérique historico-critique de Hannah Arendt permettant de comparer manuscrits, variantes et autotraductions allemand/anglais.
+  ja: ハンナ・アーレント歴史批判全集のデジタル版。草稿・タイプ稿の異文対照に加え、アーレント自身の独英自訳を並置して読めます。
+links:
+  - url: https://hannah-arendt-edition.net/home
+    label:
+      zh: 打开阿伦特全集
+      en: Open Arendt Edition
+      de: Arendt-Edition öffnen
+      fr: Ouvrir l’édition Arendt
+      ja: アーレント全集を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - variant-compare
+  - facsimile
+languages:
+  - de
+  - en
+subjects:
+  - philosophy
+  - arendt
+  - contemporary-philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

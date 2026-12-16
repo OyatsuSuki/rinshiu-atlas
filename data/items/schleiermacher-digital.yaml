@@ -1,0 +1,48 @@
+id: schleiermacher-digital
+catalogNo: 8
+title: Schleiermacher digital
+titleLang: de
+localizedTitle:
+  zh: 施莱尔马赫数字档案馆
+  en: Schleiermacher digital
+  ja: シュライアーマッハー・デジタル
+abbreviations:
+  - KGA
+aliases:
+  - 施莱尔马赫
+  - Schleiermacher
+  - BBAW
+  - 柏林讲义手稿
+  - 书信日记
+summary:
+  zh: 柏林—勃兰登堡科学院整理的施莱尔马赫书信、日记与柏林时期讲义手稿开放数字版。
+  en: Berlin-Brandenburg Academy of Sciences digital edition of Schleiermacher’s correspondence, diaries, and Berlin lecture manuscripts.
+  de: Digitale Edition der BBAW zu Schleiermachers Briefwechsel, Tagebüchern und Berliner Vorlesungshandschriften.
+  fr: Édition numérique de la BBAW consacrée à la correspondance, aux journaux et aux manuscrits de cours berlinois de Schleiermacher.
+  ja: ベルリン・ブランデンブルク科学アカデミーによるシュライアーマッハーの書簡・日記・ベルリン期講義草稿のデジタル版。
+links:
+  - url: https://schleiermacher-digital.de/
+    label:
+      zh: 打开 Schleiermacher digital
+      en: Open Portal
+      de: Portal öffnen
+      fr: Ouvrir le portail
+      ja: ポータルを開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - citation-locator
+  - metadata-index
+languages:
+  - de
+subjects:
+  - philosophy
+  - german-idealism
+  - schleiermacher
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

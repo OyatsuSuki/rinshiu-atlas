@@ -1,0 +1,52 @@
+id: ndl-digital
+catalogNo: 47
+title: 国立国会図書館デジタルコレクション
+titleLang: ja
+localizedTitle:
+  zh: 日本国立国会图书馆数字馆藏
+  en: National Diet Library Digital Collections
+  de: Digitale Sammlungen der Japanischen Nationalbibliothek
+  fr: Collections numériques de la Bibliothèque nationale de la Diète
+abbreviations:
+  - NDL
+aliases:
+  - 日本国立国会图书馆
+  - 近代日本哲学译本
+  - 日本博士论文
+  - dl.ndl.go.jp
+summary:
+  zh: 日本国立国会图书馆数字馆藏，查找明治至昭和近代印本、旧译本与日本博士论文的关键入口（个人免费注册可扩大可阅范围）。
+  en: National Diet Library of Japan digital collections for modern Japanese prints, classic translations, and doctoral dissertations (free personal registration expands access).
+  de: Digitale Sammlungen der Japanischen Nationalbibliothek für historische japanische Drucke und Dissertationen (teils mit kostenloser persönlicher Registrierung).
+  fr: Collections numériques de la Bibliothèque nationale de la Diète du Japon (imprimés modernes et thèses ; une inscription gratuite élargit l’accès).
+  ja: 国立国会図書館のデジタル館蔵。近代刊行書・古典訳書・博士論文の探索に必須（個人向けデジタル化資料送信サービスは無料登録で閲覧範囲拡大）。
+notes:
+  zh: 公版资料可直接免费浏览；部分绝版近代图书需免费注册个人账号（或限日本国内/合作馆内访问）。
+  en: Public-domain items are open without login; out-of-print digitized holdings require free personal registration (some restricted to Japan/partner libraries).
+  de: Gemeinfreie Bestände sind frei zugänglich; vergriffene Titel erfordern teilweise eine kostenlose persönliche Registrierung.
+  fr: Les ouvrages du domaine public sont libres ; certains fonds épuisés requièrent une inscription gratuite.
+  ja: インターネット公開資料は登録不要。個人送信対象資料の閲覧には無料の個人登録（日本国内居住要件あり）が必要です。
+links:
+  - url: https://dl.ndl.go.jp/
+    label:
+      zh: 检索国会图书馆数字馆藏
+      en: Search NDL Digital
+      de: NDL Digital durchsuchen
+      fr: Chercher dans NDL
+      ja: NDL デジタルコレクション
+    primary: true
+access: free-registration
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - full-text
+  - download
+languages:
+  - ja
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

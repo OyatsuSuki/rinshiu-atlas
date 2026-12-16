@@ -1,0 +1,56 @@
+id: bonner-kant-korpus
+catalogNo: 3
+title: Bonner Kant-Korpus
+titleLang: de
+localizedTitle:
+  zh: 波恩康德语料库
+  en: Bonn Kant Corpus
+  ja: ボン・カント・コーパス
+abbreviations:
+  - AA
+  - BKK
+aliases:
+  - 康德
+  - Kant
+  - korpora.org
+  - 学院版第1至23卷
+summary:
+  zh: 波恩大学整理的康德学院版第 1 至 23 卷电子语料库，按原印本页码逐页编排，便于精准核对正文行次。
+  en: University of Bonn electronic corpus of Kant’s Akademie-Ausgabe Vols. 1–23, organized page by page to match print pagination.
+  de: Elektronisches Korpus der Bände 1–23 der Kant-Akademieausgabe (Universität Bonn), seitengetreu nach der Druckausgabe gegliedert.
+  fr: Corpus électronique de l’Université de Bonn couvrant les tomes 1 à 23 de l’Akademie-Ausgabe de Kant, structuré page par page.
+  ja: ボン大学によるカント・アカデミー版第1〜23巻の電子コーパス。原本の頁構成に準拠しており引用確認に適します。
+notes:
+  zh: 提供按印本页排出的纯德文电子文本（非原书影印），覆盖学院版第 1 至 23 卷（讲义卷需改用 Kant Atlas 或 BBAW）。
+  en: Provides page-structured German text (not facsimile scans) for AA Vols. 1–23; for lecture volumes use Kant Atlas or BBAW.
+  de: Bietet seitenweise strukturierten Volltext (keine Faksimiles) für AA Bd. 1–23.
+  fr: Fournit le texte allemand structuré par page (sans fac-similés) pour les tomes 1 à 23.
+  ja: 原本の頁立てに沿ったドイツ語テキスト版（影印ではない）。収録は第1〜23巻まで。
+links:
+  - url: https://korpora.org/kant/main.html
+    label:
+      zh: 波恩语料库主页
+      en: Bonn Corpus Home
+      de: Korpus-Startseite
+      fr: Accueil du corpus
+      ja: コーパス公式入口
+    purpose:
+      zh: 按学院版卷次与页码浏览第 1–23 卷正文
+      en: Browse AA Vols. 1–23 by volume and page
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - citation-locator
+languages:
+  - de
+  - la
+subjects:
+  - philosophy
+  - german-idealism
+  - kant
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

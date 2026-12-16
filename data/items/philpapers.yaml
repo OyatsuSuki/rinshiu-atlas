@@ -1,0 +1,48 @@
+id: philpapers
+catalogNo: 53
+title: PhilPapers
+titleLang: en
+localizedTitle:
+  zh: PhilPapers 哲学分类文献索引
+  ja: PhilPapers（哲学分野別論文索引）
+abbreviations: []
+aliases:
+  - 哲学论文检索
+  - 分支书目
+  - David Chalmers
+summary:
+  zh: 按哲学精细分支系统编目的全球最大哲学研究文献索引，适合梳理某一主题的二手文献谱系与最新期刊论文。
+  en: The largest structured index and bibliography of philosophy research, organized by fine-grained subfields to map secondary literature.
+  de: Größtes systematisch nach philosophischen Teildisziplinen gegliedertes Literaturverzeichnis für Forschungsliteratur.
+  fr: Plus grand index bibliographique en philosophie, classé par sous-domaines pour cartographier la littérature secondaire.
+  ja: 哲学の各専門分野ごとに体系化された世界最大の哲学論文・書籍データベース。研究史や最新動向の把握に最適。
+notes:
+  zh: 核心功能为文献索引与分类目录；部分条目附开放链接，但许多论文全文需跳转原期刊或配合 PhilArchive 查找。
+  en: Primarily a bibliographic index; many records link to publisher paywalls unless an open copy is archived on PhilArchive.
+  de: Vorwiegend bibliografischer Index; für freie Volltexte oft mit PhilArchive kombinieren.
+  fr: Principalement un index bibliographique ; combinez-le avec PhilArchive pour les prépublications libres.
+  ja: 主体は書誌索引です。無料本文を読むには PhilArchive 等のリンク先を併用します。
+links:
+  - url: https://philpapers.org/
+    label:
+      zh: 检索 PhilPapers
+      en: Search PhilPapers
+      de: PhilPapers durchsuchen
+      fr: Chercher sur PhilPapers
+      ja: PhilPapers を検索
+    primary: true
+access: index-only
+kind:
+  - encyclopedia-papers
+  - index-bibliography
+capabilities:
+  - metadata-index
+languages:
+  - en
+  - mul
+subjects:
+  - philosophy
+  - contemporary-philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

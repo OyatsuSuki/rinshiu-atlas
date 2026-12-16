@@ -1,0 +1,48 @@
+id: kant-bbaw
+catalogNo: 4
+title: Kant-Akademieausgabe (BBAW)
+titleLang: de
+localizedTitle:
+  zh: 柏林—勃兰登堡科学院康德项目
+  en: BBAW Kant Academy Edition
+  ja: ベルリン・ブランデンブルク科学アカデミー カント版
+abbreviations:
+  - AA
+  - BBAW
+  - OP
+aliases:
+  - 康德
+  - Opus postumum
+  - 晚年遗稿
+  - 学院版修订
+summary:
+  zh: 柏林—勃兰登堡科学院康德全集官方项目主页，可查学院版各卷修订进展及晚年遗稿（Opus postumum）整理情况。
+  en: Berlin-Brandenburg Academy of Sciences official Kant edition portal tracking AA volume revisions and the Opus postumum.
+  de: Projektportal der Berlin-Brandenburgischen Akademie der Wissenschaften zu Revisionen der Akademieausgabe und dem Opus postumum.
+  fr: Portail officiel de l’Académie de Berlin-Brandebourg consacré aux révisions de l’Akademie-Ausgabe et à l’Opus postumum.
+  ja: ベルリン・ブランデンブルク科学アカデミーによるカント全集公式ページ。各巻の改訂状況や晩年遺稿（Opus postumum）の進捗を確認可能。
+links:
+  - url: https://kant.bbaw.de/de
+    label:
+      zh: BBAW 项目主页
+      en: BBAW Project Portal
+      de: BBAW-Projektseite
+      fr: Portail BBAW
+      ja: BBAW プロジェクト頁
+    primary: true
+access: open
+kind:
+  - digital-edition
+  - index-bibliography
+capabilities:
+  - metadata-index
+  - full-text
+languages:
+  - de
+subjects:
+  - philosophy
+  - german-idealism
+  - kant
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

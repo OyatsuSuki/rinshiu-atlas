@@ -1,0 +1,44 @@
+id: jstor-open
+catalogNo: 39
+title: JSTOR Open Content
+titleLang: en
+localizedTitle:
+  zh: JSTOR 开放获取书刊专区
+  ja: JSTOR オープンアクセス専区
+abbreviations:
+  - JSTOR
+aliases:
+  - 开放电子书
+  - JSTOR Open Access
+  - 英文期刊论文
+summary:
+  zh: JSTOR 无需机构订阅即可直接阅读与下载的开放获取学术图书、期刊与初级史料合集。
+  en: Freely accessible JSTOR collection of open-access e-books, journals, and primary sources requiring no institutional subscription.
+  de: Frei zugänglicher Bereich von JSTOR mit Open-Access-Büchern, Zeitschriften und Primärquellen ohne Institutionszugang.
+  fr: Section en libre accès de JSTOR réunissant livres, revues et sources primaires consultables sans abonnement.
+  ja: 機関購読なしで直接閲覧・ダウンロードできる JSTOR のオープンアクセス書籍・論文・一次資料コレクション。
+links:
+  - url: https://www.jstor.org/open/
+    label:
+      zh: 访问 JSTOR Open
+      en: Open JSTOR Open Content
+      de: JSTOR Open öffnen
+      fr: Ouvrir JSTOR Open
+      ja: JSTOR Open を開く
+    primary: true
+access: open
+kind:
+  - oa-books-publisher
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - download
+languages:
+  - en
+  - mul
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

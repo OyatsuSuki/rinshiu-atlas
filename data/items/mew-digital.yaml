@@ -1,0 +1,51 @@
+id: mew-digital
+catalogNo: 9
+title: Marx-Engels-Werke digital (MEW)
+titleLang: de
+localizedTitle:
+  zh: 马克思恩格斯著作集数字版（MEW）
+  ja: マルクス・エンゲルス著作集デジタル版（MEW）
+abbreviations:
+  - MEW
+aliases:
+  - 马克思
+  - 恩格斯
+  - Marx
+  - Engels
+  - 资本论
+  - 蓝皮全集
+summary:
+  zh: 经典蓝皮《马克思恩格斯全集》（MEW）开放电子版，支持按卷次阅读与德文全文检索。
+  en: Open digital edition of the classic Marx-Engels-Werke (MEW) with volume-by-volume reading and German full-text search.
+  de: Digitale Ausgabe der Marx-Engels-Werke (MEW) zum bandweisen Lesen und für die Volltextsuche.
+  fr: Édition numérique des Marx-Engels-Werke (MEW) permettant la lecture par tome et la recherche plein texte en allemand.
+  ja: 『マルクス・エンゲルス著作集』（MEW）のデジタル版。巻別通読とドイツ語全文検索に対応。
+notes:
+  zh: 核对引文时务必分清 MEW 与 MEGA，两套全集的卷次和页码并不通用。
+  en: Check whether your citation refers to MEW or MEGA—their volume and page numbers do not match.
+  de: Band- und Seitenzahlen der MEW sind nicht mit der MEGA deckungsgleich.
+  fr: "Attention : la pagination des MEW ne correspond pas à celle de la MEGA."
+  ja: 引用照合時は MEW か MEGA かを確認してください。両者の巻頁は異なります。
+links:
+  - url: https://marxengelswerke.de/buecher/
+    label:
+      zh: 按卷阅读 MEW
+      en: Browse MEW Volumes
+      de: MEW-Bände lesen
+      fr: Parcourir les MEW
+      ja: MEW 巻別一覧
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - citation-locator
+languages:
+  - de
+subjects:
+  - philosophy
+  - marx-engels
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

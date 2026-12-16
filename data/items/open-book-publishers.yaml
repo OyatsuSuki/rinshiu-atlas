@@ -1,0 +1,42 @@
+id: open-book-publishers
+catalogNo: 36
+title: Open Book Publishers
+titleLang: en
+localizedTitle:
+  zh: Open Book Publishers 英文开放学术社
+  ja: Open Book Publishers（英国 OA 学術出版社）
+abbreviations:
+  - OBP
+aliases:
+  - 英文开放书
+  - 剑桥开放出版社
+  - Diamond OA
+summary:
+  zh: 英国非营利独立开放获取学术出版社，全部同行评审英文专著均免费提供在线阅读与 PDF/EPUB 下载。
+  en: Independent non-profit UK academic publisher releasing all peer-reviewed monographs free to read online and download in PDF/EPUB.
+  de: Unabhängiger gemeinnütziger britischer Open-Access-Wissenschaftsverlag mit kostenlosen PDF/EPUB-Ausgaben aller Titel.
+  fr: Éditeur académique britannique indépendant à but non lucratif diffusant tous ses ouvrages en libre accès (HTML, PDF, EPUB).
+  ja: 英国の非営利独立系オープンアクセス学術出版社。すべての査読付き専門書をオンライン無料閲覧・PDF/EPUBダウンロード可能。
+links:
+  - url: https://www.openbookpublishers.com/
+    label:
+      zh: 浏览 Open Book Publishers
+      en: Browse Open Book Publishers
+      de: Open Book Publishers
+      fr: Parcourir OBP
+      ja: OBP を開く
+    primary: true
+access: open
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+languages:
+  - en
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

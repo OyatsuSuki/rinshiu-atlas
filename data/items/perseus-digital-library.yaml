@@ -1,0 +1,52 @@
+id: perseus-digital-library
+catalogNo: 50
+title: Perseus Digital Library
+titleLang: en
+localizedTitle:
+  zh: Perseus 古希腊与拉丁文原典及辞书库
+  ja: Perseus 古典ギリシア・ラテン語原典庫
+abbreviations:
+  - LSJ
+  - L&S
+aliases:
+  - 古希腊哲学
+  - 拉丁文
+  - 柏拉图
+  - 亚里士多德
+  - Lewis & Short
+  - Liddell-Scott-Jones
+  - 词形分析
+summary:
+  zh: 塔夫茨大学古典文献数字库，阅读古希腊与拉丁哲学原典的同时，可一键点词查词形分析与 LSJ、Lewis & Short 权威辞书。
+  en: Tufts University digital library of Ancient Greek and Latin classics with click-to-parse morphological analysis and built-in LSJ and Lewis & Short lexica.
+  de: Klassische Textbibliothek der Tufts University für Altgriechisch und Latein mit integrierter Formenanalyse sowie LSJ und Lewis & Short.
+  fr: Bibliothèque numérique gréco-latine (Tufts) offrant analyse morphologique au clic et accès intégré aux dictionnaires LSJ et Lewis & Short.
+  ja: タフツ大学の古典ギリシア・ラテン語電子図書館。原文の単語クリックで語形解析と LSJ・Lewis & Short 辞典を即座に参照可能。
+links:
+  - url: https://www.perseus.tufts.edu/hopper/
+    label:
+      zh: 打开 Perseus Hopper
+      en: Open Perseus Hopper
+      de: Perseus öffnen
+      fr: Ouvrir Perseus
+      ja: Perseus を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - lexicon-search
+  - citation-locator
+languages:
+  - grc
+  - la
+  - en
+subjects:
+  - philosophy
+  - ancient-medieval
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

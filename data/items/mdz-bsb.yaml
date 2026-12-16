@@ -1,0 +1,51 @@
+id: mdz-bsb
+catalogNo: 40
+title: Münchener DigitalisierungsZentrum (MDZ)
+titleLang: de
+localizedTitle:
+  zh: 巴伐利亚州立图书馆数字化中心（MDZ）
+  en: Munich Digitization Center (BSB)
+  ja: バイエルン州立図書館デジタル化センター（MDZ）
+abbreviations:
+  - MDZ
+  - BSB
+aliases:
+  - 巴伐利亚州立图书馆
+  - 慕尼黑数字化中心
+  - Bayerische Staatsbibliothek
+  - 早期印本扫描
+summary:
+  zh: 巴伐利亚州立图书馆海量高清数字馆藏，查找 16–19 世纪德语早期印本、旧期刊与手稿扫描件的首选入口之一。
+  en: Massive high-resolution digital library of the Bavarian State Library—a primary source for early German prints, historical journals, and manuscript scans.
+  de: Digitalisierungszentrum der Bayerischen Staatsbibliothek mit Millionen hochauflösender Drucke, historischer Zeitschriften und Handschriften.
+  fr: Centre de numérisation de la Bibliothèque d’État de Bavière, incontournable pour les imprimés anciens, revues et manuscrits allemands.
+  ja: バイエルン州立図書館の膨大な高精細デジタル館蔵。近世・近代初期のドイツ語版本、旧学術誌、草稿スキャンの第一候補。
+links:
+  - url: https://www.digitale-sammlungen.de/en/
+    label:
+      zh: 检索 MDZ 数字馆藏
+      en: Search MDZ Collections
+      de: MDZ durchsuchen
+      fr: Chercher dans MDZ
+      ja: MDZ 館蔵を検索
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - download
+  - full-text
+languages:
+  - de
+  - la
+  - fr
+  - mul
+subjects:
+  - philosophy
+  - humanities
+  - early-modern
+  - german-idealism
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

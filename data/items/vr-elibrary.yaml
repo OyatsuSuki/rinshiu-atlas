@@ -1,0 +1,44 @@
+id: vr-elibrary
+catalogNo: 34
+title: V&R eLibrary
+titleLang: de
+localizedTitle:
+  zh: V&R eLibrary（含 Böhlau 等品牌）
+  ja: V&R eLibrary（Böhlau 等を含む）
+abbreviations:
+  - V&R
+aliases:
+  - Vandenhoeck & Ruprecht
+  - Böhlau
+  - Bohlau
+  - 德语人文书库
+summary:
+  zh: Vandenhoeck & Ruprecht 电子书刊平台，检索 Böhlau 等品牌的人文、历史与哲学开放获取专著时尤为实用。
+  en: Digital platform of Vandenhoeck & Ruprecht (including Böhlau), with a dedicated Open Access filter for German humanities and philosophy monographs.
+  de: Digitale Plattform von Vandenhoeck & Ruprecht (inkl. Böhlau) mit Open-Access-Filter für geisteswissenschaftliche Monografien.
+  fr: Plateforme numérique de Vandenhoeck & Ruprecht (incluant Böhlau), utile pour trouver des ouvrages en OA en histoire et philosophie.
+  ja: Vandenhoeck & Ruprecht 社の電子書庫。Böhlau 刊行の人文・歴史・哲学書のオープンアクセス版検索に有用。
+links:
+  - url: https://www.vr-elibrary.de/
+    label:
+      zh: 打开 V&R eLibrary
+      en: Open V&R eLibrary
+      de: V&R eLibrary öffnen
+      fr: Ouvrir V&R eLibrary
+      ja: V&R eLibrary を開く
+    primary: true
+access: partial-oa
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+languages:
+  - de
+  - en
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

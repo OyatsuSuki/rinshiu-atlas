@@ -1,0 +1,49 @@
+id: ethicadb
+catalogNo: 19
+title: EthicaDB
+titleLang: en
+localizedTitle:
+  zh: 斯宾诺莎《伦理学》多语对读库
+  ja: EthicaDB（スピノザ『エチカ』多言語対照）
+abbreviations:
+  - E
+aliases:
+  - 斯宾诺莎
+  - Spinoza
+  - 伦理学
+  - Ethica
+  - 命题证明对照
+summary:
+  zh: 按定义、公理、命题与证明结构编排斯宾诺莎《伦理学》，支持拉丁原文与多种现代译本并排对读。
+  en: Structured edition of Spinoza’s Ethics organized by definitions, axioms, propositions, and proofs for parallel reading of Latin and multiple translations.
+  de: Strukturierte Ausgabe von Spinozas Ethica (Definitionen, Axiome, Lehrsätze, Beweise) zum Parallel-Lesen von Latein und Übersetzungen.
+  fr: Édition structurée de l’Éthique de Spinoza par définitions, axiomes et propositions, avec lecture parallèle latin et traductions.
+  ja: スピノザ『エチカ』を定義・公理・定理・証明ごとに構造化し、ラテン語原文と諸翻訳を並置対読できるデータベース。
+links:
+  - url: https://ethicadb.org/
+    label:
+      zh: 打开 EthicaDB
+      en: Open EthicaDB
+      de: EthicaDB öffnen
+      fr: Ouvrir EthicaDB
+      ja: EthicaDB を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - variant-compare
+  - citation-locator
+languages:
+  - la
+  - en
+  - fr
+  - de
+subjects:
+  - philosophy
+  - early-modern
+  - spinoza
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

@@ -1,0 +1,48 @@
+id: gdz-goettingen
+catalogNo: 41
+title: Göttinger Digitalisierungszentrum (GDZ)
+titleLang: de
+localizedTitle:
+  zh: 哥廷根数字化中心（GDZ）
+  en: Göttingen Digitization Center
+  ja: ゲッティンゲン・デジタル化センター（GDZ）
+abbreviations:
+  - GDZ
+  - SUB
+aliases:
+  - 哥廷根大学图书馆
+  - 早期印本
+  - 旧期刊扫描
+summary:
+  zh: 哥廷根州立与大学图书馆数字馆藏，与 MDZ 并列为查找德语早期印本、古典学术期刊与科学史文献扫描件的重要据点。
+  en: Digital collections of the Göttingen State and University Library—key companion to MDZ for early German imprints, historical journals, and science/philosophy scans.
+  de: Digitale Sammlungen der SUB Göttingen für historische Drucke, gelehrte Zeitschriften und wissenschaftshistorische Quellen.
+  fr: Collections numérisées de la bibliothèque de Göttingen, essentielles pour les imprimés anciens et périodiques allemands.
+  ja: ゲッティンゲン大学図書館のデジタル館蔵。MDZ と並び、ドイツ語初期版本・旧学術誌スキャン探索の重要拠点。
+links:
+  - url: https://gdz.sub.uni-goettingen.de/de/
+    label:
+      zh: 检索 GDZ 数字馆藏
+      en: Search GDZ Collections
+      de: GDZ durchsuchen
+      fr: Chercher dans GDZ
+      ja: GDZ 館蔵を検索
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - download
+languages:
+  - de
+  - la
+  - mul
+subjects:
+  - philosophy
+  - humanities
+  - early-modern
+  - german-idealism
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

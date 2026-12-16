@@ -1,0 +1,42 @@
+id: mit-press-oa
+catalogNo: 37
+title: MIT Press Direct Open Access
+titleLang: en
+localizedTitle:
+  zh: MIT Press 开放获取书目
+  ja: MIT プレス オープンアクセス書籍
+abbreviations:
+  - MIT
+aliases:
+  - 麻省理工学院出版社
+  - Direct to Open
+  - 英文哲学书
+summary:
+  zh: 麻省理工学院出版社（MIT Press）开放获取图书专页，涵盖认知科学、哲学、科学史与媒介理论等领域免费专著。
+  en: MIT Press Direct Open Access collection offering free scholarly monographs in philosophy, cognitive science, history of science, and media theory.
+  de: Open-Access-Programm der MIT Press mit frei zugänglichen Monografien aus Philosophie, Kognitions- und Wissenschaftsgeschichte.
+  fr: Collection en accès libre de MIT Press (philosophie, sciences cognitives, histoire des sciences et théorie des médias).
+  ja: MIT プレスのオープンアクセス書籍専区。哲学・認知科学・科学史・メディア論の専門書を無料で公開。
+links:
+  - url: https://direct.mit.edu/books/pages/open-access
+    label:
+      zh: 浏览 MIT 开放书目
+      en: Browse MIT OA Books
+      de: MIT OA-Bücher
+      fr: Livres OA MIT Press
+      ja: MIT OA 書籍一覧
+    primary: true
+access: open
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+languages:
+  - en
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

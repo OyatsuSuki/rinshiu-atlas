@@ -1,0 +1,44 @@
+id: j-stage
+catalogNo: 49
+title: J-STAGE
+titleLang: en
+localizedTitle:
+  zh: J-STAGE 日本学会期刊平台
+  ja: J-STAGE（日本学協会電子ジャーナル）
+abbreviations:
+  - JST
+aliases:
+  - 日本学会期刊
+  - 哲学雑誌
+  - 日本哲学会
+  - シェリング年報
+summary:
+  zh: 日本科学技术振兴机构运营的电子期刊平台，收录大量日本哲学与人文学会期刊论文，绝大多数开放 PDF 免费下载。
+  en: Electronic journal platform operated by JST hosting Japanese scholarly society journals, with widespread free PDF access across philosophy and humanities.
+  de: Elektronische Zeitschriftenplattform japanischer Fachgesellschaften (JST) mit zahlreichen frei verfügbaren Philosophie- und Geisteswissenschafts-PDFs.
+  fr: Plateforme japonaise de revues de sociétés savantes (JST), offrant un vaste accès gratuit en PDF aux articles de philosophie et sciences humaines.
+  ja: 科学技術振興機構（JST）が運営する日本各学会の電子ジャーナル基盤。哲学系学会誌の無料PDF論文が豊富。
+links:
+  - url: https://www.jstage.jst.go.jp/
+    label:
+      zh: 检索 J-STAGE 学会期刊
+      en: Search J-STAGE
+      de: J-STAGE durchsuchen
+      fr: Chercher sur J-STAGE
+      ja: J-STAGE を検索
+    primary: true
+access: partial-oa
+kind:
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - download
+languages:
+  - ja
+  - en
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

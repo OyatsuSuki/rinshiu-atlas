@@ -1,0 +1,46 @@
+id: fichte-texts-index
+catalogNo: 11
+title: Fichte Texts Online Index (UCSD)
+titleLang: en
+localizedTitle:
+  zh: 费希特著作电子本与扫描件索引
+  ja: フィヒテ著作電子本・スキャン索引（UCSD）
+abbreviations:
+  - GA
+  - SW
+aliases:
+  - 费希特
+  - Fichte
+  - Clinton Tolley
+  - 知识学
+  - Wissenschaftslehre
+summary:
+  zh: UCSD 整理的费希特著作在线索引，按篇目和版次汇总可公开获取的电子文本与原书扫描件链接。
+  en: Curated UCSD bibliography indexing open electronic texts and scanned historical editions of Fichte’s works by title and edition.
+  de: Von der UCSD gepflegtes Verzeichnis offener elektronischer Texte und Digitalisate der Werke Fichtes nach Werk und Auflage.
+  fr: Index établi à l’UCSD recensant les textes numériques et numérisations des œuvres de Fichte par titre et édition.
+  ja: UCSD の Clinton Tolley によるフィヒテ著作索引。作品・版次ごとに公開電子テキストと原本スキャンへのリンクを整理。
+links:
+  - url: https://philosophyfaculty.ucsd.edu/faculty/ctolley/texts/fichte.html
+    label:
+      zh: 查看费希特文献索引
+      en: View Fichte Index
+      de: Fichte-Verzeichnis öffnen
+      fr: Consulter l’index Fichte
+      ja: フィヒテ索引を見る
+    primary: true
+access: index-only
+kind:
+  - index-bibliography
+capabilities:
+  - metadata-index
+languages:
+  - de
+  - en
+subjects:
+  - philosophy
+  - german-idealism
+  - fichte
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

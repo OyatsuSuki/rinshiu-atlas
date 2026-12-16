@@ -1,0 +1,48 @@
+id: corpus-thomisticum
+catalogNo: 20
+title: Corpus Thomisticum
+titleLang: la
+localizedTitle:
+  zh: 阿奎那拉丁文全集与词形检索库
+  ja: トマス・アクィナス ラテン語全集（Corpus Thomisticum）
+abbreviations:
+  - ST
+  - SCG
+aliases:
+  - 阿奎那
+  - 托马斯·阿奎那
+  - Thomas Aquinas
+  - 神学大全
+  - 拉丁语词形
+summary:
+  zh: 托马斯·阿奎那拉丁文全集、专题研究书目与专门的拉丁文词形还原及用例检索工具（Index Thomisticus）。
+  en: Complete Latin works of Thomas Aquinas, research bibliography, and lemmatized Latin concordance/morphological search tools.
+  de: Lateinisches Gesamtwerk des Thomas von Aquin samt Bibliografie und lemmatisiertem lateinischem Such- und Konkordanzwerkzeug.
+  fr: Œuvres latines complètes de Thomas d’Aquin, bibliographie et outils spécialisés de recherche lemmatisée en latin.
+  ja: トマス・アクィナスのラテン語全著作、研究書誌、およびラテン語語形・用例検索ツールを提供。
+links:
+  - url: https://www.corpusthomisticum.org/
+    label:
+      zh: 打开 Corpus Thomisticum
+      en: Open Corpus Thomisticum
+      de: Corpus Thomisticum öffnen
+      fr: Ouvrir Corpus Thomisticum
+      ja: Corpus Thomisticum を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - lexicon-search
+  - metadata-index
+languages:
+  - la
+subjects:
+  - philosophy
+  - ancient-medieval
+  - aquinas
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

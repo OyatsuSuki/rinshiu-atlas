@@ -1,0 +1,53 @@
+id: correspsearch
+catalogNo: 21
+title: correspSearch
+titleLang: en
+localizedTitle:
+  zh: 跨书信集学术通信联合索引
+  ja: correspSearch（横断書簡メタデータ索引）
+abbreviations:
+  - CMIF
+aliases:
+  - 书信索引
+  - 通信检索
+  - BBAW
+  - 发信人收信人
+summary:
+  zh: 汇集众多学术书信集的通信元数据，支持按发信人、收信人、日期与地点跨库检索，并指向原书信集出处。
+  en: Aggregated scholarly correspondence index searchable by sender, recipient, date, and place, pointing back to the underlying letter editions.
+  de: Übergreifendes Briefverzeichnis (BBAW) zur Suche nach Absender, Empfänger, Datum und Ort mit Verweis auf die jeweiligen Editionen.
+  fr: Index fédéré de correspondances savantes interrogeable par expéditeur, destinataire, date et lieu.
+  ja: 各地の学術書簡集メタデータを横断検索できる索引（差出人・宛先・日付・場所）。原本閲覧可否は各書簡集に依存。
+notes:
+  zh: 仅提供书信元数据与部分提要索引；能否在线读到书信全文取决于所指向的具体书信集是否开放。
+  en: Indexes correspondence metadata (and sometimes abstracts); full-text availability depends on the target letter edition.
+  de: Verzeichnet Metadaten und teils Regesten; ob der Volltext lesbar ist, hängt von der verlinkten Edition ab.
+  fr: Indexe les métadonnées de correspondance ; l’accès au texte intégral dépend de chaque édition cible.
+  ja: メタデータ・要旨の索引サービスです。書簡本文が読めるかはリンク先の各書簡集の公開状況によります。
+links:
+  - url: https://correspsearch.net/en/home.html
+    label:
+      zh: 检索学术书信索引
+      en: Search Correspondence Index
+      de: Briefe suchen
+      fr: Chercher des lettres
+      ja: 書簡索引を検索
+    primary: true
+access: index-only
+kind:
+  - lexicon-correspondence
+  - index-bibliography
+capabilities:
+  - metadata-index
+languages:
+  - de
+  - en
+  - fr
+  - mul
+subjects:
+  - philosophy
+  - humanities
+  - german-idealism
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

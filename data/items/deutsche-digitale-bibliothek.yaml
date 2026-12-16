@@ -1,0 +1,44 @@
+id: deutsche-digitale-bibliothek
+catalogNo: 44
+title: Deutsche Digitale Bibliothek (DDB)
+titleLang: de
+localizedTitle:
+  zh: 德国数字图书馆（DDB）
+  en: German Digital Library
+  ja: ドイツ・デジタル図書館（DDB）
+abbreviations:
+  - DDB
+aliases:
+  - 跨馆藏书检索
+  - 德国档案库
+summary:
+  zh: 德国全国图书馆、档案馆与博物馆联合数字门户，适合跨馆一站式查找分散各处的藏书、报纸、手稿与档案。
+  en: National portal federating German libraries, archives, and museums for cross-institutional discovery of books, newspapers, and archival holdings.
+  de: Nationales Kultur- und Wissenschaftsportal zur einrichtungsübergreifenden Suche in Bibliotheken, Archiven und Museen.
+  fr: Portail fédérant bibliothèques, archives et musées allemands pour la recherche transversale de fonds numérisés.
+  ja: ドイツ国内の図書館・文書館・博物館を横断検索できる国立デジタルポータル。分散した蔵書やアーカイブ探索に有用。
+links:
+  - url: https://www.deutsche-digitale-bibliothek.de/
+    label:
+      zh: 检索 DDB 跨馆目录
+      en: Search DDB
+      de: DDB durchsuchen
+      fr: Chercher dans DDB
+      ja: DDB を検索
+    primary: true
+access: open
+kind:
+  - digital-archive
+  - index-bibliography
+capabilities:
+  - facsimile
+  - metadata-index
+languages:
+  - de
+  - mul
+subjects:
+  - humanities
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

@@ -1,0 +1,54 @@
+id: wittgenstein-source
+catalogNo: 14
+title: Wittgenstein Source
+titleLang: en
+localizedTitle:
+  zh: 卑尔根维特根斯坦遗稿档案馆
+  ja: ウィトゲンシュタイン・ソース（ベルゲン遺稿版）
+abbreviations:
+  - BEE
+  - WAB
+aliases:
+  - 维特根斯坦
+  - Wittgenstein
+  - Bergen
+  - 摩尔听课笔记
+  - 手稿打字稿
+summary:
+  zh: 卑尔根大学维特根斯坦档案馆整理的遗稿数字版，含手稿/打字稿影印、保留删改痕迹的转录本、阅读本及摩尔听课笔记。
+  en: "Wittgenstein Archives at the University of Bergen: manuscript/typescript facsimiles, diplomatic transcriptions preserving edits, normalized reading texts, and Moore’s lecture notes."
+  de: Nachlass-Edition des Wittgenstein-Archivs Bergen mit Faksimiles, diplomatischen Transkriptionen, Lesefassungen und Moores Vorlesungsmitschriften.
+  fr: "Archives Wittgenstein de Bergen : fac-similés de manuscrits/tapuscrits, transcriptions diplomatiques, versions de lecture et notes de cours de Moore."
+  ja: ベルゲン大学ウィトゲンシュタイン文書館の遺稿公開版。草稿・タイプ稿影印、推敲跡を残す転写本・通読本、ムーアの講義録を収録。
+notes:
+  zh: 注意：该站官方网址使用明文 http:// 协议，浏览器可能显示非 HTTPS 提示。
+  en: "Note: The official site currently uses http:// rather than https://."
+  de: "Hinweis: Die offizielle Adresse verwendet derzeit http:// statt https://."
+  fr: "Remarque : le site officiel utilise actuellement le protocole http://."
+  ja: 注意：公式サイトは現在 https ではなく http:// で運用されています。
+links:
+  - url: http://www.wittgensteinsource.org/
+    label:
+      zh: 打开 Wittgenstein Source (HTTP)
+      en: Open Wittgenstein Source (HTTP)
+      de: Wittgenstein Source (HTTP)
+      fr: Ouvrir Wittgenstein Source (HTTP)
+      ja: Wittgenstein Source を開く (HTTP)
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - facsimile
+  - variant-compare
+languages:
+  - de
+  - en
+subjects:
+  - philosophy
+  - wittgenstein
+  - contemporary-philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

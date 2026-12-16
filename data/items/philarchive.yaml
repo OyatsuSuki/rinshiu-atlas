@@ -1,0 +1,48 @@
+id: philarchive
+catalogNo: 54
+title: PhilArchive
+titleLang: en
+localizedTitle:
+  zh: PhilArchive 哲学开放预印本库
+  ja: PhilArchive（哲学オープンプレプリント庫）
+abbreviations: []
+aliases:
+  - 哲学预印本
+  - 免费论文 PDF
+  - PhilPapers 配套全文库
+summary:
+  zh: 与 PhilPapers 联动的哲学开放获取论文仓储，收录海量学者自存档的预印本与终稿 PDF，免费直接下载。
+  en: Open-access philosophy e-print archive paired with PhilPapers, hosting tens of thousands of author-archived papers for free download.
+  de: Open-Access-Repositorium für Philosophie (Partner von PhilPapers) mit tausenden frei ladbaren Preprints und Autorenfassungen.
+  fr: Archive ouverte de philosophie associée à PhilPapers, hébergeant des dizaines de milliers de prépublications et manuscrits d’auteurs en PDF.
+  ja: PhilPapers と連携する哲学分野最大のオープンアクセス論文リポジトリ。著者自身が公開したプレプリント・最終稿PDFを無料入手可能。
+notes:
+  zh: 正式引用时请留意作者上传的预印本/手稿同正式发表版本在措辞与页码上可能存在出入。
+  en: When citing formally, verify whether an author-archived manuscript differs in wording or pagination from the published version.
+  de: Bei Zitaten prüfen, ob Autorenmanuskripte in Wortlaut oder Seitenzählung von der Druckfassung abweichen.
+  fr: Pour une citation académique, vérifiez d’éventuels écarts de pagination ou de texte avec la version publiée.
+  ja: 引用の際は、著者公開のプレプリント版と正式刊行版で本文・頁番号に差異がないか確認してください。
+links:
+  - url: https://philarchive.org/
+    label:
+      zh: 检索 PhilArchive 全文
+      en: Search PhilArchive
+      de: PhilArchive durchsuchen
+      fr: Chercher sur PhilArchive
+      ja: PhilArchive を検索
+    primary: true
+access: open
+kind:
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - download
+languages:
+  - en
+  - mul
+subjects:
+  - philosophy
+  - contemporary-philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

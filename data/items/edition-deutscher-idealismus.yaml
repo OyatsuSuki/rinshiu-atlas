@@ -1,0 +1,72 @@
+id: edition-deutscher-idealismus
+catalogNo: 1
+title: Edition Deutscher Idealismus
+titleLang: de
+localizedTitle:
+  zh: 德国观念论数字版合集
+  en: Edition Deutscher Idealismus
+  ja: ドイツ観念論デジタル版統合サイト
+abbreviations:
+  - EDI
+  - SW
+  - GW
+aliases:
+  - 黑格尔
+  - 谢林
+  - 费希特
+  - 雅可比
+  - 笛卡尔
+  - Hegel
+  - Schelling
+  - Fichte
+  - Jacobi
+  - Descartes
+  - 世界时代
+  - Die Weltalter
+  - TEI
+summary:
+  zh: 整合笛卡尔、雅可比、费希特、谢林与黑格尔共 62 卷数字文本，支持跨作者拼写兼容检索、词频统计与 TEI 下载。
+  en: Unified 62-volume digital corpus of Descartes, Jacobi, Fichte, Schelling, and Hegel with spelling-tolerant search, frequency charts, and TEI downloads.
+  de: Integriertes 62-bändiges Digitalkorpus zu Descartes, Jacobi, Fichte, Schelling und Hegel mit Schreibvarianten-Suche, Wortfrequenzanalyse und TEI-Download.
+  fr: Corpus numérique unifié de 62 volumes (Descartes, Jacobi, Fichte, Schelling, Hegel) avec recherche tolérante à l’orthographe, statistiques et téléchargement TEI.
+  ja: デカルト・ヤコービ・フィヒテ・シェリング・ヘーゲル計62巻を統合収録。表記ゆれ対応検索、語頻度分析、TEIダウンロードに対応。
+notes:
+  zh: 支持 daß/dass、Seyn/Sein 等历史拼写兼容检索，正文可定位至卷、页、行，并提供 TEI 文件下载扩充本地书库。遗憾之处在于未一并收录原版校勘记；谢林遗稿栏取自 BAdW 同源转录。
+  en: Handles historical spelling variants (daß/dass, Seyn/Sein) down to volume, page, and line, with downloadable TEI XML. Critical apparatus from print editions is not included; Schelling Nachlass texts derive from BAdW.
+  de: Berücksichtigt historische Schreibungen (daß/dass, Seyn/Sein) bis auf Band, Seite und Zeile inkl. TEI-Download. Kritische Apparate fehlen; der Schelling-Nachlass basiert auf BAdW-Daten.
+  fr: Gère les variantes orthographiques (daß/dass, Seyn/Sein) jusqu’à la ligne et fournit les fichiers TEI. Les apparats critiques ne sont pas repris.
+  ja: daß/dass や Seyn/Sein などの表記ゆれを一括検索でき、巻・頁・行まで特定可能。TEIファイルのダウンロード可。ただし原版の校訂注（校勘記）は未収録。
+links:
+  - url: https://www.idealismedition.com/
+    label:
+      zh: 主站检索与阅读
+      en: Main Corpus Portal
+      de: Hauptportal & Suche
+      fr: Portail principal
+      ja: メイン検索・閲覧
+    purpose:
+      zh: 跨作者检索 62 卷原典并下载 TEI 文本
+      en: Cross-author search across 62 volumes and TEI downloads
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - download
+  - citation-locator
+  - lexicon-search
+languages:
+  - de
+  - fr
+  - la
+subjects:
+  - philosophy
+  - german-idealism
+  - hegel
+  - schelling
+  - fichte
+  - jacobi
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

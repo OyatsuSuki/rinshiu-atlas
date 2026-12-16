@@ -1,0 +1,45 @@
+id: felix-meiner-elibrary
+catalogNo: 32
+title: Felix Meiner eLibrary
+titleLang: de
+localizedTitle:
+  zh: Felix Meiner 哲学电子书库
+  ja: フェリックス・マイナー電子書庫
+abbreviations:
+  - PhB
+aliases:
+  - Meiner
+  - 哲学丛书
+  - Philosophische Bibliothek
+  - Hegel-Studien
+  - 德国观念论研究
+summary:
+  zh: 德国哲学出版标杆 Felix Meiner 的电子书刊平台，包含部分开放获取研究专著、全集研究系列与哲学期刊。
+  en: Digital library of premier German philosophy publisher Felix Meiner Verlag, including open-access research volumes and journals.
+  de: Digitale Bibliothek des Felix Meiner Verlags (Philosophische Bibliothek, Studien, Zeitschriften) inklusive Open-Access-Titeln.
+  fr: Bibliothèque numérique de l’éditeur philosophique allemand Felix Meiner, incluant des ouvrages et revues en accès libre.
+  ja: ドイツ哲学出版の象徴フェリックス・マイナー社の電子書庫。研究書・学術誌の一部がオープンアクセスで公開。
+links:
+  - url: https://meiner-elibrary.de/
+    label:
+      zh: 访问 Meiner eLibrary
+      en: Open Meiner eLibrary
+      de: Meiner eLibrary öffnen
+      fr: Ouvrir Meiner eLibrary
+      ja: Meiner eLibrary を開く
+    primary: true
+access: partial-oa
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+languages:
+  - de
+  - en
+subjects:
+  - philosophy
+  - german-idealism
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

@@ -1,0 +1,141 @@
+import { describe, expect, it } from 'vitest';
+import { loadCatalogFromDir, normalizeUrlKey } from '../src/lib/catalog';
+import { DEFAULT_FILTER_STATE, filterCatalogEntries, type SearchableEntry } from '../src/lib/filter-engine';
+import { LOCALES } from '../src/lib/i18n';
+
+const ORIGINAL_60_URLS = [
+  // Section 1 (2)
+  'https://www.idealismedition.com/',
+  'https://kantatlas.com/',
+  // Section 2 (10)
+  'https://korpora.org/kant/main.html',
+  'https://kant.bbaw.de/de',
+  'https://schelling.badw.de/start',
+  'https://jwo.saw-leipzig.de/',
+  'https://www.leibnizedition.de/de/',
+  'https://schleiermacher-digital.de/',
+  'https://marxengelswerke.de/buecher/',
+  'https://megadigital.bbaw.de/',
+  'https://philosophyfaculty.ucsd.edu/faculty/ctolley/texts/fichte.html',
+  'https://onlinebooks.library.upenn.edu/webbin/serial?id=kantstudien',
+  // Section 3 (10)
+  'https://www.nietzschesource.org/',
+  'http://www.wittgensteinsource.org/',
+  'https://hannah-arendt-edition.net/home',
+  'https://davidhume.org/',
+  'https://tekster.kb.dk/sks',
+  'https://teol.ku.dk/skc/sks/',
+  'https://spinozaweb.org/',
+  'https://ethicadb.org/',
+  'https://www.corpusthomisticum.org/',
+  'https://correspsearch.net/en/home.html',
+  // Section 4 (23)
+  'https://library.oapen.org/',
+  'https://www.doabooks.org/',
+  'https://www.fwf.ac.at/entdecken/fwf-e-book-library',
+  'https://books.openedition.org/',
+  'https://journals.openedition.org/',
+  'https://www.nomos-shop.de/',
+  'https://www.inlibra.com/de/',
+  'https://www.mohrsiebeck.com/',
+  'https://www.mohrsiebeck.com/open-access/',
+  'https://www.degruyterbrill.com/',
+  'https://www.transcript-verlag.de/',
+  'https://www.transcript-open.de/',
+  'https://www.schwabe.ch/',
+  'https://www.schwabeonline.ch/',
+  'https://www.wallstein-verlag.de/open-access.html',
+  'https://meiner-elibrary.de/',
+  'https://www.klostermann.de/',
+  'https://www.vr-elibrary.de/',
+  'https://link.springer.com/',
+  'https://www.openbookpublishers.com/',
+  'https://direct.mit.edu/books/pages/open-access',
+  'https://www.luminosoa.org/',
+  'https://www.jstor.org/open/',
+  // Section 5 (15)
+  'https://www.digitale-sammlungen.de/en/',
+  'https://gdz.sub.uni-goettingen.de/de/',
+  'https://www.deutschestextarchiv.de/',
+  'https://textgridrep.org/',
+  'https://www.deutsche-digitale-bibliothek.de/',
+  'https://gallica.bnf.fr/',
+  'https://www.persee.fr/',
+  'https://dl.ndl.go.jp/',
+  'https://cir.nii.ac.jp/',
+  'https://www.jstage.jst.go.jp/',
+  'https://www.perseus.tufts.edu/hopper/',
+  'https://archive.org/',
+  'https://plato.stanford.edu/',
+  'https://philpapers.org/',
+  'https://philarchive.org/',
+];
+
+describe('V1 seed catalog data integrity and 60-URL completeness', () => {
+  it('loads all 54 validated projects with contiguous catalogNo 1..54 and full 5-language summaries', () => {
+    const dataset = loadCatalogFromDir(process.cwd(), false);
+    expect(dataset.items.length).toBe(54);
+    expect(dataset.ruler.totalOpenCount).toBe(54);
+
+    const nos = dataset.items.map((item) => item.catalogNo);
+    expect(nos).toEqual(Array.from({ length: 54 }, (_, i) => i + 1));
+
+    for (const item of dataset.items) {
+      for (const locale of LOCALES) {
+        expect(item.summary[locale], `Missing ${locale} summary in ${item.id}`).toBeTruthy();
+      }
+    }
+  });
+
+  it('preserves 100% of the 60 original URLs across primary and secondary entry links', () => {
+    expect(ORIGINAL_60_URLS.length).toBe(60);
+    const dataset = loadCatalogFromDir(process.cwd(), false);
+    const indexedUrls = new Set<string>();
+    for (const item of dataset.items) {
+      for (const link of item.links) {
+        indexedUrls.add(normalizeUrlKey(link.url));
+      }
+    }
+
+    const missing = ORIGINAL_60_URLS.filter((url) => !indexedUrls.has(normalizeUrlKey(url)));
+    expect(missing).toEqual([]);
+  });
+
+  it('retrieves flagship entries accurately via scholarly queries and sigils', () => {
+    const dataset = loadCatalogFromDir(process.cwd(), false);
+    const searchable: SearchableEntry[] = dataset.items.map((item) => ({
+      id: item.id,
+      catalogNo: item.catalogNo,
+      title: item.title,
+      titleLang: item.titleLang,
+      localizedTitle: item.localizedTitle ?? {},
+      abbreviations: item.abbreviations,
+      aliases: item.aliases,
+      summary: item.summary,
+      notes: item.notes ?? {},
+      domains: item.links.map((l) => new URL(l.url).hostname),
+      access: item.access,
+      kind: item.kind,
+      capabilities: item.capabilities,
+      languages: item.languages,
+      subjects: item.subjects,
+      tagText: [...item.kind, ...item.capabilities, ...item.languages, ...item.subjects].join(' '),
+    }));
+
+    const checkHit = (query: string, expectedId: string) => {
+      const res = filterCatalogEntries(searchable, { ...DEFAULT_FILTER_STATE, query }, 'zh');
+      expect(res.openResults.map((r) => r.entry.id), `Query "${query}" should hit "${expectedId}"`).toContain(expectedId);
+    };
+
+    checkHit('AA', 'kant-atlas');
+    checkHit('AA', 'bonner-kant-korpus');
+    checkHit('MEGA', 'mega-digital');
+    checkHit('MEW', 'mew-digital');
+    checkHit('世界时代', 'schelling-nachlass-badw');
+    checkHit('Soren', 'soren-kierkegaards-skrifter');
+    checkHit('Persee', 'persee');
+    checkHit('Bohlau', 'vr-elibrary');
+    checkHit('SEP', 'stanford-encyclopedia-of-philosophy');
+    checkHit('LSJ', 'perseus-digital-library');
+  });
+});

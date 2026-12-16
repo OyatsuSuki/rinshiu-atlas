@@ -1,0 +1,53 @@
+id: transcript-open
+catalogNo: 29
+title: transcript open
+titleLang: de
+localizedTitle:
+  zh: transcript 出版社与开放书库
+  ja: transcript 出版社・オープン書庫
+abbreviations: []
+aliases:
+  - transcript Verlag
+  - 批判理论
+  - 文化研究
+summary:
+  zh: 德语批判理论、当代欧陆哲学与文化研究重镇 transcript 的开放获取书库，大量专著同步提供免费电子版。
+  en: Open-access portal of German publisher transcript Verlag, rich in critical theory, continental philosophy, and cultural studies monographs.
+  de: Open-Access-Plattform des transcript Verlags mit Schwerpunkt auf Kritischer Theorie, Gegenwartsphilosophie und Kulturwissenschaften.
+  fr: Portail Open Access de l’éditeur allemand transcript, riche en théorie critique, philosophie continentale et études culturelles.
+  ja: ドイツの批判理論・現代哲学・文化研究の主要出版社 transcript のオープンアクセス書庫。無料電子版が非常に豊富。
+links:
+  - url: https://www.transcript-open.de/
+    label:
+      zh: transcript.open 开放书库
+      en: transcript.open OA Library
+      de: transcript.open
+      fr: transcript.open
+      ja: transcript.open 書庫
+    purpose:
+      zh: 直接检索并下载开放获取德/英文学术专著
+      en: Browse and download Open Access monographs
+    primary: true
+  - url: https://www.transcript-verlag.de/
+    label:
+      zh: transcript 官网
+      en: transcript Verlag Home
+      de: Verlagsseite
+      fr: Site de l’éditeur
+      ja: 出版社公式サイト
+access: partial-oa
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+languages:
+  - de
+  - en
+subjects:
+  - philosophy
+  - contemporary-philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

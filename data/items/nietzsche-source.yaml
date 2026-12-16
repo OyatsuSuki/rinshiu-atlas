@@ -1,0 +1,49 @@
+id: nietzsche-source
+catalogNo: 13
+title: Nietzsche Source
+titleLang: en
+localizedTitle:
+  zh: 尼采批判版全集与手稿影印
+  ja: ニーチェ・ソース（eKGWB / DFGA）
+abbreviations:
+  - eKGWB
+  - DFGA
+  - KGW
+  - KSA
+aliases:
+  - 尼采
+  - Nietzsche
+  - Colli
+  - Montinari
+  - 遗稿片段
+summary:
+  zh: 以 Colli 与 Montinari 批判版为底本的尼采著作、遗稿片段与书信电子版（eKGWB），附手稿影印（DFGA）。
+  en: Digital critical edition of Nietzsche’s works, posthumous fragments, and letters (eKGWB, based on Colli–Montinari) paired with manuscript facsimiles (DFGA).
+  de: Digitale Kritische Gesamtausgabe (eKGWB nach Colli/Montinari) der Werke, Nachlassfragmente und Briefe Nietzsches samt Handschriftenfaksimiles (DFGA).
+  fr: Édition numérique critique des œuvres, fragments posthumes et lettres de Nietzsche (eKGWB, Colli-Montinari) avec fac-similés (DFGA).
+  ja: コッリ＝モンティナーリ批判版に基づくニーチェの著作・遺稿断片・書簡の電子版（eKGWB）および草稿影印（DFGA）。
+links:
+  - url: https://www.nietzschesource.org/
+    label:
+      zh: 打开 Nietzsche Source
+      en: Open Nietzsche Source
+      de: Nietzsche Source öffnen
+      fr: Ouvrir Nietzsche Source
+      ja: Nietzsche Source を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - facsimile
+  - citation-locator
+languages:
+  - de
+subjects:
+  - philosophy
+  - nietzsche
+  - contemporary-philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

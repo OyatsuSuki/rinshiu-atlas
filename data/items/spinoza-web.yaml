@@ -1,0 +1,46 @@
+id: spinoza-web
+catalogNo: 18
+title: The Spinoza Web
+titleLang: en
+localizedTitle:
+  zh: 斯宾诺莎档案与生平资料库
+  ja: スピノザ・ウェブ（伝記・資料アーカイブ）
+abbreviations: []
+aliases:
+  - 斯宾诺莎
+  - Spinoza
+  - 生平档案
+  - 书信目录
+summary:
+  zh: 汇总斯宾诺莎生平文献、书信记录、藏书目录与历史档案的专题研究数据库。
+  en: Dedicated scholarly archive compiling Spinoza’s biographical records, correspondence metadata, library inventory, and historical documents.
+  de: Forschungsarchiv zu Spinozas Biografie, Korrespondenz, Bibliothek und historischen Dokumenten.
+  fr: Archive de recherche regroupant documents biographiques, correspondance et sources historiques sur Spinoza.
+  ja: スピノザの伝記資料、書簡情報、蔵書目録、歴史文書を集積した専門アーカイブ。
+links:
+  - url: https://spinozaweb.org/
+    label:
+      zh: 打开 The Spinoza Web
+      en: Open Spinoza Web
+      de: Spinoza Web öffnen
+      fr: Ouvrir Spinoza Web
+      ja: Spinoza Web を開く
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+  - digital-archive
+capabilities:
+  - full-text
+  - metadata-index
+languages:
+  - en
+  - la
+  - nl
+subjects:
+  - philosophy
+  - early-modern
+  - spinoza
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

@@ -1,0 +1,51 @@
+id: de-gruyter-brill
+catalogNo: 28
+title: De Gruyter Brill
+titleLang: en
+localizedTitle:
+  zh: De Gruyter Brill（含哲学 OA 筛选）
+  ja: De Gruyter Brill（哲学 OA 絞り込み対応）
+abbreviations:
+  - DG
+aliases:
+  - De Gruyter
+  - Brill
+  - 康德研究出版社
+  - Kant-Studien
+summary:
+  zh: 德语及国际顶级人文学术出版平台，可在 Philosophy 分类下勾选 Open Access 免费下载大量新近哲学专著与论文。
+  en: Major European humanities publisher platform; filter under Philosophy + Open Access to download funded scholarly books and articles for free.
+  de: Führende geisteswissenschaftliche Plattform; unter Philosophie + Open Access stehen zahlreiche Bücher und Aufsätze frei zum Download.
+  fr: Grande plateforme académique ; cochez Open Access dans la catégorie Philosophie pour accéder gratuitement aux ouvrages financés.
+  ja: ドイツ・欧州を代表する人文系学術出版基盤。Philosophy カテゴリで Open Access を絞ると最新研究書や論文を無料で入手可能。
+notes:
+  zh: 混合收费平台，检索时请先勾选左侧「Open Access」筛选框只看免费资源。
+  en: Mixed commercial/OA platform—check the "Open Access" filter first to show free full-text titles.
+  de: Gemischte Plattform—bitte zuerst den Filter „Open Access“ aktivieren.
+  fr: "Plateforme mixte : cochez d’abord le filtre « Open Access »."
+  ja: 有料・無料混在プラットフォームのため、検索時に「Open Access」にチェックを入れてご利用ください。
+links:
+  - url: https://www.degruyterbrill.com/
+    label:
+      zh: 访问 De Gruyter Brill
+      en: Open De Gruyter Brill
+      de: De Gruyter Brill öffnen
+      fr: Ouvrir De Gruyter Brill
+      ja: De Gruyter Brill を開く
+    primary: true
+access: partial-oa
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+languages:
+  - de
+  - en
+  - fr
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

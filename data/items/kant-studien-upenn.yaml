@@ -1,0 +1,44 @@
+id: kant-studien-upenn
+catalogNo: 12
+title: Kant-Studien Online Archive (UPenn)
+titleLang: en
+localizedTitle:
+  zh: 《康德研究》早年各卷在线索引
+  ja: 『カント研究』初期巻オンライン索引（UPenn）
+abbreviations:
+  - KS
+aliases:
+  - 康德研究
+  - Kant-Studien
+  - Online Books Page
+  - 早期期刊
+summary:
+  zh: 宾夕法尼亚大学 Online Books Page 汇总的《Kant-Studien》早年公版各卷在线阅读与扫描件索引。
+  en: University of Pennsylvania Online Books Page serial index linking to public-domain early volumes of Kant-Studien.
+  de: Zeitschriftenverzeichnis der University of Pennsylvania mit Links zu gemeinfreien frühen Jahrgängen der Kant-Studien.
+  fr: Index de l’Université de Pennsylvanie recensant les premiers volumes libres de droits de la revue Kant-Studien.
+  ja: ペンシルベニア大学 Online Books Page による『Kant-Studien』初期パブリックドメイン巻のオンライン閲覧索引。
+links:
+  - url: https://onlinebooks.library.upenn.edu/webbin/serial?id=kantstudien
+    label:
+      zh: 查看早年卷次索引
+      en: Browse Early Volumes
+      de: Frühe Bände anzeigen
+      fr: Voir les anciens tomes
+      ja: 初期巻一覧を開く
+    primary: true
+access: index-only
+kind:
+  - index-bibliography
+capabilities:
+  - metadata-index
+languages:
+  - de
+  - en
+subjects:
+  - philosophy
+  - german-idealism
+  - kant
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1

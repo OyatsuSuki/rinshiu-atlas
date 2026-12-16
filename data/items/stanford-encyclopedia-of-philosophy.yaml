@@ -1,0 +1,45 @@
+id: stanford-encyclopedia-of-philosophy
+catalogNo: 52
+title: Stanford Encyclopedia of Philosophy (SEP)
+titleLang: en
+localizedTitle:
+  zh: 斯坦福哲学百科全书（SEP）
+  ja: スタンフォード哲学百科事典（SEP）
+abbreviations:
+  - SEP
+aliases:
+  - 斯坦福哲学百科
+  - 哲学词条
+  - 参考文献索引
+summary:
+  zh: 全球最具权威的开放同行评审哲学百科全书，除高质量长篇综述词条外，文末系统整理的参考文献书目亦极有研究价值。
+  en: Authoritative peer-reviewed open philosophy encyclopedia; both its in-depth entries and curated bibliographies serve as indispensable research starting points.
+  de: Maßgebliche begutachtete Open-Access-Enzyklopädie der Philosophie mit tiefgehenden Artikeln und sorgfältig kuratierten Bibliografien.
+  fr: Encyclopédie philosophique de référence en accès libre et évaluée par les pairs, précieuse aussi pour ses bibliographies structurées.
+  ja: 世界最高峰の査読付きオープンアクセス哲学百科事典。詳細な概説項目に加え、末尾の充実した参考文献リストも研究の起点として必携。
+links:
+  - url: https://plato.stanford.edu/
+    label:
+      zh: 检索 SEP 词条
+      en: Search SEP
+      de: SEP durchsuchen
+      fr: Consulter la SEP
+      ja: SEP を検索
+    primary: true
+access: open
+kind:
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - metadata-index
+languages:
+  - en
+subjects:
+  - philosophy
+  - contemporary-philosophy
+  - german-idealism
+  - early-modern
+  - ancient-medieval
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: open-philosophy-v1
