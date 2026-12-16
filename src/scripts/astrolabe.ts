@@ -97,8 +97,7 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
     small = false,
     focused = false;
   let charge = 0,
-    focus = 0,
-    tremor = 0;
+    focus = 0;
   let drag: PointerEvent | null = null;
   let gesture: 'turn' | 'slide' | null = null;
   let ritual = new Ritual();
@@ -392,7 +391,7 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
 
     // Polaris remains fixed at the pole while the two planes turn around it.
     const intensity = Math.max(state.charge, level, innerLight);
-    const halo = 34 + 2 * beat + (1 - focus) * 11 * state.charge + tremor * Math.sin(elapsed * 42);
+    const halo = 34 + 2 * beat + (1 - focus) * 11 * state.charge;
     if (intensity > 0.01) {
       ring(sky, halo + 9 + 8 * opening, brass, 0.9, intensity * 0.75);
       ring(sky, halo + 13 + 8 * opening, blue, 1.2, intensity * 0.58);
@@ -451,20 +450,22 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
     switch (input.type) {
       case 'focus':
         focused = true;
-        return impulse(0.12, 0.24);
+        return;
       case 'blur':
         focused = false;
         return;
       case 'type':
         speed = Math.max(0, speed);
-        return impulse(1.12, 0.5);
+        return impulse(0.82, 0.36);
       case 'erase':
         speed = Math.min(0, speed);
-        return impulse(-0.94, 0.36);
+        return impulse(-0.64, 0.28);
       case 'hover':
         return impulse(0.2, 0.19);
       case 'ruler':
         return impulse(0.84 * input.direction, 0.5);
+      case 'shelf':
+        return impulse(0.4 * input.direction, 0.26);
       case 'facet':
         return impulse(0.57 * input.direction, 0.41);
       case 'sort':
@@ -476,13 +477,7 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
       case 'results':
         if (state.focusRatio === input.focusRatio) return;
         state.focusRatio = input.focusRatio;
-        if (!input.focusRatio) {
-          tremor = 2.8;
-          ripple(0.22);
-        } else if (input.focusRatio === 1) {
-          charge *= 0.58;
-          tremor = 0;
-        }
+        if (input.focusRatio === 1) charge *= 0.58;
     }
   }
 
@@ -490,8 +485,8 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
     yawVelocity = 0;
   function tilt(dt: number) {
     // Critically damped approach to the pointer or the search chamber.
-    const x = targetPitch - (focused ? 0.115 : 0);
-    const y = targetYaw - (focused ? 0.095 : 0);
+    const x = targetPitch - (focused ? 0.068 : 0);
+    const y = targetYaw - (focused ? 0.054 : 0);
     const decay = Math.exp(-14 * dt);
     const dp = pitchVelocity + 14 * (pitch - x);
     const dy = yawVelocity + 14 * (yaw - y);
@@ -542,9 +537,8 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
     counterSpin += state.chargeLevel * dt * 0.34;
     speed *= Math.exp(-3.4 * dt);
     charge *= Math.exp(-2.25 * dt);
-    tremor *= Math.exp(-4 * dt);
     focus += (1 - state.focusRatio - focus) * (1 - Math.exp(-5 * dt));
-    state.charge = Math.min(1, charge + focus * 0.35 + (focused ? 0.09 : 0) + opening * 0.8);
+    state.charge = Math.min(1, charge + focus * 0.35 + opening * 0.8);
 
     advanceWaves(state.waves, innerWidth, innerHeight, dt);
     advanceRipples(ripples, state.waves, state, dt);
@@ -552,7 +546,7 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
 
   function rest() {
     targetPitch = targetYaw = pitch = yaw = pitchVelocity = yawVelocity = 0;
-    charge = focus = tremor = speed = momentum = draggedAngle = wheelAngle = 0;
+    charge = focus = speed = momentum = draggedAngle = wheelAngle = 0;
     opening = bloom = flash = elapsed = counterSpin = 0;
     state.spin = state.angularVelocity = state.tiltX = state.tiltY = 0;
     state.charge = state.awakening = state.chargeLevel = 0;

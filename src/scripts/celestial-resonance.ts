@@ -2,7 +2,7 @@
 // samples the finished pose and outgoing fronts on the very same paint.
 export type Impulse =
   | { type: 'focus' | 'blur' | 'type' | 'erase' | 'hover' | 'sort' | 'sky' }
-  | { type: 'ruler' | 'facet' | 'view'; direction: 1 | -1 }
+  | { type: 'ruler' | 'facet' | 'view' | 'shelf'; direction: 1 | -1 }
   | { type: 'results'; focusRatio: number };
 
 type Frame = (dt: number, reduced: boolean) => void;

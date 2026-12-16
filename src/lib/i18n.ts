@@ -142,6 +142,24 @@ export interface UiDictionary {
   sortRelevance: string;
   viewLedger: string;
   viewCards: string;
+  groupLabel: string;
+  groupKind: string;
+  groupSubject: string;
+  groupLanguage: string;
+  expandAll: string;
+  collapseAll: string;
+  shelfMore: string;
+  resultsMore: string;
+  shelfBuddhistIndicIslamic: string;
+  shelfSciencePhilology: string;
+  shelfHumanities: string;
+  shelfGerman: string;
+  shelfEnglish: string;
+  shelfFrench: string;
+  shelfClassical: string;
+  shelfEastAsian: string;
+  shelfIndicSemitic: string;
+  shelfEuropean: string;
   colNo: string;
   colTitle: string;
   colPurpose: string;
@@ -276,6 +294,24 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     sortRelevance: '相关性',
     viewLedger: '清单',
     viewCards: '卡片',
+    groupLabel: '分组方式',
+    groupKind: '按形态分组',
+    groupSubject: '按主题分组',
+    groupLanguage: '按语种分组',
+    expandAll: '全部展开',
+    collapseAll: '全部收起',
+    shelfMore: '展开更多（剩余 {n} 项）',
+    resultsMore: '显示更多（剩余 {n} 项）',
+    shelfBuddhistIndicIslamic: '佛教、印度、伊斯兰与犹太思想',
+    shelfSciencePhilology: '科学史与文献学',
+    shelfHumanities: '哲学与人文综合',
+    shelfGerman: '德语文献',
+    shelfEnglish: '英语文献',
+    shelfFrench: '法语文献',
+    shelfClassical: '拉丁语与古希腊语',
+    shelfEastAsian: '中文与日语',
+    shelfIndicSemitic: '梵语、巴利语、藏语、阿拉伯语与希伯来语',
+    shelfEuropean: '其他欧洲语种与多语种',
     colNo: '编号',
     colTitle: '项目 / 译名',
     colPurpose: '用途与标签',
@@ -408,6 +444,24 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     sortRelevance: 'Relevance',
     viewLedger: 'Ledger',
     viewCards: 'Cards',
+    groupLabel: 'Group by',
+    groupKind: 'Resource type',
+    groupSubject: 'Subject',
+    groupLanguage: 'Language',
+    expandAll: 'Expand all',
+    collapseAll: 'Collapse all',
+    shelfMore: 'Show more ({n} left)',
+    resultsMore: 'Show more results ({n} left)',
+    shelfBuddhistIndicIslamic: 'Buddhist, Indic, Islamic & Jewish Thought',
+    shelfSciencePhilology: 'History of Science & Philology',
+    shelfHumanities: 'General Philosophy & Humanities',
+    shelfGerman: 'German',
+    shelfEnglish: 'English',
+    shelfFrench: 'French',
+    shelfClassical: 'Latin & Ancient Greek',
+    shelfEastAsian: 'Chinese & Japanese',
+    shelfIndicSemitic: 'Sanskrit, Pali, Tibetan, Arabic & Hebrew',
+    shelfEuropean: 'Other European Languages & Multilingual Works',
     colNo: 'No.',
     colTitle: 'Project / Title',
     colPurpose: 'Purpose & Tags',
@@ -540,6 +594,24 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     sortRelevance: 'Relevanz',
     viewLedger: 'Liste',
     viewCards: 'Karten',
+    groupLabel: 'Gruppieren nach',
+    groupKind: 'Ressourcentyp',
+    groupSubject: 'Thema',
+    groupLanguage: 'Sprache',
+    expandAll: 'Alle öffnen',
+    collapseAll: 'Alle schließen',
+    shelfMore: 'Mehr anzeigen ({n} übrig)',
+    resultsMore: 'Weitere Treffer anzeigen ({n} übrig)',
+    shelfBuddhistIndicIslamic: 'Buddhismus, Indologie, Islam & Judentum',
+    shelfSciencePhilology: 'Wissenschaftsgeschichte & Philologie',
+    shelfHumanities: 'Philosophie & Geisteswissenschaften',
+    shelfGerman: 'Deutsch',
+    shelfEnglish: 'Englisch',
+    shelfFrench: 'Französisch',
+    shelfClassical: 'Latein & Altgriechisch',
+    shelfEastAsian: 'Chinesisch & Japanisch',
+    shelfIndicSemitic: 'Sanskrit, Pali, Tibetisch, Arabisch & Hebräisch',
+    shelfEuropean: 'Weitere europäische Sprachen & mehrsprachige Werke',
     colNo: 'Nr.',
     colTitle: 'Projekt / Titel',
     colPurpose: 'Zweck & Schlagwörter',
@@ -672,6 +744,24 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     sortRelevance: 'Pertinence',
     viewLedger: 'Liste',
     viewCards: 'Fiches',
+    groupLabel: 'Grouper par',
+    groupKind: 'Type',
+    groupSubject: 'Thème',
+    groupLanguage: 'Langue',
+    expandAll: 'Tout déplier',
+    collapseAll: 'Tout replier',
+    shelfMore: 'Afficher plus ({n} restantes)',
+    resultsMore: 'Afficher plus de résultats ({n} restants)',
+    shelfBuddhistIndicIslamic: 'Pensées bouddhique, indienne, islamique et juive',
+    shelfSciencePhilology: 'Histoire des sciences et philologie',
+    shelfHumanities: 'Philosophie et sciences humaines',
+    shelfGerman: 'Allemand',
+    shelfEnglish: 'Anglais',
+    shelfFrench: 'Français',
+    shelfClassical: 'Latin et grec ancien',
+    shelfEastAsian: 'Chinois et japonais',
+    shelfIndicSemitic: 'Sanskrit, pali, tibétain, arabe et hébreu',
+    shelfEuropean: 'Autres langues européennes et œuvres multilingues',
     colNo: 'N°',
     colTitle: 'Projet / Titre',
     colPurpose: 'Usage & étiquettes',
@@ -804,6 +894,24 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     sortRelevance: '関連度',
     viewLedger: '一覧',
     viewCards: 'カード',
+    groupLabel: '分類方法',
+    groupKind: '形態別',
+    groupSubject: 'テーマ別',
+    groupLanguage: '言語別',
+    expandAll: 'すべて開く',
+    collapseAll: 'すべて閉じる',
+    shelfMore: 'さらに表示（残り {n} 件）',
+    resultsMore: '検索結果をさらに表示（残り {n} 件）',
+    shelfBuddhistIndicIslamic: '仏教・インド・イスラーム・ユダヤ思想',
+    shelfSciencePhilology: '科学史・文献学',
+    shelfHumanities: '哲学・人文学全般',
+    shelfGerman: 'ドイツ語文献',
+    shelfEnglish: '英語文献',
+    shelfFrench: 'フランス語文献',
+    shelfClassical: 'ラテン語・古典ギリシア語',
+    shelfEastAsian: '中国語・日本語',
+    shelfIndicSemitic: 'サンスクリット語・パーリ語・チベット語・アラビア語・ヘブライ語',
+    shelfEuropean: 'その他のヨーロッパ諸語・多言語文献',
     colNo: '番号',
     colTitle: '名称 / 訳名',
     colPurpose: '用途・タグ',

@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import CatalogShelves from './CatalogShelves.astro';
 import { getCatalog, getPrimaryLinks } from '../lib/catalog';
 import { toSearchableEntries } from '../lib/exporters';
 import { dimensions, facets } from '../lib/facets';
@@ -28,6 +29,10 @@ const sorts = [
   ['relevance', t.sortRelevance],
 ];
 const placeholder = topic ? t.searchInTopicPlaceholder : t.searchPlaceholder;
+// Supply compound boundaries on browsers without a German hyphenation dictionary.
+function facetLabel(label: string) {
+  return locale === 'de' ? label.replace(/^(Gegenwarts|Geistes|Wissenschafts)/, '$1\u00ad') : label;
+}
 ---
 
 <section
@@ -51,7 +56,7 @@ const placeholder = topic ? t.searchInTopicPlaceholder : t.searchPlaceholder;
         <Icon name="close" size={19} />
       </button>
       <output aria-live="polite" for="query">
-        <span class="max-[480px]:sr-only"></span> <b class="font-code"></b>
+        <span class="max-[480px]:sr-only">{t.allItemsLabel}</span> <b class="font-code">{groups[0].length}</b>
       </output>
     </div>
     <div class="tools">
@@ -90,7 +95,7 @@ const placeholder = topic ? t.searchInTopicPlaceholder : t.searchPlaceholder;
     <div>
       <div id="matrix" hidden>
         {axes.map((k, column) => (
-          <fieldset style={{ '--column': column }}>
+          <fieldset data-facet={k} style={{ '--column': column }}>
             <legend>
               <Icon name="polaris" size={13} />
               {labels[k]}
@@ -111,7 +116,7 @@ const placeholder = topic ? t.searchInTopicPlaceholder : t.searchPlaceholder;
                     data-native={term.nativeName}
                   >
                     <input type="checkbox" name={k} value={term.id} />
-                    <span>{term.label[locale]}</span>
+                    <span>{facetLabel(term.label[locale])}</span>
                     <small class="font-code"></small>
                   </label>
                 ))}
@@ -137,89 +142,102 @@ const placeholder = topic ? t.searchInTopicPlaceholder : t.searchPlaceholder;
     <Icon name="close" size={14} />
   </template>
   <div id="tokens"></div>
-  <div class="atlas-ledger-head" hidden aria-hidden="true">
-    {[t.colNo, t.colTitle, t.colPurpose, t.colAccess, t.colActions].map((s) => (
-      <span>{s}</span>
-    ))}
-  </div>
-  {groups.map(
-    (list, index) =>
-      list.length > 0 && (
-        <section data-community={index === 1 ? 'yes' : 'no'} hidden={index === 1}>
-          {index === 1 && <h2>{t.communitySectionLabel}</h2>}
-          <ol class="atlas-results" data-view="cards">
-            {list.map((i) => {
-              const href = localizePath('/item/' + i.id, locale);
-              const translation = i.localizedTitle?.[locale];
-              const tags = axes
-                .filter((k) => k !== 'access')
-                .flatMap((k) => i[k].slice(0, 1).map((id) => ({ k, id })));
-              return (
-                <li data-entry={i.id}>
-                  <article class="atlas-entry atlas-ledger-row">
-                    <span class="atlas-number">{formatCatalogNo(i.catalogNo)}</span>
-                    <div class="entry-heading">
-                      <a class="plate-link" href={href}>
-                        <SitePreviewPlate item={i} locale={locale} />
-                      </a>
-                      <div>
-                        <h2 lang={i.titleLang} class="atlas-entry-title">
-                          <a href={href}>{i.title}</a>
-                        </h2>
-                        {translation && translation !== i.title && (
-                          <p class="atlas-entry-translation">{translation}</p>
-                        )}
-                        <p class="reason" hidden></p>
-                      </div>
-                    </div>
-                    <div>
-                      <p class="atlas-entry-description">
-                        <Localized value={i.summary} locale={locale} />
-                      </p>
-                      <div class="atlas-tags">
-                        {tags.map(({ k, id }, n) => (
-                          <>
-                            {n > 0 && '·'}
-                            <button class="atlas-tag-btn" data-dim={k} value={id}>
-                              {taxonomy[k].find((v) => v.id === id)!.label[locale]}
-                            </button>
-                          </>
-                        ))}
-                      </div>
-                    </div>
-                    <span
-                      class:list={[
-                        'access-label',
-                        {
-                          'atlas-access-restricted': ['index-only', 'free-registration'].includes(
-                            i.access,
-                          ),
-                        },
-                      ]}
-                    >
-                      {taxonomy.access.find((v) => v.id === i.access)!.label[locale]}
-                    </span>
-                    <div class="atlas-entry-actions">
-                      <a
-                        class="atlas-external-link"
-                        href={getPrimaryLinks(i)[0].url}
-                        target="_blank"
-                        rel="noopener"
-                      >
-                        {t.visitLink} <Icon name="arrow-up-right" />
-                      </a>
-                      <a class="atlas-detail-link" href={href}>
-                        {t.viewDetails}
-                      </a>
-                    </div>
-                  </article>
-                </li>
-              );
-            })}
-          </ol>
-        </section>
-      ),
+  {!topic && <CatalogShelves locale={locale} />}
+  <template id="result-page">
+    <div class="atlas-ledger-head" aria-hidden="true">
+      {[t.colNo, t.colTitle, t.colPurpose, t.colAccess, t.colActions].map((s) => (
+        <span>{s}</span>
+      ))}
+    </div>
+    <ol class="atlas-results"></ol>
+    <button class="show-more">
+      <span></span>
+      <Icon name="chevron-down" />
+    </button>
+  </template>
+  {groups.map((list, index) => list.length > 0 && (
+    <section data-community={index === 1 ? 'yes' : 'no'} hidden>
+      {index === 1 && <h2>{t.communitySectionLabel}</h2>}
+      <div></div>
+    </section>
+  ))}
+  {topic && (
+    <noscript>
+      {groups[0].map((item) => (
+        <p><a href={localizePath('/item/' + item.id, locale)}>{item.title}</a></p>
+      ))}
+    </noscript>
   )}
+  <template id="catalog-rows">
+    {items.map((i) => {
+      const href = localizePath('/item/' + i.id, locale);
+      const translation = i.localizedTitle?.[locale];
+      const tags = axes
+        .filter((k) => k !== 'access')
+        .flatMap((k) => i[k].slice(0, 1).map((id) => ({ k, id })));
+      return (
+        <li data-entry={i.id}>
+          <article class="atlas-entry atlas-ledger-row">
+            <span class="atlas-number">{formatCatalogNo(i.catalogNo)}</span>
+            <div class="entry-heading">
+              <a class="plate-link" href={href}>
+                <SitePreviewPlate item={i} locale={locale} />
+              </a>
+              <div>
+                <h2 lang={i.titleLang} class="atlas-entry-title">
+                  <a href={href}>{i.title}</a>
+                </h2>
+                {translation && translation !== i.title && (
+                  <p class="atlas-entry-translation">{translation}</p>
+                )}
+                <p class="reason" hidden></p>
+              </div>
+            </div>
+            <div>
+              <p class="atlas-entry-description">
+                <Localized value={i.summary} locale={locale} />
+              </p>
+              <div class="atlas-tags">
+                {tags.map(({ k, id }, n) => (
+                  <>
+                    {n > 0 && '·'}
+                    <button class="atlas-tag-btn" data-dim={k} value={id}>
+                      {taxonomy[k].find((v) => v.id === id)!.label[locale]}
+                    </button>
+                  </>
+                ))}
+              </div>
+            </div>
+            <span
+              class:list={[
+                'access-label',
+                {
+                  'atlas-access-restricted': ['index-only', 'free-registration'].includes(
+                    i.access,
+                  ),
+                },
+              ]}
+            >
+              {taxonomy.access.find((v) => v.id === i.access)!.label[locale]}
+            </span>
+            <div class="atlas-entry-actions">
+              <a
+                class="atlas-external-link"
+                href={getPrimaryLinks(i)[0].url}
+                target="_blank"
+                rel="noopener"
+              >
+                {t.visitLink} <Icon name="arrow-up-right" />
+              </a>
+              <a class="atlas-detail-link" href={href}>
+                {t.viewDetails}
+              </a>
+            </div>
+          </article>
+        </li>
+      );
+    })}
+  </template>
   <div class="empty" hidden id="strict">
     <h2>{t.emptyTooNarrowTitle}</h2>
     <p>{t.emptyTooNarrowHint}</p>

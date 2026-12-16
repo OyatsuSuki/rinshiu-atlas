@@ -1,0 +1,72 @@
+---
+import { getCatalog } from '../lib/catalog';
+import { catalogShelves, categoryColor } from '../lib/catalog-shelves';
+import { UI_DICT, localizePath, type Locale } from '../lib/i18n';
+import CategorySigil from './CategorySigil.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = UI_DICT[locale];
+const { items, taxonomy } = getCatalog();
+const axes = [
+  ['kind', t.groupKind],
+  ['subject', t.groupSubject],
+  ['language', t.groupLanguage],
+] as const;
+---
+
+<div id="shelves">
+  <div class="shelf-rail">
+    <div class="shelf-axes" role="group" aria-label={t.groupLabel}>
+      {axes.map(([axis, label]) => (
+        <button data-group={axis} aria-pressed={axis === 'kind' ? 'true' : 'false'}>
+          {label}
+        </button>
+      ))}
+    </div>
+    <button id="toggle-shelves" aria-controls="shelf-list">
+      <span>{t.expandAll}</span>
+      <Icon name="chevron-down" size={14} />
+    </button>
+  </div>
+  <div id="shelf-list">
+    {axes.map(([axis]) => (
+      <div data-axis={axis} hidden={axis !== 'kind'}>
+        {catalogShelves(items, taxonomy, locale, axis).map(({ id, title, tags, items: list }) => (
+          <section
+            class="atlas-shelf"
+            data-shelf={id}
+            data-ids={list.map((item) => item.id).join(' ')}
+            style={{ '--category': axis === 'kind' ? categoryColor(id) : 'var(--accent-warm)' }}
+          >
+            <h2>
+              <button class="shelf-toggle" aria-expanded="false" aria-controls={'shelf-' + id}>
+                <CategorySigil kind={axis === 'kind' ? id : undefined} />
+                <span class="shelf-title">{title}</span>
+                <span class="shelf-tags">{tags.map((tag) => <span>{tag}</span>)}</span>
+                <span class="shelf-count font-code">{String(list.length).padStart(3, '0')}</span>
+                <Icon name="chevron-down" size={18} />
+              </button>
+            </h2>
+            <div id={'shelf-' + id} class="shelf-panel" inert>
+              <div></div>
+            </div>
+            {axis === 'kind' && (
+              <noscript>
+                <details>
+                  <summary>{title} ({list.length})</summary>
+                  {list.map((item) => (
+                    <p><a href={localizePath('/item/' + item.id, locale)}>{item.title}</a></p>
+                  ))}
+                </details>
+              </noscript>
+            )}
+          </section>
+        ))}
+      </div>
+    ))}
+  </div>
+</div>

@@ -35,9 +35,18 @@ const query = $<HTMLInputElement>('#query'),
   matrix = $('#matrix'),
   matrixHome = matrix.parentElement!,
   tokenClose = $<HTMLTemplateElement>('#token-close');
-const rows = new Map(all('[data-entry]').map((row) => [row.dataset.entry!, row]));
+const rowTemplate = $<HTMLTemplateElement>('#catalog-rows');
+const rows = new Map(
+  Array.from(rowTemplate.content.querySelectorAll<HTMLElement>('[data-entry]'), (row) => [
+    row.dataset.entry!,
+    row,
+  ]),
+);
 const stagger = trackCards(root, rows.values());
 const options = all<HTMLInputElement>('#matrix [type=checkbox]');
+function optionLabel(option: HTMLInputElement) {
+  return option.nextElementSibling!.textContent.replaceAll('\u00ad', '');
+}
 const dialog = $<HTMLDialogElement>('dialog'),
   mobile = matchMedia('(width < 960px)');
 const community = 'community-channel';
@@ -48,8 +57,12 @@ if (!entries.some((i) => i.access === community)) state.includeCommunity = false
 state.access = state.access.filter((a) => a !== community);
 query.value = state.query;
 const openTotal = entries.filter((entry) => entry.access !== community).length;
-let matched = openTotal;
+let matched = openTotal,
+  lastResonatedQuery = state.query;
 function resonateResults(count: number, filters: FilterState) {
+  // A fast filter pass may finish between keystrokes. Keep its result out of
+  // the animation until the corresponding query is complete.
+  if (filters.query !== lastResonatedQuery) return;
   const total = filters.includeCommunity ? entries.length : openTotal;
   nudgeMagicCircle({ type: 'results', focusRatio: total ? count / total : 1 });
 }
@@ -87,9 +100,8 @@ function tokens() {
       ...state[k],
       ...(k === 'access' && state.includeCommunity ? [community] : []),
     ]) {
-      const label =
-        options.find((o) => o.name === k && o.value === id)?.nextElementSibling?.textContent ?? id;
-      chip(k + ':' + id, label, () => {
+      const option = options.find((o) => o.name === k && o.value === id);
+      chip(k + ':' + id, option ? optionLabel(option) : id, () => {
         nudgeMagicCircle({ type: 'facet', direction: -1 });
         select(state, k, id, false);
         render();
@@ -120,7 +132,7 @@ if (narrow) {
     for (const o of options) {
       if (o.name !== 'subjects') continue;
       const label = o.parentElement!;
-      const text = [o.nextElementSibling!.textContent, label.dataset.native, o.value].join(' ');
+      const text = [optionLabel(o), label.dataset.native, o.value].join(' ');
       label.hidden = !normalizeForSearch(text).includes(term);
     }
   };
@@ -149,13 +161,14 @@ for (const o of options)
     select(draft ?? state, o.name as Dimension, o.value, o.checked);
     draft ? counts() : render();
   };
-for (const b of all<HTMLButtonElement>('[data-dim]'))
-  b.onclick = () => {
-    nudgeMagicCircle({ type: 'facet', direction: 1 });
-    select(state, b.dataset.dim as Dimension, b.value, true);
-    render();
-    root.scrollIntoView();
-  };
+root.addEventListener('click', (event) => {
+  const tag = (event.target as Element).closest<HTMLButtonElement>('[data-dim]');
+  if (!tag) return;
+  nudgeMagicCircle({ type: 'facet', direction: 1 });
+  select(state, tag.dataset.dim as Dimension, tag.value, true);
+  render();
+  root.scrollIntoView();
+});
 const segments = all<HTMLButtonElement>('.ruler [data-kind]');
 for (const b of segments) {
   const kind = b.dataset.kind!;
@@ -270,36 +283,146 @@ function mark(el: Element | null, words: string[]) {
   m.textContent = raw.slice(range.start, range.end);
   el.replaceChildren(raw.slice(0, range.start), m, raw.slice(range.end));
 }
+const PAGE_SIZE = 12;
+const LEDGER_PAGE_SIZE = 20;
+const RESULT_PAGE_SIZE = 24;
+const resultPage = $<HTMLTemplateElement>('#result-page');
+
+// Each record has one node. Only move the requested page out of the inert
+// template, so a collapsed shelf never starts a preview download.
+function paginate(host: HTMLElement, list: ScoredEntry[], words: string[], shelf = false) {
+  const size = !shelf ? RESULT_PAGE_SIZE : state.view === 'cards' ? PAGE_SIZE : LEDGER_PAGE_SIZE;
+  host.replaceChildren(resultPage.content.cloneNode(true));
+  host.querySelector<HTMLElement>('.atlas-ledger-head')!.hidden = state.view === 'cards';
+  const ol = host.querySelector('ol')!;
+  ol.dataset.view = state.view;
+  const more = host.querySelector('button')!;
+  function appendPage() {
+    const start = ol.childElementCount;
+    for (const { entry, matchReason: r } of list.slice(start, start + size)) {
+      const row = rows.get(entry.id)!;
+      mark(row.querySelector('h2 a'), words);
+      mark(row.querySelector('.atlas-entry-translation'), words);
+      const reason = row.querySelector<HTMLElement>('.reason')!;
+      reason.hidden = !r;
+      if (r) {
+        reason.textContent = r.value;
+        mark(reason, words);
+        reason.append(' · ' + (r.type === 'alias' ? t.matchReasonAlias : t.matchReasonAbbrev));
+      }
+      ol.append(row);
+    }
+    const left = list.length - ol.childElementCount;
+    more.hidden = left === 0;
+    more.querySelector('span')!.textContent = (shelf ? t.shelfMore : t.resultsMore).replace(
+      '{n}',
+      String(left),
+    );
+    if (start) ol.children[start].querySelector('a')!.focus({ preventScroll: true });
+  }
+  more.onclick = appendPage;
+  appendPage();
+}
+
+const shelves = $('#shelves');
+const shelfList = $('#shelf-list');
+const shelfSets = new Map(all('#shelf-list [data-axis]').map((set) => [set.dataset.axis, set]));
+const toggleAll = $('#toggle-shelves');
+const groupButtons = all('[data-group]');
+
+function renderShelves(list: ScoredEntry[], grouped: boolean) {
+  if (!shelves) return;
+  const set = grouped ? shelfSets.get(state.group) : undefined;
+  shelves.hidden = !grouped;
+  if (shelfList.childElementCount > 1 || shelfList.firstElementChild !== (set ?? null)) {
+    // Leaving an axis also releases its pages. Returning from a search always
+    // starts with the chosen set of shelves folded.
+    for (const panel of shelfList.querySelectorAll<HTMLElement>('.shelf-panel')) {
+      panel.inert = true;
+      panel.firstElementChild!.replaceChildren();
+    }
+    shelfList.replaceChildren();
+    if (!set) return;
+    shelfList.append(set);
+    set.hidden = false;
+    for (const b of groupButtons)
+      b.setAttribute('aria-pressed', String(b.dataset.group === state.group));
+  }
+  if (!set) return;
+  const panels = all('.atlas-shelf').map((shelf) => {
+    const trigger = shelf.querySelector('button')!;
+    const panel = shelf.querySelector<HTMLElement>('.shelf-panel')!;
+    const host = panel.querySelector('div')!;
+    const ids = new Set(shelf.dataset.ids!.split(' '));
+    const fill = () =>
+      paginate(
+        host,
+        list.filter(({ entry }) => ids.has(entry.id)),
+        [],
+        true,
+      );
+    function toggle(open: boolean) {
+      if (open !== panel.inert) return;
+      trigger.setAttribute('aria-expanded', String(open));
+      if (open) fill();
+      panel.inert = !open;
+      if (!open)
+        settle(panel).then(() => {
+          if (panel.inert) host.replaceChildren();
+        });
+    }
+    // Preserve the open shelves when sorting or switching cards / ledger.
+    trigger.setAttribute('aria-expanded', String(!panel.inert));
+    if (!panel.inert) fill();
+    trigger.onclick = () => {
+      nudgeMagicCircle({ type: 'shelf', direction: panel.inert ? 1 : -1 });
+      toggle(panel.inert);
+      syncToggle();
+    };
+    return { panel, toggle };
+  });
+  function syncToggle() {
+    const expanded = panels.every(({ panel }) => !panel.inert);
+    toggleAll.querySelector('span')!.textContent = expanded ? t.collapseAll : t.expandAll;
+    toggleAll.setAttribute('aria-expanded', String(expanded));
+  }
+  toggleAll.onclick = () => {
+    const open = panels.some(({ panel }) => panel.inert);
+    nudgeMagicCircle({ type: 'shelf', direction: open ? 1 : -1 });
+    for (const { toggle } of panels) toggle(open);
+    syncToggle();
+  };
+  syncToggle();
+}
+
+for (const button of groupButtons) {
+  button.onclick = () => {
+    if (state.group === button.dataset.group) return;
+    state.group = button.dataset.group as FilterState['group'];
+    nudgeMagicCircle({ type: 'view', direction: 1 });
+    render();
+  };
+}
+
 function results(list: ScoredEntry[], group: string, words: string[]) {
   const section = $('[data-community="' + group + '"]');
   if (!section) return;
   section.hidden = !list.length;
-  const ol = section.querySelector('ol')!;
-  ol.dataset.view = state.view;
-  for (const [index, { entry, matchReason: r }] of list.entries()) {
-    const row = rows.get(entry.id)!;
-    if (ol.children[index] !== row) ol.insertBefore(row, ol.children[index]);
-    mark(row.querySelector('h2 a'), words);
-    mark(row.querySelector('.atlas-entry-translation'), words);
-    const reason = row.querySelector<HTMLElement>('.reason')!;
-    reason.hidden = !r;
-    if (r) {
-      reason.textContent = r.value;
-      mark(reason, words);
-      reason.append(' · ' + (r.type === 'alias' ? t.matchReasonAlias : t.matchReasonAbbrev));
-    }
-  }
+  const host = section.querySelector('div')!;
+  if (list.length) paginate(host, list, words);
+  else host.replaceChildren();
 }
+
 function render(sync = true) {
-  const { openResults, communityResults, matchedOpenIds } = filterCatalogEntries(entries, state, locale);
+  const { openResults, communityResults } = filterCatalogEntries(entries, state, locale);
   const n = openResults.length + communityResults.length,
     active = countActiveFacetSelections(state);
   matched = n;
   resonateResults(n, state);
   const words = normalizeForSearch(state.query).split(' ').filter(Boolean);
-  const ids = new Set([...matchedOpenIds, ...communityResults.map(({ entry }) => entry.id)]);
-  for (const [id, row] of rows) row.hidden = !ids.has(id);
-  results(openResults, 'no', words);
+  const grouped = !root.dataset.topic && !state.query && !active;
+  renderShelves(openResults, grouped);
+  results(grouped ? [] : openResults, 'no', words);
   results(communityResults, 'yes', words);
   for (const b of segments) {
     const kind = b.dataset.kind!;
@@ -328,7 +451,6 @@ function render(sync = true) {
   for (const b of all('[data-mode]')) {
     b.setAttribute('aria-pressed', String(b.dataset.mode === state.view));
   }
-  $('.atlas-ledger-head').hidden = !n || state.view === 'cards';
   const empty = classifyEmptyState(state, n);
   $('#strict').hidden = empty !== 'filters-too-narrow';
   $('#absent').hidden = empty !== 'no-match';
@@ -337,7 +459,7 @@ function render(sync = true) {
   tokens();
   counts();
   if (sync) {
-    requestAnimationFrame(stagger);
+    if (!grouped) requestAnimationFrame(stagger);
     const url = new URL(location.href);
     for (const key of [
       'q',
@@ -349,6 +471,7 @@ function render(sync = true) {
       'community',
       'sort',
       'view',
+      'group',
     ])
       url.searchParams.delete(key);
     for (const [k, v] of new URLSearchParams(serializeFilterStateToSearch(state)))
@@ -370,48 +493,63 @@ for (const option of sortOptions) {
 }
 for (const b of all('[data-mode]')) {
   b.onclick = () => {
+    if (state.view === b.dataset.mode) return;
     nudgeMagicCircle({ type: 'view', direction: b.dataset.mode === 'cards' ? -1 : 1 });
     state.view = b.dataset.mode as FilterState['view'];
     render();
   };
 }
 let composing = false,
-  timer = 0;
+  filterTimer = 0,
+  resonanceTimer = 0;
 function syncQueryControls() {
   erase.hidden = !query.value;
   shortcut.hidden = !!query.value;
 }
 function search() {
-  clearTimeout(timer);
+  clearTimeout(filterTimer);
+  if (composing || state.query === query.value.trim()) return;
   state.query = query.value.trim();
   render();
   if (mobile.matches && root.getBoundingClientRect().top < 0) root.scrollIntoView();
 }
+function completeSearch() {
+  clearTimeout(resonanceTimer);
+  if (composing) return;
+  search();
+  if (state.query === lastResonatedQuery) return;
+  lastResonatedQuery = state.query;
+  resonateResults(matched, state);
+  nudgeMagicCircle({ type: state.query ? 'type' : 'erase' });
+}
+function scheduleSearch() {
+  clearTimeout(filterTimer);
+  clearTimeout(resonanceTimer);
+  syncQueryControls();
+  if (composing) return;
+  filterTimer = window.setTimeout(search, 180);
+  resonanceTimer = window.setTimeout(completeSearch, 420);
+}
 query.addEventListener('compositionstart', () => {
   composing = true;
-  clearTimeout(timer);
+  clearTimeout(filterTimer);
+  clearTimeout(resonanceTimer);
 });
 query.addEventListener('compositionend', () => {
   composing = false;
-  search();
+  scheduleSearch();
 });
 query.onfocus = () => nudgeMagicCircle({ type: 'focus' });
 query.onblur = () => nudgeMagicCircle({ type: 'blur' });
-let previousLength = query.value.length;
-query.oninput = () => {
-  nudgeMagicCircle({ type: query.value.length < previousLength ? 'erase' : 'type' });
-  previousLength = query.value.length;
-  syncQueryControls();
-  if (!composing) {
-    clearTimeout(timer);
-    timer = window.setTimeout(search, 130);
-  }
+query.oninput = scheduleSearch;
+query.onkeydown = (event) => {
+  if (event.key === 'Enter' && !event.isComposing) completeSearch();
 };
 erase.onclick = () => {
-  nudgeMagicCircle({ type: 'erase' });
-  previousLength = 0;
   query.value = '';
-  search();
+  composing = false;
+  syncQueryControls();
+  completeSearch();
   query.focus();
 };
 document.addEventListener('keydown', (e) => {

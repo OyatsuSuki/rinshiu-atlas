@@ -3,6 +3,7 @@ import type { AccessTier } from './schema';
 
 export type ViewMode = 'ledger' | 'cards';
 export type SortMode = 'catalogNo' | 'alpha' | 'relevance';
+export type GroupAxis = 'kind' | 'subject' | 'language';
 
 export interface SearchableEntry {
   id: string;
@@ -33,6 +34,7 @@ export interface FilterState {
   includeCommunity: boolean;
   sort: SortMode;
   view: ViewMode;
+  group: GroupAxis;
 }
 
 export const DEFAULT_FILTER_STATE: FilterState = {
@@ -45,6 +47,7 @@ export const DEFAULT_FILTER_STATE: FilterState = {
   includeCommunity: false,
   sort: 'catalogNo',
   view: 'cards',
+  group: 'kind',
 };
 
 export interface MatchReason {
@@ -468,6 +471,7 @@ export function parseFilterStateFromSearch(search: string): FilterState {
   const params = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search);
   const viewRaw = params.get('view');
   const sortRaw = params.get('sort');
+  const group = params.get('group');
 
   return {
     query: (params.get('q') ?? '').trim(),
@@ -479,6 +483,7 @@ export function parseFilterStateFromSearch(search: string): FilterState {
     includeCommunity: params.get('community') === '1',
     sort: sortRaw === 'alpha' || sortRaw === 'relevance' || sortRaw === 'catalogNo' ? sortRaw : 'catalogNo',
     view: viewRaw === 'ledger' ? 'ledger' : viewRaw === 'cards' ? 'cards' : DEFAULT_FILTER_STATE.view,
+    group: group === 'subject' || group === 'language' ? group : DEFAULT_FILTER_STATE.group,
   };
 }
 
@@ -493,6 +498,7 @@ export function serializeFilterStateToSearch(state: FilterState): string {
   if (state.includeCommunity) params.set('community', '1');
   if (state.sort !== 'catalogNo') params.set('sort', state.sort);
   if (state.view !== DEFAULT_FILTER_STATE.view) params.set('view', state.view);
+  if (state.group !== DEFAULT_FILTER_STATE.group) params.set('group', state.group);
 
   const str = params.toString();
   return str ? `?${str}` : '';
