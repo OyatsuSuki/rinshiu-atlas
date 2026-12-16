@@ -1,0 +1,49 @@
+name: Recommend an Open Academic Resource
+description: Propose a new open digital edition, lexicon, OA publisher, archive, or repository for RINSHIU Atlas.
+title: "[Submission] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping grow **RINSHIU Atlas**. You may write in any language (ZH / EN / DE / FR / JA).
+        Please do **not** include personal data or private/authenticated links.
+  - type: input
+    id: title
+    attributes:
+      label: Original Project Name
+      placeholder: e.g. Edition Deutscher Idealismus
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Public Entry URL
+      placeholder: https://...
+    validations:
+      required: true
+  - type: dropdown
+    id: access
+    attributes:
+      label: Access Condition
+      options:
+        - open (fully open without login)
+        - partial-oa (mixed commercial / Open Access filter)
+        - free-registration (free personal account required)
+        - index-only (metadata / bibliography only)
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What is this resource best used for? (1–2 sentences)
+      placeholder: Describe scope, notable features, or limitations (e.g. lacks apparatus, TEI download available).
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional links, standard abbreviations, or caveats (optional)
+      placeholder: e.g. Standard sigil AA / MEGA; secondary links; edition notes.
+    validations:
+      required: false

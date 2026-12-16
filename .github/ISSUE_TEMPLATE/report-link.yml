@@ -1,0 +1,37 @@
+name: Report a Broken Link or Correction
+description: Flag a moved/dead URL, changed access condition, or metadata error in an existing Atlas entry.
+title: "[Link Report] "
+labels: ["broken-link"]
+body:
+  - type: input
+    id: item-id
+    attributes:
+      label: Entry ID or Catalog No.
+      placeholder: e.g. soren-kierkegaards-skrifter (017)
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Affected URL
+      placeholder: https://...
+    validations:
+      required: false
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Issue Type
+      options:
+        - Broken or moved URL
+        - New paywall or login barrier
+        - Scope or title changed
+        - Other metadata correction
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details / Replacement URL (optional)
+      placeholder: Share what happened or a verified replacement address if known.
+    validations:
+      required: false
