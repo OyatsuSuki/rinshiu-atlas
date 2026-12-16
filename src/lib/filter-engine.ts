@@ -44,7 +44,7 @@ export const DEFAULT_FILTER_STATE: FilterState = {
   subjects: [],
   includeCommunity: false,
   sort: 'catalogNo',
-  view: 'ledger',
+  view: 'cards',
 };
 
 export interface MatchReason {
@@ -478,7 +478,7 @@ export function parseFilterStateFromSearch(search: string): FilterState {
     subjects: parseListParam(params, 'subject'),
     includeCommunity: params.get('community') === '1',
     sort: sortRaw === 'alpha' || sortRaw === 'relevance' || sortRaw === 'catalogNo' ? sortRaw : 'catalogNo',
-    view: viewRaw === 'cards' ? 'cards' : 'ledger',
+    view: viewRaw === 'ledger' ? 'ledger' : 'cards',
   };
 }
 
@@ -492,7 +492,7 @@ export function serializeFilterStateToSearch(state: FilterState): string {
   if (state.subjects.length > 0) params.set('subject', state.subjects.join(','));
   if (state.includeCommunity) params.set('community', '1');
   if (state.sort !== 'catalogNo') params.set('sort', state.sort);
-  if (state.view !== 'ledger') params.set('view', state.view);
+  if (state.view !== 'cards') params.set('view', state.view);
 
   const str = params.toString();
   return str ? `?${str}` : '';

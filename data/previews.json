@@ -1,0 +1,258 @@
+{
+  "bonner-kant-korpus": {
+    "status": "captured",
+    "src": "/previews/bonner-kant-korpus.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "cinii-research": {
+    "status": "captured",
+    "src": "/previews/cinii-research.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "corpus-thomisticum": {
+    "status": "fallback",
+    "reason": "http-500"
+  },
+  "correspsearch": {
+    "status": "captured",
+    "src": "/previews/correspsearch.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "de-gruyter-brill": {
+    "status": "captured",
+    "src": "/previews/de-gruyter-brill.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "deutsche-digitale-bibliothek": {
+    "status": "captured",
+    "src": "/previews/deutsche-digitale-bibliothek.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "deutsches-textarchiv": {
+    "status": "captured",
+    "src": "/previews/deutsches-textarchiv.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "doab": {
+    "status": "captured",
+    "src": "/previews/doab.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "edition-deutscher-idealismus": {
+    "status": "captured",
+    "src": "/previews/edition-deutscher-idealismus.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "ethicadb": {
+    "status": "captured",
+    "src": "/previews/ethicadb.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "felix-meiner-elibrary": {
+    "status": "captured",
+    "src": "/previews/felix-meiner-elibrary.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "fichte-texts-index": {
+    "status": "captured",
+    "src": "/previews/fichte-texts-index.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "fwf-ebook-library": {
+    "status": "captured",
+    "src": "/previews/fwf-ebook-library.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "gallica-bnf": {
+    "status": "fallback",
+    "reason": "http-403"
+  },
+  "gdz-goettingen": {
+    "status": "captured",
+    "src": "/previews/gdz-goettingen.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "hannah-arendt-edition": {
+    "status": "captured",
+    "src": "/previews/hannah-arendt-edition.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "hume-texts-online": {
+    "status": "captured",
+    "src": "/previews/hume-texts-online.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "internet-archive": {
+    "status": "fallback",
+    "reason": "gated-or-empty"
+  },
+  "j-stage": {
+    "status": "captured",
+    "src": "/previews/j-stage.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "jacobi-woerterbuch-online": {
+    "status": "captured",
+    "src": "/previews/jacobi-woerterbuch-online.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "jstor-open": {
+    "status": "fallback",
+    "reason": "gated-or-empty"
+  },
+  "kant-atlas": {
+    "status": "captured",
+    "src": "/previews/kant-atlas.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "kant-bbaw": {
+    "status": "captured",
+    "src": "/previews/kant-bbaw.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "kant-studien-upenn": {
+    "status": "fallback",
+    "reason": "http-500"
+  },
+  "leibniz-edition": {
+    "status": "captured",
+    "src": "/previews/leibniz-edition.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "luminos-ucp": {
+    "status": "fallback",
+    "reason": "http-403"
+  },
+  "mdz-bsb": {
+    "status": "fallback",
+    "reason": "gated-or-empty"
+  },
+  "mega-digital": {
+    "status": "captured",
+    "src": "/previews/mega-digital.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "mew-digital": {
+    "status": "captured",
+    "src": "/previews/mew-digital.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "mit-press-oa": {
+    "status": "fallback",
+    "reason": "http-403"
+  },
+  "mohr-siebeck-oa": {
+    "status": "captured",
+    "src": "/previews/mohr-siebeck-oa.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "ndl-digital": {
+    "status": "captured",
+    "src": "/previews/ndl-digital.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "nietzsche-source": {
+    "status": "captured",
+    "src": "/previews/nietzsche-source.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "nomos-inlibra": {
+    "status": "captured",
+    "src": "/previews/nomos-inlibra.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "oapen-library": {
+    "status": "captured",
+    "src": "/previews/oapen-library.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "open-book-publishers": {
+    "status": "captured",
+    "src": "/previews/open-book-publishers.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "openedition": {
+    "status": "fallback",
+    "reason": "gated-or-empty"
+  },
+  "persee": {
+    "status": "captured",
+    "src": "/previews/persee.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "perseus-digital-library": {
+    "status": "captured",
+    "src": "/previews/perseus-digital-library.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "philarchive": {
+    "status": "fallback",
+    "reason": "http-403"
+  },
+  "philpapers": {
+    "status": "fallback",
+    "reason": "http-403"
+  },
+  "schelling-nachlass-badw": {
+    "status": "captured",
+    "src": "/previews/schelling-nachlass-badw.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "schleiermacher-digital": {
+    "status": "captured",
+    "src": "/previews/schleiermacher-digital.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "schwabe-online": {
+    "status": "captured",
+    "src": "/previews/schwabe-online.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "soren-kierkegaards-skrifter": {
+    "status": "fallback",
+    "reason": "timeout-or-error"
+  },
+  "spinoza-web": {
+    "status": "captured",
+    "src": "/previews/spinoza-web.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "springerlink": {
+    "status": "captured",
+    "src": "/previews/springerlink.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "stanford-encyclopedia-of-philosophy": {
+    "status": "captured",
+    "src": "/previews/stanford-encyclopedia-of-philosophy.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "textgrid-repository": {
+    "status": "captured",
+    "src": "/previews/textgrid-repository.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "transcript-open": {
+    "status": "captured",
+    "src": "/previews/transcript-open.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "vittorio-klostermann": {
+    "status": "captured",
+    "src": "/previews/vittorio-klostermann.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "vr-elibrary": {
+    "status": "fallback",
+    "reason": "http-403"
+  },
+  "wallstein-oa": {
+    "status": "captured",
+    "src": "/previews/wallstein-oa.webp",
+    "capturedAt": "2026-12-16"
+  },
+  "wittgenstein-source": {
+    "status": "fallback",
+    "reason": "gated-or-empty"
+  }
+}

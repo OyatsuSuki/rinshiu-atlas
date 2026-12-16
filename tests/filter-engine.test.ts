@@ -146,7 +146,7 @@ describe('Search normalization, match-reason surfacing, and multi-facet filterin
       query: '谢林',
       kind: ['digital-edition'],
       languages: ['de'],
-      view: 'cards' as const,
+      view: 'ledger' as const,
       sort: 'alpha' as const,
     };
     const serialized = serializeFilterStateToSearch(state);

@@ -1,5 +1,7 @@
 ---
 import AtlasLayout from '../layouts/AtlasLayout.astro';
+import { getItemPreview } from '../lib/previews';
+import SitePreviewPlate from './SitePreviewPlate.astro';
 import Localized from './Localized.astro';
 import { getCatalog, getPrimaryLinks, getSecondaryLinks } from '../lib/catalog';
 import { UI_DICT, localizePath, resolveLocalizedText, formatCatalogNo, type Locale } from '../lib/i18n';
@@ -12,6 +14,7 @@ const { locale, id } = Astro.props,
   t = UI_DICT[locale];
 const { items, taxonomy } = getCatalog();
 const item = items.find((i) => i.id === id)!;
+const primary = getPrimaryLinks(item)[0];
 const sharedTopics = (subjects: string[]) => subjects.filter((id) => item.subjects.includes(id)).length;
 const related = items
   .filter(
@@ -56,6 +59,16 @@ const reading = [
       )}
       <Localized value={item.summary} locale={locale} />
     </div>
+    <figure class="exhibit">
+      <a class="plate-link" href={primary.url} target="_blank" rel="noopener">
+        <SitePreviewPlate item={item} locale={locale} />
+      </a>
+      <figcaption>
+        {new URL(primary.url).hostname} ↗ ·{' '}
+        {taxonomy.access.find((a) => a.id === (primary.access ?? item.access))!.label[locale]} ·{' '}
+        {getItemPreview(item.id).status === 'captured' ? t.snapshot : t.specimen}
+      </figcaption>
+    </figure>
     <div class="atlas-detail-grid">
       <div>
         {[getPrimaryLinks(item), getSecondaryLinks(item)].map(
@@ -86,7 +99,11 @@ const reading = [
                         .join(' · ')
                     )}
                     <p class="limit">
-                      {taxonomy.access.find((a) => a.id === (link.access ?? item.access))!.label[locale]}{' '}
+                      {
+                        taxonomy.access.find((a) => a.id === (link.access ?? item.access))!.label[
+                          locale
+                        ]
+                      }{' '}
                       <Localized locale={locale} value={link.restriction} />
                     </p>
                     <a class="atlas-detail-link" href={report + '&link=' + item.links.indexOf(link)}>

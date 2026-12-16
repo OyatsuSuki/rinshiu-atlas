@@ -12,7 +12,7 @@ let links: string[] = [],
   report = false,
   token = '',
   busy = false,
-  repo = 'rinshiu/rinshiu-atlas';
+  repo = 'OyatsuSuki/rinshiu-atlas';
 function pick(index: number) {
   links = JSON.parse(item.selectedOptions[0]?.dataset.links ?? '[]');
   target.value = links[index] ?? '';

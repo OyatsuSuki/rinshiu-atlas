@@ -28,11 +28,17 @@
       "custom_domain": true
     }
   ],
+  "kv_namespaces": [
+    {
+      "binding": "ATLAS_RATE_LIMIT",
+      "id": "023bfb4feeef4bd9a78c069f3542dc13"
+    }
+  ],
   // Provision production secrets via `wrangler secret put`:
   // TURNSTILE_SECRET_KEY, GITHUB_ISSUES_TOKEN, IP_HASH_SALT
   "vars": {
-    "GITHUB_REPO": "rinshiu/rinshiu-atlas",
-    "TURNSTILE_SITE_KEY": "0x4AAAAAAGnBXLppxSiirejJ",
+    "GITHUB_REPO": "OyatsuSuki/rinshiu-atlas",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGzEhQ2OzZK_7ef4",
     "SUBMIT_DAILY_IP_LIMIT": "10"
   }
 }

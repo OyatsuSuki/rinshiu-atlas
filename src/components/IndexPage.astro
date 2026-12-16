@@ -1,4 +1,5 @@
 ---
+import AtlasAstrolabe from './AtlasAstrolabe.astro';
 import AtlasLayout from '../layouts/AtlasLayout.astro';
 import AtlasMasthead from './AtlasMasthead.astro';
 import CatalogExplorer from './CatalogExplorer.astro';
@@ -22,14 +23,20 @@ const topic = taxonomy.subjects.find((v) => v.id === slug);
         <a class="atlas-external-link" href={localizePath('/', locale)}>
           ← {t.topicBackToAll}
         </a>
-        <h1>{topic.label[locale]}</h1>
-        <p>
-          {topic.nativeName && topic.nativeName + ' · '}
-          {
-            items.filter((i) => i.subjects.includes(topic.id) && i.access !== 'community-channel').length
-          }{' '}
-          {t.topicItemsCountUnit}
-        </p>
+        <div class="atlas-plate-corners topic-banner">
+          <div>
+            <h1>{topic.label[locale]}</h1>
+            <p>
+              {topic.nativeName && topic.nativeName + ' · '}
+              {
+                items.filter((i) => i.subjects.includes(topic.id) && i.access !== 'community-channel')
+                  .length
+              }{' '}
+              {t.topicItemsCountUnit}
+            </p>
+          </div>
+          <AtlasAstrolabe />
+        </div>
         {resolveLocalizedText(topic.editorialNote, locale) && (
           <aside class="atlas-editorial-note">
             <h2>{t.topicEditorialNoteTitle}</h2>

@@ -95,6 +95,10 @@ export function resolveLocalizedText(
 }
 
 export interface UiDictionary {
+  portalCount: string;
+  localeCount: string;
+  snapshot: string;
+  specimen: string;
   siteName: string;
   siteSubtitle: string;
   siteTagline: string;
@@ -223,6 +227,10 @@ export interface UiDictionary {
 
 export const UI_DICT: Record<Locale, UiDictionary> = {
   zh: {
+    portalCount: '入口',
+    localeCount: '语种',
+    snapshot: '实景首页预览',
+    specimen: '档案标本',
     siteName: '开放学术文献图谱',
     siteSubtitle: '原典数字版、辞书、开放图书与数字馆藏路标',
     siteTagline: 'RINSHIU Atlas · 开放学术文献图谱',
@@ -349,6 +357,10 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     notFoundBack: '返回目录首页',
   },
   en: {
+    portalCount: 'Links',
+    localeCount: 'Languages',
+    snapshot: 'Homepage preview',
+    specimen: 'Archival plate',
     siteName: 'Open Academic Literature Atlas',
     siteSubtitle: 'Digital editions, lexica, open-access books & digital archives',
     siteTagline: 'RINSHIU Atlas · Open Academic Literature Directory',
@@ -475,6 +487,10 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     notFoundBack: 'Return to Catalog',
   },
   de: {
+    portalCount: 'Zugänge',
+    localeCount: 'Sprachen',
+    snapshot: 'Startseitenvorschau',
+    specimen: 'Archivtafel',
     siteName: 'Atlas offener Forschungsliteratur',
     siteSubtitle: 'Digitale Editionen, Wörterbücher, Open-Access-Bücher & digitale Sammlungen',
     siteTagline: 'RINSHIU Atlas · Verzeichnis offener Forschungsliteratur',
@@ -601,6 +617,10 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     notFoundBack: 'Zurück zum Katalog',
   },
   fr: {
+    portalCount: 'Accès',
+    localeCount: 'Langues',
+    snapshot: 'Aperçu de l’accueil',
+    specimen: 'Planche d’archives',
     siteName: 'Atlas des ressources académiques ouvertes',
     siteSubtitle: 'Éditions numériques, dictionnaires, livres en accès libre & archives',
     siteTagline: 'RINSHIU Atlas · Répertoire des ressources académiques ouvertes',
@@ -727,6 +747,10 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     notFoundBack: 'Retour au catalogue',
   },
   ja: {
+    portalCount: '入口',
+    localeCount: '言語',
+    snapshot: 'トップページのプレビュー',
+    specimen: '資料図版',
     siteName: 'オープン学術文献図譜',
     siteSubtitle: '原典デジタル版・辞典・オープンアクセス書籍・デジタル館蔵の道標',
     siteTagline: 'RINSHIU Atlas · オープン学術文献図譜',

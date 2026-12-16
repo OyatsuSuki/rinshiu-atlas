@@ -127,6 +127,13 @@ for (const b of all<HTMLButtonElement>('[data-dim]'))
     render();
     root.scrollIntoView();
   };
+const segments = all<HTMLButtonElement>('.ruler [data-kind]');
+for (const b of segments)
+  b.onclick = () => {
+    const kind = b.dataset.kind!;
+    select(state, 'kind', kind, !state.kind.includes(kind));
+    render();
+  };
 let matrixOpener: HTMLButtonElement | null = null;
 function panel(open: boolean, opener?: HTMLButtonElement | null) {
   matrix.hidden = !open;
@@ -233,6 +240,8 @@ function render(sync = true) {
   for (const row of rows.values()) row.hidden = true;
   results(openResults, 'no', words);
   results(communityResults, 'yes', words);
+  for (const b of segments)
+    b.setAttribute('aria-pressed', String(state.kind.includes(b.dataset.kind!)));
   for (const i of all('[data-tick]')) {
     i.classList.toggle('hit', !!(active || words.length) && matchedOpenIds.has(i.dataset.tick!));
   }

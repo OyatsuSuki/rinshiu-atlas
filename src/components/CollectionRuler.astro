@@ -7,16 +7,16 @@ interface Props {
 const { taxonomy, ruler } = getCatalog();
 ---
 
-<div aria-hidden="true" class="ruler">
+<div class="ruler">
   {ruler.segments.map(({ kindId, itemIds }) => (
-    <div style={{ flexGrow: itemIds.length }}>
-      <div>
+    <button data-kind={kindId} aria-pressed="false" style={{ flexGrow: itemIds.length }}>
+      <span class="ticks">
         {itemIds.map((id) => (
           <i data-tick={id} />
         ))}
-      </div>
+      </span>
       <span>{taxonomy.kind.find((k) => k.id === kindId)!.label[Astro.props.locale]}</span>{' '}
       <b class="font-code">{String(itemIds.length).padStart(2, '0')}</b>
-    </div>
+    </button>
   ))}
 </div>

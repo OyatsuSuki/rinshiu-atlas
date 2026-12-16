@@ -1,0 +1,98 @@
+---
+const sequence = (n: number) => Array.from({ length: n }, (_, i) => i);
+const ticks = sequence(360)
+  .map((i) => {
+    const a = (i * Math.PI) / 180;
+    const point = (r: number) => [
+      Math.round(Math.sin(a) * r * 10) / 10,
+      Math.round(Math.cos(a) * r * 10) / 10,
+    ];
+    return 'M' + point(163) + 'L' + point(i % 15 === 0 ? 148 : i % 5 === 0 ? 153 : 159);
+  })
+  .join('');
+---
+
+<svg class="astrolabe" viewBox="-280 -194 560 388" fill="none" stroke="currentColor" aria-hidden="true">
+  <g stroke-width=".7">
+    <path d="M-269 0H269M0 -190V190M-190 -110L190 110M-190 110L190 -110" opacity=".55" />
+    <ellipse rx="261" ry="82" transform="rotate(-18)" stroke="var(--accent-warm)" />
+    <ellipse rx="259" ry="78" transform="rotate(-18)" stroke-dasharray="2 4" />
+    <circle r="148" fill="var(--accent-soft)" />
+    {[24, 48, 73, 99, 125, 144, 148, 163, 167, 180].map((r) => (
+      <circle r={r} opacity={r < 144 ? 0.58 : 1} />
+    ))}
+    <path d={ticks} />
+    {sequence(12).map((i) => (
+      <g transform={`rotate(${i * 15})`}>
+        <path d="M0 -144V144" stroke-dasharray="3 4" opacity=".7" />
+        <ellipse rx="32" ry="144" opacity=".21" />
+      </g>
+    ))}
+    {sequence(24).map((i) => (
+      <text
+        transform={`rotate(${i * 15}) translate(0 -170)`}
+        text-anchor="middle"
+        fill="currentColor"
+        stroke="none"
+        font-size="9"
+      >
+        {String(i).padStart(2, '0')}
+      </text>
+    ))}
+    <g transform="rotate(-28)" stroke="var(--accent-warm)">
+      <path d="M-144 0H144M-140 -3H140" />
+      <circle cx="121" r="6" fill="var(--surface-solid)" />
+    </g>
+    <path d="M0 0L-37 -22L-54 -58L-87 -70L-111 -41L-89 -19L-54 -58" stroke-width="1.2" />
+    {[
+      [-37, -22],
+      [-54, -58],
+      [-87, -70],
+      [-111, -41],
+      [-89, -19],
+      [79, 82],
+      [46, 90],
+      [92, 5],
+      [12, -114],
+      [-58, 96],
+    ].map(([cx, cy]) => (
+      <circle cx={cx} cy={cy} r="3.2" fill="var(--surface-solid)" stroke-width="1.6" />
+    ))}
+    <path d="M22 -13L146 -143H266M125 101L161 139H266M-265 142H-144L-92 62" />
+  </g>
+  <g fill="currentColor" stroke="none" font-size="12" letter-spacing="1">
+    <text x="266" y="-151" text-anchor="end">
+      α UMi · +89°15′
+    </text>
+    <text x="266" y="132" text-anchor="end">
+      PLATE I–LIV
+    </text>
+    <text x="-265" y="135">
+      POLARIS
+    </text>
+    <text x="-265" y="-9">
+      06ʰ
+    </text>
+    <text x="265" y="-9" text-anchor="end">
+      18ʰ
+    </text>
+  </g>
+  <g stroke="var(--accent-warm)">
+    <circle r="18" fill="var(--surface-solid)" />
+    <path
+      fill="var(--accent-warm)"
+      d="M0 -39L4 -5L32 0L4 5L0 39L-4 5L-32 0L-4 -5ZM-12 -12L12 12M12 -12L-12 12"
+    />
+    <circle r="3" fill="var(--surface-solid)" />
+  </g>
+</svg>
+<style>
+  .astrolabe {
+    width: 100%;
+    color: var(--accent);
+    font-family: var(--font-mono);
+  }
+  .astrolabe * {
+    vector-effect: non-scaling-stroke;
+  }
+</style>

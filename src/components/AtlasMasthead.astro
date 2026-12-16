@@ -1,22 +1,37 @@
 ---
-import { UI_DICT, formatCatalogNo, type Locale } from '../lib/i18n';
+import { UI_DICT, LOCALES, formatCatalogNo, type Locale } from '../lib/i18n';
 import { getCatalog } from '../lib/catalog';
 import CollectionRuler from './CollectionRuler.astro';
+import AtlasAstrolabe from './AtlasAstrolabe.astro';
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props,
   t = UI_DICT[locale];
+const { items, ruler } = getCatalog();
+const portals = items.reduce((n, i) => (i.access === 'community-channel' ? n : n + i.links.length), 0);
 ---
 
 <div class="atlas-plate-corners mast">
-  <h1>
-    <span class="atlas-wordmark-hero">Atlas</span>
-    {t.siteName}
-  </h1>
   <div>
-    {t.totalItemsLabel}{' '}
-    <strong class="atlas-number">{formatCatalogNo(getCatalog().ruler.totalOpenCount)}</strong>
+    <p class="imprint">RINSHIU // CELESTIAL BIBLIOGRAPHY</p>
+    <h1>
+      <span class="atlas-wordmark-hero">Atlas</span>
+      {t.siteName}
+    </h1>
+    <p>{t.siteSubtitle}</p>
+    <div class="census">
+      <span>
+        <b>{formatCatalogNo(ruler.totalOpenCount)}</b> {t.totalItemsLabel}
+      </span>
+      <span>
+        <b>{formatCatalogNo(portals)}</b> {t.portalCount}
+      </span>
+      <span>
+        <b>{String(LOCALES.length).padStart(2, '0')}</b> {t.localeCount}
+      </span>
+    </div>
   </div>
+  <AtlasAstrolabe />
 </div>
 <CollectionRuler locale={locale} />

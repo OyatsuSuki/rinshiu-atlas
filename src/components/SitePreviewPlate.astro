@@ -1,0 +1,88 @@
+---
+import { getItemPreview } from '../lib/previews';
+import { getPrimaryLinks } from '../lib/catalog';
+import { UI_DICT, formatCatalogNo, type Locale } from '../lib/i18n';
+import type { CatalogItem } from '../lib/schema';
+interface Props {
+  item: CatalogItem;
+  locale: Locale;
+}
+const { item, locale } = Astro.props;
+const preview = getItemPreview(item.id);
+const host = new URL(getPrimaryLinks(item)[0].url).hostname;
+const no = formatCatalogNo(item.catalogNo);
+const kind = item.kind[0];
+const t = UI_DICT[locale];
+const sequence = (n: number) => Array.from({ length: n }, (_, i) => i);
+---
+
+<div class="mount">
+  <div class="strip">
+    <span>PLATE {no}</span>
+    <span>{host}</span>
+    <span>{item.languages[0]?.toUpperCase()}</span>
+  </div>
+  <div class="print">
+    {preview.status === 'captured' && preview.src ? (
+      <img
+        src={preview.src}
+        loading="lazy"
+        decoding="async"
+        width="800"
+        height="500"
+        alt={item.title + ' · ' + t.snapshot}
+      />
+    ) : (
+      <div class="specimen" role="img" aria-label={item.title + ' · ' + t.specimen}>
+        <svg viewBox="0 0 800 500" aria-hidden="true" stroke="currentColor" fill="none">
+          <g opacity=".58">
+            {kind === 'digital-edition'
+              ? sequence(12).map((i) => (
+                  <ellipse cx="400" cy="250" rx="212" ry="86" transform={`rotate(${i * 15} 400 250)`} />
+                ))
+              : kind === 'digital-archive'
+                ? sequence(6).map((i) => (
+                    <path
+                      d={`M${95 + i * 12} ${44 + i * 8}h${610 - i * 24}v${412 - i * 16}h-${610 - i * 24}ZM400 28V472M62 250H738`}
+                    />
+                  ))
+                : kind === 'oa-books-publisher'
+                  ? sequence(24).map((i) => (
+                      <path
+                        transform={`translate(${65 + i * 28} ${54 + (i % 4) * 9})`}
+                        d="M0 0H23V350H0ZM0 15H23M0 20H23M0 300H23M0 305H23M6 38V98H17V38Z"
+                      />
+                    ))
+                  : sequence(5).map((i) => (
+                      <g transform={`translate(${64 + i * 138} 60)`}>
+                        <rect width="120" height="380" />
+                        {sequence(37).map((j) => (
+                          <path d={`M8 ${10 + j * 10}h${j % 6 ? 104 : 65}`} />
+                        ))}
+                      </g>
+                    ))}
+          </g>
+          <rect x="25" y="25" width="750" height="450" />
+          <rect x="32" y="32" width="736" height="436" stroke-dasharray="2 5" />
+          <path d="M0 250H60M740 250H800M400 0V60M400 440V500" />
+          <text
+            x="400"
+            y="352"
+            font-size="290"
+            font-weight="700"
+            text-anchor="middle"
+            fill="currentColor"
+            stroke="none"
+            opacity=".1"
+          >
+            {no}
+          </text>
+        </svg>
+        <div>
+          <strong lang={item.titleLang}>{item.title}</strong>
+          <small>{host}</small>
+        </div>
+      </div>
+    )}
+  </div>
+</div>
