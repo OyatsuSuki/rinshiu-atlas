@@ -28,6 +28,7 @@ const onlySet = onlyArg
   : null;
 const cdpArg = process.argv.find((arg) => arg.startsWith('--cdp='));
 const cdpUrl = cdpArg ? cdpArg.slice('--cdp='.length).trim() : null;
+const reuseOpenTab = process.argv.includes('--reuse-open-tab');
 
 const CHALLENGE_RE =
   /just a moment|请稍候|checking your browser|attention required|verify you are human|are you a robot|client challenge|captcha|cloudflare|access denied|403 forbidden|404 not found|enable javascript and cookies|bot protection|ddos-guard|anubis|web page blocked/i;
@@ -105,7 +106,6 @@ async function dismissCookieOverlays(page) {
     '[class*="consent-banner"]',
     '[id*="cookie-consent"]',
     '[id*="cookieBanner"]',
-    '[aria-label*="cookie" i]',
     'ddb-cookie-banner',
   ];
 
@@ -217,8 +217,31 @@ async function dismissCookieOverlays(page) {
         }
       };
 
+      const knownCmpRootRe =
+        /^(onetrust-consent-sdk|CybotCookiebotDialog|usercentrics-root|klaro|ccm-widget)$/i;
+      const isConsentContainer = (el) => {
+        if (!(el instanceof Element)) return false;
+        const tag = el.tagName;
+        if (['A', 'BUTTON', 'NAV', 'HEADER', 'FOOTER', 'MAIN', 'ARTICLE', 'BODY', 'HTML'].includes(tag)) {
+          return false;
+        }
+        if (tag === 'DDB-COOKIE-BANNER' || knownCmpRootRe.test(el.id)) return true;
+        const role = (el.getAttribute('role') || '').toLowerCase();
+        const style = getComputedStyle(el);
+        const isOverlay =
+          tag === 'DIALOG' ||
+          role === 'dialog' ||
+          role === 'alertdialog' ||
+          style.position === 'fixed' ||
+          style.position === 'sticky';
+        if (!isOverlay) return false;
+        const text = (el.innerText || '').trim();
+        return text.length === 0 || (text.length < 1800 && cookieOnlyRe.test(text));
+      };
+
       for (const sel of selectors) {
         for (const el of document.querySelectorAll(sel)) {
+          if (!isConsentContainer(el)) continue;
           removeAssociatedBackdrop(el);
           if (el.parentElement) removedParents.add(el.parentElement);
           el.remove();
@@ -271,9 +294,12 @@ const browser = cdpUrl
       args: ['--no-sandbox', '--disable-dev-shm-usage'],
     });
 
-function normalizeHost(urlStr) {
+function normalizeTargetUrl(urlStr) {
   try {
-    return new URL(urlStr).hostname.replace(/^www\./i, '').toLowerCase();
+    const parsed = new URL(urlStr);
+    const host = parsed.hostname.replace(/^www\./i, '').toLowerCase();
+    const pathname = parsed.pathname.replace(/\/+$/, '') || '/';
+    return `${host}${pathname}${parsed.search}`;
   } catch {
     return '';
   }
@@ -287,20 +313,18 @@ async function captureOne(item) {
   let reusedTab = false;
   let ownsContext = false;
 
-  if (cdpUrl) {
-    const targetHost = normalizeHost(item.url);
+  if (cdpUrl && reuseOpenTab) {
+    const targetKey = normalizeTargetUrl(item.url);
     const openPages = browser.contexts().flatMap((c) => c.pages());
-    page = openPages.find((p) => normalizeHost(p.url()) === targetHost) ?? null;
+    page = openPages.find((p) => targetKey && normalizeTargetUrl(p.url()) === targetKey) ?? null;
     if (page) {
       reusedTab = true;
       await page.bringToFront().catch(() => {});
       await page.setViewportSize({ width: 1280, height: 800 }).catch(() => {});
-    } else {
-      context = browser.contexts()[0] ?? (await browser.newContext({ viewport: { width: 1280, height: 800 } }));
-      page = await context.newPage();
-      await page.setViewportSize({ width: 1280, height: 800 }).catch(() => {});
     }
-  } else {
+  }
+
+  if (!page) {
     context = await browser.newContext({
       viewport: { width: 1280, height: 800 },
       ignoreHTTPSErrors: true,
