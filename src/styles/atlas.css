@@ -42,6 +42,8 @@
   --atlas-prose-max: 45rem;
   --atlas-gutter: clamp(1.25rem, 5.56vw, 5rem);
   --atlas-touch: 2.75rem;
+  --spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --brass-line: linear-gradient(var(--accent-warm) 0 0);
 }
 
 :root[data-sky="dawn"] {
@@ -166,10 +168,10 @@
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0s !important;
+  *::after,
+  dialog::backdrop {
+    animation: none !important;
+    transition: none !important;
   }
 }
 
@@ -204,7 +206,6 @@
 
   /* Registration marks sit on the frame, clear of the input and focus rule. */
   .atlas-search-line {
-    --tick: linear-gradient(var(--accent-warm) 0 0);
     position: relative;
     display: flex;
     align-items: center;
@@ -214,7 +215,6 @@
     border: 1px solid var(--rule-strong);
     background: color-mix(in srgb, var(--surface-solid) 92%, transparent);
     box-shadow: var(--bevel);
-    transition: border-color 180ms ease;
   }
 
   .atlas-search-line::before,
@@ -226,11 +226,13 @@
   }
 
   .atlas-search-line::before {
+    opacity: 0.65;
+    transition: opacity 220ms var(--spring);
     background:
-      var(--tick) left top/10px 1px no-repeat,
-      var(--tick) left top/1px 10px no-repeat,
-      var(--tick) right bottom/10px 1px no-repeat,
-      var(--tick) right bottom/1px 10px no-repeat;
+      var(--brass-line) left top/10px 1px no-repeat,
+      var(--brass-line) left top/1px 10px no-repeat,
+      var(--brass-line) right bottom/10px 1px no-repeat,
+      var(--brass-line) right bottom/1px 10px no-repeat;
   }
 
   .atlas-search-line::after {
@@ -238,7 +240,7 @@
     height: 1px;
     background: var(--accent-warm);
     transform: scaleX(0);
-    transition: transform 280ms cubic-bezier(.2,.75,.25,1);
+    transition: transform 320ms var(--spring);
   }
 
   .atlas-search-line:focus-within {
@@ -249,8 +251,21 @@
     transform: scaleX(1);
   }
 
+  .atlas-search-line:focus-within::before {
+    opacity: 1;
+  }
+
   .atlas-search-line [data-icon="compass"] {
     color: var(--accent);
+  }
+
+  .atlas-search-line [data-icon="compass"] g {
+    transform-origin: 10.5px 10.5px;
+    transition: transform 320ms var(--spring);
+  }
+
+  .atlas-search-line:focus-within [data-icon="compass"] g {
+    transform: rotate(45deg);
   }
 
   .atlas-search-input {
@@ -369,7 +384,7 @@
     background-color: var(--plate);
     border: 1px solid var(--card-rule, var(--rule-strong));
     box-shadow: var(--bevel);
-    transition: border-color 180ms ease;
+    transition: transform 260ms var(--spring);
     border-radius: var(--radius-swiss);
   }
 
@@ -679,18 +694,31 @@ body > a:focus {
   margin-right: 0.55em;
 }
 [data-icon="chevron-down"] {
-  transition: transform 180ms ease;
+  transition: transform 240ms var(--spring);
 }
-details[open] > summary [data-icon="chevron-down"],
+details[open]:not(.is-folded) > summary [data-icon="chevron-down"],
 [aria-expanded="true"] [data-icon="chevron-down"] {
   transform: rotate(180deg);
 }
-[data-copy]:not([data-copied]) [data-icon="check"],
-[data-copied] [data-icon="copy"] {
-  display: none;
+.copy-mark {
+  display: grid;
+  flex: none;
 }
+.copy-mark svg {
+  grid-area: 1 / 1;
+  transition: transform 240ms var(--spring), opacity 180ms var(--spring);
+}
+.copy-mark [data-icon="check"],
 [data-copied] {
   color: var(--accent-warm);
+}
+[data-copy]:not([data-copied]) [data-icon="check"],
+[data-copied] [data-icon="copy"] {
+  opacity: 0;
+  transform: scale(0.55);
+}
+[data-copied] [aria-live] {
+  animation: pop 220ms var(--spring);
 }
 main {
   min-height: 65vh;
@@ -729,6 +757,27 @@ footer > div,
   color: var(--ink);
   letter-spacing: 0.015em;
 }
+.brand .polaris-ring,
+.brand svg > path {
+  transform-origin: center;
+  transition: transform 300ms var(--spring);
+}
+.brand:is(:hover, :focus-visible) .polaris-ring {
+  transform: rotate(45deg);
+}
+.brand:is(:hover, :focus-visible) svg > path {
+  transform: scale(1.12);
+}
+[data-icon="arrow-up-right"],
+[data-icon="arrow-left"] {
+  transition: transform 220ms var(--spring);
+}
+a:is(:hover, :focus-visible) [data-icon="arrow-up-right"] {
+  transform: translate(2px, -2px);
+}
+a:is(:hover, :focus-visible) [data-icon="arrow-left"] {
+  transform: translateX(-3px);
+}
 .brand span,
 .atlas-number,
 .atlas-language-mark,
@@ -761,8 +810,25 @@ footer a,
 .drawer-top button {
   gap: 0.35rem;
 }
-nav a[aria-current] {
-  box-shadow: inset 0 -2px var(--accent);
+nav a,
+.tabs button,
+.ruler-legend button {
+  position: relative;
+}
+nav a::after,
+.tabs button::after,
+.ruler-legend button::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 240ms var(--spring);
+}
+nav a:is(:hover, :focus-visible, [aria-current])::after,
+.tabs button:is(:hover, :focus-visible, [aria-pressed="true"])::after {
+  transform: scaleX(1);
 }
 [aria-current],
 .reason,
@@ -797,15 +863,49 @@ summary::-webkit-details-marker {
   border: 1px solid var(--rule-strong);
   box-shadow: var(--bevel);
   z-index: 45;
+  transform-origin: top center;
+  transition: opacity 220ms var(--spring), transform 220ms var(--spring);
+}
+details.is-folded > :is(div, fieldset) {
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-8px) scale(0.97);
+}
+.topbar details > :is(div, fieldset)::before,
+#sort-menu fieldset::before {
+  content: "";
+  position: absolute;
+  inset: -1px -1px auto;
+  height: 1px;
+  background: var(--brass-line);
+  transition: transform 220ms var(--spring);
+}
+.topbar details.is-folded > :is(div, fieldset)::before,
+#sort-menu.is-folded fieldset::before {
+  transform: scaleX(0);
 }
 #languages a {
   gap: 1rem;
   padding: 0 1rem;
 }
-#languages a:hover,
-#languages [aria-current],
-.atlas-facet-option:hover {
+:is(#languages a, #sky-menu label, #sort-menu label) {
+  position: relative;
+  isolation: isolate;
+}
+:is(#languages a, #sky-menu label, #sort-menu label)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: var(--accent-soft);
+  border-left: 2px solid var(--accent-warm);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 180ms var(--spring), transform 220ms var(--spring);
+}
+:is(#languages a, #sky-menu label, #sort-menu label):is(:hover, :focus-within, [aria-current], :has(:checked))::before {
+  transform: translateX(0);
+  opacity: 1;
 }
 @media (min-width: 960px) and (max-width: 1100px) {
   .topbar {
@@ -858,9 +958,7 @@ html:not([data-sky]) #sky-menu,
   margin-left: auto;
   font-size: 0.75rem;
 }
-:is(#sky-menu, #sort-menu) label:hover,
-:is(#sky-menu, #sort-menu) label:has(:checked) {
-  background: var(--accent-soft);
+:is(#sky-menu, #sort-menu) label:is(:hover, :focus-within, :has(:checked)) {
   color: var(--accent);
 }
 @media (max-width: 480px) {
@@ -892,7 +990,7 @@ footer a,
   text-underline-offset: 4px;
   text-decoration-color: var(--rule-strong);
 }
-/* Collection plate */
+/* Collection plate — Hermetic-Astronomical Celestial Spectrum Gauge */
 .ruler {
   --cat-edition: #154a8a;
   --cat-dict: #9a5408;
@@ -900,10 +998,20 @@ footer a,
   --cat-library: #62558c;
   --cat-paper: #a33f4b;
   --cat-index: #526674;
+  position: relative;
   margin-block: 1rem 1.25rem;
-  padding: 0 clamp(0.75rem, 1.5vw, 1.5rem) 0.625rem;
-  border: 1px solid var(--rule);
-  background: var(--plate);
+  padding: 0.25rem clamp(0.875rem, 1.6vw, 1.5rem) 0.75rem;
+  border: 1px solid var(--rule-strong);
+  background:
+    var(--brass-line) left top/10px 1px no-repeat,
+    var(--brass-line) left top/1px 10px no-repeat,
+    var(--brass-line) right top/10px 1px no-repeat,
+    var(--brass-line) right top/1px 10px no-repeat,
+    var(--brass-line) left bottom/10px 1px no-repeat,
+    var(--brass-line) left bottom/1px 10px no-repeat,
+    var(--brass-line) right bottom/10px 1px no-repeat,
+    var(--brass-line) right bottom/1px 10px no-repeat,
+    var(--plate);
   box-shadow: var(--bevel);
   color: var(--ink-2);
   font-size: 0.8125rem;
@@ -920,6 +1028,46 @@ footer a,
   container-type: inline-size;
   height: 44px;
   position: relative;
+}
+.ruler-channel {
+  position: absolute;
+  inset: 13px -3px auto;
+  height: 18px;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--surface-elevated) 55%, transparent);
+  pointer-events: none;
+}
+.ruler-node {
+  position: absolute;
+  top: 22px;
+  width: 9px;
+  height: 9px;
+  transform: translate(-50%, -50%);
+  color: var(--accent-warm);
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(0 0 2px var(--bg-page));
+}
+.ruler-scale {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+  color: var(--accent-warm);
+}
+.ruler-scale svg {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  opacity: 0.85;
+}
+.ruler-ticks {
+  flex: 1 1 auto;
+  height: 6px;
+  border-top: 1px solid var(--rule);
+  background:
+    repeating-linear-gradient(90deg, var(--rule-strong) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px 12px) top/100% 3px no-repeat;
 }
 .ruler button {
   min-height: 44px;
@@ -940,60 +1088,114 @@ footer a,
   height: 12px;
   background: var(--category);
   z-index: 1;
+  transition: transform 220ms var(--spring), opacity 180ms var(--spring);
 }
 .ruler-bar button + button span {
   border-left: 1px solid var(--bg-page);
 }
+.ruler-bar button::after {
+  /* Anchor at the segment midpoint and clamp by the actual tooltip width. */
+  --offset: clamp(0px - var(--center), -50%, 100cqw - var(--center) - 100%);
+  content: attr(data-label);
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  left: 50%;
+  bottom: calc(50% + 18px);
+  width: max-content;
+  max-width: min(22rem, 100cqw);
+  padding: 0.4rem 0.75rem;
+  color: var(--ink);
+  background: var(--surface-solid);
+  border: 1px solid var(--rule-strong);
+  border-bottom: 2px solid var(--category);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transform: translate(var(--offset), 6px);
+  transition: transform 220ms var(--spring), opacity 180ms var(--spring);
+}
+.ruler-bar button:is(:hover, :focus-visible, .paired)::after {
+  opacity: 1;
+  transform: translate(var(--offset), 0);
+}
 .ruler-legend {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 6px 1rem;
+  gap: 6px 0.875rem;
 }
 .ruler-legend button {
   display: grid;
-  grid-template-rows: 1fr auto;
-  gap: 0.15rem 0.45rem;
+  grid-template-columns: 20px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 0.45rem;
+  row-gap: 0.1rem;
   text-align: left;
-  padding: 4px 0 4px 15px;
-  line-height: 1.3;
+  padding: 5px 0;
+  line-height: 1.25;
+}
+.ruler-sigil {
+  grid-row: 1 / -1;
+  width: 20px;
+  height: 20px;
+  color: var(--category);
+  flex: none;
+  transition: transform 240ms var(--spring);
+}
+.ruler-sigil .sigil-ring {
+  opacity: 0.42;
+  transition: opacity 220ms var(--spring);
+}
+.ruler-legend button:is(:hover, .paired, :focus-visible, [aria-pressed="true"]) .ruler-sigil {
+  transform: scale(1.16);
+}
+.ruler-legend button:is(:hover, .paired, :focus-visible, [aria-pressed="true"]) .sigil-ring {
+  opacity: 0.9;
+}
+.ruler-name {
+  min-width: 0;
 }
 @media (min-width: 1180px) {
   :lang(zh) .ruler-legend,
   :lang(ja) .ruler-legend {
     display: flex;
     justify-content: space-between;
+    gap: 0.75rem;
   }
   :is(:lang(zh), :lang(ja)) .ruler-legend button {
     display: flex;
     align-items: center;
+    gap: 0.45rem;
   }
-}
-.ruler-legend span:first-child::before {
-  content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-inline: -15px 7px;
-  background: var(--category);
 }
 .ruler-legend .font-code {
   white-space: nowrap;
   font-size: 0.75rem;
-}
-.ruler .muted:not(.paired, :hover, :focus-visible) span {
-  filter: saturate(0.35);
+  color: var(--ink-3);
 }
 .ruler-bar .muted span {
   opacity: 0.66;
 }
-.ruler-bar :is(button:hover, .paired, button:focus-visible, [aria-pressed="true"]) span {
-  box-shadow: 0 3px var(--ink);
-  filter: none;
+.ruler-bar button:is(:hover, .paired, :focus-visible) span {
+  transform: scaleY(1.45);
   opacity: 1;
+}
+.ruler-bar button[aria-pressed="true"] span {
+  outline: 1px solid var(--ink);
+  outline-offset: 2px;
+  z-index: 2;
 }
 .ruler-legend :is(button:hover, .paired, button:focus-visible, [aria-pressed="true"]) {
   color: var(--accent);
-  box-shadow: inset 0 -2px var(--category);
+}
+.ruler-legend button::after {
+  transform-origin: left;
+  background: var(--accent-warm);
+  height: 1px;
+}
+.ruler-legend button:is(:hover, .paired, :focus-visible, [aria-pressed="true"])::after {
+  transform: scaleX(1);
 }
 @media (max-width: 959px) {
   .ruler-legend {
@@ -1003,7 +1205,16 @@ footer a,
 @media (max-width: 540px) {
   .ruler-legend {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 0.625rem;
     font-size: 0.75rem;
+  }
+  .ruler-legend button {
+    grid-template-columns: 18px minmax(0, 1fr);
+    column-gap: 0.375rem;
+  }
+  .ruler-sigil {
+    width: 18px;
+    height: 18px;
   }
 }
 .atlas-search-line output,
@@ -1027,6 +1238,23 @@ kbd,
   font-weight: 550;
   color: var(--accent);
 }
+.atlas-search-line output b.pulse span {
+  position: relative;
+  display: inline-block;
+  animation: pop 240ms var(--spring);
+}
+.atlas-search-line output b.pulse span::before {
+  content: "";
+  position: absolute;
+  inset: -0.15em -0.35em;
+  background: var(--accent-warm);
+  opacity: 0;
+  animation: count-pulse 360ms var(--spring);
+}
+@keyframes count-pulse {
+  from { opacity: 0.24; transform: scale(0.85); }
+  to { opacity: 0; transform: scale(1.15); }
+}
 kbd {
   border: 1px solid var(--rule-strong);
   padding: 0 7px;
@@ -1037,6 +1265,7 @@ kbd,
 }
 #erase {
   justify-content: center;
+  animation: pop 200ms var(--spring);
 }
 .tools {
   --tool-gap: clamp(4px, 0.7vw, 12px);
@@ -1056,7 +1285,6 @@ kbd,
   background: var(--surface-solid);
   box-shadow: var(--bevel);
   padding-inline: 0.875rem;
-  transition: border-color 160ms ease;
 }
 #filter-toggle {
   flex: none;
@@ -1071,7 +1299,7 @@ kbd,
 }
 #filter-toggle:is([aria-expanded="true"], :has(span:not([hidden]))),
 .tools button:hover:not([aria-pressed="true"]),
-#sort-menu[open] summary,
+#sort-menu[open]:not(.is-folded) summary,
 #sort-menu summary:hover {
   border-color: var(--accent);
   color: var(--accent);
@@ -1085,7 +1313,6 @@ kbd,
   top: calc(100% + 4px);
   min-width: 100%;
   width: max-content;
-  border-top-color: var(--accent-warm);
 }
 .tools [data-mode] {
   justify-content: center;
@@ -1099,43 +1326,86 @@ kbd,
   color: var(--accent-ink);
   background: var(--accent);
 }
+#dock {
+  display: grid;
+  grid-template-rows: 0fr;
+  /* Clip at the grid edge. The fractional track itself is shorter mid-transition. */
+  overflow: clip;
+  opacity: 0;
+  transition: grid-template-rows 300ms var(--spring), opacity 300ms var(--spring);
+}
+#dock:not([inert]) {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+#dock > div {
+  min-height: 0;
+}
 #matrix {
   display: grid;
   gap: 1.25rem;
 }
 #dock #matrix {
-  --list-height: calc(8 * 44px);
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  position: relative;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.55fr);
   gap: 0;
   margin-top: 0.5rem;
   padding-block: 1.125rem;
   border: 1px solid var(--rule-strong);
-  border-top-color: var(--accent-warm);
   background: var(--plate);
   box-shadow: var(--bevel);
+}
+#dock #matrix::before {
+  content: "";
+  position: absolute;
+  inset: -1px -1px auto;
+  height: 1px;
+  background: var(--brass-line);
+  transform-origin: left;
+}
+#dock:not([inert]) #matrix::before {
+  animation: sweep 320ms var(--spring);
+}
+@keyframes sweep {
+  from { transform: scaleX(0); }
 }
 #explorer[data-topic] #dock #matrix {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 #dock fieldset {
-  padding-inline: clamp(0.625rem, 1.2vw, 1.25rem);
+  padding-inline: clamp(0.5rem, 1vw, 1rem);
+}
+#dock:not([inert]) fieldset {
+  animation: ascend 220ms var(--spring) backwards;
+  animation-delay: calc(var(--column) * 30ms);
 }
 #dock fieldset + fieldset {
   border-inline-start: 1px solid var(--rule);
 }
 #dock .facet-options {
-  max-height: var(--list-height);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
+  max-height: none;
+  overflow-y: visible;
+  overscroll-behavior: auto;
 }
-#dock fieldset:has(#narrow) .facet-options {
-  max-height: calc(var(--list-height) - 44px);
+#dock #narrow + .facet-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 0.5rem;
 }
-@media (min-height: 900px) {
-  #dock #matrix {
-    --list-height: calc(10 * 44px);
-  }
+#dock #matrix .atlas-facet-option {
+  min-height: 36px;
+  padding: 2px;
+  gap: 0.3rem;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  hyphens: auto;
+}
+#dock #narrow {
+  min-height: 36px;
+  margin-bottom: 0.25rem;
+}
+@keyframes ascend {
+  from { opacity: 0; transform: translateY(10px); }
 }
 #matrix legend {
   width: 100%;
@@ -1153,6 +1423,19 @@ kbd,
   border: 1px solid var(--rule);
   background: var(--plate);
 }
+#tokens button {
+  animation: pop 220ms var(--spring);
+}
+#tokens button[inert] {
+  animation: retire 180ms var(--spring) forwards;
+}
+@keyframes retire {
+  to { opacity: 0; transform: scale(0.9); }
+}
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
 #tokens button:last-child {
   color: var(--accent);
   text-decoration: underline;
@@ -1166,6 +1449,8 @@ legend {
   margin-bottom: 0.75rem;
 }
 .atlas-facet-option {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -1173,9 +1458,23 @@ legend {
   cursor: pointer;
   padding: 4px;
 }
+.atlas-facet-option::before {
+  content: "";
+  position: absolute;
+  inset: 1px -2px;
+  z-index: -1;
+  background: var(--accent-soft);
+  opacity: 0;
+  transition: opacity 180ms var(--spring);
+}
+.atlas-facet-option:is(:hover, :focus-within)::before {
+  opacity: 0.65;
+}
+.atlas-facet-option:has(:checked)::before {
+  opacity: 1;
+}
 .atlas-facet-option:has(:checked) {
   color: var(--accent);
-  background: var(--accent-soft);
 }
 .atlas-facet-option:is(:hover, :has(:checked)) small {
   color: var(--ink-2);
@@ -1186,8 +1485,53 @@ legend {
   color: var(--ink-3);
 }
 .atlas-facet-option input {
-  accent-color: var(--accent);
+  appearance: none;
+  display: grid;
+  width: 15px;
+  height: 15px;
+  border: 1px solid var(--border-control);
   flex-shrink: 0;
+  cursor: pointer;
+  background: var(--surface-solid);
+}
+.atlas-facet-option input:checked,
+.atlas-facet-option:hover input {
+  border-color: var(--accent);
+}
+.atlas-facet-option input::before,
+.atlas-facet-option input::after {
+  content: "";
+  grid-area: 1 / 1;
+}
+.atlas-facet-option input::before {
+  background: var(--accent);
+  transform: scale(0);
+  transition: transform 180ms var(--spring);
+}
+.atlas-facet-option input:checked::before {
+  transform: scale(1);
+}
+.atlas-facet-option input::after {
+  place-self: center;
+  width: 9px;
+  height: 5px;
+  border: solid var(--accent-ink);
+  border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 220ms var(--spring);
+}
+.atlas-facet-option input:checked::after {
+  clip-path: inset(0);
+}
+@media (forced-colors: active) {
+  .atlas-facet-option input {
+    appearance: auto;
+  }
+  .atlas-facet-option input::before,
+  .atlas-facet-option input::after {
+    content: none;
+  }
 }
 .separate {
   border-top: 1px solid var(--rule-strong);
@@ -1248,9 +1592,19 @@ dialog {
   border: none;
   color: var(--ink);
   background: var(--surface-solid);
+  transition: transform 300ms var(--spring), opacity 300ms var(--spring);
 }
 dialog::backdrop {
   background: rgba(9, 12, 17, 0.56);
+  transition: opacity 300ms var(--spring);
+}
+dialog.is-folded {
+  transform: translateY(100%);
+  pointer-events: none;
+}
+dialog.is-folded,
+dialog.is-folded::backdrop {
+  opacity: 0;
 }
 html:has(dialog[open]) {
   overflow: hidden;
@@ -1391,9 +1745,6 @@ main :is(h1, h2) {
 .tabs button {
   min-height: 48px;
   font-weight: 550;
-}
-.tabs [aria-pressed="true"] {
-  box-shadow: inset 0 -2px currentColor;
 }
 .registration label {
   display: block;
@@ -1681,6 +2032,8 @@ body:has(main > .sky-band) body > header {
   height: 7px;
   background: var(--accent-warm);
   transform: translate(50%, 50%) rotate(45deg);
+  clip-path: polygon(50% 0, 100% 0, 100% 50%, 100% 100%, 50% 100%, 0 100%, 0 50%, 0 0);
+  transition: transform 260ms var(--spring), clip-path 260ms var(--spring);
 }
 .strip {
   display: flex;
@@ -1708,7 +2061,7 @@ body:has(main > .sky-band) body > header {
   height: 100%;
   object-fit: cover;
   object-position: top center;
-  transition: transform 220ms ease-out;
+  transition: transform 300ms var(--spring);
 }
 :root:is([data-sky="midnight"], [data-sky="twilight"]) .print img {
   filter: brightness(0.95);
@@ -1763,17 +2116,16 @@ body:has(main > .sky-band) body > header {
   display: contents;
 }
 [data-view="ledger"] .entry-heading {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
   align-items: start;
   gap: 0.75rem;
 }
 [data-view="ledger"] .entry-heading > div {
-  flex: 1 1 10rem;
   min-width: 0;
 }
 [data-view="ledger"] .plate-link {
-  width: 120px;
+  width: 100%;
 }
 [data-view="ledger"] .mount {
   padding: 0;
@@ -1782,6 +2134,69 @@ body:has(main > .sky-band) body > header {
 [data-view="ledger"] .strip,
 [data-view="ledger"] .mount::after {
   display: none;
+}
+@media (max-width: 959px) {
+  .atlas-results[data-view="ledger"] .atlas-ledger-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.35rem 0.625rem;
+    padding: 0.75rem 0.875rem 0.5rem;
+  }
+  .atlas-results[data-view="ledger"] .atlas-number {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 0.8125rem;
+    color: var(--accent);
+    align-self: center;
+  }
+  .atlas-results[data-view="ledger"] .access-label {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    align-self: center;
+    font-size: 0.75rem;
+  }
+  .atlas-results[data-view="ledger"] .entry-heading {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: 84px minmax(0, 1fr);
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .atlas-results[data-view="ledger"] .atlas-entry-title {
+    font-size: 0.975rem;
+    line-height: 1.3;
+  }
+  .atlas-results[data-view="ledger"] .atlas-entry-title a {
+    min-height: 0;
+    padding-block: 0.125rem;
+  }
+  .atlas-results[data-view="ledger"] .atlas-entry-translation {
+    font-size: 0.78rem;
+    line-height: 1.35;
+    margin-top: 0.1rem;
+  }
+  .atlas-results[data-view="ledger"] .atlas-ledger-row > div:not(.entry-heading):not(.atlas-entry-actions) {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+  .atlas-results[data-view="ledger"] .atlas-entry-description {
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .atlas-results[data-view="ledger"] .atlas-tags {
+    display: none;
+  }
+  .atlas-results[data-view="ledger"] .atlas-entry-actions {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    margin-top: 0.15rem;
+    font-size: 0.8125rem;
+  }
 }
 [data-view="cards"] :is(.atlas-entry, .entry-heading) > :is(div, .plate-link) {
   grid-column: 1/-1;
@@ -1810,23 +2225,52 @@ body:has(main > .sky-band) body > header {
   .plate-link:is(:hover, :focus-visible) .mount {
     border-color: var(--accent);
   }
-  .atlas-entry:hover .print img,
+  .atlas-results > li:is(:hover, :focus-within) .print img,
   .plate-link:hover .print img {
-    transform: scale(1.02);
+    transform: scale(1.03);
   }
-  .atlas-results[data-view="cards"] .atlas-entry:is(:hover, :focus-within) {
-    border-color: var(--accent);
+  .atlas-results > li:is(:hover, :focus-within) .mount::after,
+  .plate-link:hover .mount::after {
+    transform: translate(50%, 50%) rotate(90deg) scale(1.65);
+    clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+  }
+  .atlas-results[data-view="cards"] > li:is(:hover, :focus-within) .atlas-entry {
     background: var(--surface-solid);
   }
-  [data-view="cards"] .atlas-entry:is(:hover, :focus-within)::before {
+  .atlas-results[data-view="cards"] .atlas-entry::before,
+  .atlas-results[data-view="cards"] .atlas-entry::after {
     content: "";
     position: absolute;
-    inset: -1px auto auto -1px;
-    width: 16px;
-    height: 16px;
-    border-top: 1px solid var(--accent-warm);
-    border-left: 1px solid var(--accent-warm);
+    inset: -1px;
     pointer-events: none;
+    opacity: 0;
+    transition: opacity 220ms var(--spring), transform 260ms var(--spring);
+  }
+  .atlas-results[data-view="cards"] .atlas-entry::before {
+    z-index: 1;
+    background:
+      var(--brass-line) left top/16px 1px no-repeat,
+      var(--brass-line) left top/1px 16px no-repeat,
+      var(--brass-line) right bottom/16px 1px no-repeat,
+      var(--brass-line) right bottom/1px 16px no-repeat;
+    transform: scale(0.985);
+  }
+  .atlas-results[data-view="cards"] .atlas-entry::after {
+    padding: 1px;
+    background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%),
+      color-mix(in srgb, var(--accent-warm) 55%, var(--accent)), transparent 70%);
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+  .atlas-results[data-view="cards"] > li:is(:hover, :focus-within) .atlas-entry::before,
+  .atlas-results[data-view="cards"] > li:hover .atlas-entry::after {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .atlas-results[data-view="cards"] > li:hover .atlas-entry {
+    transform: translateY(-3px);
   }
 }
 @media (max-width: 959px) {
@@ -1843,37 +2287,40 @@ body:has(main > .sky-band) body > header {
 }
 @media (max-width: 700px) {
   .sky-band {
-    background: radial-gradient(ellipse 35% 40% at 73% 31%, var(--bg-page) 30%, transparent),
-      linear-gradient(90deg, transparent, var(--bg-page) 25%, transparent 80%),
-      linear-gradient(transparent 25%, var(--bg-page) 80%, transparent);
+    background: radial-gradient(ellipse 68% 42% at 50% 74%, var(--bg-page) 30%, transparent),
+      linear-gradient(180deg, color-mix(in srgb, var(--bg-page) 88%, transparent) 0%, transparent 56%),
+      linear-gradient(transparent 45%, var(--bg-page) 92%, transparent);
   }
   .mast {
-    display: block;
-    padding: 1rem 1rem 1.6rem;
-    font-size: 0.78rem;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.625rem;
+    padding: 1.125rem 1rem 1.75rem;
+    font-size: 0.8125rem;
   }
   .imprint {
-    font-size: 0.61rem;
-    letter-spacing: 0.055em;
+    font-size: 0.65rem;
+    letter-spacing: 0.07em;
   }
   .sky-band .mast .astrolabe {
-    width: min(43%, 11rem);
-    position: absolute;
-    right: 2%;
-    top: 2.2rem;
+    position: relative;
+    inset: auto;
+    width: min(100%, 20.5rem);
+    margin: 0.35rem auto 0;
   }
   .atlas-wordmark-hero {
-    /* Reserve the instrument height and two telemetry lines beside the title. */
-    min-height: min(27vw, 7.65rem);
-    margin-bottom: 2rem;
-    font-size: clamp(4rem, 19vw, 6rem);
-    line-height: 1.3;
+    min-height: 0;
+    margin-bottom: 0.25rem;
+    font-size: clamp(3.75rem, 16.5vw, 5.25rem);
+    line-height: 1.02;
   }
   .mast h1 {
-    font-size: 1.1rem;
+    font-size: 1.125rem;
+    margin: 0.45rem 0;
   }
   .census {
-    margin-top: 1rem;
+    margin-top: 0.875rem;
   }
   .strip {
     font-size: 0.59rem;
@@ -1883,7 +2330,7 @@ body:has(main > .sky-band) body > header {
     grid-template-columns: minmax(0, 1fr) max(6rem, 30%);
   }
   .atlas-wordmark-hero svg {
-    width: 0.45em;
+    width: 0.55em;
   }
 }
 

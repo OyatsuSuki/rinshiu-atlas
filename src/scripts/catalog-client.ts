@@ -1,5 +1,7 @@
 import { UI_DICT, localizePath, type Locale } from '../lib/i18n';
 import { dimensions, type Dimension } from '../lib/facets';
+import { bindMenu, dismiss, reveal, settle } from './disclosures';
+import { trackCards } from './catalog-motion';
 import {
   filterCatalogEntries,
   findHighlightRange,
@@ -22,13 +24,18 @@ const locale = document.documentElement.lang as Locale,
 const root = $('#explorer'),
   entries: SearchableEntry[] = JSON.parse(root.dataset.entries!);
 const query = $<HTMLInputElement>('#query'),
+  erase = $('#erase'),
+  shortcut = $('kbd'),
   sortMenu = $<HTMLDetailsElement>('#sort-menu'),
   sortOptions = all<HTMLInputElement>('[name="sort-mode"]'),
   filterToggle = $<HTMLButtonElement>('#filter-toggle'),
   badge = $('#filter-toggle span'),
+  dock = $('#dock'),
   matrix = $('#matrix'),
+  matrixHome = matrix.parentElement!,
   tokenClose = $<HTMLTemplateElement>('#token-close');
 const rows = new Map(all('[data-entry]').map((row) => [row.dataset.entry!, row]));
+const stagger = trackCards(root, rows.values());
 const options = all<HTMLInputElement>('#matrix [type=checkbox]');
 const dialog = $<HTMLDialogElement>('dialog'),
   mobile = matchMedia('(width < 960px)');
@@ -47,31 +54,49 @@ function select(s: FilterState, k: Dimension, id: string, on: boolean) {
   if (k === 'access' && id === community) s.includeCommunity = on;
   else s[k] = on ? [...new Set([...s[k], id])] : s[k].filter((v) => v !== id);
 }
+const bar = $('#tokens');
+const chips = new Map<string, HTMLButtonElement>();
 function tokens() {
-  const bar = $('#tokens');
-  bar.replaceChildren();
+  const current = new Set<string>();
+  function chip(key: string, label: string, action: () => void) {
+    current.add(key);
+    const existing = chips.get(key);
+    if (existing) {
+      existing.inert = false;
+      return;
+    }
+    const b = document.createElement('button');
+    b.textContent = label;
+    if (key !== 'reset') {
+      b.className = 'atlas-filter-token';
+      b.append(tokenClose.content.cloneNode(true));
+    }
+    b.onclick = action;
+    bar.insertBefore(b, chips.get('reset') ?? null);
+    chips.set(key, b);
+  }
   for (const k of dimensions) {
     for (const id of [
       ...state[k],
       ...(k === 'access' && state.includeCommunity ? [community] : []),
     ]) {
-      const b = document.createElement('button');
-      b.className = 'atlas-filter-token';
-      b.textContent =
+      const label =
         options.find((o) => o.name === k && o.value === id)?.nextElementSibling?.textContent ?? id;
-      b.append(tokenClose.content.cloneNode(true));
-      b.onclick = () => {
+      chip(k + ':' + id, label, () => {
         select(state, k, id, false);
         render();
-      };
-      bar.append(b);
+      });
     }
   }
-  if (bar.childElementCount) {
-    const b = document.createElement('button');
-    b.textContent = t.filterClearAll;
-    b.onclick = reset;
-    bar.append(b);
+  if (current.size) chip('reset', t.filterClearAll, reset);
+  for (const [key, b] of chips) {
+    if (current.has(key) || b.inert) continue;
+    b.inert = true;
+    settle(b).then(() => {
+      if (!b.inert) return;
+      b.remove();
+      chips.delete(key);
+    });
   }
 }
 function reset() {
@@ -79,7 +104,7 @@ function reset() {
   render();
 }
 $('#strict button').onclick = reset;
-const narrow = $<HTMLInputElement>('#narrow');
+const narrow = document.querySelector<HTMLInputElement>('#narrow');
 if (narrow) {
   narrow.oninput = () => {
     const term = normalizeForSearch(narrow.value);
@@ -123,30 +148,61 @@ const segments = all<HTMLButtonElement>('.ruler [data-kind]');
 for (const b of segments) {
   const kind = b.dataset.kind!;
   const pair = segments.find((other) => other !== b && other.dataset.kind === kind)!;
-  b.onpointerenter = () => pair.classList.add('paired');
-  b.onpointerleave = () => pair.classList.remove('paired');
+  const pairFocus = () => pair.classList.toggle('paired', b.matches(':hover, :focus-visible'));
+  b.onpointerenter = b.onpointerleave = b.onfocus = b.onblur = pairFocus;
   b.onclick = () => {
     select(state, 'kind', kind, !state.kind.includes(kind));
     render();
   };
 }
 
-function showMatrix(open: boolean) {
-  matrix.hidden = !open;
+async function showMatrix(open: boolean) {
+  if (open) matrix.hidden = false;
+  dock.inert = !open;
   filterToggle.setAttribute('aria-expanded', String(open));
+  if (!open) {
+    await settle(dock);
+    if (dock.inert && dock.contains(matrix)) matrix.hidden = true;
+  }
 }
 filterToggle.onclick = () => {
   if (state.query !== query.value.trim()) search();
   if (!mobile.matches) {
-    showMatrix(matrix.hidden);
+    showMatrix(dock.inert);
     return;
   }
   draft = structuredClone(state);
   $('#tray').append(matrix);
-  showMatrix(true);
+  matrix.hidden = false;
+  filterToggle.setAttribute('aria-expanded', 'true');
   counts();
-  dialog.showModal();
+  reveal(dialog);
   $('#tray').scrollTop = 0;
+};
+filterToggle.onkeydown = (event) => {
+  if (event.key !== 'ArrowDown') return;
+  event.preventDefault();
+  if (dock.inert) filterToggle.click();
+  options[0]?.focus({ preventScroll: true });
+};
+dialog.onkeydown = (event) => {
+  if (event.key === 'ArrowDown' && (event.target as Element).closest('.drawer-top')) {
+    event.preventDefault();
+    options[0]?.focus();
+  }
+};
+matrix.onkeydown = (event) => {
+  if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+  if (event.target === narrow && event.key === 'ArrowDown') {
+    event.preventDefault();
+    options.find((o) => o.name === 'subjects' && !o.parentElement!.hidden)?.focus();
+    return;
+  }
+  const available = options.filter((o) => !o.parentElement!.hidden);
+  const index = available.findIndex((o) => o === event.target);
+  if (index < 0) return;
+  event.preventDefault();
+  available[index + (event.key === 'ArrowDown' ? 1 : -1)]?.focus();
 };
 $('#reset').onclick = () => {
   if (draft) {
@@ -154,25 +210,31 @@ $('#reset').onclick = () => {
     counts();
   }
 };
-$('#apply').onclick = () => {
-  state = draft!;
-  dialog.close();
+$('#apply').onclick = async () => {
+  if (!draft || dialog.classList.contains('is-folded')) return;
+  state = draft;
+  await dismiss(dialog);
   render();
   root.scrollIntoView();
 };
-$('#cancel').onclick = () => dialog.close();
+$('#cancel').onclick = () => dismiss(dialog);
+dialog.oncancel = (event) => {
+  event.preventDefault();
+  dismiss(dialog);
+};
 dialog.onclick = (e) => {
-  if (e.target === dialog) dialog.close();
+  if (e.target === dialog) dismiss(dialog);
 };
 dialog.onclose = () => {
   draft = null;
-  showMatrix(false);
-  $('#dock').append(matrix);
+  filterToggle.setAttribute('aria-expanded', 'false');
+  matrix.hidden = true;
+  matrixHome.append(matrix);
   counts();
 };
 function size() {
-  dialog.close();
-  showMatrix(false);
+  if (dialog.open) dialog.close();
+  if (!dock.inert) showMatrix(false);
   query.placeholder = root.dataset.topic
     ? t.searchInTopicPlaceholder
     : mobile.matches
@@ -182,7 +244,7 @@ function size() {
 size();
 mobile.onchange = size;
 function mark(el: Element | null, words: string[]) {
-  if (!el) return;
+  if (!el || (!words.length && !el.childElementCount)) return;
   const raw = el.textContent ?? '';
   el.textContent = raw;
   const range = findHighlightRange(raw, words);
@@ -198,10 +260,9 @@ function results(list: ScoredEntry[], group: string, words: string[]) {
   section.hidden = !list.length;
   const ol = section.querySelector('ol')!;
   ol.dataset.view = state.view;
-  for (const { entry, matchReason: r } of list) {
+  for (const [index, { entry, matchReason: r }] of list.entries()) {
     const row = rows.get(entry.id)!;
-    row.hidden = false;
-    ol.append(row);
+    if (ol.children[index] !== row) ol.insertBefore(row, ol.children[index]);
     mark(row.querySelector('h2 a'), words);
     mark(row.querySelector('.atlas-entry-translation'), words);
     const reason = row.querySelector<HTMLElement>('.reason')!;
@@ -214,11 +275,12 @@ function results(list: ScoredEntry[], group: string, words: string[]) {
   }
 }
 function render(sync = true) {
-  const { openResults, communityResults } = filterCatalogEntries(entries, state, locale);
+  const { openResults, communityResults, matchedOpenIds } = filterCatalogEntries(entries, state, locale);
   const n = openResults.length + communityResults.length,
     active = countActiveFacetSelections(state);
   const words = normalizeForSearch(state.query).split(' ').filter(Boolean);
-  for (const row of rows.values()) row.hidden = true;
+  const ids = new Set([...matchedOpenIds, ...communityResults.map(({ entry }) => entry.id)]);
+  for (const [id, row] of rows) row.hidden = !ids.has(id);
   results(openResults, 'no', words);
   results(communityResults, 'yes', words);
   for (const b of segments) {
@@ -226,15 +288,19 @@ function render(sync = true) {
     const selected = state.kind.includes(kind);
     const matches = openResults.filter(({ entry }) => entry.kind[0] === kind).length;
     const suffix = active || words.length ? ` · ${t.matchedItemsLabel} ${matches}` : '';
-    b.title = b.dataset.label! + suffix;
-    b.setAttribute('aria-label', b.title);
+    b.setAttribute('aria-label', b.dataset.label! + suffix);
     b.setAttribute('aria-pressed', String(selected));
     b.classList.toggle('muted', !selected && !matches);
   }
   $('output span').textContent = active || words.length ? t.matchedItemsLabel : t.allItemsLabel;
-  $('output b').textContent = String(n);
-  $('#erase').hidden = !query.value;
-  $('kbd').hidden = !!query.value;
+  const count = $('output b');
+  if (count.textContent !== String(n)) {
+    const value = document.createElement('span');
+    value.textContent = String(n);
+    count.replaceChildren(value);
+    count.classList.toggle('pulse', sync);
+  }
+  syncQueryControls();
   badge.hidden = !active;
   badge.textContent = active ? String(active) : '';
   for (const option of sortOptions) {
@@ -253,6 +319,7 @@ function render(sync = true) {
   tokens();
   counts();
   if (sync) {
+    requestAnimationFrame(stagger);
     const url = new URL(location.href);
     for (const key of [
       'q',
@@ -272,17 +339,13 @@ function render(sync = true) {
     window.dispatchEvent(new Event('atlas:search'));
   }
 }
+bindMenu(sortMenu);
 for (const option of sortOptions) {
   option.onchange = () => {
     state.sort = option.value as FilterState['sort'];
     render();
-    sortMenu.open = false;
-    sortMenu.querySelector('summary')!.focus({ preventScroll: true });
   };
 }
-document.addEventListener('click', (e) => {
-  if (!sortMenu.contains(e.target as Node)) sortMenu.open = false;
-});
 for (const b of all('[data-mode]')) {
   b.onclick = () => {
     state.view = b.dataset.mode as FilterState['view'];
@@ -291,6 +354,10 @@ for (const b of all('[data-mode]')) {
 }
 let composing = false,
   timer = 0;
+function syncQueryControls() {
+  erase.hidden = !query.value;
+  shortcut.hidden = !!query.value;
+}
 function search() {
   clearTimeout(timer);
   state.query = query.value.trim();
@@ -306,26 +373,22 @@ query.addEventListener('compositionend', () => {
   search();
 });
 query.oninput = () => {
+  syncQueryControls();
   if (!composing) {
     clearTimeout(timer);
     timer = window.setTimeout(search, 130);
   }
 };
-$('#erase').onclick = () => {
+erase.onclick = () => {
   query.value = '';
   search();
   query.focus();
 };
 document.addEventListener('keydown', (e) => {
   if (dialog.open || e.isComposing || e.defaultPrevented) return;
-  if (e.key === 'Escape' && !document.querySelector('header details[open]')) {
-    if (sortMenu.open) {
-      sortMenu.open = false;
-      sortMenu.querySelector('summary')!.focus();
-    } else if (!matrix.hidden) {
-      showMatrix(false);
-      filterToggle.focus();
-    }
+  if (e.key === 'Escape' && !dock.inert && !document.querySelector('details[open]')) {
+    showMatrix(false);
+    filterToggle.focus();
   }
   if (
     e.key === '/' &&
@@ -335,7 +398,6 @@ document.addEventListener('keydown', (e) => {
     !(e.target as Element).closest('input,textarea,select,[contenteditable]')
   ) {
     e.preventDefault();
-    sortMenu.open = false;
     query.focus();
   }
 });

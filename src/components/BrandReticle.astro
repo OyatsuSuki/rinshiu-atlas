@@ -10,8 +10,11 @@ import { polaris } from '../scripts/celestial-geometry';
   fill="none"
   stroke="var(--accent)"
 >
-  <circle r="13.5" stroke-width="1.5" />
-  <circle r="9" opacity=".65" />
+  <g class="polaris-ring">
+    <circle r="13.5" stroke-width="1.5" />
+    <circle r="9" opacity=".65" />
+    <path d="M-11-11l4 4m14 14 4 4M11-11 7-7M-7 7l-4 4" />
+  </g>
   <path d={polaris} fill="var(--accent-warm)" stroke="none" />
   <circle r="1.65" fill="#fff9e6" stroke="none" />
 </svg>

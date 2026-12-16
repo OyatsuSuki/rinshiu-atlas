@@ -189,8 +189,8 @@ const reading = [
               <dd>
                 {item.abbreviations.map((a) => (
                   <button data-copy={a} class="font-code">
-                    {a} <Icon name="copy" />
-                    <Icon name="check" />
+                    {a}
+                    <span class="copy-mark"><Icon name="copy" /><Icon name="check" /></span>
                   </button>
                 ))}
               </dd>
@@ -229,9 +229,8 @@ const reading = [
           })}
         </dl>
         <button class="atlas-secondary-action" data-copy="" data-done={t.detailCopied}>
-          <span>{t.detailCopyLink}</span>
-          <Icon name="copy" />
-          <Icon name="check" />
+          <span aria-live="polite">{t.detailCopyLink}</span>
+          <span class="copy-mark"><Icon name="copy" /><Icon name="check" /></span>
         </button>
         <div>
           <a class="atlas-detail-link" href={report}>
@@ -244,7 +243,7 @@ const reading = [
 </AtlasLayout>
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
-    const label = b.querySelector('span');
+    const label = b.querySelector('[aria-live]');
     const original = b.textContent!.trim();
     let timer = 0;
     b.onclick = async () => {

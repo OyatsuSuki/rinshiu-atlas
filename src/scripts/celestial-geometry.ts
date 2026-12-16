@@ -33,3 +33,21 @@ export const planets = [
 ];
 export const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 export const greek = 'αβγδεζηθικλμ';
+
+// Both canvases sample the same document timeline and easing as the UI.
+// A targetless effect supplies timing without another animation loop.
+export function createPulse() {
+  const easing = getComputedStyle(document.documentElement).getPropertyValue('--spring').trim();
+  const effect = new KeyframeEffect(null, null, { duration: 360, easing });
+  const clock = new Animation(effect);
+  return {
+    start() {
+      clock.cancel();
+      clock.play();
+    },
+    stop: () => clock.cancel(),
+    get progress() {
+      return clock.playState === 'running' ? effect.getComputedTiming().progress ?? null : null;
+    },
+  };
+}

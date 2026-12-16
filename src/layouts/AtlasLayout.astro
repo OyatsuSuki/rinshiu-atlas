@@ -71,7 +71,9 @@ const url = (l: Locale) => new URL(localizePath(basePath, l), Astro.site);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title?title+' · RINSHIU Atlas':t.siteTagline}</title>
     <meta name="description" content={description || t.siteMetaDescription} />
-    <link rel="icon" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=polaris" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=polaris" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=polaris" />
     {notFound ? (
       <meta name="robots" content="noindex" />
     ) : (

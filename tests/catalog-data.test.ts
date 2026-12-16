@@ -53,7 +53,7 @@ const ORIGINAL_60_URLS = [
   'https://www.vr-elibrary.de/',
   'https://link.springer.com/',
   'https://www.openbookpublishers.com/',
-  'https://direct.mit.edu/books/pages/open-access',
+  'https://direct.mit.edu/books',
   'https://www.luminosoa.org/',
   'https://www.jstor.org/open/',
   // Section 5 (15)
@@ -165,6 +165,6 @@ describe('V1 seed catalog data integrity and 60-URL completeness', () => {
       }
     }
 
-    expect(capturedCount).toBeGreaterThanOrEqual(35);
+    expect(capturedCount).toBe(54);
   });
 });

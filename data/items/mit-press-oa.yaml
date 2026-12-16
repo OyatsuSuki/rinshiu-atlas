@@ -18,7 +18,7 @@ summary:
   fr: Collection en accès libre de MIT Press (philosophie, sciences cognitives, histoire des sciences et théorie des médias).
   ja: MIT プレスのオープンアクセス書籍専区。哲学・認知科学・科学史・メディア論の専門書を無料で公開。
 links:
-  - url: https://direct.mit.edu/books/pages/open-access
+  - url: https://direct.mit.edu/books
     label:
       zh: 浏览 MIT 开放书目
       en: Browse MIT OA Books

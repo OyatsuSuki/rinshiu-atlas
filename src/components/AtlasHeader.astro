@@ -78,6 +78,8 @@ const modes = [
   </div>
 </header>
 <script>
+  import { bindMenu } from '../scripts/disclosures';
+
   const skyMenu = document.querySelector<HTMLDetailsElement>('#sky-menu')!;
   const choices = skyMenu.querySelectorAll('input');
   function syncSky() {
@@ -86,9 +88,7 @@ const modes = [
   }
   syncSky();
   window.addEventListener('atlas:sky', syncSky);
-  skyMenu.addEventListener('change', () => {
-    skyMenu.open = false;
-  });
+  bindMenu(skyMenu);
 
   const menu = document.querySelector<HTMLDetailsElement>('#languages')!;
   function sync() {
@@ -96,16 +96,5 @@ const modes = [
   }
   sync();
   window.addEventListener('atlas:search', sync);
-  for (const details of [menu, skyMenu]) {
-    document.addEventListener('click', (event) => {
-      if (!details.contains(event.target as Node)) details.open = false;
-    });
-    document.addEventListener('keydown', (event) => {
-      if (details.open && event.key === 'Escape') {
-        event.preventDefault();
-        details.open = false;
-        details.querySelector('summary')!.focus();
-      }
-    });
-  }
+  bindMenu(menu);
 </script>

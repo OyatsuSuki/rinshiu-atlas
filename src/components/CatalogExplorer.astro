@@ -86,37 +86,39 @@ const placeholder = topic ? t.searchInTopicPlaceholder : t.searchPlaceholder;
       </button>
     </div>
   </div>
-  <div id="dock">
-    <div id="matrix" hidden>
-      {axes.map((k) => (
-        <fieldset>
-          <legend>
-            <Icon name="polaris" size={13} />
-            {labels[k]}
-          </legend>
-          {k === 'subjects' && (
-            <input
-              id="narrow"
-              placeholder={t.facetSubjectSearchPlaceholder}
-              aria-label={t.facetSubjectSearchPlaceholder}
-            />
-          )}
-          <div class="facet-options">
-            {taxonomy[k]
-              .filter((term) => term.id !== community || groups[1].length)
-              .map((term) => (
-                <label
-                  class:list={['atlas-facet-option', { separate: term.id === community }]}
-                  data-native={term.nativeName}
-                >
-                  <input type="checkbox" name={k} value={term.id} />
-                  <span>{term.label[locale]}</span>
-                  <small class="font-code"></small>
-                </label>
-              ))}
-          </div>
-        </fieldset>
-      ))}
+  <div id="dock" inert>
+    <div>
+      <div id="matrix" hidden>
+        {axes.map((k, column) => (
+          <fieldset style={{ '--column': column }}>
+            <legend>
+              <Icon name="polaris" size={13} />
+              {labels[k]}
+            </legend>
+            {k === 'subjects' && (
+              <input
+                id="narrow"
+                placeholder={t.facetSubjectSearchPlaceholder}
+                aria-label={t.facetSubjectSearchPlaceholder}
+              />
+            )}
+            <div class="facet-options">
+              {taxonomy[k]
+                .filter((term) => term.id !== community || groups[1].length)
+                .map((term) => (
+                  <label
+                    class:list={['atlas-facet-option', { separate: term.id === community }]}
+                    data-native={term.nativeName}
+                  >
+                    <input type="checkbox" name={k} value={term.id} />
+                    <span>{term.label[locale]}</span>
+                    <small class="font-code"></small>
+                  </label>
+                ))}
+            </div>
+          </fieldset>
+        ))}
+      </div>
     </div>
   </div>
   <dialog aria-label={t.filterButton}>

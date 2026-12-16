@@ -1,4 +1,4 @@
-import { polaris } from './celestial-geometry';
+import { createPulse, polaris } from './celestial-geometry';
 import { chartPoint, type SkyCatalog } from './sky-projection';
 
 const turn = 2 * Math.PI;
@@ -81,8 +81,11 @@ function mountSky(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, cata
     frame = 0,
     last = 0;
   const start = performance.now();
+  const wave = createPulse();
+  let pole = new DOMPoint();
+  let reach = 0;
 
-  function draw(seconds: number) {
+  function draw(seconds: number, pulse: number | null = null) {
     const ratio = canvas.width / width;
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.clearRect(0, 0, width, height);
@@ -126,6 +129,23 @@ function mountSky(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, cata
       ctx.translate(1, 0);
     }
     ctx.restore();
+    // Transform the screen-space pole into the chart, including portrait rotation.
+    const origin = pulse === null ? null : pole.matrixTransform(ctx.getTransform().inverse());
+    const radius = (pulse ?? 0) * reach;
+    const energy = Math.min(1, (1 - (pulse ?? 1)) * 5);
+    if (origin) {
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = energy * 0.42;
+      ctx.strokeStyle = colors.warm;
+      ctx.beginPath();
+      ctx.arc(origin.x, origin.y, radius, 0, turn);
+      ctx.stroke();
+      ctx.globalAlpha = energy * 0.24;
+      ctx.strokeStyle = colors.accent;
+      ctx.beginPath();
+      ctx.arc(origin.x, origin.y, Math.max(0, radius - 9), 0, turn);
+      ctx.stroke();
+    }
     for (const [i, star] of stars.entries()) {
       const x = ((star.x + drift) % 1) * w,
         y = star.y * h;
@@ -136,8 +156,15 @@ function mountSky(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, cata
       ctx.beginPath();
       ctx.arc(x, y, r, 0, turn);
       ctx.fill();
-      if (star.radius > 1.97) {
-        const scale = (r * (2.5 + 0.4 * glint)) / 16;
+      let flare = star.radius > 1.97 ? 2.5 + 0.4 * glint : 0;
+      if (origin) {
+        const distance = Math.hypot(x - origin.x, y - origin.y);
+        const light = energy * Math.max(0, 1 - Math.abs(distance - radius) / 80);
+        flare += 4 * light;
+        ctx.globalAlpha = Math.min(1, ctx.globalAlpha + light);
+      }
+      if (flare > 0) {
+        const scale = (r * flare) / 16;
         ctx.save();
         ctx.translate(x, y);
         ctx.scale(scale, scale);
@@ -153,10 +180,11 @@ function mountSky(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, cata
     const deltaX = pointerX - dx,
       deltaY = pointerY - travel - dy;
     const tracking = Math.abs(deltaX) + Math.abs(deltaY) > 0.02;
-    if (time - last >= (tracking ? 1000 / 60 - 1 : 100)) {
+    const pulse = wave.progress;
+    if (pulse !== null || time - last >= (tracking ? 1000 / 60 - 1 : 100)) {
       dx += deltaX * 0.13;
       dy += deltaY * 0.13;
-      draw((time - start) / 1000);
+      draw((time - start) / 1000, pulse);
       last = time;
     }
     frame = requestAnimationFrame(animate);
@@ -164,7 +192,10 @@ function mountSky(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, cata
   function refresh() {
     cancelAnimationFrame(frame);
     if (!width || !height || document.hidden) return;
-    if (reduced.matches) dx = dy = pointerX = pointerY = 0;
+    if (reduced.matches) {
+      wave.stop();
+      dx = dy = pointerX = pointerY = 0;
+    }
     draw(reduced.matches ? 0 : (performance.now() - start) / 1000);
     if (!reduced.matches) frame = requestAnimationFrame(animate);
   }
@@ -179,6 +210,15 @@ function mountSky(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, cata
   });
   window.addEventListener('atlas:sky', () => {
     colors = palette(stars);
+    if (!reduced.matches && width && height) {
+      const dial = document.querySelector('.astrolabe-canvas')?.getBoundingClientRect();
+      const x = dial ? dial.left + dial.width / 2 : width / 2;
+      const y = dial ? dial.top + dial.height / 2 : height / 2;
+      const ratio = canvas.width / width;
+      pole = new DOMPoint(x * ratio, y * ratio);
+      reach = Math.hypot(Math.max(x, width - x), Math.max(y, height - y));
+      wave.start();
+    }
     refresh();
   });
   reduced.addEventListener('change', refresh);

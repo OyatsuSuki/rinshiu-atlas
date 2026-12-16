@@ -1,4 +1,4 @@
-import { diamond, greek, moon, planets, polaris, roman, zodiac } from './celestial-geometry';
+import { createPulse, diamond, greek, moon, planets, polaris, roman, zodiac } from './celestial-geometry';
 import { polarChain } from './sky-projection';
 
 type Point = { x: number; y: number; z: number };
@@ -63,7 +63,10 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
   const flare = new Path2D(polaris);
   const crescent = new Path2D(moon);
   const jewel = new Path2D(diamond);
-  let pulseStart = -Infinity;
+  const wave = createPulse();
+  const lights = new Float32Array(8);
+  let cursor: { x: number; y: number } | null = null;
+  let innerLight = 0;
   let dragged = false;
 
   function stroke(points: Point[], color: string, width = 1, alpha = 1) {
@@ -149,7 +152,7 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
     ctx.restore();
   }
 
-  function draw() {
+  function draw(dt = 0) {
     ctx.clearRect(-280, -194, 560, 388);
     const rotation = elapsed * 0.063 + spin;
     const dial = projection(pitch, yaw, 0.13, rotation * 0.7);
@@ -177,11 +180,12 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
     }
 
     armillary(false);
-    const pulse = (elapsed - pulseStart) / 1.15;
-    if (pulse < 1) {
-      const r = 28 + 156 * (1 - (1 - pulse) ** 2);
-      ring(dial, r, brass, 2.1, 0.92 * (1 - pulse));
-      ring(dial, r - 7, blue, 1.1, 0.67 * (1 - pulse));
+    const pulse = wave.progress;
+    const energy = pulse === null ? 0 : Math.min(1, (1 - pulse) * 4);
+    if (pulse !== null) {
+      const r = 28 + 162 * pulse;
+      ring(dial, r, brass, 2.1, 0.92 * energy);
+      ring(dial, r - 7, blue, 1.1, 0.67 * energy);
     }
 
     // The outer seal is four interlaced equilateral triangles. The octagram
@@ -227,18 +231,38 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
     for (const [i, symbol] of wanderers.entries()) {
       stamp(inner, 111, (i * 2 * Math.PI) / wanderers.length, symbol, brass, 0.8, false, 10);
     }
-    for (let i = 0; i < 8; i++) {
+    // Measure in projected coordinates so the responsive nodes follow tilted rings.
+    const response = 1 - Math.exp(-18 * dt);
+    let nearest = -1;
+    let distance = 76;
+    if (cursor) {
+      for (let i = 0; i < lights.length; i++) {
+        const p = dial(177, (i * Math.PI) / 4);
+        const d = Math.hypot(cursor.x - p.x, cursor.y - p.y);
+        if (d < distance) {
+          distance = d;
+          nearest = i;
+        }
+      }
+    }
+    const proximity = 1 - distance / 76;
+    const center = cursor ? Math.max(0, 1 - Math.hypot(cursor.x, cursor.y) / 115) : 0;
+    innerLight += (Math.max(center, proximity * 0.6) - innerLight) * response;
+    for (let i = 0; i < lights.length; i++) {
       const a = (i * Math.PI) / 4;
       const sigil = i % 2 ? jewel : i % 4 ? crescent : flare;
+      lights[i] += ((nearest === i ? proximity : 0) - lights[i]) * response;
+      const light = lights[i];
+      if (light > 0.01) dot(dial(177, a), 17, brass, light * 0.36);
       stamp(
         dial,
         177,
         a,
         sigil,
         i % 2 ? blue : brass,
-        sigil === flare ? 0.6 : 0.9,
+        (sigil === flare ? 0.6 : 0.9) * (1 + 0.23 * light),
         true,
-        i % 2 ? 8 : 11.5,
+        (i % 2 ? 8 : 11.5) + 2 * light,
       );
     }
 
@@ -267,10 +291,17 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
     ring(sky, 32 + 2 * beat, brass, 0.85, 0.55 + beat * 0.14);
     ctx.save();
     ctx.globalAlpha = 1;
-    const size = 2.48 + 0.18 * beat;
+    const intensity = Math.max(energy, innerLight);
+    const size = 2.48 + 0.18 * beat + 0.38 * intensity;
     ctx.scale(size, size);
     ctx.fillStyle = brass;
     ctx.fill(flare);
+    if (intensity > 0.01) {
+      ctx.globalAlpha = 0.65 * intensity;
+      ctx.fillStyle = '#fff9e6';
+      ctx.scale(0.62, 0.62);
+      ctx.fill(flare);
+    }
     ctx.restore();
     dot(pole, 3.5, '#fff9e6');
   }
@@ -295,7 +326,7 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
     if (returning) spin *= damping;
     else if (!drag) spin += speed * dt;
     speed *= Math.exp((drag ? -15 : -2.4) * dt);
-    draw();
+    draw(dt);
     frame = requestAnimationFrame(animate);
   }
 
@@ -332,6 +363,7 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
     const y = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
     targetYaw = (x - 0.5) * 0.54;
     targetPitch = (0.5 - y) * 0.4;
+    if (e.pointerType !== 'touch') cursor = { x: (x - 0.5) * 560, y: (y - 0.5) * 388 };
     if (drag) {
       const delta = ((e.clientX - drag.clientX) * Math.PI * 2) / rect.width;
       if (Math.abs(delta) > 0.002) dragged = true;
@@ -345,9 +377,10 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
   };
   canvas.onpointerleave = () => {
     targetYaw = targetPitch = 0;
+    cursor = null;
   };
   canvas.onclick = () => {
-    if (!motion.matches && !dragged) pulseStart = elapsed;
+    if (!motion.matches && !dragged) wave.start();
   };
   canvas.ondblclick = () => {
     targetPitch = targetYaw = speed = 0;
@@ -367,10 +400,16 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
   motion.addEventListener('change', () => {
     targetPitch = targetYaw = pitch = yaw = pitchVelocity = yawVelocity = speed = 0;
     drag = null;
-    pulseStart = -Infinity;
+    cursor = null;
+    lights.fill(0);
+    innerLight = 0;
+    wave.stop();
     refresh();
   });
-  window.addEventListener('atlas:sky', refresh);
+  window.addEventListener('atlas:sky', () => {
+    if (visible && !motion.matches) wave.start();
+    refresh();
+  });
 }
 
 for (const canvas of document.querySelectorAll<HTMLCanvasElement>('.astrolabe-canvas')) {

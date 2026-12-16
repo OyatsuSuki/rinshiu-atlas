@@ -28,7 +28,7 @@ const onlySet = onlyArg
   : null;
 
 const CHALLENGE_RE =
-  /just a moment|checking your browser|attention required|verify you are human|are you a robot|captcha|cloudflare|access denied|403 forbidden|404 not found|enable javascript and cookies|bot protection|ddos-guard|anubis/i;
+  /just a moment|请稍候|checking your browser|attention required|verify you are human|are you a robot|client challenge|captcha|cloudflare|access denied|403 forbidden|404 not found|enable javascript and cookies|bot protection|ddos-guard|anubis|web page blocked/i;
 
 const files = fs
   .readdirSync(itemsDir)
@@ -280,24 +280,69 @@ async function captureOne(item) {
   try {
     const response = await page.goto(item.url, {
       waitUntil: 'domcontentloaded',
-      timeout: 22_000,
+      timeout: 30_000,
     });
     const status = response?.status() ?? 0;
-    if (status === 0 || status >= 400) {
+    if (status >= 400) {
       manifest[item.id] = { status: 'fallback', reason: `http-${status}` };
       fallback += 1;
       console.log(`FALLBACK [${item.id}] HTTP ${status}`);
       return;
     }
 
-    await page.waitForTimeout(2000);
-    await dismissCookieOverlays(page);
+    // Wait for normal page/SPA hydration (never bypassing challenges; check for challenges immediately after load)
+    await page.waitForLoadState('networkidle', { timeout: 12_000 }).catch(() => {});
+    await page.waitForTimeout(2200);
 
-    const check = await page.evaluate(() => ({
-      title: document.title || '',
-      text: (document.body?.innerText || '').slice(0, 1200),
-      textLen: (document.body?.innerText || '').trim().length,
-    }));
+    const readPageSummary = () =>
+      page.evaluate(() => {
+        const collectText = (node) => {
+          let out = '';
+          if (node instanceof Element) {
+            if (node.shadowRoot) out += ' ' + collectText(node.shadowRoot);
+            for (const child of node.childNodes) {
+              if (child.nodeType === Node.TEXT_NODE) {
+                const parentTag = node.tagName;
+                if (parentTag !== 'SCRIPT' && parentTag !== 'STYLE' && parentTag !== 'NOSCRIPT') {
+                  out += ' ' + (child.textContent || '');
+                }
+              } else if (child instanceof Element) {
+                out += ' ' + collectText(child);
+              }
+            }
+          } else if (node instanceof ShadowRoot) {
+            for (const child of node.childNodes) {
+              if (child instanceof Element) out += ' ' + collectText(child);
+              else if (child.nodeType === Node.TEXT_NODE) out += ' ' + (child.textContent || '');
+            }
+          }
+          return out;
+        };
+        const raw = collectText(document.body || document.documentElement).replace(/\s+/g, ' ').trim();
+        return {
+          title: document.title || '',
+          text: raw.slice(0, 1400),
+          textLen: raw.length,
+        };
+      });
+
+    let check = await readPageSummary();
+    if (CHALLENGE_RE.test(check.title) || CHALLENGE_RE.test(check.text)) {
+      manifest[item.id] = { status: 'fallback', reason: 'gated-or-empty' };
+      fallback += 1;
+      console.log(`FALLBACK [${item.id}] gated (${check.title.slice(0, 40)})`);
+      return;
+    }
+
+    // If a legitimate scholarly web app (e.g. BoxView) is still initializing its UI, allow one brief hydration wait
+    if (/is loading|initializing components/i.test(check.text)) {
+      await page.waitForTimeout(5500);
+      await page.waitForLoadState('networkidle', { timeout: 6_000 }).catch(() => {});
+      check = await readPageSummary();
+    }
+
+    await dismissCookieOverlays(page);
+    check = await readPageSummary();
 
     if (CHALLENGE_RE.test(check.title) || CHALLENGE_RE.test(check.text) || check.textLen < 40) {
       manifest[item.id] = { status: 'fallback', reason: 'gated-or-empty' };
