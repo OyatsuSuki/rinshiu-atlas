@@ -1,0 +1,45 @@
+---
+const paths = {
+  'chevron-down': 'M5 9l7 7 7-7',
+  'arrow-up-right': 'M5 19 19 5M6 5h13v13',
+  'arrow-left': 'M21 12H3m8-8-8 8 8 8',
+  close: 'M5 5l14 14M19 5 5 19',
+  copy: 'M8 8h13v13H8zM16 5V3H3v13h2',
+  check: 'M3 12l6 6L21 5',
+  filter: 'M2 7h4m4 0h12M2 17h12m4 0h4M6 5h4v4H6zm8 10h4v4h-4z',
+  sort: 'M6 3v18m-4-4 4 4 4-4M11 5h11m-11 5h8m-8 5h5',
+  ledger: 'M2 5h3m3 0h14M2 12h3m3 0h14M2 19h3m3 0h14',
+  cards: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  polaris: 'M12 0Q13.5 10.5 24 12Q13.5 13.5 12 24Q10.5 13.5 0 12Q10.5 10.5 12 0Z',
+  compass: 'M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 0 1 17 0ZM16.5 16.5 23 23',
+};
+interface Props {
+  name: keyof typeof paths;
+  size?: number;
+}
+const { name, size = 16 } = Astro.props;
+---
+
+<svg
+  class="atlas-icon"
+  data-icon={name}
+  aria-hidden="true"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={name === 'compass' ? 1.5 : 1.75}
+>
+  <path
+    d={paths[name]}
+    fill={name === 'polaris' ? 'currentColor' : 'none'}
+    stroke={name === 'polaris' ? 'none' : undefined}
+  />
+  {name === 'compass' && (
+    <g stroke="var(--accent-warm)">
+      <path d="M10.5 0v4M0 10.5h4M17 10.5h4M10.5 17v4" />
+      <path d={paths.polaris} transform="translate(4.5 4.5) scale(.5)" fill="var(--accent-warm)" />
+    </g>
+  )}
+</svg>

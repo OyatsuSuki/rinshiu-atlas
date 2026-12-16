@@ -1,5 +1,5 @@
 ---
-import AtlasSkyCanvas from './AtlasSkyCanvas.astro';
+import Icon from './Icon.astro';
 import CollectionRuler from './CollectionRuler.astro';
 import AtlasAstrolabe from './AtlasAstrolabe.astro';
 import AtlasLayout from '../layouts/AtlasLayout.astro';
@@ -23,11 +23,10 @@ const topic = taxonomy.subjects.find((v) => v.id === slug);
     <div class="topic">
       <div class="atlas-container">
         <a class="atlas-external-link" href={localizePath('/', locale)}>
-          ← {t.topicBackToAll}
+          <Icon name="arrow-left" /> {t.topicBackToAll}
         </a>
       </div>
       <div class="sky-band">
-        <AtlasSkyCanvas />
         <div class="atlas-container atlas-plate-corners topic-banner">
           <div class="stage-copy">
             <h1>{topic.label[locale]}</h1>
@@ -45,7 +44,7 @@ const topic = taxonomy.subjects.find((v) => v.id === slug);
       </div>
       {resolveLocalizedText(topic.editorialNote, locale) && (
         <aside class="atlas-container atlas-editorial-note">
-          <h2>{t.topicEditorialNoteTitle}</h2>
+          <h2><Icon name="polaris" />{t.topicEditorialNoteTitle}</h2>
           <Localized locale={locale} value={topic.editorialNote} />
         </aside>
       )}

@@ -22,19 +22,14 @@ const locale = document.documentElement.lang as Locale,
 const root = $('#explorer'),
   entries: SearchableEntry[] = JSON.parse(root.dataset.entries!);
 const query = $<HTMLInputElement>('#query'),
-  sort = $<HTMLSelectElement>('#sort');
+  sortMenu = $<HTMLDetailsElement>('#sort-menu'),
+  sortOptions = all<HTMLInputElement>('[name="sort-mode"]'),
+  filterToggle = $<HTMLButtonElement>('#filter-toggle'),
+  badge = $('#filter-toggle span'),
+  matrix = $('#matrix'),
+  tokenClose = $<HTMLTemplateElement>('#token-close');
 const rows = new Map(all('[data-entry]').map((row) => [row.dataset.entry!, row]));
-const facets = all<HTMLButtonElement>('.facet-toggle').map((button) => {
-  const panel = $('#' + button.getAttribute('aria-controls'));
-  return {
-    button,
-    panel,
-    axis: button.dataset.axis as Dimension,
-    fieldset: panel.querySelector('fieldset')!,
-    badge: button.querySelector('span')!,
-  };
-});
-const options = all<HTMLInputElement>('.facet-popover [type=checkbox]');
+const options = all<HTMLInputElement>('#matrix [type=checkbox]');
 const dialog = $<HTMLDialogElement>('dialog'),
   mobile = matchMedia('(width < 960px)');
 const community = 'community-channel';
@@ -44,7 +39,6 @@ if (root.dataset.topic) state.subjects = [];
 if (!entries.some((i) => i.access === community)) state.includeCommunity = false;
 state.access = state.access.filter((a) => a !== community);
 query.value = state.query;
-sort.value = state.sort;
 function clear(s: FilterState) {
   for (const k of dimensions) s[k] = [];
   s.includeCommunity = false;
@@ -57,12 +51,15 @@ function tokens() {
   const bar = $('#tokens');
   bar.replaceChildren();
   for (const k of dimensions) {
-    for (const id of [...state[k], ...(k === 'access' && state.includeCommunity ? [community] : [])]) {
+    for (const id of [
+      ...state[k],
+      ...(k === 'access' && state.includeCommunity ? [community] : []),
+    ]) {
       const b = document.createElement('button');
       b.className = 'atlas-filter-token';
       b.textContent =
-        (options.find((o) => o.name === k && o.value === id)?.nextElementSibling?.textContent ?? id) +
-        ' ×';
+        options.find((o) => o.name === k && o.value === id)?.nextElementSibling?.textContent ?? id;
+      b.append(tokenClose.content.cloneNode(true));
       b.onclick = () => {
         select(state, k, id, false);
         render();
@@ -103,11 +100,6 @@ function counts() {
     o.checked = o.value === community ? s.includeCommunity : s[k].includes(o.value);
     o.parentElement!.querySelector('small')!.textContent = String(n);
   }
-  for (const { axis, badge } of facets) {
-    const n = state[axis].length + Number(axis === 'access' && state.includeCommunity);
-    badge.hidden = !n;
-    badge.textContent = n ? `(${n})` : '';
-  }
   if (draft) {
     const r = filterCatalogEntries(entries, draft, locale);
     $('#apply').textContent = t.filterApplyCount.replace(
@@ -139,40 +131,23 @@ for (const b of segments) {
   };
 }
 
-let activeFacet: (typeof facets)[number] | undefined;
-function closeFacet(restoreFocus = false) {
-  if (!activeFacet) return;
-  const { button, panel } = activeFacet;
-  activeFacet = undefined;
-  panel.hidden = true;
-  button.setAttribute('aria-expanded', 'false');
-  if (restoreFocus) button.focus({ preventScroll: true });
+function showMatrix(open: boolean) {
+  matrix.hidden = !open;
+  filterToggle.setAttribute('aria-expanded', String(open));
 }
-for (const facet of facets) {
-  const { button, panel } = facet;
-  button.onclick = () => {
-    const opening = panel.hidden;
-    closeFacet();
-    if (!opening) return;
-    activeFacet = facet;
-    panel.hidden = false;
-    button.setAttribute('aria-expanded', 'true');
-  };
-}
-document.addEventListener('click', (e) => {
-  if (!activeFacet || activeFacet.button.parentElement!.contains(e.target as Node)) return;
-  // Preserve a deliberate focus change to another control.
-  closeFacet(document.activeElement === document.body);
-});
-for (const b of all('.drawer-trigger')) {
-  b.onclick = () => {
-    if (state.query !== query.value.trim()) search();
-    draft = structuredClone(state);
-    $('#tray').append(...facets.map(({ fieldset }) => fieldset));
-    counts();
-    dialog.showModal();
-  };
-}
+filterToggle.onclick = () => {
+  if (state.query !== query.value.trim()) search();
+  if (!mobile.matches) {
+    showMatrix(matrix.hidden);
+    return;
+  }
+  draft = structuredClone(state);
+  $('#tray').append(matrix);
+  showMatrix(true);
+  counts();
+  dialog.showModal();
+  $('#tray').scrollTop = 0;
+};
 $('#reset').onclick = () => {
   if (draft) {
     clear(draft);
@@ -184,7 +159,6 @@ $('#apply').onclick = () => {
   dialog.close();
   render();
   root.scrollIntoView();
-  if (mobile.matches) query.focus({ preventScroll: true });
 };
 $('#cancel').onclick = () => dialog.close();
 dialog.onclick = (e) => {
@@ -192,12 +166,13 @@ dialog.onclick = (e) => {
 };
 dialog.onclose = () => {
   draft = null;
-  for (const { panel, fieldset } of facets) panel.append(fieldset);
+  showMatrix(false);
+  $('#dock').append(matrix);
   counts();
 };
 function size() {
   dialog.close();
-  closeFacet();
+  showMatrix(false);
   query.placeholder = root.dataset.topic
     ? t.searchInTopicPlaceholder
     : mobile.matches
@@ -206,10 +181,6 @@ function size() {
 }
 size();
 mobile.onchange = size;
-new IntersectionObserver(([e]) => root.classList.toggle('stuck', e.boundingClientRect.top < 0)).observe(
-  $('#sentinel'),
-);
-
 function mark(el: Element | null, words: string[]) {
   if (!el) return;
   const raw = el.textContent ?? '';
@@ -260,10 +231,16 @@ function render(sync = true) {
     b.setAttribute('aria-pressed', String(selected));
     b.classList.toggle('muted', !selected && !matches);
   }
-  $('output').textContent = (active || words.length ? t.matchedItemsLabel : t.allItemsLabel) + ' ' + n;
+  $('output span').textContent = active || words.length ? t.matchedItemsLabel : t.allItemsLabel;
+  $('output b').textContent = String(n);
   $('#erase').hidden = !query.value;
   $('kbd').hidden = !!query.value;
-  for (const el of all('.drawer-trigger span')) el.textContent = String(active);
+  badge.hidden = !active;
+  badge.textContent = active ? String(active) : '';
+  for (const option of sortOptions) {
+    option.checked = option.value === state.sort;
+    if (option.checked) $('[data-sort-label]').textContent = option.nextElementSibling!.textContent;
+  }
   for (const b of all('[data-mode]')) {
     b.setAttribute('aria-pressed', String(b.dataset.mode === state.view));
   }
@@ -277,7 +254,17 @@ function render(sync = true) {
   counts();
   if (sync) {
     const url = new URL(location.href);
-    for (const key of ['q', 'kind', 'cap', 'lang', 'access', 'subject', 'community', 'sort', 'view'])
+    for (const key of [
+      'q',
+      'kind',
+      'cap',
+      'lang',
+      'access',
+      'subject',
+      'community',
+      'sort',
+      'view',
+    ])
       url.searchParams.delete(key);
     for (const [k, v] of new URLSearchParams(serializeFilterStateToSearch(state)))
       url.searchParams.set(k, v);
@@ -285,10 +272,17 @@ function render(sync = true) {
     window.dispatchEvent(new Event('atlas:search'));
   }
 }
-sort.onchange = () => {
-  state.sort = sort.value as FilterState['sort'];
-  render();
-};
+for (const option of sortOptions) {
+  option.onchange = () => {
+    state.sort = option.value as FilterState['sort'];
+    render();
+    sortMenu.open = false;
+    sortMenu.querySelector('summary')!.focus({ preventScroll: true });
+  };
+}
+document.addEventListener('click', (e) => {
+  if (!sortMenu.contains(e.target as Node)) sortMenu.open = false;
+});
 for (const b of all('[data-mode]')) {
   b.onclick = () => {
     state.view = b.dataset.mode as FilterState['view'];
@@ -323,8 +317,16 @@ $('#erase').onclick = () => {
   query.focus();
 };
 document.addEventListener('keydown', (e) => {
-  if (dialog.open || e.isComposing) return;
-  if (e.key === 'Escape') closeFacet(true);
+  if (dialog.open || e.isComposing || e.defaultPrevented) return;
+  if (e.key === 'Escape' && !document.querySelector('header details[open]')) {
+    if (sortMenu.open) {
+      sortMenu.open = false;
+      sortMenu.querySelector('summary')!.focus();
+    } else if (!matrix.hidden) {
+      showMatrix(false);
+      filterToggle.focus();
+    }
+  }
   if (
     e.key === '/' &&
     !e.ctrlKey &&
@@ -333,7 +335,7 @@ document.addEventListener('keydown', (e) => {
     !(e.target as Element).closest('input,textarea,select,[contenteditable]')
   ) {
     e.preventDefault();
-    closeFacet();
+    sortMenu.open = false;
     query.focus();
   }
 });

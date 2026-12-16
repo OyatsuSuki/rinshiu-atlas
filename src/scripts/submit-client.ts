@@ -123,7 +123,7 @@ form.onsubmit = async (e) => {
     if (!res.ok || !result.ok) throw Error();
     const a = get<HTMLAnchorElement>('#success a');
     a.href = result.issueUrl;
-    a.textContent = t.submitSuccessIssueLink.replace('{n}', result.issueNumber) + ' ↗';
+    get('#success a span').textContent = t.submitSuccessIssueLink.replace('{n}', result.issueNumber);
     form.hidden = true;
     get('#success').hidden = false;
     a.focus();

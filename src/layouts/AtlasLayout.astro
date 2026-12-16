@@ -2,6 +2,7 @@
 import '../styles/atlas.css';
 import AtlasHeader from '../components/AtlasHeader.astro';
 import AtlasFooter from '../components/AtlasFooter.astro';
+import AtlasSkyCanvas from '../components/AtlasSkyCanvas.astro';
 import { LOCALES, UI_DICT, stripLocalePrefix, localizePath, type Locale } from '../lib/i18n';
 interface Props {
   locale: Locale;
@@ -84,6 +85,7 @@ const url = (l: Locale) => new URL(localizePath(basePath, l), Astro.site);
     )}
   </head>
   <body>
+    <AtlasSkyCanvas />
     <a class="sr-only focus:not-sr-only" href="#main">
       {t.skipToContent}
     </a>

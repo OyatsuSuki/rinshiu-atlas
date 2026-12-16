@@ -17,6 +17,15 @@ function parseCustomPropsInSelector(css: string, selector: string): Record<strin
 }
 
 describe('RINSHIU Atlas Swiss-optical tokens and 5-language typographic guardrails', () => {
+  it('keeps character-based UI icons out of templates, scripts and styles', () => {
+    const src = path.join(root, 'src');
+    for (const file of fs.readdirSync(src, { recursive: true, encoding: 'utf8' })) {
+      if (!/\.(astro|ts|css)$/.test(file)) continue;
+      const text = fs.readFileSync(path.join(src, file), 'utf8');
+      expect(text.match(/[▾▼↗×←●⧉✓]/g), file).toBeNull();
+    }
+  });
+
   it('assigns exact Precision Optical Lab palette variables per sky phase and enforces anti-slop guards', () => {
     const css = fs.readFileSync(cssPath, 'utf-8');
 

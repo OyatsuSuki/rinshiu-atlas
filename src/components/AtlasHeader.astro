@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import BrandReticle from './BrandReticle.astro';
 import { LOCALES, LOCALE_NATIVE_NAMES, UI_DICT, localizePath, type Locale } from '../lib/i18n';
 interface Props {
@@ -33,12 +34,12 @@ const modes = [
         </a>
       ))}
       <a href="https://rinshiu.com/" title={t.navMainSiteLabel} aria-label={t.navMainSite}>
-        <span class="max-sm:hidden">{t.navMainSite}</span><span class="sm:hidden">RINSHIU</span> ↗
+        <span class="max-sm:hidden">{t.navMainSite}</span><span class="sm:hidden">RINSHIU</span> <Icon name="arrow-up-right" />
       </a>
     </nav>
     <details id="languages">
       <summary aria-label={t.languageSwitchLabel} class="font-code">
-        {locale.toUpperCase()} ▾
+        {locale.toUpperCase()} <Icon name="chevron-down" />
       </summary>
       <div>
         {LOCALES.map((l) => (
@@ -61,7 +62,7 @@ const modes = [
         {modes.slice(1).map(([value, label]) => (
           <span data-phase={value}>{label}</span>
         ))}
-        <span aria-hidden="true">▾</span>
+        <Icon name="chevron-down" />
       </summary>
       <fieldset>
         <legend class="sr-only">{t.skyLabel}</legend>
@@ -101,6 +102,7 @@ const modes = [
     });
     document.addEventListener('keydown', (event) => {
       if (details.open && event.key === 'Escape') {
+        event.preventDefault();
         details.open = false;
         details.querySelector('summary')!.focus();
       }

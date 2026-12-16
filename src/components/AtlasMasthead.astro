@@ -1,7 +1,7 @@
 ---
+import Icon from './Icon.astro';
 import { UI_DICT, LOCALES, formatCatalogNo, type Locale } from '../lib/i18n';
 import { getCatalog } from '../lib/catalog';
-import AtlasSkyCanvas from './AtlasSkyCanvas.astro';
 import AtlasAstrolabe from './AtlasAstrolabe.astro';
 interface Props {
   locale: Locale;
@@ -13,10 +13,9 @@ const portals = items.reduce((n, i) => (i.access === 'community-channel' ? n : n
 ---
 
 <div class="sky-band">
-  <AtlasSkyCanvas />
   <div class="atlas-container atlas-plate-corners mast">
     <div class="stage-copy">
-      <p class="imprint">RINSHIU // CELESTIAL BIBLIOGRAPHY</p>
+      <p class="imprint"><Icon name="polaris" />RINSHIU // CELESTIAL BIBLIOGRAPHY</p>
       <h1>
         <span class="atlas-wordmark-hero">
           Atlas

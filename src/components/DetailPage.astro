@@ -1,10 +1,17 @@
 ---
+import Icon from './Icon.astro';
 import AtlasLayout from '../layouts/AtlasLayout.astro';
 import { getItemPreview } from '../lib/previews';
 import SitePreviewPlate from './SitePreviewPlate.astro';
 import Localized from './Localized.astro';
 import { getCatalog, getPrimaryLinks, getSecondaryLinks } from '../lib/catalog';
-import { UI_DICT, localizePath, resolveLocalizedText, formatCatalogNo, type Locale } from '../lib/i18n';
+import {
+  UI_DICT,
+  localizePath,
+  resolveLocalizedText,
+  formatCatalogNo,
+  type Locale,
+} from '../lib/i18n';
 import { dimensions, facets } from '../lib/facets';
 interface Props {
   locale: Locale;
@@ -15,7 +22,8 @@ const { locale, id } = Astro.props,
 const { items, taxonomy } = getCatalog();
 const item = items.find((i) => i.id === id)!;
 const primary = getPrimaryLinks(item)[0];
-const sharedTopics = (subjects: string[]) => subjects.filter((id) => item.subjects.includes(id)).length;
+const sharedTopics = (subjects: string[]) =>
+  subjects.filter((id) => item.subjects.includes(id)).length;
 const related = items
   .filter(
     (i) =>
@@ -49,10 +57,13 @@ const reading = [
 >
   <div class="atlas-detail-container record">
     <a href={path('/')} class="atlas-external-link">
-      ← {t.breadcrumbCatalog}
+      <Icon name="arrow-left" /> {t.breadcrumbCatalog}
     </a>
     <div class="atlas-plate-corners record-title">
-      <span class="atlas-number">{formatCatalogNo(item.catalogNo)}</span>
+      <span class="atlas-number">
+        <Icon name="polaris" />
+        {formatCatalogNo(item.catalogNo)}
+      </span>
       <h1 lang={item.titleLang}>{item.title}</h1>
       {item.localizedTitle?.[locale] && item.localizedTitle[locale] !== item.title && (
         <p>{item.localizedTitle?.[locale]}</p>
@@ -64,7 +75,7 @@ const reading = [
         <SitePreviewPlate item={item} locale={locale} />
       </a>
       <figcaption>
-        {new URL(primary.url).hostname} ↗ ·{' '}
+        {new URL(primary.url).hostname} <Icon name="arrow-up-right" /> ·{' '}
         {taxonomy.access.find((a) => a.id === (primary.access ?? item.access))!.label[locale]} ·{' '}
         {getItemPreview(item.id).status === 'captured' ? t.snapshot : t.specimen}
       </figcaption>
@@ -76,6 +87,7 @@ const reading = [
             links.length > 0 && (
               <section>
                 <h2>
+                  <Icon name="polaris" />
                   {n
                     ? t.detailOtherEntries
                     : links.length === 1
@@ -86,9 +98,12 @@ const reading = [
                   <div class:list={['portal', { secondary: n }]}>
                     <a
                       href={link.url}
-                      class={!n && links.length === 1 ? 'atlas-primary-action' : 'atlas-external-link'}
+                      class={
+                        !n && links.length === 1 ? 'atlas-primary-action' : 'atlas-external-link'
+                      }
                     >
-                      <Localized locale={locale} value={link.label} /> ↗
+                      <Localized locale={locale} value={link.label} />{' '}
+                      <Icon name="arrow-up-right" />
                     </a>
                     <p class="font-code">{new URL(link.url).hostname}</p>
                     {resolveLocalizedText(link.purpose, locale) ? (
@@ -106,7 +121,10 @@ const reading = [
                       }{' '}
                       <Localized locale={locale} value={link.restriction} />
                     </p>
-                    <a class="atlas-detail-link" href={report + '&link=' + item.links.indexOf(link)}>
+                    <a
+                      class="atlas-detail-link"
+                      href={report + '&link=' + item.links.indexOf(link)}
+                    >
                       {t.detailReportThisLink}
                     </a>
                   </div>
@@ -116,17 +134,23 @@ const reading = [
         )}
         {resolveLocalizedText(item.notes, locale) && (
           <section class="atlas-editorial-note">
-            <h2>{t.detailUsageNotes}</h2>
+            <h2>
+              <Icon name="polaris" />
+              {t.detailUsageNotes}
+            </h2>
             <Localized value={item.notes} locale={locale} />
           </section>
         )}
         {reading.length > 0 && (
           <section>
-            <h2>{t.detailRelatedReading}</h2>
+            <h2>
+              <Icon name="polaris" />
+              {t.detailRelatedReading}
+            </h2>
             {reading.map((a) => (
               <div>
                 <a class="atlas-external-link" href={a.url}>
-                  <Localized value={a.title} locale={locale} /> ↗
+                  <Localized value={a.title} locale={locale} /> <Icon name="arrow-up-right" />
                 </a>
                 <p>
                   <Localized value={a.summary} locale={locale} />
@@ -137,7 +161,10 @@ const reading = [
         )}
         {related.length > 0 && (
           <section>
-            <h2>{t.detailRelatedItems}</h2>
+            <h2>
+              <Icon name="polaris" />
+              {t.detailRelatedItems}
+            </h2>
             {related.map((i) => (
               <div>
                 <a class="atlas-external-link" lang={i.titleLang} href={path('/item/' + i.id)}>
@@ -149,7 +176,10 @@ const reading = [
         )}
       </div>
       <aside>
-        <h2>{t.detailMetadata}</h2>
+        <h2>
+          <Icon name="polaris" />
+          {t.detailMetadata}
+        </h2>
         <dl class="atlas-record-meta">
           <dt>{t.colNo}</dt>
           <dd class="font-code">{formatCatalogNo(item.catalogNo)}</dd>
@@ -159,7 +189,8 @@ const reading = [
               <dd>
                 {item.abbreviations.map((a) => (
                   <button data-copy={a} class="font-code">
-                    {a} ⧉
+                    {a} <Icon name="copy" />
+                    <Icon name="check" />
                   </button>
                 ))}
               </dd>
@@ -198,7 +229,9 @@ const reading = [
           })}
         </dl>
         <button class="atlas-secondary-action" data-copy="" data-done={t.detailCopied}>
-          {t.detailCopyLink} ⧉
+          <span>{t.detailCopyLink}</span>
+          <Icon name="copy" />
+          <Icon name="check" />
         </button>
         <div>
           <a class="atlas-detail-link" href={report}>
@@ -211,15 +244,22 @@ const reading = [
 </AtlasLayout>
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
-    const original = b.textContent;
+    const label = b.querySelector('span');
+    const original = b.textContent!.trim();
+    let timer = 0;
     b.onclick = async () => {
       const value = b.dataset.copy || location.href;
       try {
         await navigator.clipboard.writeText(value);
-        b.textContent = b.dataset.done || value + ' ✓';
-        setTimeout(() => (b.textContent = original), 1800);
+        b.dataset.copied = '';
+        if (label) label.textContent = b.dataset.done!;
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          delete b.dataset.copied;
+          if (label) label.textContent = original;
+        }, 1800);
       } catch {
-        window.prompt(original ?? '', value);
+        window.prompt(original, value);
       }
     };
   });

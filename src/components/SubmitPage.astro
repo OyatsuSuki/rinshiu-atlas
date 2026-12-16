@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import AtlasLayout from '../layouts/AtlasLayout.astro';
 import { getCatalog } from '../lib/catalog';
 import { UI_DICT, LOCALES, LOCALE_NATIVE_NAMES, formatCatalogNo, type Locale } from '../lib/i18n';
@@ -119,12 +120,12 @@ const { locale } = Astro.props,
       </button>
       <div id="fallback" hidden>
         <p>{t.submitGithubFallbackTitle}</p>
-        <a class="atlas-secondary-action">{t.submitGithubFallbackAction} ↗</a>
+        <a class="atlas-secondary-action">{t.submitGithubFallbackAction} <Icon name="arrow-up-right" /></a>
       </div>
     </form>
     <section hidden role="status" id="success">
-      <h2>{t.submitSuccessTitle}</h2>
-      <a class="atlas-external-link"></a>
+      <h2><Icon name="polaris" />{t.submitSuccessTitle}</h2>
+      <a class="atlas-external-link"><span></span><Icon name="arrow-up-right" /></a>
     </section>
   </div>
 </AtlasLayout>
