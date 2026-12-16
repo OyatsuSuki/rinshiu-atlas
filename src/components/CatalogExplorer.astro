@@ -65,15 +65,46 @@ const placeholder = topic ? t.searchInTopicPlaceholder : t.searchPlaceholder;
       {t.filterButton} <span></span> ▾
     </button>
     {axes.map((k) => (
-      <button class="facet-toggle" aria-controls="matrix" aria-expanded="false">
-        {labels[k]} ▾
-      </button>
+      <div class="facet-group">
+        <button class="facet-toggle" data-axis={k} aria-controls={`facet-${k}`} aria-expanded="false">
+          {labels[k]} <span hidden></span> ▾
+        </button>
+        <div id={`facet-${k}`} class="facet-popover" hidden>
+          <fieldset>
+            <legend>{labels[k]}</legend>
+            {k === 'subjects' && (
+              <input
+                id="narrow"
+                placeholder={t.facetSubjectSearchPlaceholder}
+                aria-label={t.facetSubjectSearchPlaceholder}
+              />
+            )}
+            {taxonomy[k]
+              .filter((term) => term.id !== community || groups[1].length)
+              .map((term) => (
+                <label
+                  class:list={['atlas-facet-option', { separate: term.id === community }]}
+                  data-native={term.nativeName}
+                >
+                  <input type="checkbox" name={k} value={term.id} />
+                  <span>{term.label[locale]}</span>
+                  <small class="font-code"></small>
+                </label>
+              ))}
+          </fieldset>
+        </div>
+      </div>
     ))}
-    <select id="sort" aria-label={t.sortLabel}>
-      <option value="catalogNo">{t.sortCatalogNo}</option>
-      <option value="alpha">{t.sortAlpha}</option>
-      <option value="relevance">{t.sortRelevance}</option>
-    </select>
+    <div class="sort-wrap">
+      <select id="sort" aria-label={t.sortLabel}>
+        <option value="catalogNo">{t.sortCatalogNo}</option>
+        <option value="alpha">{t.sortAlpha}</option>
+        <option value="relevance">{t.sortRelevance}</option>
+      </select>
+      <svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8">
+        <path d="M1 1.5 6 6.5 11 1.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+    </div>
     <button data-mode="ledger" title={t.viewLedger} aria-label={t.viewLedger}>
       <svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="1.6">
         <path d="M1 3h2m2 0h12M1 9h2m2 0h12M1 15h2m2 0h12" />
@@ -92,35 +123,6 @@ const placeholder = topic ? t.searchInTopicPlaceholder : t.searchPlaceholder;
       </svg>
     </button>
   </div>
-  <div id="dock">
-    <div id="matrix" hidden class="atlas-facet-matrix" data-columns={axes.length}>
-      {axes.map((k) => (
-        <fieldset>
-          <legend>{labels[k]}</legend>
-          {k === 'subjects' && (
-            <input
-              id="narrow"
-              placeholder={t.facetSubjectSearchPlaceholder}
-              aria-label={t.facetSubjectSearchPlaceholder}
-            />
-          )}
-          {taxonomy[k]
-            .filter((term) => term.id !== community || groups[1].length)
-            .map((term) => (
-              <label
-                class:list={['atlas-facet-option', { separate: term.id === community }]}
-                data-native={term.nativeName}
-              >
-                <input type="checkbox" name={k} value={term.id} />
-                <span>{term.label[locale]}</span>
-                <small class="font-code"></small>
-              </label>
-            ))}
-          {k === 'subjects' && <button id="more">{t.facetAllSubjects}</button>}
-        </fieldset>
-      ))}
-    </div>
-  </div>
   <dialog aria-label={t.filterButton}>
     <div class="atlas-drawer-panel">
       <div class="drawer-top">
@@ -133,7 +135,7 @@ const placeholder = topic ? t.searchInTopicPlaceholder : t.searchPlaceholder;
   </dialog>
   <div id="tokens"></div>
   <div class="atlas-ledger-head" hidden aria-hidden="true">
-    {[t.colNo, t.snapshot, t.colTitle, t.colPurpose, t.colAccess, t.colActions].map((s) => (
+    {[t.colNo, t.colTitle, t.colPurpose, t.colAccess, t.colActions].map((s) => (
       <span>{s}</span>
     ))}
   </div>
@@ -153,17 +155,19 @@ const placeholder = topic ? t.searchInTopicPlaceholder : t.searchPlaceholder;
                 <li data-entry={i.id}>
                   <article class="atlas-entry atlas-ledger-row">
                     <span class="atlas-number">{formatCatalogNo(i.catalogNo)}</span>
-                    <a class="plate-link" href={href}>
-                      <SitePreviewPlate item={i} locale={locale} />
-                    </a>
-                    <div>
-                      <h2 lang={i.titleLang} class="atlas-entry-title">
-                        <a href={href}>{i.title}</a>
-                      </h2>
-                      {translation && translation !== i.title && (
-                        <p class="atlas-entry-translation">{translation}</p>
-                      )}
-                      <p class="reason" hidden></p>
+                    <div class="entry-heading">
+                      <a class="plate-link" href={href}>
+                        <SitePreviewPlate item={i} locale={locale} />
+                      </a>
+                      <div>
+                        <h2 lang={i.titleLang} class="atlas-entry-title">
+                          <a href={href}>{i.title}</a>
+                        </h2>
+                        {translation && translation !== i.title && (
+                          <p class="atlas-entry-translation">{translation}</p>
+                        )}
+                        <p class="reason" hidden></p>
+                      </div>
                     </div>
                     <div>
                       <p class="atlas-entry-description">

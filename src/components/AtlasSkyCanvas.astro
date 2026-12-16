@@ -1,0 +1,54 @@
+---
+import { sky } from '../lib/sky-catalog';
+import { polarPoint } from '../scripts/sky-projection';
+
+// Paint a subset of the same chart before hydration, even if the catalog request fails.
+const bright = sky.stars
+  .filter(([, , dec, mag]) => dec > 0 && mag < 300)
+  .map(([hip, ra, dec, mag]) => {
+    const { x, y } = polarPoint(ra, dec);
+    return { x: x.toFixed(2), y: y.toFixed(2), r: (0.33 - mag / 1600).toFixed(2), pole: hip === 11767 };
+  });
+---
+
+<div class="sky-aperture" aria-hidden="true">
+  <svg viewBox="-94 -60 188 120" preserveAspectRatio="xMidYMid slice" fill="var(--ink)">
+    {bright.map(({ x, y, r, pole }) => (
+      <circle cx={x} cy={y} r={r} fill={pole ? 'var(--accent-warm)' : undefined} />
+    ))}
+  </svg>
+  <canvas class="sky-chart"></canvas>
+</div>
+
+<script>
+  import '../scripts/sky-stage';
+</script>
+
+<style>
+  .sky-aperture {
+    --zenith: #eaeff4;
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 58% 36%, var(--zenith), var(--bg-page) 80%);
+  }
+  :global([data-sky="dawn"]) .sky-aperture { --zenith: #e3e8ec; }
+  :global([data-sky="twilight"]) .sky-aperture { --zenith: #1a2334; }
+  :global([data-sky="midnight"]) .sky-aperture { --zenith: #0d1420; }
+  .sky-aperture :is(canvas, svg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    mask-image: linear-gradient(90deg, black, #0002 9%, #0002 34%, black 48%, black 58%, #0005 72%, #0005 82%, black);
+  }
+  @media (max-width: 700px) {
+    .sky-aperture :is(canvas, svg) {
+      mask-image:
+        linear-gradient(90deg, black, #0003 10%, #0004 44%, #0009 58%, #0004 74%, black),
+        linear-gradient(black 30%, #0003 52%, #0003 87%, black);
+      mask-composite: intersect;
+    }
+  }
+</style>

@@ -5,18 +5,52 @@ interface Props {
   locale: Locale;
 }
 const { taxonomy, ruler } = getCatalog();
+const colors: Record<string, string> = {
+  'digital-edition': 'edition',
+  'lexicon-correspondence': 'dict',
+  'oa-books-publisher': 'book',
+  'digital-archive': 'library',
+  'encyclopedia-papers': 'paper',
+  'index-bibliography': 'index',
+};
+let offset = 0;
+const segments = ruler.segments.map(({ kindId, itemIds }) => {
+  const label = taxonomy.kind.find((k) => k.id === kindId)!.label[Astro.props.locale];
+  const count = itemIds.length;
+  const percent = (count / ruler.totalOpenCount) * 100;
+  const start = offset;
+  offset += percent;
+  const stats = `${count} · ${Math.round(percent)}%`;
+  const color = `var(--cat-${colors[kindId]}, var(--accent))`;
+  return { kindId, label, percent, center: start + percent / 2, stats, color };
+});
 ---
 
 <div class="ruler">
-  {ruler.segments.map(({ kindId, itemIds }) => (
-    <button data-kind={kindId} aria-pressed="false" style={{ flexGrow: itemIds.length }}>
-      <span class="ticks">
-        {itemIds.map((id) => (
-          <i data-tick={id} />
-        ))}
-      </span>
-      <span>{taxonomy.kind.find((k) => k.id === kindId)!.label[Astro.props.locale]}</span>{' '}
-      <b class="font-code">{String(itemIds.length).padStart(2, '0')}</b>
-    </button>
-  ))}
+  <div class="ruler-bar">
+    {segments.map(({ kindId, label, stats, color, center, percent }) => (
+      <button
+        data-kind={kindId}
+        data-label={`${label} ${stats}`}
+        aria-pressed="false"
+        aria-label={`${label} ${stats}`}
+        style={{ '--center': center + '%', '--width': percent + 'cqw', '--category': color }}
+      >
+        <span></span>
+      </button>
+    ))}
+  </div>
+  <div class="ruler-legend">
+    {segments.map(({ kindId, label, stats, color }) => (
+      <button
+        data-kind={kindId}
+        data-label={`${label} ${stats}`}
+        aria-pressed="false"
+        style={{ '--category': color }}
+      >
+        <span>{label}</span>
+        <span class="font-code">{stats}</span>
+      </button>
+    ))}
+  </div>
 </div>

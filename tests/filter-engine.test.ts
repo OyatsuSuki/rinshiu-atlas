@@ -149,6 +149,7 @@ describe('Search normalization, match-reason surfacing, and multi-facet filterin
       view: 'ledger' as const,
       sort: 'alpha' as const,
     };
+    expect(parseFilterStateFromSearch('').view).toBe('cards');
     const serialized = serializeFilterStateToSearch(state);
     expect(parseFilterStateFromSearch(serialized)).toEqual(state);
 

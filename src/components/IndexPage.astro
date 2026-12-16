@@ -1,4 +1,6 @@
 ---
+import AtlasSkyCanvas from './AtlasSkyCanvas.astro';
+import CollectionRuler from './CollectionRuler.astro';
 import AtlasAstrolabe from './AtlasAstrolabe.astro';
 import AtlasLayout from '../layouts/AtlasLayout.astro';
 import AtlasMasthead from './AtlasMasthead.astro';
@@ -17,14 +19,17 @@ const topic = taxonomy.subjects.find((v) => v.id === slug);
 ---
 
 <AtlasLayout locale={locale} title={topic?.label[locale]}>
-  <div class="atlas-container">
-    {topic ? (
-      <div class="topic">
+  {topic ? (
+    <div class="topic">
+      <div class="atlas-container">
         <a class="atlas-external-link" href={localizePath('/', locale)}>
           ← {t.topicBackToAll}
         </a>
-        <div class="atlas-plate-corners topic-banner">
-          <div>
+      </div>
+      <div class="sky-band">
+        <AtlasSkyCanvas />
+        <div class="atlas-container atlas-plate-corners topic-banner">
+          <div class="stage-copy">
             <h1>{topic.label[locale]}</h1>
             <p>
               {topic.nativeName && topic.nativeName + ' · '}
@@ -37,16 +42,19 @@ const topic = taxonomy.subjects.find((v) => v.id === slug);
           </div>
           <AtlasAstrolabe />
         </div>
-        {resolveLocalizedText(topic.editorialNote, locale) && (
-          <aside class="atlas-editorial-note">
-            <h2>{t.topicEditorialNoteTitle}</h2>
-            <Localized locale={locale} value={topic.editorialNote} />
-          </aside>
-        )}
       </div>
-    ) : (
-      <AtlasMasthead locale={locale} />
-    )}
+      {resolveLocalizedText(topic.editorialNote, locale) && (
+        <aside class="atlas-container atlas-editorial-note">
+          <h2>{t.topicEditorialNoteTitle}</h2>
+          <Localized locale={locale} value={topic.editorialNote} />
+        </aside>
+      )}
+    </div>
+  ) : (
+    <AtlasMasthead locale={locale} />
+  )}
+  <div class="atlas-container">
+    {!topic && <CollectionRuler locale={locale} />}
     <CatalogExplorer locale={locale} topic={slug} />
   </div>
 </AtlasLayout>

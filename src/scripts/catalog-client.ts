@@ -24,10 +24,19 @@ const root = $('#explorer'),
 const query = $<HTMLInputElement>('#query'),
   sort = $<HTMLSelectElement>('#sort');
 const rows = new Map(all('[data-entry]').map((row) => [row.dataset.entry!, row]));
-const matrix = $('#matrix'),
-  options = all<HTMLInputElement>('#matrix [type=checkbox]');
+const facets = all<HTMLButtonElement>('.facet-toggle').map((button) => {
+  const panel = $('#' + button.getAttribute('aria-controls'));
+  return {
+    button,
+    panel,
+    axis: button.dataset.axis as Dimension,
+    fieldset: panel.querySelector('fieldset')!,
+    badge: button.querySelector('span')!,
+  };
+});
+const options = all<HTMLInputElement>('.facet-popover [type=checkbox]');
 const dialog = $<HTMLDialogElement>('dialog'),
-  mobile = matchMedia('(max-width:959px)');
+  mobile = matchMedia('(width < 960px)');
 const community = 'community-channel';
 let state = parseFilterStateFromSearch(location.search),
   draft: FilterState | null = null;
@@ -73,30 +82,17 @@ function reset() {
   render();
 }
 $('#strict button').onclick = reset;
-let expanded = false;
-function subjects() {
-  const field = $<HTMLInputElement>('#narrow');
-  if (!field) return;
-  const term = normalizeForSearch(field.value);
-  options
-    .filter((o) => o.name === 'subjects')
-    .forEach((o, n) => {
+const narrow = $<HTMLInputElement>('#narrow');
+if (narrow) {
+  narrow.oninput = () => {
+    const term = normalizeForSearch(narrow.value);
+    for (const o of options) {
+      if (o.name !== 'subjects') continue;
       const label = o.parentElement!;
-      label.hidden = term
-        ? !normalizeForSearch(
-            o.nextElementSibling!.textContent + ' ' + (label.dataset.native ?? '') + ' ' + o.value,
-          ).includes(term)
-        : !expanded && n >= 8 && !o.checked;
-    });
-  $('#more').hidden = !!term;
-  $('#more').textContent = expanded ? t.filterCollapse : t.facetAllSubjects;
-}
-if ($('#more')) {
-  $('#more').onclick = () => {
-    expanded = !expanded;
-    subjects();
+      const text = [o.nextElementSibling!.textContent, label.dataset.native, o.value].join(' ');
+      label.hidden = !normalizeForSearch(text).includes(term);
+    }
   };
-  $('#narrow').oninput = subjects;
 }
 function counts() {
   const s = draft ?? state;
@@ -107,7 +103,11 @@ function counts() {
     o.checked = o.value === community ? s.includeCommunity : s[k].includes(o.value);
     o.parentElement!.querySelector('small')!.textContent = String(n);
   }
-  subjects();
+  for (const { axis, badge } of facets) {
+    const n = state[axis].length + Number(axis === 'access' && state.includeCommunity);
+    badge.hidden = !n;
+    badge.textContent = n ? `(${n})` : '';
+  }
   if (draft) {
     const r = filterCatalogEntries(entries, draft, locale);
     $('#apply').textContent = t.filterApplyCount.replace(
@@ -128,37 +128,48 @@ for (const b of all<HTMLButtonElement>('[data-dim]'))
     root.scrollIntoView();
   };
 const segments = all<HTMLButtonElement>('.ruler [data-kind]');
-for (const b of segments)
+for (const b of segments) {
+  const kind = b.dataset.kind!;
+  const pair = segments.find((other) => other !== b && other.dataset.kind === kind)!;
+  b.onpointerenter = () => pair.classList.add('paired');
+  b.onpointerleave = () => pair.classList.remove('paired');
   b.onclick = () => {
-    const kind = b.dataset.kind!;
     select(state, 'kind', kind, !state.kind.includes(kind));
     render();
   };
-let matrixOpener: HTMLButtonElement | null = null;
-function panel(open: boolean, opener?: HTMLButtonElement | null) {
-  matrix.hidden = !open;
-  if (open && opener) matrixOpener = opener;
-  for (const b of all<HTMLButtonElement>('.facet-toggle')) {
-    b.setAttribute('aria-expanded', String(open && (!matrixOpener || b === matrixOpener)));
-  }
-  if (open) counts();
 }
-for (const b of all<HTMLButtonElement>('.facet-toggle')) {
-  b.onclick = () => {
-    const switching = !matrix.hidden && matrixOpener && matrixOpener !== b;
-    if (switching) {
-      panel(true, b);
-    } else {
-      panel(matrix.hidden, b);
-    }
+
+let activeFacet: (typeof facets)[number] | undefined;
+function closeFacet(restoreFocus = false) {
+  if (!activeFacet) return;
+  const { button, panel } = activeFacet;
+  activeFacet = undefined;
+  panel.hidden = true;
+  button.setAttribute('aria-expanded', 'false');
+  if (restoreFocus) button.focus({ preventScroll: true });
+}
+for (const facet of facets) {
+  const { button, panel } = facet;
+  button.onclick = () => {
+    const opening = panel.hidden;
+    closeFacet();
+    if (!opening) return;
+    activeFacet = facet;
+    panel.hidden = false;
+    button.setAttribute('aria-expanded', 'true');
   };
 }
+document.addEventListener('click', (e) => {
+  if (!activeFacet || activeFacet.button.parentElement!.contains(e.target as Node)) return;
+  // Preserve a deliberate focus change to another control.
+  closeFacet(document.activeElement === document.body);
+});
 for (const b of all('.drawer-trigger')) {
   b.onclick = () => {
     if (state.query !== query.value.trim()) search();
     draft = structuredClone(state);
-    $('#tray').append(matrix);
-    panel(true);
+    $('#tray').append(...facets.map(({ fieldset }) => fieldset));
+    counts();
     dialog.showModal();
   };
 }
@@ -181,13 +192,12 @@ dialog.onclick = (e) => {
 };
 dialog.onclose = () => {
   draft = null;
-  panel(false);
-  $('#dock').append(matrix);
+  for (const { panel, fieldset } of facets) panel.append(fieldset);
   counts();
 };
 function size() {
   dialog.close();
-  panel(false);
+  closeFacet();
   query.placeholder = root.dataset.topic
     ? t.searchInTopicPlaceholder
     : mobile.matches
@@ -233,17 +243,22 @@ function results(list: ScoredEntry[], group: string, words: string[]) {
   }
 }
 function render(sync = true) {
-  const { openResults, communityResults, matchedOpenIds } = filterCatalogEntries(entries, state, locale);
+  const { openResults, communityResults } = filterCatalogEntries(entries, state, locale);
   const n = openResults.length + communityResults.length,
     active = countActiveFacetSelections(state);
   const words = normalizeForSearch(state.query).split(' ').filter(Boolean);
   for (const row of rows.values()) row.hidden = true;
   results(openResults, 'no', words);
   results(communityResults, 'yes', words);
-  for (const b of segments)
-    b.setAttribute('aria-pressed', String(state.kind.includes(b.dataset.kind!)));
-  for (const i of all('[data-tick]')) {
-    i.classList.toggle('hit', !!(active || words.length) && matchedOpenIds.has(i.dataset.tick!));
+  for (const b of segments) {
+    const kind = b.dataset.kind!;
+    const selected = state.kind.includes(kind);
+    const matches = openResults.filter(({ entry }) => entry.kind[0] === kind).length;
+    const suffix = active || words.length ? ` · ${t.matchedItemsLabel} ${matches}` : '';
+    b.title = b.dataset.label! + suffix;
+    b.setAttribute('aria-label', b.title);
+    b.setAttribute('aria-pressed', String(selected));
+    b.classList.toggle('muted', !selected && !matches);
   }
   $('output').textContent = (active || words.length ? t.matchedItemsLabel : t.allItemsLabel) + ' ' + n;
   $('#erase').hidden = !query.value;
@@ -309,11 +324,7 @@ $('#erase').onclick = () => {
 };
 document.addEventListener('keydown', (e) => {
   if (dialog.open || e.isComposing) return;
-  if (e.key === 'Escape' && !matrix.hidden) {
-    const insideMatrix = matrix.contains(document.activeElement);
-    panel(false);
-    if (insideMatrix) matrixOpener?.focus();
-  }
+  if (e.key === 'Escape') closeFacet(true);
   if (
     e.key === '/' &&
     !e.ctrlKey &&
@@ -322,6 +333,7 @@ document.addEventListener('keydown', (e) => {
     !(e.target as Element).closest('input,textarea,select,[contenteditable]')
   ) {
     e.preventDefault();
+    closeFacet();
     query.focus();
   }
 });

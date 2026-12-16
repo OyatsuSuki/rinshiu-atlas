@@ -6,11 +6,13 @@ const root = process.cwd();
 const cssPath = path.join(root, 'src/styles/atlas.css');
 
 describe('RINSHIU Atlas Swiss-optical tokens and 5-language typographic guardrails', () => {
-  it('defines daylight & midnight Precision Optical Lab palette tokens and anti-slop guards', () => {
+  it('defines all four sky phases’ Precision Optical Lab palette tokens and anti-slop guards', () => {
     const css = fs.readFileSync(cssPath, 'utf-8');
 
     for (const token of [
       '#F2F4F6', '#F8F9FA', '#E6EAEE', '#10141A', '#343D48', '#535E6B', '#154A8A', '#9A5408',
+      '#EAECEB', '#F2F4F3', '#DFE3E4', '#12171D', '#36404B', '#515C68', '#184E86', '#924F08',
+      '#12161E', '#181D27', '#1F2633', '#EBF0F5', '#A9B5C4', '#8594A6', '#6BC2DF', '#D89A46',
       '#090C11', '#0F131B', '#161C27', '#EEF2F6', '#A6B2C1', '#7E8C9E', '#72CBE8', '#DFA24C',
     ]) {
       expect(css.toUpperCase()).toContain(token);
@@ -26,6 +28,12 @@ describe('RINSHIU Atlas Swiss-optical tokens and 5-language typographic guardrai
       '--accent',
       '--accent-warm',
       '--accent-ink',
+      '--cat-edition',
+      '--cat-dict',
+      '--cat-book',
+      '--cat-library',
+      '--cat-paper',
+      '--cat-index',
       '--rule',
       '--rule-strong',
       '--border-control',
@@ -38,10 +46,10 @@ describe('RINSHIU Atlas Swiss-optical tokens and 5-language typographic guardrai
 
     // Strict anti-slop guards
     expect(css).not.toContain('backdrop-filter');
-    expect(css).not.toContain('#00FFFF');
-    expect(css).not.toContain('#00E5FF');
-    expect(css).not.toContain('#22D3EE');
-    expect(css).not.toContain('#FF442B');
+    expect(css.toUpperCase()).not.toContain('#00FFFF');
+    expect(css.toUpperCase()).not.toContain('#00E5FF');
+    expect(css.toUpperCase()).not.toContain('#22D3EE');
+    expect(css.toUpperCase()).not.toContain('#FF442B');
   });
 
   it('retains core 5-language typographic rules and keeps generic hover rules inside @layer base', () => {

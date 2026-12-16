@@ -20,14 +20,52 @@ const url = (l: Locale) => new URL(localizePath(basePath, l), Astro.site);
   <head>
     <meta charset="utf-8" />
     <script is:inline>
-      let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'midnight' : 'daylight';
-      try {
-        const saved = localStorage.getItem('rinshiu-atlas-theme');
-        if (['daylight', 'midnight'].includes(saved)) theme = saved;
-      } catch (error) {
-        console.warn('Atlas is using the system theme preference', error);
-      }
-      document.documentElement.dataset.theme = theme;
+      (() => {
+        const key = 'rinshiu:sky';
+        const root = document.documentElement;
+        const phases = ['dawn', 'daylight', 'twilight', 'midnight'];
+        function apply(preference) {
+          const mode = phases.includes(preference) ? preference : 'auto';
+          const hour = new Date().getHours();
+          const phase = hour < 5 || hour >= 20 ? 'midnight'
+            : hour < 7 ? 'dawn' : hour < 17 ? 'daylight' : 'twilight';
+          const sky = mode === 'auto' ? phase : mode;
+          if (root.dataset.skyMode === mode && root.dataset.sky === sky) return;
+          root.dataset.skyMode = mode;
+          root.dataset.sky = sky;
+          root.dataset.theme = sky;
+          window.dispatchEvent(new CustomEvent('atlas:sky', { detail: { mode, sky } }));
+        }
+
+        let saved = 'auto';
+        try {
+          saved = localStorage.getItem(key) || 'auto';
+        } catch { /* Storage may be disabled. Keep the in-page setting usable. */ }
+        apply(saved);
+
+        window.addEventListener('storage', (event) => {
+          if (event.key === key || event.key === null) apply(event.newValue);
+        });
+        document.addEventListener('change', ({ target }) => {
+          if (!(target instanceof HTMLInputElement) || target.name !== 'sky-mode') return;
+          apply(target.value);
+          try {
+            localStorage.setItem(key, root.dataset.skyMode);
+          } catch { /* Continue with the in-page setting. */ }
+        });
+        function refresh() {
+          if (!document.hidden && root.dataset.skyMode === 'auto') apply('auto');
+        }
+        document.addEventListener('visibilitychange', refresh);
+        // Align updates to the local clock, including phase changes at the hour.
+        function nextMinute() {
+          setTimeout(() => {
+            refresh();
+            nextMinute();
+          }, 60000 - Date.now() % 60000);
+        }
+        nextMinute();
+      })();
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title?title+' · RINSHIU Atlas':t.siteTagline}</title>

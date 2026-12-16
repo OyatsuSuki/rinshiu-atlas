@@ -28,6 +28,13 @@ describe('5-language i18n routing, catalog numbering, and fallback resolution', 
     }
   });
 
+  it.each(LOCALES)('provides a sky selector and five distinct mode names in %s', (locale) => {
+    const t = UI_DICT[locale];
+    expect(t.skyLabel.trim()).toBeTruthy();
+    const modes = [t.skyAuto, t.skyDawn, t.skyDaylight, t.skyTwilight, t.skyMidnight];
+    expect(new Set(modes.map((mode) => mode.trim())).size).toBe(5);
+  });
+
   it('keeps Chinese on root path and prefixes en/de/fr/ja while preserving slugs and query strings', () => {
     expect(localizePath('/', 'zh')).toBe('/');
     expect(localizePath('/item/kant-atlas/', 'zh')).toBe('/item/kant-atlas/');

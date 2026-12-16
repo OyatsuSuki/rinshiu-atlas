@@ -108,8 +108,12 @@ export interface UiDictionary {
   navAbout: string;
   navMainSite: string;
   navMainSiteLabel: string;
-  themeToggleLight: string;
-  themeToggleDark: string;
+  skyLabel: string;
+  skyAuto: string;
+  skyDawn: string;
+  skyDaylight: string;
+  skyTwilight: string;
+  skyMidnight: string;
   languageSwitchLabel: string;
   skipToContent: string;
   totalItemsLabel: string;
@@ -124,7 +128,6 @@ export interface UiDictionary {
   filterButton: string;
   filterClearAll: string;
   filterClearFilters: string;
-  filterCollapse: string;
   filterApplyCount: string;
   filterClose: string;
   facetKind: string;
@@ -133,7 +136,6 @@ export interface UiDictionary {
   facetAccess: string;
   facetSubject: string;
   facetSubjectSearchPlaceholder: string;
-  facetAllSubjects: string;
   sortLabel: string;
   sortCatalogNo: string;
   sortAlpha: string;
@@ -240,8 +242,12 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     navAbout: '关于',
     navMainSite: 'RINSHIU 主站',
     navMainSiteLabel: '返回 rinshiu.com 主站',
-    themeToggleLight: '切换至日间白瓷',
-    themeToggleDark: '切换至子夜黑曜',
+    skyLabel: '切换天色',
+    skyAuto: '自动',
+    skyDawn: '黎明',
+    skyDaylight: '晴空',
+    skyTwilight: '薄暮',
+    skyMidnight: '子夜',
     languageSwitchLabel: '切换界面语言',
     skipToContent: '跳至正文',
     totalItemsLabel: '收录项目',
@@ -256,7 +262,6 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     filterButton: '筛选',
     filterClearAll: '清除全部',
     filterClearFilters: '重置筛选',
-    filterCollapse: '收起',
     filterApplyCount: '查看 {n} 个项目',
     filterClose: '关闭',
     facetKind: '资源形态',
@@ -265,7 +270,6 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     facetAccess: '访问条件',
     facetSubject: '主题与人物',
     facetSubjectSearchPlaceholder: '过滤主题……',
-    facetAllSubjects: '显示全部主题',
     sortLabel: '排序方式',
     sortCatalogNo: '编目号',
     sortAlpha: '名称 A–Z',
@@ -370,8 +374,12 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     navAbout: 'About',
     navMainSite: 'RINSHIU Observatory',
     navMainSiteLabel: 'Visit rinshiu.com main site',
-    themeToggleLight: 'Switch to Daylight theme',
-    themeToggleDark: 'Switch to Midnight theme',
+    skyLabel: 'Choose sky phase',
+    skyAuto: 'Auto',
+    skyDawn: 'Dawn',
+    skyDaylight: 'Daylight',
+    skyTwilight: 'Twilight',
+    skyMidnight: 'Midnight',
     languageSwitchLabel: 'Switch interface language',
     skipToContent: 'Skip to content',
     totalItemsLabel: 'Indexed',
@@ -386,7 +394,6 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     filterButton: 'Filter',
     filterClearAll: 'Clear all',
     filterClearFilters: 'Reset filters',
-    filterCollapse: 'Collapse',
     filterApplyCount: 'Show {n} entries',
     filterClose: 'Close',
     facetKind: 'Resource Type',
@@ -395,7 +402,6 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     facetAccess: 'Access',
     facetSubject: 'Topics & Authors',
     facetSubjectSearchPlaceholder: 'Filter topics…',
-    facetAllSubjects: 'Show all topics',
     sortLabel: 'Sort by',
     sortCatalogNo: 'Catalog No.',
     sortAlpha: 'Title A–Z',
@@ -500,8 +506,12 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     navAbout: 'Über',
     navMainSite: 'RINSHIU Hauptseite',
     navMainSiteLabel: 'Zur Hauptseite rinshiu.com',
-    themeToggleLight: 'Zu Tageslicht wechseln',
-    themeToggleDark: 'Zu Mitternacht wechseln',
+    skyLabel: 'Himmelsphase wählen',
+    skyAuto: 'Automatisch',
+    skyDawn: 'Morgenrot',
+    skyDaylight: 'Tageslicht',
+    skyTwilight: 'Abendrot',
+    skyMidnight: 'Mitternacht',
     languageSwitchLabel: 'Oberflächensprache wechseln',
     skipToContent: 'Zum Inhalt springen',
     totalItemsLabel: 'Einträge',
@@ -516,7 +526,6 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     filterButton: 'Filter',
     filterClearAll: 'Alle löschen',
     filterClearFilters: 'Filter zurücksetzen',
-    filterCollapse: 'Einklappen',
     filterApplyCount: '{n} Einträge anzeigen',
     filterClose: 'Schließen',
     facetKind: 'Ressourcentyp',
@@ -525,7 +534,6 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     facetAccess: 'Zugang',
     facetSubject: 'Themen & Personen',
     facetSubjectSearchPlaceholder: 'Themen filtern…',
-    facetAllSubjects: 'Alle Themen anzeigen',
     sortLabel: 'Sortierung',
     sortCatalogNo: 'Katalog-Nr.',
     sortAlpha: 'Name A–Z',
@@ -630,8 +638,12 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     navAbout: 'À propos',
     navMainSite: 'Site RINSHIU',
     navMainSiteLabel: 'Aller sur le site principal rinshiu.com',
-    themeToggleLight: 'Passer en mode jour',
-    themeToggleDark: 'Passer en mode nuit',
+    skyLabel: 'Choisir la phase du ciel',
+    skyAuto: 'Automatique',
+    skyDawn: 'Aube',
+    skyDaylight: 'Jour',
+    skyTwilight: 'Crépuscule',
+    skyMidnight: 'Minuit',
     languageSwitchLabel: 'Changer la langue de l’interface',
     skipToContent: 'Aller au contenu',
     totalItemsLabel: 'Notices',
@@ -646,7 +658,6 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     filterButton: 'Filtres',
     filterClearAll: 'Tout effacer',
     filterClearFilters: 'Réinitialiser les filtres',
-    filterCollapse: 'Réduire',
     filterApplyCount: 'Afficher {n} notices',
     filterClose: 'Fermer',
     facetKind: 'Type de ressource',
@@ -655,7 +666,6 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     facetAccess: 'Accès',
     facetSubject: 'Thèmes & auteurs',
     facetSubjectSearchPlaceholder: 'Filtrer les thèmes…',
-    facetAllSubjects: 'Afficher tous les thèmes',
     sortLabel: 'Trier par',
     sortCatalogNo: 'N° de catalogue',
     sortAlpha: 'Titre A–Z',
@@ -760,8 +770,12 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     navAbout: '概要',
     navMainSite: 'RINSHIU 本館',
     navMainSiteLabel: 'rinshiu.com 本館へ移動',
-    themeToggleLight: 'デイライト表示へ切替',
-    themeToggleDark: 'ミッドナイト表示へ切替',
+    skyLabel: '空の色を切り替える',
+    skyAuto: '自動',
+    skyDawn: '黎明',
+    skyDaylight: '晴天',
+    skyTwilight: '薄暮',
+    skyMidnight: '子夜',
     languageSwitchLabel: '表示言語を切替',
     skipToContent: '本文へ移動',
     totalItemsLabel: '収録項目',
@@ -776,7 +790,6 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     filterButton: '絞り込み',
     filterClearAll: 'すべて解除',
     filterClearFilters: '条件をリセット',
-    filterCollapse: '閉じる',
     filterApplyCount: '{n} 件を表示',
     filterClose: '閉じる',
     facetKind: '資料形態',
@@ -785,7 +798,6 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     facetAccess: '公開条件',
     facetSubject: '主題・人名',
     facetSubjectSearchPlaceholder: '主題を絞り込む…',
-    facetAllSubjects: 'すべての主題を表示',
     sortLabel: '並び順',
     sortCatalogNo: '目録番号',
     sortAlpha: '名称 A–Z',
