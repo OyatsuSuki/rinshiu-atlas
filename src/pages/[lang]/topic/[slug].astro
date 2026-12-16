@@ -1,0 +1,15 @@
+---
+import Page from '../../../components/IndexPage.astro';
+import { NON_DEFAULT_LOCALES } from '../../../lib/i18n';
+import { getCatalog } from '../../../lib/catalog';
+export function getStaticPaths() {
+  return NON_DEFAULT_LOCALES.flatMap((lang) =>
+    getCatalog().taxonomy.subjects.map(({ id }) => ({
+      params: { lang, slug: id },
+      props: { locale: lang },
+    })),
+  );
+}
+---
+
+<Page locale={Astro.props.locale} slug={Astro.params.slug!} />

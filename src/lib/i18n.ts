@@ -200,6 +200,15 @@ export interface UiDictionary {
   submitGithubFallbackTitle: string;
   submitGithubFallbackAction: string;
   aboutPageTitle: string;
+  aboutSelection: string;
+  aboutCriteria: string;
+  aboutAccess: string;
+  aboutLanguages: string;
+  aboutFallback: string;
+  aboutDownload: string;
+  aboutRights: string;
+  aboutSite: string;
+  submitError: string;
   aboutLead: string;
   aboutOpenExportsTitle: string;
   aboutLicenseTitle: string;
@@ -319,6 +328,15 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     submitGithubFallbackTitle: '当前环境尚未启用站内直投接口，请直接通过 GitHub 模板提交：',
     submitGithubFallbackAction: '前往 GitHub 提交 Issue',
     aboutPageTitle: '关于 RINSHIU Atlas',
+    aboutSelection: '收录原则',
+    aboutCriteria: '优先收录由学术机构、图书馆和出版社维护，有稳定入口、可辨识版本或明确检索范围的资源。引用时请核对原站的版次与页码。',
+    aboutAccess: '部分开放的项目可能只提供部分卷册。需免费注册的项目要先登录，仅索引的项目提供书目线索。具体权限以各入口为准。',
+    aboutLanguages: '五语与原名',
+    aboutFallback: '原名保留著录语言。若缺少当前语言的说明，依次查找英文、中文和其他可用译文，方括号标出实际语种。',
+    aboutDownload: '可下载完整目录，或读取适合文本工具的精简清单。',
+    aboutRights: '代码采用 MIT 许可。目录数据可在署名并注明改动后复用。原站文献另有各自的版权条款。',
+    aboutSite: '主站刊登长文，Atlas 提供对应的文献入口。目录检索在浏览器中完成，主题偏好仅保存在本机。',
+    submitError: '提交未成功，请重试。',
     aboutLead: '一份面向多语学术读者的开放文献路标目录。',
     aboutOpenExportsTitle: '开放数据与 AI 复用',
     aboutLicenseTitle: '开源与数据许可',
@@ -436,6 +454,15 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     submitGithubFallbackTitle: 'Direct web submission is not enabled in this environment. Submit via GitHub instead:',
     submitGithubFallbackAction: 'Open GitHub Issue',
     aboutPageTitle: 'About RINSHIU Atlas',
+    aboutSelection: 'Selection criteria',
+    aboutCriteria: 'We favor stable resources maintained by scholars, libraries and publishers that identify editions or describe their coverage. Check the source for pagination and edition details before citing.',
+    aboutAccess: 'Partial access may cover selected volumes only. Free registration requires a login. Indexes provide references only. Check each link for specific limits.',
+    aboutLanguages: 'Five languages and original titles',
+    aboutFallback: 'Titles retain their original language. Missing descriptions fall back to English, then Chinese, then another available language. Brackets identify the language shown.',
+    aboutDownload: 'Download the full catalog or a compact list for text processing.',
+    aboutRights: 'The code uses the MIT license. Credit the catalog and indicate changes when reusing its data. Linked works retain their own terms.',
+    aboutSite: 'The main site publishes essays. Atlas links to their sources. Searches run in your browser and theme preferences stay on your device.',
+    submitError: 'Submission failed. Please try again.',
     aboutLead: 'A multilingual signpost catalog of open scholarly literature and digital editions.',
     aboutOpenExportsTitle: 'Open Data & AI Reuse',
     aboutLicenseTitle: 'Code & Data Licenses',
@@ -553,6 +580,15 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     submitGithubFallbackTitle: 'Das Webformular ist hier noch nicht konfiguriert. Bitte direkt über GitHub melden:',
     submitGithubFallbackAction: 'GitHub-Issue öffnen',
     aboutPageTitle: 'Über RINSHIU Atlas',
+    aboutSelection: 'Auswahlkriterien',
+    aboutCriteria: 'Wir bevorzugen beständige Angebote aus Forschung, Bibliotheken und Verlagen mit klaren Angaben zur Ausgabe oder zum Bestand. Prüfen Sie vor dem Zitieren Ausgabe und Seitenzahl am Original.',
+    aboutAccess: 'Bei Teilzugang sind etwa einzelne Bände frei. Eine kostenlose Registrierung erfordert eine Anmeldung. Indizes liefern nur Nachweise. Beachten Sie die Hinweise zum jeweiligen Link.',
+    aboutLanguages: 'Fünf Sprachen und Originaltitel',
+    aboutFallback: 'Originaltitel bleiben erhalten. Fehlt eine Beschreibung, erscheint sie zuerst auf Englisch, dann auf Chinesisch oder in einer weiteren verfügbaren Sprache. Die Sprache steht in eckigen Klammern.',
+    aboutDownload: 'Der vollständige Katalog und eine Kurzliste zur Textverarbeitung stehen zum Download bereit.',
+    aboutRights: 'Der Code steht unter der MIT-Lizenz. Bei der Datennutzung sind Quelle und Änderungen anzugeben. Für verlinkte Werke gelten eigene Bedingungen.',
+    aboutSite: 'Die Hauptseite veröffentlicht Essays, Atlas erschließt die Quellen. Die Suche läuft im Browser. Die Farbauswahl bleibt auf dem Gerät.',
+    submitError: 'Senden fehlgeschlagen. Bitte erneut versuchen.',
     aboutLead: 'Ein mehrsprachiger Wegweiser zu offenen akademischen Texteditionen und Sammlungen.',
     aboutOpenExportsTitle: 'Offene Daten & KI-Nutzung',
     aboutLicenseTitle: 'Code- & Datenlizenzen',
@@ -670,6 +706,15 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     submitGithubFallbackTitle: 'Le formulaire direct n’est pas activé ici. Passez par GitHub :',
     submitGithubFallbackAction: 'Ouvrir une Issue GitHub',
     aboutPageTitle: 'À propos de RINSHIU Atlas',
+    aboutSelection: 'Critères de sélection',
+    aboutCriteria: 'Nous privilégions les ressources stables des institutions scientifiques, bibliothèques et éditeurs qui précisent leur couverture ou leur édition. Avant de citer, vérifiez la pagination et l’édition à la source.',
+    aboutAccess: 'L’accès partiel peut se limiter à certains volumes. Une inscription gratuite implique une connexion. Les index donnent uniquement des références. Consultez les conditions de chaque lien.',
+    aboutLanguages: 'Cinq langues et titres originaux',
+    aboutFallback: 'Les titres gardent leur langue d’origine. Si la notice manque, elle apparaît en anglais, à défaut en chinois, puis dans une autre langue disponible. La langue figure entre crochets.',
+    aboutDownload: 'Téléchargez le catalogue complet ou une liste abrégée pour le traitement de texte.',
+    aboutRights: 'Le code est sous licence MIT. Pour réutiliser les données, citez la source et signalez les modifications. Les œuvres liées ont leurs propres conditions.',
+    aboutSite: 'Le site principal publie des essais. Atlas donne accès aux sources. La recherche se fait dans le navigateur et le thème reste enregistré sur votre appareil.',
+    submitError: 'Échec de l’envoi. Veuillez réessayer.',
     aboutLead: 'Un répertoire multilingue de ressources et d’éditions académiques ouvertes.',
     aboutOpenExportsTitle: 'Données ouvertes & agents IA',
     aboutLicenseTitle: 'Licences du code et des données',
@@ -787,6 +832,15 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     submitGithubFallbackTitle: 'この環境では直接送信が無効です。GitHub からご提出ください：',
     submitGithubFallbackAction: 'GitHub Issue を開く',
     aboutPageTitle: 'RINSHIU Atlas について',
+    aboutSelection: '収録方針',
+    aboutCriteria: '研究機関、図書館、出版社などが継続して管理し、版や検索範囲を明示した資料を優先します。引用の際は原サイトで版とページをご確認ください。',
+    aboutAccess: '一部公開では閲覧できる巻が限られる場合があります。無料登録制ではログインが必要です。索引のみの場合は書誌情報を参照できます。各リンクの条件をご確認ください。',
+    aboutLanguages: '五言語と原題',
+    aboutFallback: '原題は原語で記載します。説明がない場合は英語、中国語、その他の言語の順に表示し、角括弧内に言語を示します。',
+    aboutDownload: '全目録とテキスト処理用の簡易一覧をダウンロードできます。',
+    aboutRights: 'コードは MIT ライセンスです。目録データの再利用時には出典と変更点を明記してください。リンク先の資料には各サイトの条件が適用されます。',
+    aboutSite: '本サイトでは論考を掲載し、Atlas はその資料への入口を案内します。検索はブラウザ内で行い、配色の設定は端末に保存します。',
+    submitError: '送信できませんでした。もう一度お試しください。',
     aboutLead: '多言語の研究者・学生に向けたオープン学術文献の道標目録。',
     aboutOpenExportsTitle: 'オープンデータと AI 連携',
     aboutLicenseTitle: 'コードおよびデータのライセンス',

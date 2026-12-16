@@ -1,0 +1,98 @@
+---
+import BrandReticle from './BrandReticle.astro';
+import { LOCALES, LOCALE_NATIVE_NAMES, UI_DICT, localizePath, type Locale } from '../lib/i18n';
+interface Props {
+  locale: Locale;
+  basePath: string;
+}
+const { locale, basePath } = Astro.props,
+  t = UI_DICT[locale];
+---
+
+<header>
+  <div class="atlas-container topbar">
+    <a class="brand" href={localizePath('/', locale)}>
+      <BrandReticle />
+      RINSHIU <span>/</span> Atlas
+    </a>
+    <nav>
+      {[
+        ['/', t.navCatalog],
+        ['/submit/', t.navSubmit],
+        ['/about/', t.navAbout],
+      ].map(([path, label]) => (
+        <a href={localizePath(path, locale)} aria-current={path === basePath ? 'page' : undefined}>
+          {label}
+        </a>
+      ))}
+      <a href="https://rinshiu.com/" title={t.navMainSiteLabel}>
+        {t.navMainSite} ↗
+      </a>
+    </nav>
+    <details id="languages">
+      <summary aria-label={t.languageSwitchLabel} class="font-code">
+        {locale.toUpperCase()} ▾
+      </summary>
+      <div>
+        {LOCALES.map((l) => (
+          <a
+            lang={l}
+            hreflang={l}
+            aria-current={locale === l ? 'true' : undefined}
+            href={localizePath(basePath, l)}
+          >
+            <span class="font-code">{l.toUpperCase()}</span>
+            {LOCALE_NATIVE_NAMES[l]}
+          </a>
+        ))}
+      </div>
+    </details>
+    <button id="theme" data-daylight={t.themeToggleDark} data-midnight={t.themeToggleLight}>
+      <svg
+        width="21"
+        height="21"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.5"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="9" />
+        <path fill="currentColor" d="M12 3a9 9 0 0 1 0 18Z" />
+      </svg>
+    </button>
+  </div>
+</header>
+<script>
+  const root = document.documentElement,
+    toggle = document.querySelector<HTMLButtonElement>('#theme')!;
+  function label() {
+    toggle.title = toggle.dataset[root.dataset.theme!]!;
+    toggle.setAttribute('aria-label', toggle.title);
+  }
+  label();
+  toggle.onclick = () => {
+    root.dataset.theme = root.dataset.theme === 'daylight' ? 'midnight' : 'daylight';
+    label();
+    try {
+      localStorage.setItem('rinshiu-atlas-theme', root.dataset.theme);
+    } catch (error) {
+      console.warn('Atlas theme preference could not be saved', error);
+    }
+  };
+  const menu = document.querySelector<HTMLDetailsElement>('#languages')!;
+  function sync() {
+    for (const a of menu.querySelectorAll('a')) a.search = location.search;
+  }
+  sync();
+  window.addEventListener('atlas:search', sync);
+  document.addEventListener('click', (e) => {
+    if (!menu.contains(e.target as Node)) menu.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (menu.open && e.key === 'Escape') {
+      menu.open = false;
+      menu.querySelector('summary')!.focus();
+    }
+  });
+</script>

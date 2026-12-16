@@ -1,3 +1,4 @@
+import type { Fetcher, KVNamespace } from '@cloudflare/workers-types';
 import { describe, expect, it, vi } from 'vitest';
 import worker from '../worker/index';
 import type { Env } from '../worker/types';
@@ -48,14 +49,14 @@ describe('Cloudflare Worker /api/config and /api/submit (Turnstile -> GitHub Iss
   });
 
   it('creates a public GitHub Issue on valid new resource submission and never leaks extra email fields', async () => {
-    let githubPayload: Record<string, unknown> | null = null;
+    const captured: { payload: Record<string, unknown> | null } = { payload: null };
     const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
       const url = String(input);
       if (url.includes('turnstile/v0/siteverify')) {
         return new Response(JSON.stringify({ success: true }), { status: 200 });
       }
       if (url.includes('api.github.com/repos/rinshiu/rinshiu-atlas/issues')) {
-        githubPayload = JSON.parse(String(init?.body ?? '{}'));
+        captured.payload = JSON.parse(String(init?.body ?? '{}'));
         return new Response(
           JSON.stringify({ number: 42, html_url: 'https://github.com/rinshiu/rinshiu-atlas/issues/42' }),
           { status: 201 },
@@ -96,6 +97,7 @@ describe('Cloudflare Worker /api/config and /api/submit (Turnstile -> GitHub Iss
         issueNumber: 42,
         issueUrl: 'https://github.com/rinshiu/rinshiu-atlas/issues/42',
       });
+      const githubPayload = captured.payload;
       expect(githubPayload).not.toBeNull();
       expect(githubPayload?.labels).toEqual(['submission', 'via-web-form']);
       expect(String(githubPayload?.body)).toContain('Hegel Digital Archive');

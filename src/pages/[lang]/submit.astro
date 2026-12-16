@@ -1,0 +1,9 @@
+---
+import Page from '../../components/SubmitPage.astro';
+import { NON_DEFAULT_LOCALES } from '../../lib/i18n';
+export function getStaticPaths() {
+  return NON_DEFAULT_LOCALES.map((lang) => ({ params: { lang }, props: { locale: lang } }));
+}
+---
+
+<Page locale={Astro.props.locale} />

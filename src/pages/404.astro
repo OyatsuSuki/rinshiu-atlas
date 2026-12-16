@@ -1,0 +1,25 @@
+---
+import AtlasLayout from '../layouts/AtlasLayout.astro';
+import { UI_DICT, LOCALES, localizePath } from '../lib/i18n';
+---
+
+<AtlasLayout locale="zh" title="404" notFound>
+  <div class="atlas-prose-container empty">
+    <h1 class="font-code">404</h1>
+    {LOCALES.map((l) => (
+      <section lang={l} data-error={l} hidden={l !== 'zh'}>
+        <h2>{UI_DICT[l].notFoundTitle}</h2>
+        <p>{UI_DICT[l].notFoundHint}</p>
+        <a class="atlas-primary-action" href={localizePath('/', l)}>
+          {UI_DICT[l].notFoundBack}
+        </a>
+      </section>
+    ))}
+  </div>
+</AtlasLayout>
+<script>
+  import { stripLocalePrefix } from '../lib/i18n';
+  const { locale } = stripLocalePrefix(location.pathname);
+  for (const section of document.querySelectorAll<HTMLElement>('[data-error]'))
+    section.hidden = section.lang !== locale;
+</script>

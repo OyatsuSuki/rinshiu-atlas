@@ -1,0 +1,17 @@
+---
+import { UI_DICT, type Locale } from '../lib/i18n';
+interface Props {
+  locale: Locale;
+}
+const t = UI_DICT[Astro.props.locale];
+---
+
+<footer>
+  <div class="atlas-container">
+    {t.footerExports}
+    <a href="/catalog.json">catalog.json</a>
+    <a href="/llms.txt">llms.txt</a>
+    <a href="https://github.com/rinshiu/rinshiu-atlas">{t.footerGithub} ↗</a>
+    <span>{t.footerLicense}</span>
+  </div>
+</footer>

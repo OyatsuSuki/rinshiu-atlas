@@ -1,0 +1,45 @@
+---
+import AtlasLayout from '../layouts/AtlasLayout.astro';
+import AtlasMasthead from './AtlasMasthead.astro';
+import CatalogExplorer from './CatalogExplorer.astro';
+import Localized from './Localized.astro';
+import { getCatalog } from '../lib/catalog';
+import { UI_DICT, localizePath, resolveLocalizedText, type Locale } from '../lib/i18n';
+interface Props {
+  locale: Locale;
+  slug?: string;
+}
+const { locale, slug } = Astro.props,
+  t = UI_DICT[locale];
+const { items, taxonomy } = getCatalog();
+const topic = taxonomy.subjects.find((v) => v.id === slug);
+---
+
+<AtlasLayout locale={locale} title={topic?.label[locale]}>
+  <div class="atlas-container">
+    {topic ? (
+      <div class="topic">
+        <a class="atlas-external-link" href={localizePath('/', locale)}>
+          ← {t.topicBackToAll}
+        </a>
+        <h1>{topic.label[locale]}</h1>
+        <p>
+          {topic.nativeName && topic.nativeName + ' · '}
+          {
+            items.filter((i) => i.subjects.includes(topic.id) && i.access !== 'community-channel').length
+          }{' '}
+          {t.topicItemsCountUnit}
+        </p>
+        {resolveLocalizedText(topic.editorialNote, locale) && (
+          <aside class="atlas-editorial-note">
+            <h2>{t.topicEditorialNoteTitle}</h2>
+            <Localized locale={locale} value={topic.editorialNote} />
+          </aside>
+        )}
+      </div>
+    ) : (
+      <AtlasMasthead locale={locale} />
+    )}
+    <CatalogExplorer locale={locale} topic={slug} />
+  </div>
+</AtlasLayout>

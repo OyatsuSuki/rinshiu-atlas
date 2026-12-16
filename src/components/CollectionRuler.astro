@@ -1,0 +1,22 @@
+---
+import { getCatalog } from '../lib/catalog';
+import type { Locale } from '../lib/i18n';
+interface Props {
+  locale: Locale;
+}
+const { taxonomy, ruler } = getCatalog();
+---
+
+<div aria-hidden="true" class="ruler">
+  {ruler.segments.map(({ kindId, itemIds }) => (
+    <div style={{ flexGrow: itemIds.length }}>
+      <div>
+        {itemIds.map((id) => (
+          <i data-tick={id} />
+        ))}
+      </div>
+      <span>{taxonomy.kind.find((k) => k.id === kindId)!.label[Astro.props.locale]}</span>{' '}
+      <b class="font-code">{String(itemIds.length).padStart(2, '0')}</b>
+    </div>
+  ))}
+</div>

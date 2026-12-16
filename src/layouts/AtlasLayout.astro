@@ -1,0 +1,58 @@
+---
+import '../styles/atlas.css';
+import AtlasHeader from '../components/AtlasHeader.astro';
+import AtlasFooter from '../components/AtlasFooter.astro';
+import { LOCALES, UI_DICT, stripLocalePrefix, localizePath, type Locale } from '../lib/i18n';
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  notFound?: boolean;
+}
+const { locale, title, description, notFound } = Astro.props;
+const t = UI_DICT[locale];
+const { basePath } = stripLocalePrefix(Astro.url.pathname);
+const url = (l: Locale) => new URL(localizePath(basePath, l), Astro.site);
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>
+      let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'midnight' : 'daylight';
+      try {
+        const saved = localStorage.getItem('rinshiu-atlas-theme');
+        if (['daylight', 'midnight'].includes(saved)) theme = saved;
+      } catch (error) {
+        console.warn('Atlas is using the system theme preference', error);
+      }
+      document.documentElement.dataset.theme = theme;
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title?title+' · RINSHIU Atlas':t.siteTagline}</title>
+    <meta name="description" content={description || t.siteMetaDescription} />
+    <link rel="icon" href="/favicon.svg" />
+    {notFound ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={url(locale)} />
+        {LOCALES.map((l) => (
+          <link rel="alternate" hreflang={l} href={url(l)} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={url('zh')} />
+      </>
+    )}
+  </head>
+  <body>
+    <a class="sr-only focus:not-sr-only" href="#main">
+      {t.skipToContent}
+    </a>
+    <AtlasHeader locale={locale} basePath={notFound ? '/' : basePath} />
+    <main id="main">
+      <slot />
+    </main>
+    <AtlasFooter locale={locale} />
+  </body>
+</html>

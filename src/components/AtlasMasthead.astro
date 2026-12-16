@@ -1,0 +1,22 @@
+---
+import { UI_DICT, formatCatalogNo, type Locale } from '../lib/i18n';
+import { getCatalog } from '../lib/catalog';
+import CollectionRuler from './CollectionRuler.astro';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props,
+  t = UI_DICT[locale];
+---
+
+<div class="atlas-plate-corners mast">
+  <h1>
+    <span class="atlas-wordmark-hero">Atlas</span>
+    {t.siteName}
+  </h1>
+  <div>
+    {t.totalItemsLabel}{' '}
+    <strong class="atlas-number">{formatCatalogNo(getCatalog().ruler.totalOpenCount)}</strong>
+  </div>
+</div>
+<CollectionRuler locale={locale} />

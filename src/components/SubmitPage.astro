@@ -1,0 +1,131 @@
+---
+import AtlasLayout from '../layouts/AtlasLayout.astro';
+import { getCatalog } from '../lib/catalog';
+import { UI_DICT, LOCALES, LOCALE_NATIVE_NAMES, formatCatalogNo, type Locale } from '../lib/i18n';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props,
+  t = UI_DICT[locale],
+  { items, taxonomy } = getCatalog();
+---
+
+<AtlasLayout locale={locale} title={t.submitPageTitle}>
+  <div class="atlas-prose-container registration">
+    <h1>{t.submitPageTitle}</h1>
+    <p>{t.submitPageLead}</p>
+    <form id="submit-form" method="post">
+      <div class="tabs">
+        <button type="button" id="new">
+          {t.submitTabNew}
+        </button>
+        <button type="button" id="report">
+          {t.submitTabReport}
+        </button>
+      </div>
+      <input hidden name="website" autocomplete="off" tabindex="-1" />
+      <fieldset id="suggest">
+        <label>
+          {t.submitFieldTitle} *<input name="title" required maxlength="200" pattern=".*\S.*" />
+        </label>
+        <label>
+          {t.submitFieldUrl} *
+          <input
+            name="url"
+            type="url"
+            required
+            pattern="https?://.+"
+            maxlength="500"
+            placeholder="https://"
+          />
+        </label>
+        <label>
+          {t.submitFieldSummaryLang}
+          <select name="summaryLang">
+            {LOCALES.map((l) => (
+              <option value={l} selected={locale === l}>
+                {LOCALE_NATIVE_NAMES[l]}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t.submitFieldSummary}
+          <textarea name="summary" maxlength="600"></textarea>
+        </label>
+        <label>
+          {t.submitFieldAccess}
+          <select name="access">
+            {taxonomy.access
+              .filter((v) => v.id !== 'community-channel')
+              .map((v) => (
+                <option value={v.id}>{v.label[locale]}</option>
+              ))}
+          </select>
+        </label>
+      </fieldset>
+      <fieldset id="problem" hidden disabled>
+        <label>
+          {t.submitFieldItem}
+          <select name="itemId">
+            <option value="">—</option>
+            {items.map((i) => (
+              <option value={i.id} data-links={JSON.stringify(i.links.map((l) => l.url))}>
+                {formatCatalogNo(i.catalogNo)} · {i.title}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t.submitFieldUrl}
+          <input
+            name="url"
+            type="url"
+            list="urls"
+            pattern="https?://.+"
+            maxlength="500"
+            placeholder="https://"
+          />
+        </label>
+        <datalist id="urls"></datalist>
+        <label>
+          {t.submitFieldReason}
+          <select name="reason">
+            {[
+              ['broken', t.submitReasonBroken],
+              ['login', t.submitReasonLogin],
+              ['changed', t.submitReasonChanged],
+              ['other', t.submitReasonOther],
+            ].map(([v, text]) => (
+              <option value={v}>{text}</option>
+            ))}
+          </select>
+        </label>
+      </fieldset>
+      <label>
+        {t.submitFieldNote}
+        <textarea name="note" rows="4" maxlength="2000"></textarea>
+      </label>
+      <div id="challenge"></div>
+      <p class="notice">
+        {t.submitPublicNoticeBefore} <strong>{t.submitPublicNoticeBold}</strong>{' '}
+        {t.submitPublicNoticeAfter}
+      </p>
+      <p role="alert" hidden>
+        {t.submitError}
+      </p>
+      <button class="atlas-primary-action" type="submit" disabled>
+        {t.submitButtonNew}
+      </button>
+      <div id="fallback" hidden>
+        <p>{t.submitGithubFallbackTitle}</p>
+        <a class="atlas-secondary-action">{t.submitGithubFallbackAction} ↗</a>
+      </div>
+    </form>
+    <section hidden role="status" id="success">
+      <h2>{t.submitSuccessTitle}</h2>
+      <a class="atlas-external-link"></a>
+    </section>
+  </div>
+</AtlasLayout>
+<script src="../scripts/submit-client.ts"></script>

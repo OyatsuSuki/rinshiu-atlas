@@ -1,0 +1,12 @@
+---
+import Page from '../../components/IndexPage.astro';
+import { getCatalog } from '../../lib/catalog';
+export function getStaticPaths() {
+  return getCatalog().taxonomy.subjects.map(({ id }) => ({
+    params: { slug: id },
+    props: { locale: 'zh' as const },
+  }));
+}
+---
+
+<Page locale={Astro.props.locale} slug={Astro.params.slug!} />

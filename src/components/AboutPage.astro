@@ -1,0 +1,32 @@
+---
+import AtlasLayout from '../layouts/AtlasLayout.astro';
+import { UI_DICT, type Locale } from '../lib/i18n';
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props,
+  t = UI_DICT[locale];
+---
+
+<AtlasLayout locale={locale} title={t.aboutPageTitle}>
+  <article class="atlas-prose-container atlas-prose reading">
+    <h1>{t.aboutPageTitle}</h1>
+    <p>{t.aboutLead}</p>
+    <h2>{t.aboutSelection}</h2>
+    <p>{t.aboutCriteria}</p>
+    <h2>{t.facetAccess}</h2>
+    <p>{t.aboutAccess}</p>
+    <h2>{t.aboutLanguages}</h2>
+    <p>{t.aboutFallback}</p>
+    <h2>{t.aboutOpenExportsTitle}</h2>
+    <p>{t.aboutDownload}</p>
+    <a href="/catalog.json">catalog.json</a> · <a href="/llms.txt">llms.txt</a>
+    <h2>{t.aboutLicenseTitle}</h2>
+    <p>{t.aboutRights}</p>
+    <a href="https://opensource.org/license/mit">MIT ↗</a> ·{' '}
+    <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a>
+    <h2>{t.aboutPrivacyTitle}</h2>
+    <p>{t.aboutSite}</p>
+    <a href="https://rinshiu.com/">rinshiu.com ↗</a>
+  </article>
+</AtlasLayout>
