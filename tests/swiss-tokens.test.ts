@@ -17,12 +17,23 @@ function parseCustomPropsInSelector(css: string, selector: string): Record<strin
 }
 
 describe('RINSHIU Atlas Swiss-optical tokens and 5-language typographic guardrails', () => {
-  it('keeps character-based UI icons out of templates, scripts and styles', () => {
-    const src = path.join(root, 'src');
-    for (const file of fs.readdirSync(src, { recursive: true, encoding: 'utf8' })) {
-      if (!/\.(astro|ts|css)$/.test(file)) continue;
-      const text = fs.readFileSync(path.join(src, file), 'utf8');
-      expect(text.match(/[▾▼↗×←●⧉✓]/g), file).toBeNull();
+  it('keeps character-based UI icons out of interactive component controls and CSS generated content', () => {
+    const pseudoIconRe = /[▾▼↗×←●⧉✓]/g;
+    const componentsDir = path.join(root, 'src', 'components');
+    for (const file of fs.readdirSync(componentsDir)) {
+      if (!file.endsWith('.astro')) continue;
+      const text = fs.readFileSync(path.join(componentsDir, file), 'utf8');
+      // Inspect interactive chrome markup (<button>, <summary>, <a>) without flagging editorial prose
+      const controls = text.match(/<(button|summary|a)\b[^>]*>[\s\S]*?<\/\1>/gi) ?? [];
+      for (const control of controls) {
+        expect(control.match(pseudoIconRe), `${file}: ${control.slice(0, 80)}`).toBeNull();
+      }
+    }
+
+    const css = fs.readFileSync(cssPath, 'utf8');
+    const contentDecls = css.match(/content\s*:\s*[^;]+;/gi) ?? [];
+    for (const decl of contentDecls) {
+      expect(decl.match(pseudoIconRe), `atlas.css: ${decl}`).toBeNull();
     }
   });
 

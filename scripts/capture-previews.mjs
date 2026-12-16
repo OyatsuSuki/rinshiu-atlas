@@ -58,9 +58,9 @@ let fallback = 0;
  * scholarly homepage rather than a dimmed legal dialog.
  */
 async function dismissCookieOverlays(page) {
-  // Prioritize rejecting/essential-only choices; buttons are ONLY searched inside
-  // verified cookie-consent containers so unrelated page forms/buttons are never clicked.
-  const rejectOrDismissPatterns = [
+  // Only trigger explicit rejection / essential-only / close actions strictly inside
+  // recognized cookie-consent containers so unrelated dialogs or opt-in actions are never clicked.
+  const rejectOrClosePatterns = [
     /^ablehnen$/i,
     /^alle ablehnen$/i,
     /^nur erforderliche/i,
@@ -71,11 +71,6 @@ async function dismissCookieOverlays(page) {
     /^necessary only/i,
     /^すべて拒否$/,
     /^必須のみ$/,
-    /^alles akzeptieren$/i,
-    /^alle cookies akzeptieren$/i,
-    /^ich stimme zu$/i,
-    /^accept all/i,
-    /^同意する$/,
     /^閉じる$/,
   ];
 
@@ -109,7 +104,6 @@ async function dismissCookieOverlays(page) {
     '[id*="cookie-consent"]',
     '[id*="cookieBanner"]',
     '[aria-label*="cookie" i]',
-    '[aria-label*="consent" i]',
     'ddb-cookie-banner',
   ];
 
@@ -127,18 +121,16 @@ async function dismissCookieOverlays(page) {
       return await frameOrPage.evaluate(
         ({ rawPatterns, selectors }) => {
           const regexes = rawPatterns.map((p) => new RegExp(p.source, p.flags));
-          const cookieTextRe = /cookie|クッキー|datenschutz|privacy|consent|einwilligung|technologien/i;
+          const cookieOnlyRe = /\bcookies?\b|クッキー/i;
           const containers = new Set();
 
           const findContainers = (rootNode) => {
             for (const sel of selectors) {
               for (const el of rootNode.querySelectorAll(sel)) containers.add(el);
             }
-            for (const el of rootNode.querySelectorAll('dialog, [role="dialog"], [role="alertdialog"], div, section, aside')) {
-              const style = getComputedStyle(el);
-              if (style.position !== 'fixed' && style.position !== 'sticky' && el.tagName !== 'DIALOG') continue;
+            for (const el of rootNode.querySelectorAll('dialog, [role="dialog"], [role="alertdialog"]')) {
               const text = (el.innerText || '').trim();
-              if (text.length > 0 && text.length < 1800 && cookieTextRe.test(text)) {
+              if (text.length > 0 && text.length < 1800 && cookieOnlyRe.test(text)) {
                 containers.add(el);
               }
             }
@@ -178,7 +170,7 @@ async function dismissCookieOverlays(page) {
           return null;
         },
         {
-          rawPatterns: rejectOrDismissPatterns.map((r) => ({ source: r.source, flags: r.flags })),
+          rawPatterns: rejectOrClosePatterns.map((r) => ({ source: r.source, flags: r.flags })),
           selectors: cmpSelectors,
         },
       );
@@ -203,10 +195,11 @@ async function dismissCookieOverlays(page) {
     }
   }
 
-  // Fallback CSS cleanup strictly scoped to identified CMP modals and their linked backdrops
+  // Fallback CSS cleanup strictly scoped to identified CMP containers, explicit cookie dialogs,
+  // and their directly associated backdrops (never removing generic nav/header/sticky page bars).
   await page.evaluate(
     ({ selectors, backdropSelectors }) => {
-      const cookieTextRe = /cookie|クッキー|datenschutz|privacy|consent|einwilligung|technologien/i;
+      const cookieOnlyRe = /\bcookies?\b|クッキー/i;
       const backdropHintRe = /backdrop|overlay|underlay|dimmer|mask|modal/i;
       const removedParents = new Set();
       let removedAny = false;
@@ -231,13 +224,9 @@ async function dismissCookieOverlays(page) {
         }
       }
 
-      for (const el of Array.from(document.querySelectorAll('dialog, [role="dialog"], [role="alertdialog"], div, section, aside'))) {
-        const style = getComputedStyle(el);
-        if (style.position !== 'fixed' && style.position !== 'sticky' && el.tagName !== 'DIALOG') continue;
-        const z = Number.parseInt(style.zIndex || '0', 10);
-        if (el.tagName !== 'DIALOG' && (Number.isNaN(z) || z < 20)) continue;
+      for (const el of Array.from(document.querySelectorAll('dialog, [role="dialog"], [role="alertdialog"]'))) {
         const text = (el.innerText || '').trim();
-        if (text.length > 0 && text.length < 1800 && cookieTextRe.test(text)) {
+        if (text.length > 0 && text.length < 1800 && cookieOnlyRe.test(text)) {
           removeAssociatedBackdrop(el);
           if (el.parentElement) removedParents.add(el.parentElement);
           el.remove();
@@ -252,7 +241,6 @@ async function dismissCookieOverlays(page) {
         }
       }
 
-      // Remove empty modal backdrop wrappers that directly contained a removed cookie modal
       for (const parent of removedParents) {
         if (!parent || parent === document.body || parent === document.documentElement) continue;
         const meta = `${parent.id} ${typeof parent.className === 'string' ? parent.className : ''}`;
