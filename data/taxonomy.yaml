@@ -331,6 +331,14 @@ subjects:
       de: Hannah Arendt
       fr: Hannah Arendt
       ja: ハンナ・アーレント
+  - id: deleuze
+    nativeName: Gilles Deleuze
+    label:
+      zh: 德勒兹
+      en: Deleuze
+      de: Deleuze
+      fr: Deleuze
+      ja: ドゥルーズ
   - id: hume
     nativeName: David Hume
     label:

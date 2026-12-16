@@ -1,0 +1,63 @@
+id: webdeleuze
+catalogNo: 55
+title: WebDeleuze
+titleLang: fr
+localizedTitle:
+  zh: 德勒兹公开讲课档案（WebDeleuze）
+  en: WebDeleuze — Gilles Deleuze Lecture Archive
+  de: WebDeleuze — Vorlesungsarchiv Gilles Deleuze
+  ja: WebDeleuze（ドゥルーズ講義アーカイブ）
+aliases:
+  - Webdeleuze
+  - 德勒兹
+  - Gilles Deleuze
+  - Vincennes
+  - 巴黎八大
+  - 反俄狄浦斯
+  - 千高原
+  - 电影
+  - Anti-Oedipe
+  - Mille Plateaux
+summary:
+  zh: 吉尔·德勒兹 1970 至 1980 年代在巴黎第八大学（万森纳）的公开哲学课程文本与录音档案，涵盖斯宾诺莎、康德、莱布尼茨、卢梭、福柯、绘画、电影与《反俄狄浦斯》《千高原》专题，附法语原文及多语译本。
+  en: Open archive of Gilles Deleuze’s 1970s–1980s Vincennes / Paris 8 philosophy seminars—covering Spinoza, Kant, Leibniz, Rousseau, Foucault, painting, cinema, and Anti-Oedipus / A Thousand Plateaus—with French transcripts, audio, and multilingual translations.
+  de: Freies Archiv der Vorlesungen von Gilles Deleuze an der Universität Paris 8 (Vincennes) aus den 1970er- und 1980er-Jahren zu Spinoza, Kant, Leibniz, Rousseau, Foucault, Malerei, Kino sowie Anti-Ödipus / Tausend Plateaus, auf Französisch und in mehreren Übersetzungen.
+  fr: Archive ouverte des cours de Gilles Deleuze à Vincennes / Paris 8 (années 1970–1980) sur Spinoza, Kant, Leibniz, Rousseau, Foucault, la peinture, le cinéma et L’Anti-Œdipe / Mille Plateaux, en français avec traductions et enregistrements.
+  ja: ジル・ドゥルーズによる1970〜80年代パリ第8大学（ヴァンセンヌ）の公開哲学講義アーカイブ。スピノザ、カント、ライプニッツ、ルソー、フーコー、絵画、映画、『アンチ・オイディプス』『千のプラトー』の講義録を仏語原文・多言語訳・音声付きで公開。
+notes:
+  zh: 课程按专题与讲课日期编排，大量讲次同步提供法、英、德、西等多语译文与可下载文本，是研读德勒兹哲学史讲读（尤其斯宾诺莎、康德与莱布尼茨专题）的重要一手资料库。
+  en: Sessions are organized by theme and lecture date, with many transcripts offered in French alongside English, German, or Spanish translations and downloadable files—an essential primary archive for Deleuze’s readings of Spinoza, Kant, and Leibniz.
+  de: Die Sitzungen sind nach Themen und Daten geordnet; zahlreiche Vorlesungen stehen im französischen Original sowie in englischer, deutscher oder spanischer Übersetzung zum freien Lesen und Herunterladen bereit.
+  fr: Les séances sont classées par thème et par date, avec de nombreuses transcriptions en français accompagnées de traductions (anglais, allemand, espagnol) et de téléchargements—ressource clé pour ses lectures de Spinoza, Kant et Leibniz.
+  ja: 講義は主題と日付順に整理され、フランス語原文に加え英・独・西語訳やダウンロード用テキストも多数収録されており、ドゥルーズによるスピノザ・カント・ライプニッツ読解の重要一次資料です。
+links:
+  - url: https://www.webdeleuze.com/
+    label:
+      zh: 打开 WebDeleuze
+      en: Open WebDeleuze
+      de: WebDeleuze öffnen
+      fr: Ouvrir WebDeleuze
+      ja: WebDeleuze を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+  - digital-archive
+capabilities:
+  - full-text
+  - download
+languages:
+  - fr
+  - en
+  - de
+  - mul
+subjects:
+  - philosophy
+  - deleuze
+  - contemporary-philosophy
+  - spinoza
+  - kant
+  - leibniz
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: community-v1

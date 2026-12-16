@@ -85,9 +85,11 @@ async function init() {
   script.onload = () => {
     try {
       widget = (window as typeof window & { turnstile: Widget }).turnstile;
+      const sky = document.documentElement.dataset.sky ?? '';
       id = widget.render('#challenge', {
         sitekey: config.turnstileSiteKey,
         size: 'flexible',
+        theme: sky === 'midnight' || sky === 'twilight' ? 'dark' : 'light',
         'response-field': false,
         callback: (v: string) => {
           token = v;
