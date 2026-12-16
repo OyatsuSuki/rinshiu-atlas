@@ -1,0 +1,38 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "rinshiu-atlas",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-05",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.01
+    }
+  },
+  "routes": [
+    {
+      "pattern": "atlas.rinshiu.com",
+      "custom_domain": true
+    }
+  ],
+  // Provision production secrets via `wrangler secret put`:
+  // TURNSTILE_SECRET_KEY, GITHUB_ISSUES_TOKEN, IP_HASH_SALT
+  "vars": {
+    "GITHUB_REPO": "rinshiu/rinshiu-atlas",
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGnBXLppxSiirejJ",
+    "SUBMIT_DAILY_IP_LIMIT": "10"
+  }
+}
