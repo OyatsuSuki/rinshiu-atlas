@@ -214,4 +214,101 @@ describe('Cloudflare Worker /api/config and /api/submit (Turnstile -> GitHub Iss
       vi.unstubAllGlobals();
     }
   });
+
+  it('rejects control chars/newlines in URL, title, and invalid itemId; catches upstream network errors; and preserves quota on Turnstile failure', async () => {
+    const env = createBaseEnv({ SUBMIT_DAILY_IP_LIMIT: '1' });
+
+    // Newline in URL -> 400
+    const nlUrl = await worker.fetch(
+      new Request('https://atlas.rinshiu.com/api/submit', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'submission',
+          title: 'Clean Title',
+          url: 'https://example.org/\n### Injected',
+          turnstileToken: 'tok',
+        }),
+      }),
+      env,
+    );
+    expect(nlUrl.status).toBe(400);
+
+    // Invalid itemId with backticks -> 400
+    const badItem = await worker.fetch(
+      new Request('https://atlas.rinshiu.com/api/submit', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          mode: 'broken-link',
+          itemId: 'bad`id\n## inject',
+          turnstileToken: 'tok',
+        }),
+      }),
+      env,
+    );
+    expect(badItem.status).toBe(400);
+
+    // Turnstile failure does NOT burn rate-limit quota
+    let call = 0;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes('siteverify')) {
+          call += 1;
+          return new Response(JSON.stringify({ success: call > 1 }), { status: 200 });
+        }
+        return new Response(
+          JSON.stringify({ number: 50, html_url: 'https://github.com/rinshiu/rinshiu-atlas/issues/50' }),
+          { status: 201 },
+        );
+      }),
+    );
+    try {
+      const makeReq = () =>
+        new Request('https://atlas.rinshiu.com/api/submit', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.77' },
+          body: JSON.stringify({
+            mode: 'submission',
+            title: 'Retry Test',
+            url: 'https://example.org/retry',
+            turnstileToken: 'tok',
+          }),
+        });
+      expect((await worker.fetch(makeReq(), env)).status).toBe(403);
+      expect((await worker.fetch(makeReq(), env)).status).toBe(201);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+
+    // Upstream network error returns JSON 502 instead of throwing
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        throw new Error('network down');
+      }),
+    );
+    try {
+      const env2 = createBaseEnv();
+      const res502 = await worker.fetch(
+        new Request('https://atlas.rinshiu.com/api/submit', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({
+            mode: 'submission',
+            title: 'Net Down',
+            url: 'https://example.org/down',
+            turnstileToken: 'tok',
+          }),
+        }),
+        env2,
+      );
+      expect(res502.status).toBe(502);
+      expect((await res502.json()).ok).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });

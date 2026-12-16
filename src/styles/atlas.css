@@ -1272,6 +1272,7 @@ main :is(h1, h2) {
   }
   .tools select {
     max-width: 35%;
+    min-height: 44px;
   }
   .tools [data-mode] {
     min-height: 44px;
@@ -1303,7 +1304,11 @@ main :is(h1, h2) {
   }
   .atlas-facet-option,
   #narrow,
+  #tokens button,
   .atlas-filter-token,
+  .atlas-tag-btn,
+  [data-copy],
+  .atlas-record-meta dd a,
   .atlas-entry-actions a {
     min-height: 44px;
   }

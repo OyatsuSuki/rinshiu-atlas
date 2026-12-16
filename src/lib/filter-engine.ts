@@ -95,6 +95,76 @@ export function normalizeForSearch(input: string): string {
     .trim();
 }
 
+export function findHighlightRange(
+  raw: string,
+  words: string[],
+): { start: number; end: number } | null {
+  if (!raw || words.length === 0) return null;
+
+  let folded = '';
+  const charStarts: number[] = [];
+  const charEnds: number[] = [];
+  let inSpace = false;
+
+  for (let i = 0; i < raw.length; ) {
+    const cp = raw.codePointAt(i)!;
+    const ch = String.fromCodePoint(cp);
+    const next = i + ch.length;
+
+    if (/\s/.test(ch)) {
+      if (folded.length > 0 && !inSpace) {
+        folded += ' ';
+        charStarts.push(i);
+        charEnds.push(next);
+        inSpace = true;
+      }
+    } else {
+      inSpace = false;
+      const piece = ch
+        .normalize('NFKC')
+        .toLowerCase()
+        .replace(/[øßæœłđðþ]/g, (c) => CHAR_FOLD_MAP[c] ?? c)
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+      for (const fch of piece) {
+        folded += fch;
+        charStarts.push(i);
+        charEnds.push(next);
+      }
+    }
+    i = next;
+  }
+
+  let bestStart = Infinity;
+  let bestEnd = 0;
+
+  for (const word of words) {
+    if (!word) continue;
+    let idx = -1;
+    if (/^[a-z0-9]{1,2}$/.test(word)) {
+      const re = new RegExp(`(^|[^a-z0-9])(${escapeRegExp(word)})(?=$|[^a-z0-9])`);
+      const m = re.exec(folded);
+      if (m) idx = m.index + m[1].length;
+    } else {
+      idx = folded.indexOf(word);
+    }
+
+    if (idx >= 0 && idx < bestStart) {
+      bestStart = idx;
+      bestEnd = idx + word.length;
+    }
+  }
+
+  if (bestEnd === 0 || bestStart >= charStarts.length || bestEnd - 1 >= charEnds.length) {
+    return null;
+  }
+
+  return {
+    start: charStarts[bestStart],
+    end: charEnds[bestEnd - 1],
+  };
+}
+
 function tokenizeQuery(query: string): string[] {
   const normalized = normalizeForSearch(query);
   if (!normalized) return [];

@@ -2,6 +2,7 @@ import { UI_DICT, localizePath, type Locale } from '../lib/i18n';
 import { dimensions, type Dimension } from '../lib/facets';
 import {
   filterCatalogEntries,
+  findHighlightRange,
   computeFacetCounts,
   classifyEmptyState,
   normalizeForSearch,
@@ -126,12 +127,25 @@ for (const b of all<HTMLButtonElement>('[data-dim]'))
     render();
     root.scrollIntoView();
   };
-function panel(open: boolean) {
+let matrixOpener: HTMLButtonElement | null = null;
+function panel(open: boolean, opener?: HTMLButtonElement | null) {
   matrix.hidden = !open;
-  for (const b of all('.facet-toggle')) b.setAttribute('aria-expanded', String(open));
+  if (open && opener) matrixOpener = opener;
+  for (const b of all<HTMLButtonElement>('.facet-toggle')) {
+    b.setAttribute('aria-expanded', String(open && (!matrixOpener || b === matrixOpener)));
+  }
   if (open) counts();
 }
-for (const b of all('.facet-toggle')) b.onclick = () => panel(matrix.hidden);
+for (const b of all<HTMLButtonElement>('.facet-toggle')) {
+  b.onclick = () => {
+    const switching = !matrix.hidden && matrixOpener && matrixOpener !== b;
+    if (switching) {
+      panel(true, b);
+    } else {
+      panel(matrix.hidden, b);
+    }
+  };
+}
 for (const b of all('.drawer-trigger')) {
   b.onclick = () => {
     if (state.query !== query.value.trim()) search();
@@ -152,6 +166,7 @@ $('#apply').onclick = () => {
   dialog.close();
   render();
   root.scrollIntoView();
+  if (mobile.matches) query.focus({ preventScroll: true });
 };
 $('#cancel').onclick = () => dialog.close();
 dialog.onclick = (e) => {
@@ -182,33 +197,12 @@ function mark(el: Element | null, words: string[]) {
   if (!el) return;
   const raw = el.textContent ?? '';
   el.textContent = raw;
-  if (!words.length) return;
-  const norm = normalizeForSearch(raw);
-  let start = Infinity,
-    end = 0;
-  for (const word of words) {
-    let i = norm.indexOf(word);
-    if (/^[a-z0-9]{1,2}$/.test(word))
-      i = new RegExp('(?<![a-z0-9])' + word + '(?![a-z0-9])').exec(norm)?.index ?? -1;
-    if (i >= 0 && i < start) {
-      start = i;
-      end = i + word.length;
-    }
-  }
-  if (!end) return;
-  // Map folded characters (e.g. ß → ss) back to the original title.
-  const offsets: number[] = [];
-  let n = 0;
-  for (const char of raw) {
-    n += char.length;
-    while (offsets.length < normalizeForSearch(raw.slice(0, n)).length) offsets.push(n);
-  }
-  const a = offsets[start - 1] ?? 0,
-    b = offsets[end - 1];
+  const range = findHighlightRange(raw, words);
+  if (!range) return;
   const m = document.createElement('mark');
   m.className = 'atlas-match';
-  m.textContent = raw.slice(a, b);
-  el.replaceChildren(raw.slice(0, a), m, raw.slice(b));
+  m.textContent = raw.slice(range.start, range.end);
+  el.replaceChildren(raw.slice(0, range.start), m, raw.slice(range.end));
 }
 function results(list: ScoredEntry[], group: string, words: string[]) {
   const section = $('[data-community="' + group + '"]');
@@ -306,7 +300,11 @@ $('#erase').onclick = () => {
 };
 document.addEventListener('keydown', (e) => {
   if (dialog.open || e.isComposing) return;
-  if (e.key === 'Escape') panel(false);
+  if (e.key === 'Escape' && !matrix.hidden) {
+    const insideMatrix = matrix.contains(document.activeElement);
+    panel(false);
+    if (insideMatrix) matrixOpener?.focus();
+  }
   if (
     e.key === '/' &&
     !e.ctrlKey &&

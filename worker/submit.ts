@@ -24,12 +24,17 @@ function cleanText(raw: unknown, maxLen: number): string | undefined {
   return trimmed.slice(0, maxLen);
 }
 
-function isValidHttpUrl(raw: string): boolean {
+const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const CONTROL_CHAR_RE = /[\u0000-\u001f\u007f]/;
+
+function normalizeHttpUrl(raw: string): string | null {
+  if (CONTROL_CHAR_RE.test(raw)) return null;
   try {
     const parsed = new URL(raw);
-    return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+    if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+    return parsed.href;
   } catch {
-    return false;
+    return null;
   }
 }
 
@@ -97,12 +102,20 @@ export function validatePayload(
     return { ok: false, response: jsonResponse({ ok: false, code: 'MISSING_TURNSTILE' }, 400) };
   }
 
-  const url = cleanText(raw.url, 500);
-  if (url && !isValidHttpUrl(url)) {
-    return { ok: false, response: jsonResponse({ ok: false, code: 'INVALID_URL' }, 400) };
+  const rawUrl = cleanText(raw.url, 500);
+  let url: string | undefined;
+  if (rawUrl) {
+    const normalized = normalizeHttpUrl(rawUrl);
+    if (!normalized) {
+      return { ok: false, response: jsonResponse({ ok: false, code: 'INVALID_URL' }, 400) };
+    }
+    url = normalized;
   }
 
   const title = cleanText(raw.title, 200);
+  if (title && CONTROL_CHAR_RE.test(title)) {
+    return { ok: false, response: jsonResponse({ ok: false, code: 'INVALID_TITLE' }, 400) };
+  }
   const summaryLangRaw = cleanText(raw.summaryLang, 10);
   const summaryLang = summaryLangRaw && ALLOWED_LANGS.has(summaryLangRaw) ? summaryLangRaw : 'zh';
   const summary = cleanText(raw.summary, 600);
@@ -110,6 +123,9 @@ export function validatePayload(
   const access = accessRaw && ALLOWED_ACCESS.has(accessRaw) ? accessRaw : 'open';
   const note = cleanText(raw.note, 2000);
   const itemId = cleanText(raw.itemId, 120);
+  if (itemId && !SLUG_RE.test(itemId)) {
+    return { ok: false, response: jsonResponse({ ok: false, code: 'INVALID_ITEM_ID' }, 400) };
+  }
   const reasonRaw = cleanText(raw.reason, 32);
   const reason = reasonRaw && ALLOWED_REASONS.has(reasonRaw) ? reasonRaw : 'broken';
   const linkIndex =
@@ -174,9 +190,13 @@ async function checkAndConsumeRateLimit(request: Request, env: Env): Promise<boo
   return true;
 }
 
-async function verifyTurnstile(token: string, request: Request, env: Env): Promise<boolean> {
+async function verifyTurnstile(
+  token: string,
+  request: Request,
+  env: Env,
+): Promise<'ok' | 'failed' | 'upstream_error'> {
   const secret = env.TURNSTILE_SECRET_KEY?.trim();
-  if (!secret) return false;
+  if (!secret) return 'failed';
 
   const form = new URLSearchParams();
   form.set('secret', secret);
@@ -184,14 +204,19 @@ async function verifyTurnstile(token: string, request: Request, env: Env): Promi
   const ip = request.headers.get('cf-connecting-ip');
   if (ip) form.set('remoteip', ip);
 
-  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-    method: 'POST',
-    headers: { 'content-type': 'application/x-www-form-urlencoded' },
-    body: form.toString(),
-  });
-  if (!res.ok) return false;
-  const data = (await res.json()) as { success?: boolean };
-  return data.success === true;
+  try {
+    const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: form.toString(),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) return 'upstream_error';
+    const data = (await res.json()) as { success?: boolean };
+    return data.success === true ? 'ok' : 'failed';
+  } catch {
+    return 'upstream_error';
+  }
 }
 
 function buildGithubIssue(input: ValidatedSubmission): { title: string; body: string; labels: string[] } {
@@ -272,41 +297,49 @@ export async function handleSubmitRequest(request: Request, env: Env): Promise<R
   const validated = validatePayload(parsed.data);
   if (!validated.ok) return validated.response;
 
+  const turnstileStatus = await verifyTurnstile(validated.value.turnstileToken, request, env);
+  if (turnstileStatus === 'upstream_error') {
+    return jsonResponse({ ok: false, code: 'TURNSTILE_UPSTREAM_ERROR' }, 502);
+  }
+  if (turnstileStatus === 'failed') {
+    return jsonResponse({ ok: false, code: 'TURNSTILE_FAILED' }, 403);
+  }
+
   const allowed = await checkAndConsumeRateLimit(request, env);
   if (!allowed) {
     return jsonResponse({ ok: false, code: 'RATE_LIMITED' }, 429);
   }
 
-  const turnstileOk = await verifyTurnstile(validated.value.turnstileToken, request, env);
-  if (!turnstileOk) {
-    return jsonResponse({ ok: false, code: 'TURNSTILE_FAILED' }, 403);
-  }
-
   const issue = buildGithubIssue(validated.value);
   const repo = env.GITHUB_REPO!.trim();
-  const ghRes = await fetch(`https://api.github.com/repos/${repo}/issues`, {
-    method: 'POST',
-    headers: {
-      authorization: `Bearer ${env.GITHUB_ISSUES_TOKEN!.trim()}`,
-      accept: 'application/vnd.github+json',
-      'content-type': 'application/json',
-      'user-agent': 'rinshiu-atlas-worker/1.0',
-      'x-github-api-version': '2022-11-28',
-    },
-    body: JSON.stringify(issue),
-  });
+  try {
+    const ghRes = await fetch(`https://api.github.com/repos/${repo}/issues`, {
+      method: 'POST',
+      headers: {
+        authorization: `Bearer ${env.GITHUB_ISSUES_TOKEN!.trim()}`,
+        accept: 'application/vnd.github+json',
+        'content-type': 'application/json',
+        'user-agent': 'rinshiu-atlas-worker/1.0',
+        'x-github-api-version': '2022-11-28',
+      },
+      body: JSON.stringify(issue),
+      signal: AbortSignal.timeout(10_000),
+    });
 
-  if (!ghRes.ok) {
+    if (!ghRes.ok) {
+      return jsonResponse({ ok: false, code: 'GITHUB_UPSTREAM_ERROR' }, 502);
+    }
+
+    const created = (await ghRes.json()) as { number: number; html_url: string };
+    return jsonResponse(
+      {
+        ok: true,
+        issueNumber: created.number,
+        issueUrl: created.html_url,
+      },
+      201,
+    );
+  } catch {
     return jsonResponse({ ok: false, code: 'GITHUB_UPSTREAM_ERROR' }, 502);
   }
-
-  const created = (await ghRes.json()) as { number: number; html_url: string };
-  return jsonResponse(
-    {
-      ok: true,
-      issueNumber: created.number,
-      issueUrl: created.html_url,
-    },
-    201,
-  );
 }
