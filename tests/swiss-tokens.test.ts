@@ -70,4 +70,14 @@ describe('RINSHIU Atlas Swiss-optical tokens and 5-language typographic guardrai
     expect(css).toContain('hyphens: auto');
     expect(css).toContain('tabular-nums');
   });
+
+  it('keeps generic a:hover and button:hover inside @layer base so primary action buttons retain --accent-ink on hover', () => {
+    const css = fs.readFileSync(cssPath, 'utf-8');
+    const componentsIdx = css.indexOf('@layer components');
+    expect(componentsIdx).toBeGreaterThan(0);
+
+    const afterBase = css.slice(componentsIdx);
+    expect(afterBase).not.toMatch(/(?:^|[,\n])\s*(?:a|button):hover\b/);
+    expect(css.slice(0, componentsIdx)).toMatch(/a:hover,\s*\n\s*button:hover/);
+  });
 });
