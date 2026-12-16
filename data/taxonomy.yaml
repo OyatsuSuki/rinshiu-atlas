@@ -332,6 +332,7 @@ subjects:
       fr: Hannah Arendt
       ja: ハンナ・アーレント
   - id: deleuze
+    featured: true
     nativeName: Gilles Deleuze
     label:
       zh: 德勒兹
@@ -339,6 +340,12 @@ subjects:
       de: Deleuze
       fr: Deleuze
       ja: ドゥルーズ
+    editorialNote:
+      zh: "研读德勒兹巴黎第八大学（万森纳）公开讲课档案时，可将 WebDeleuze 与普渡大学 The Deleuze Seminars 互补使用：WebDeleuze 收录早年法语与多语译文及音频速查，普渡大学项目则依托新近抢救录音提供系统校订的法语转写与注释英译本。"
+      en: "When studying Gilles Deleuze’s Vincennes / Paris 8 seminar lectures, pair WebDeleuze with Purdue University’s The Deleuze Seminars: WebDeleuze offers broad multilingual transcripts and audio, while the Purdue project provides newly revised French transcriptions and annotated English translations based on rescued recordings."
+      de: "Für Gilles Deleuzes Pariser Seminare ergänzen sich WebDeleuze und The Deleuze Seminars (Purdue University): WebDeleuze bietet breite mehrsprachige Transkriptionen und Aufnahmen, während das Purdue-Projekt auf Basis geretteter Tonbänder neu edierte französische Texte und kommentierte englische Übersetzungen bereitstellt."
+      fr: "Pour les cours de Gilles Deleuze à Vincennes / Paris 8, WebDeleuze et The Deleuze Seminars (Purdue) se complètent : WebDeleuze réunit transcriptions multilingues et extraits audio, tandis que le projet de Purdue publie des transcriptions françaises révisées et de nouvelles traductions anglaises à partir d’enregistrements sauvegardés."
+      ja: "ドゥルーズのパリ第8大学講義録を読む際は、WebDeleuze とパデュー大学 The Deleuze Seminars の併用が有効です。WebDeleuze は多言語訳・音声を手早く参照でき、パデュー大学の企画は救出録音に基づく校訂フランス語テキストと注釈付き新英訳を整備しています。"
   - id: hume
     nativeName: David Hume
     label:

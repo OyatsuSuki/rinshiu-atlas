@@ -75,13 +75,13 @@ const ORIGINAL_60_URLS = [
 ];
 
 describe('V1 seed catalog data integrity and 60-URL completeness', () => {
-  it('loads all 55 validated projects with contiguous catalogNo 1..55 and full 5-language summaries', () => {
+  it('loads all 56 validated projects with contiguous catalogNo 1..56 and full 5-language summaries', () => {
     const dataset = loadCatalogFromDir(process.cwd(), false);
-    expect(dataset.items.length).toBe(55);
-    expect(dataset.ruler.totalOpenCount).toBe(55);
+    expect(dataset.items.length).toBe(56);
+    expect(dataset.ruler.totalOpenCount).toBe(56);
 
     const nos = dataset.items.map((item) => item.catalogNo);
-    expect(nos).toEqual(Array.from({ length: 55 }, (_, i) => i + 1));
+    expect(nos).toEqual(Array.from({ length: 56 }, (_, i) => i + 1));
 
     for (const item of dataset.items) {
       for (const locale of LOCALES) {
@@ -142,6 +142,8 @@ describe('V1 seed catalog data integrity and 60-URL completeness', () => {
     checkHit('LSJ', 'perseus-digital-library');
     checkHit('Deleuze', 'webdeleuze');
     checkHit('德勒兹', 'webdeleuze');
+    checkHit('Purdue', 'deleuze-seminars-purdue');
+    checkHit('德勒兹', 'deleuze-seminars-purdue');
   });
 
   it('tracks a valid preview record for every catalog item and verifies every captured WebP exists on disk', () => {
@@ -167,6 +169,6 @@ describe('V1 seed catalog data integrity and 60-URL completeness', () => {
       }
     }
 
-    expect(capturedCount).toBe(55);
+    expect(capturedCount).toBe(56);
   });
 });

@@ -2,6 +2,7 @@ import { UI_DICT, localizePath, type Locale } from '../lib/i18n';
 import { dimensions, type Dimension } from '../lib/facets';
 import { bindMenu, dismiss, reveal, settle } from './disclosures';
 import { trackCards } from './catalog-motion';
+import { nudgeMagicCircle } from './celestial-resonance';
 import {
   filterCatalogEntries,
   findHighlightRange,
@@ -46,6 +47,12 @@ if (root.dataset.topic) state.subjects = [];
 if (!entries.some((i) => i.access === community)) state.includeCommunity = false;
 state.access = state.access.filter((a) => a !== community);
 query.value = state.query;
+const openTotal = entries.filter((entry) => entry.access !== community).length;
+let matched = openTotal;
+function resonateResults(count: number, filters: FilterState) {
+  const total = filters.includeCommunity ? entries.length : openTotal;
+  nudgeMagicCircle({ type: 'results', focusRatio: total ? count / total : 1 });
+}
 function clear(s: FilterState) {
   for (const k of dimensions) s[k] = [];
   s.includeCommunity = false;
@@ -83,6 +90,7 @@ function tokens() {
       const label =
         options.find((o) => o.name === k && o.value === id)?.nextElementSibling?.textContent ?? id;
       chip(k + ':' + id, label, () => {
+        nudgeMagicCircle({ type: 'facet', direction: -1 });
         select(state, k, id, false);
         render();
       });
@@ -100,6 +108,7 @@ function tokens() {
   }
 }
 function reset() {
+  nudgeMagicCircle({ type: 'facet', direction: -1 });
   clear(state);
   render();
 }
@@ -127,6 +136,7 @@ function counts() {
   }
   if (draft) {
     const r = filterCatalogEntries(entries, draft, locale);
+    resonateResults(r.openResults.length + r.communityResults.length, draft);
     $('#apply').textContent = t.filterApplyCount.replace(
       '{n}',
       String(r.openResults.length + r.communityResults.length),
@@ -135,11 +145,13 @@ function counts() {
 }
 for (const o of options)
   o.onchange = () => {
+    nudgeMagicCircle({ type: 'facet', direction: o.checked ? 1 : -1 });
     select(draft ?? state, o.name as Dimension, o.value, o.checked);
     draft ? counts() : render();
   };
 for (const b of all<HTMLButtonElement>('[data-dim]'))
   b.onclick = () => {
+    nudgeMagicCircle({ type: 'facet', direction: 1 });
     select(state, b.dataset.dim as Dimension, b.value, true);
     render();
     root.scrollIntoView();
@@ -150,7 +162,9 @@ for (const b of segments) {
   const pair = segments.find((other) => other !== b && other.dataset.kind === kind)!;
   const pairFocus = () => pair.classList.toggle('paired', b.matches(':hover, :focus-visible'));
   b.onpointerenter = b.onpointerleave = b.onfocus = b.onblur = pairFocus;
+  b.addEventListener('pointerenter', () => nudgeMagicCircle({ type: 'hover' }));
   b.onclick = () => {
+    nudgeMagicCircle({ type: 'ruler', direction: state.kind.includes(kind) ? -1 : 1 });
     select(state, 'kind', kind, !state.kind.includes(kind));
     render();
   };
@@ -206,6 +220,7 @@ matrix.onkeydown = (event) => {
 };
 $('#reset').onclick = () => {
   if (draft) {
+    nudgeMagicCircle({ type: 'facet', direction: -1 });
     clear(draft);
     counts();
   }
@@ -227,6 +242,7 @@ dialog.onclick = (e) => {
 };
 dialog.onclose = () => {
   draft = null;
+  resonateResults(matched, state);
   filterToggle.setAttribute('aria-expanded', 'false');
   matrix.hidden = true;
   matrixHome.append(matrix);
@@ -278,6 +294,8 @@ function render(sync = true) {
   const { openResults, communityResults, matchedOpenIds } = filterCatalogEntries(entries, state, locale);
   const n = openResults.length + communityResults.length,
     active = countActiveFacetSelections(state);
+  matched = n;
+  resonateResults(n, state);
   const words = normalizeForSearch(state.query).split(' ').filter(Boolean);
   const ids = new Set([...matchedOpenIds, ...communityResults.map(({ entry }) => entry.id)]);
   for (const [id, row] of rows) row.hidden = !ids.has(id);
@@ -340,14 +358,19 @@ function render(sync = true) {
   }
 }
 bindMenu(sortMenu);
+sortMenu.addEventListener('toggle', () => {
+  if (sortMenu.open) nudgeMagicCircle({ type: 'sort' });
+});
 for (const option of sortOptions) {
   option.onchange = () => {
+    nudgeMagicCircle({ type: 'sort' });
     state.sort = option.value as FilterState['sort'];
     render();
   };
 }
 for (const b of all('[data-mode]')) {
   b.onclick = () => {
+    nudgeMagicCircle({ type: 'view', direction: b.dataset.mode === 'cards' ? -1 : 1 });
     state.view = b.dataset.mode as FilterState['view'];
     render();
   };
@@ -372,7 +395,12 @@ query.addEventListener('compositionend', () => {
   composing = false;
   search();
 });
+query.onfocus = () => nudgeMagicCircle({ type: 'focus' });
+query.onblur = () => nudgeMagicCircle({ type: 'blur' });
+let previousLength = query.value.length;
 query.oninput = () => {
+  nudgeMagicCircle({ type: query.value.length < previousLength ? 'erase' : 'type' });
+  previousLength = query.value.length;
   syncQueryControls();
   if (!composing) {
     clearTimeout(timer);
@@ -380,6 +408,8 @@ query.oninput = () => {
   }
 };
 erase.onclick = () => {
+  nudgeMagicCircle({ type: 'erase' });
+  previousLength = 0;
   query.value = '';
   search();
   query.focus();

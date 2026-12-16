@@ -1,5 +1,18 @@
-import { createPulse, polaris } from './celestial-geometry';
+import { drawFront, polaris } from './celestial-geometry';
 import { chartPoint, type SkyCatalog } from './sky-projection';
+import {
+  advanceWaves,
+  connectSky,
+  duration,
+  launchRipple,
+  siderealSpeed,
+  reduceMotion,
+  requestPaint,
+  resonanceState as pole,
+  smooth,
+  type Wave,
+} from './celestial-resonance';
+import { createAlignment } from './sky-alignment';
 
 const turn = 2 * Math.PI;
 
@@ -30,11 +43,14 @@ function makeChart(catalog: SkyCatalog) {
   }
   const stars = catalog.stars.map(([hip, ra, dec, mag, bv]) => ({
     ...chartPoint(ra, dec),
+    screenX: 0,
+    screenY: 0,
     radius: 2.35 - mag / 280,
     bv,
     phase: ((hip % 100) * turn) / 100,
     speed: 0.75 + (hip % 37) / 40,
   }));
+  stars.sort((a, b) => b.radius - a.radius);
   return { lines, ecliptic, stars };
 }
 
@@ -55,115 +71,179 @@ function palette(stars: { bv: number }[]) {
       stops.findIndex((n) => n >= value),
     );
     const mix = (value - stops[i - 1]) / (stops[i] - stops[i - 1]);
-    return `color-mix(in srgb, ${colors[i]} ${mix * 100}%, ${colors[i - 1]})`;
+    const channel = (offset: number) => {
+      const a = parseInt(colors[i - 1].slice(offset, offset + 2), 16);
+      const b = parseInt(colors[i].slice(offset, offset + 2), 16);
+      return Math.round(a + (b - a) * mix)
+        .toString(16)
+        .padStart(2, '0');
+    };
+    return '#' + channel(1) + channel(3) + channel(5);
   });
   return {
     tints,
     dark,
     warm: style.getPropertyValue('--accent-warm'),
     accent: style.getPropertyValue('--accent'),
-    lineOpacity:
-      sky === 'midnight' ? 0.22 : sky === 'twilight' ? 0.24 : sky === 'dawn' ? 0.2 : 0.18,
+    lineOpacity: sky === 'midnight' ? 0.22 : sky === 'twilight' ? 0.24 : sky === 'dawn' ? 0.2 : 0.18,
   };
+}
+
+function makeOrbits() {
+  const arcs = new Path2D();
+  for (const r of [0.19, 0.34, 0.345, 0.51, 0.67]) {
+    arcs.moveTo(r, 0);
+    arcs.arc(0, 0, r, 0, turn);
+  }
+  for (const angle of [-0.65, 0.4, 1.45]) {
+    arcs.moveTo(0.51 * Math.cos(angle), 0.51 * Math.sin(angle));
+    arcs.ellipse(0, 0, 0.51, 0.19, angle, 0, turn);
+  }
+  return arcs;
 }
 
 function mountSky(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, catalog: SkyCatalog) {
   const { lines, ecliptic, stars } = makeChart(catalog);
   const sparkle = new Path2D(polaris);
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const orbits = makeOrbits();
+  const coupled = !!document.querySelector('.astrolabe-canvas');
+  const localWaves: Wave[] = [];
+  const waves = coupled ? pole.waves : localWaves;
   let colors = palette(stars);
-  let pointerX = 0,
-    pointerY = 0,
-    dx = 0,
-    dy = 0;
+  let align: ReturnType<typeof createAlignment>;
   let width = 0,
     height = 0,
-    frame = 0,
-    last = 0;
-  const start = performance.now();
-  const wave = createPulse();
-  let pole = new DOMPoint();
-  let reach = 0;
+    ratio = 1;
+  let w = 0,
+    h = 0,
+    mobile = false,
+    portrait = false;
+  let seconds = 0,
+    previousSpin = 0,
+    target = 0,
+    drift = 0,
+    speed = 0;
+  let dx = 0,
+    dy = 0,
+    offset = 0;
+  let ox = 0,
+    oy = 0;
 
-  function draw(seconds: number, pulse: number | null = null) {
-    const ratio = canvas.width / width;
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    ctx.clearRect(0, 0, width, height);
-    ctx.translate(width / 2 + dx, height / 2 + dy);
-    // Put the 24 hours of right ascension along the longer axis, including on phones.
-    if (width < height) ctx.rotate(Math.PI / 2);
-    const w = Math.max(width, height) * 1.12,
-      h = Math.min(width, height) * 1.12;
-    const drift = (seconds / 86164 + 0.16) % 1;
-    const mobile = Math.min(width, height) < 540;
-    ctx.lineWidth = 0.75;
-    ctx.strokeStyle = colors.accent;
-    ctx.globalAlpha = colors.lineOpacity * 0.53;
-    ctx.beginPath();
-    for (const r of [0.19, 0.34, 0.345, 0.51, 0.67]) {
-      ctx.moveTo(w * (0.14 + r), -h * 0.12);
-      ctx.arc(w * 0.14, -h * 0.12, w * r, 0, turn);
+  function follow(dt: number) {
+    // Keep the full turn count through the lag, wrapping only at the chart
+    // seam. The dial's tranquil rotation already has a sidereal counterpart.
+    const delta = pole.spin - previousSpin;
+    previousSpin = pole.spin;
+    const inertia = 1 - Math.exp(-5.5 * dt);
+    if (coupled) {
+      target += (delta - siderealSpeed * dt) * 0.031;
+      const velocity = Math.max(-14, Math.min(14, pole.angularVelocity - siderealSpeed));
+      speed += (velocity - speed) * inertia;
+      drift += (target + speed * 0.0016 - drift) * inertia;
     }
-    for (const angle of [-0.65, 0.4, 1.45]) {
-      ctx.moveTo(w * (0.14 + 0.51 * Math.cos(angle)), -h * 0.12 + w * 0.51 * Math.sin(angle));
-      ctx.ellipse(w * 0.14, -h * 0.12, w * 0.51, w * 0.19, angle, 0, turn);
-    }
-    ctx.stroke();
+    const travel = (0.045 * height * scrollY) / (scrollY + 1.5 * height);
+    dx += (pole.tiltY * 45 + speed * 0.65 - dx) * inertia;
+    dy += (pole.tiltX * 38 + 9 * Math.sin(turn * drift) - travel - dy) * inertia;
+  }
 
-    ctx.translate(-w / 2, -h / 2);
+  // Both sheets use exactly the same translation and portrait rotation as
+  // the stars. A second pass lights only the lines cut by the current fronts.
+  function constellations(highlight: number) {
     ctx.save();
+    ctx.translate(width / 2 + dx, height / 2 + dy);
+    if (portrait) ctx.rotate(Math.PI / 2);
     ctx.scale(w, h);
-    ctx.translate(drift - 1, 0);
-    ctx.lineWidth = (mobile ? 0.7 : 0.92) / Math.sqrt(w * h);
+    ctx.translate(offset - 1.5, -0.5);
+    ctx.lineWidth = ((mobile ? 0.7 : 0.92) * (highlight ? 1.45 : 1)) / Math.sqrt(w * h);
+    ctx.globalAlpha = highlight || colors.lineOpacity;
     for (let i = 0; i < 2; i++) {
       ctx.save();
       ctx.beginPath();
       ctx.rect(0, 0, 1, 1);
       ctx.clip();
-      ctx.globalAlpha = colors.lineOpacity;
       ctx.strokeStyle = colors.accent;
       ctx.stroke(lines);
-      ctx.strokeStyle = colors.warm;
-      ctx.stroke(ecliptic);
+      if (!highlight) {
+        ctx.strokeStyle = colors.warm;
+        ctx.stroke(ecliptic);
+      }
       ctx.restore();
       ctx.translate(1, 0);
     }
     ctx.restore();
-    // Transform the screen-space pole into the chart, including portrait rotation.
-    const origin = pulse === null ? null : pole.matrixTransform(ctx.getTransform().inverse());
-    const radius = (pulse ?? 0) * reach;
-    const energy = Math.min(1, (1 - (pulse ?? 1)) * 5);
-    if (origin) {
-      ctx.lineWidth = 1;
-      ctx.globalAlpha = energy * 0.42;
-      ctx.strokeStyle = colors.warm;
-      ctx.beginPath();
-      ctx.arc(origin.x, origin.y, radius, 0, turn);
-      ctx.stroke();
-      ctx.globalAlpha = energy * 0.24;
-      ctx.strokeStyle = colors.accent;
-      ctx.beginPath();
-      ctx.arc(origin.x, origin.y, Math.max(0, radius - 9), 0, turn);
-      ctx.stroke();
+  }
+
+  function energy(wave: Wave) {
+    const x = Math.max(wave.x, width - wave.x),
+      y = Math.max(wave.y, height - wave.y);
+    const reach = Math.sqrt(x * x + y * y);
+    return wave.intensity * (1 - smooth(0.86 * reach, reach + 70, wave.radius));
+  }
+
+  function illuminate(beam: number) {
+    ctx.save();
+    ctx.beginPath();
+    let strength = beam;
+    for (const wave of waves) {
+      strength = Math.max(strength, energy(wave));
+      const outer = wave.radius + 32,
+        inner = Math.max(0, wave.radius - 46);
+      ctx.moveTo(wave.x + outer, wave.y);
+      ctx.arc(wave.x, wave.y, outer, 0, turn);
+      ctx.moveTo(wave.x + inner, wave.y);
+      ctx.arc(wave.x, wave.y, inner, 0, turn, true);
     }
-    for (const [i, star] of stars.entries()) {
-      const x = ((star.x + drift) % 1) * w,
-        y = star.y * h;
+    if (beam) {
+      ctx.moveTo(ox, oy);
+      ctx.arc(ox, oy, w * 1.5, pole.alidadeAngle - 0.2, pole.alidadeAngle + 0.045);
+      ctx.closePath();
+    }
+    ctx.clip();
+    constellations(strength * 0.5);
+    ctx.restore();
+  }
+
+  function drawStars(beam: number) {
+    const cos = Math.cos(pole.alidadeAngle),
+      sin = Math.sin(pole.alidadeAngle);
+    for (let i = 0; i < stars.length; i++) {
+      const star = stars[i];
+      const u = (((star.x + offset) % 1) - 0.5) * w;
+      const v = (star.y - 0.5) * h;
+      const x = width / 2 + dx + (portrait ? -v : u);
+      const y = height / 2 + dy + (portrait ? u : v);
+      star.screenX = x;
+      star.screenY = y;
+      if (x < -16 || x > width + 16 || y < -16 || y > height + 16) continue;
       const r = star.radius * (mobile ? 0.73 : 1);
       const glint = Math.sin(star.phase + seconds * star.speed);
-      ctx.globalAlpha = Math.min(1, (colors.dark ? 0.36 : 0.26) + 0.23 * r + glint * 0.12);
+      let light = 0;
+      for (const wave of waves) {
+        const wx = x - wave.x,
+          wy = y - wave.y;
+        const distance = Math.sqrt(wx * wx + wy * wy);
+        const gap = Math.abs(distance - wave.radius);
+        if (gap < 76) light = Math.max(light, energy(wave) * (1 - smooth(0, 76, gap)));
+      }
+      if (beam || pole.chargeLevel) {
+        const rx = x - ox,
+          ry = y - oy;
+        const distance = Math.sqrt(rx * rx + ry * ry);
+        const nearby = 1 - smooth(0, 0.23 * w, Math.abs(distance - pole.outerRadius));
+        light += nearby * pole.chargeLevel * (0.32 + 0.23 * glint);
+        const along = cos * rx + sin * ry;
+        if (along > 0 && beam) {
+          const side = (cos * ry - sin * rx) / along;
+          light += beam * (1 - smooth(0, side > 0 ? 0.09 : 0.34, Math.abs(side)));
+        }
+      }
+      ctx.globalAlpha = Math.min(1, (colors.dark ? 0.36 : 0.26) + 0.23 * r + glint * 0.12 + light);
       ctx.fillStyle = colors.tints[i];
       ctx.beginPath();
       ctx.arc(x, y, r, 0, turn);
       ctx.fill();
-      let flare = star.radius > 1.97 ? 2.5 + 0.4 * glint : 0;
-      if (origin) {
-        const distance = Math.hypot(x - origin.x, y - origin.y);
-        const light = energy * Math.max(0, 1 - Math.abs(distance - radius) / 80);
-        flare += 4 * light;
-        ctx.globalAlpha = Math.min(1, ctx.globalAlpha + light);
-      }
-      if (flare > 0) {
+      const flare = (star.radius > 1.97 ? 2.5 + 0.4 * glint : 0) + Math.min(1, light) * 5;
+      if (flare > 0.1) {
         const scale = (r * flare) / 16;
         ctx.save();
         ctx.translate(x, y);
@@ -174,63 +254,75 @@ function mountSky(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, cata
     }
   }
 
-  function animate(time: number) {
-    // Asymptotic travel keeps the chart in frame even at the end of a long gallery.
-    const travel = (0.045 * height * scrollY) / (scrollY + 1.5 * height);
-    const deltaX = pointerX - dx,
-      deltaY = pointerY - travel - dy;
-    const tracking = Math.abs(deltaX) + Math.abs(deltaY) > 0.02;
-    const pulse = wave.progress;
-    if (pulse !== null || time - last >= (tracking ? 1000 / 60 - 1 : 100)) {
-      dx += deltaX * 0.13;
-      dy += deltaY * 0.13;
-      draw((time - start) / 1000, pulse);
-      last = time;
+  function paint(dt: number, reduced: boolean) {
+    if (!width || !height) return;
+    if (reduced) {
+      localWaves.length = 0;
+      seconds = previousSpin = target = drift = speed = dx = dy = 0;
+    } else {
+      seconds += dt;
+      follow(dt);
+      if (!coupled) advanceWaves(localWaves, width, height, dt);
     }
-    frame = requestAnimationFrame(animate);
-  }
-  function refresh() {
-    cancelAnimationFrame(frame);
-    if (!width || !height || document.hidden) return;
-    if (reduced.matches) {
-      wave.stop();
-      dx = dy = pointerX = pointerY = 0;
+    ox = coupled ? pole.originX : width / 2;
+    oy = coupled ? pole.originY : height / 2;
+    const shift = 0.16 + seconds / 86164 + drift;
+    offset = shift - Math.floor(shift);
+    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+    ctx.save();
+    ctx.translate(ox, oy);
+    const breath = pole.charge * (0.65 + 0.35 * Math.sin(2 * seconds + pole.chargeLevel * 2));
+    const size = w * (1 + 0.045 * breath);
+    ctx.scale(size, size);
+    ctx.rotate(pole.tiltY * 0.26 + 0.14 * Math.sin(turn * drift));
+    ctx.lineWidth = 0.75 / size;
+    ctx.strokeStyle = colors.accent;
+    ctx.globalAlpha = colors.lineOpacity * 0.53 + breath * 0.24;
+    ctx.stroke(orbits);
+    ctx.restore();
+
+    const t = pole.awakening * duration;
+    const beam = smooth(1.4, 1.85, t) * (1 - smooth(4.6, 5.45, t));
+    constellations(0);
+    if (waves.length || beam) illuminate(beam);
+    for (const wave of waves) {
+      ctx.save();
+      ctx.translate(wave.x, wave.y);
+      drawFront(ctx, wave.radius, wave.scale, energy(wave), colors.warm, colors.accent);
+      ctx.restore();
     }
-    draw(reduced.matches ? 0 : (performance.now() - start) / 1000);
-    if (!reduced.matches) frame = requestAnimationFrame(animate);
+    drawStars(beam);
+    if (t) align(t, pole.spin, pole.alidadeAngle, beam, stars, ox, oy, pole.outerRadius);
   }
-  window.addEventListener('pointermove', (event) => {
-    // Pointer events can precede the first ResizeObserver measurement.
-    if (!width || !height || reduced.matches || event.pointerType === 'touch') return;
-    pointerX = 18 * (event.clientX / width - 0.5);
-    pointerY = 12 * (event.clientY / height - 0.5);
-  });
-  document.addEventListener('pointerleave', () => {
-    pointerX = pointerY = 0;
-  });
+
   window.addEventListener('atlas:sky', () => {
     colors = palette(stars);
-    if (!reduced.matches && width && height) {
-      const dial = document.querySelector('.astrolabe-canvas')?.getBoundingClientRect();
-      const x = dial ? dial.left + dial.width / 2 : width / 2;
-      const y = dial ? dial.top + dial.height / 2 : height / 2;
-      const ratio = canvas.width / width;
-      pole = new DOMPoint(x * ratio, y * ratio);
-      reach = Math.hypot(Math.max(x, width - x), Math.max(y, height - y));
-      wave.start();
+    if (coupled) align = createAlignment(ctx, width, height, colors, sparkle);
+    else if (!reduceMotion?.matches && width && height) {
+      launchRipple(localWaves, 0.64, Math.hypot(width, height) * 0.54, 1);
+      const wave = localWaves[localWaves.length - 1];
+      wave.x = width / 2;
+      wave.y = height / 2;
+      wave.radius = 0;
     }
-    refresh();
+    requestPaint();
   });
-  reduced.addEventListener('change', refresh);
-  document.addEventListener('visibilitychange', refresh);
   new ResizeObserver(([entry]) => {
     ({ width, height } = entry.contentRect);
-    const ratio = Math.min(window.devicePixelRatio, 2);
+    ratio = Math.min(window.devicePixelRatio, 2);
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
-    refresh();
+    // Put the 24 hours of right ascension on the longer axis, including on phones.
+    portrait = width < height;
+    mobile = Math.min(width, height) < 540;
+    w = Math.max(width, height) * 1.12;
+    h = Math.min(width, height) * 1.12;
+    if (coupled) align = createAlignment(ctx, width, height, colors, sparkle);
     canvas.previousElementSibling?.remove();
+    requestPaint();
   }).observe(canvas);
+  connectSky(paint);
 }
 
 const canvas = document.querySelector<HTMLCanvasElement>('.sky-chart');

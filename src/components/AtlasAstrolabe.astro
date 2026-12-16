@@ -113,6 +113,7 @@ const polarStars = polarLines.map((line) =>
   ></canvas>
   <span>α UMi · +89°15′</span>
   <span data-lst></span>
+  <span data-epigraph lang="la">CONIUNCTIO · AD ASTRA</span>
 </div>
 
 <script>
@@ -132,6 +133,11 @@ const polarStars = polarLines.map((line) =>
     width: 100%;
     aspect-ratio: 560 / 388;
   }
+  /* Shade the engraving only. The sky is fully visible at r = 177. */
+  .ready canvas,
+  svg {
+    background: radial-gradient(circle closest-side, var(--bg-page) 54%, transparent 91%);
+  }
   svg {
     position: absolute;
     inset: 0;
@@ -142,7 +148,8 @@ const polarStars = polarLines.map((line) =>
   @media (prefers-reduced-motion: no-preference) {
     canvas {
       cursor: grab;
-      touch-action: pan-y;
+      touch-action: pinch-zoom;
+      user-select: none;
     }
     canvas:active {
       cursor: grabbing;
@@ -160,13 +167,40 @@ const polarStars = polarLines.map((line) =>
   [data-lst] {
     inset: auto auto 3% 0;
   }
+  [data-epigraph] {
+    inset: auto 0 1% auto;
+    font-size: clamp(9px, 2cqw, 11px);
+    letter-spacing: 0.1em;
+    color: var(--accent-warm);
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-epigraph] {
+      transition: opacity 720ms ease-in-out;
+    }
+    .aligned [data-epigraph] {
+      opacity: 1;
+    }
+  }
+  @container (width < 390px) {
+    [data-epigraph] {
+      inset: 100% auto auto 50%;
+      transform: translateX(-50%);
+      padding-inline: 0.45em;
+      background: color-mix(in srgb, var(--bg-page) 94%, transparent);
+      white-space: nowrap;
+    }
+  }
   @container (width < 240px) {
-    span {
+    span:not([data-epigraph]) {
       display: block;
       position: static;
       width: fit-content;
       margin-inline: auto;
       white-space: nowrap;
+    }
+    [data-epigraph] {
+      font-size: min(9px, 6cqw);
     }
   }
 </style>

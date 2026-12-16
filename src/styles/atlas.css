@@ -1894,8 +1894,7 @@ body:has(main > .sky-band) body > header {
   isolation: isolate;
   position: relative;
   border-block: 1px solid var(--rule-strong);
-  background: radial-gradient(ellipse 32% 110% at 26% 50%, var(--bg-page) 22%, transparent),
-    radial-gradient(ellipse 23% 75% at 73% 48%, var(--bg-page) 30%, transparent);
+  background: radial-gradient(ellipse 32% 110% at 26% 50%, var(--bg-page) 22%, transparent);
 }
 .atlas-plate-corners {
   position: relative;
@@ -2287,9 +2286,8 @@ body:has(main > .sky-band) body > header {
 }
 @media (max-width: 700px) {
   .sky-band {
-    background: radial-gradient(ellipse 68% 42% at 50% 74%, var(--bg-page) 30%, transparent),
-      linear-gradient(180deg, color-mix(in srgb, var(--bg-page) 88%, transparent) 0%, transparent 56%),
-      linear-gradient(transparent 45%, var(--bg-page) 92%, transparent);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--bg-page) 84%, transparent),
+      color-mix(in srgb, var(--bg-page) 72%, transparent) 41%, transparent 56%);
   }
   .mast {
     display: flex;

@@ -1,0 +1,65 @@
+id: deleuze-seminars-purdue
+catalogNo: 56
+title: The Deleuze Seminars (Purdue)
+titleLang: en
+localizedTitle:
+  zh: 普渡大学德勒兹研讨班档案（The Deleuze Seminars）
+  de: The Deleuze Seminars (Purdue University)
+  fr: The Deleuze Seminars (Purdue — transcriptions & traductions)
+  ja: ドゥルーズ・セミナー・アーカイブ（パデュー大学）
+aliases:
+  - Deleuze Seminars
+  - Purdue
+  - 普渡大学
+  - 德勒兹
+  - Gilles Deleuze
+  - Daniel W. Smith
+  - Charles J. Stivale
+  - Vincennes
+  - 巴黎八大
+  - Spinoza
+  - Kant
+  - Leibniz
+  - Painting
+  - Cinema
+summary:
+  zh: 普渡大学主持整理的吉尔·德勒兹 1971–1987 年巴黎第八大学公开研讨班数字档案，持续刊布经校订的法语原音转写与高质量英译本，附完整讲次索引与全文检索。
+  en: Purdue University’s scholarly archive of Gilles Deleuze’s 1971–1987 Paris seminar lectures, publishing newly revised French transcriptions and annotated English translations with a full searchable index.
+  de: Wissenschaftliches Archiv der Purdue University zu Gilles Deleuzes Pariser Seminaren (1971–1987) mit neu edierten französischen Transkriptionen, kommentierten englischen Übersetzungen und Gesamtindex.
+  fr: Archive universitaire (Purdue University) des séminaires parisiens de Gilles Deleuze (1971–1987), publiant des transcriptions françaises révisées et de nouvelles traductions anglaises annotées avec index complet.
+  ja: パデュー大学によるジル・ドゥルーズのパリ講義（1971〜1987年）学術アーカイブ。校訂済みフランス語書き起こしと注釈付き新英訳を全講義索引・検索機能とともに順次公開。
+notes:
+  zh: 依托后续抢救整理的原始课堂录音，对各学年研讨班（涵盖斯宾诺莎、康德、莱布尼茨、绘画、电影、福柯与《反俄狄浦斯》《千高原》）重新校订法语转写并配以系统英译，与 WebDeleuze 互补使用最佳。
+  en: Built from rescued seminar recordings, this ongoing Purdue project revises the French transcripts and pairs them with systematic English translations across Deleuze’s courses on Spinoza, Kant, Leibniz, painting, cinema, and Foucault—an ideal scholarly companion to WebDeleuze.
+  de: Aufbauend auf gesicherten Tonaufnahmen revidiert dieses Projekt der Purdue University die französischen Transkriptionen und ergänzt sie durch systematische englische Übersetzungen—die ideale wissenschaftliche Ergänzung zu WebDeleuze.
+  fr: S’appuyant sur des enregistrements sauvegardés, ce projet de Purdue révise les transcriptions françaises et les accompagne de traductions anglaises systématiques—un complément universitaire indispensable à WebDeleuze.
+  ja: 新たに救出された講義録音をもとにフランス語テキストを校訂し体系的な英訳を付したパデュー大学の継続アーカイブで、WebDeleuze と並用することで精読・引用照合の精度が高まります。
+links:
+  - url: https://deleuze.cla.purdue.edu/
+    label:
+      zh: 打开 The Deleuze Seminars
+      en: Open The Deleuze Seminars
+      de: The Deleuze Seminars öffnen
+      fr: Ouvrir The Deleuze Seminars
+      ja: The Deleuze Seminars を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+  - digital-archive
+capabilities:
+  - full-text
+  - metadata-index
+languages:
+  - en
+  - fr
+subjects:
+  - philosophy
+  - deleuze
+  - contemporary-philosophy
+  - spinoza
+  - kant
+  - leibniz
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: community-v1

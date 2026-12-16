@@ -34,20 +34,25 @@ export const planets = [
 export const roman = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 export const greek = 'αβγδεζηθικλμ';
 
-// Both canvases sample the same document timeline and easing as the UI.
-// A targetless effect supplies timing without another animation loop.
-export function createPulse() {
-  const easing = getComputedStyle(document.documentElement).getPropertyValue('--spring').trim();
-  const effect = new KeyframeEffect(null, null, { duration: 360, easing });
-  const clock = new Animation(effect);
-  return {
-    start() {
-      clock.cancel();
-      clock.play();
-    },
-    stop: () => clock.cancel(),
-    get progress() {
-      return clock.playState === 'running' ? effect.getComputedTiming().progress ?? null : null;
-    },
-  };
+// Both painters use CSS pixels here, even inside the scaled dial.
+export function drawFront(
+  ctx: CanvasRenderingContext2D,
+  radius: number,
+  scale: number,
+  energy: number,
+  brass: string,
+  blue: string,
+) {
+  ctx.lineWidth = Math.max(1, 1.55 * scale);
+  ctx.globalAlpha = energy;
+  ctx.strokeStyle = brass;
+  ctx.beginPath();
+  ctx.arc(0, 0, radius, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.lineWidth = Math.max(0.8, scale);
+  ctx.globalAlpha = energy * 0.78;
+  ctx.strokeStyle = blue;
+  ctx.beginPath();
+  ctx.arc(0, 0, Math.max(0, radius - 7 * scale), 0, Math.PI * 2);
+  ctx.stroke();
 }
