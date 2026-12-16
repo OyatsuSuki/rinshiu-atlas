@@ -1,9 +1,19 @@
 import { handleSubmitRequest, isSubmissionsConfigured, jsonResponse } from './submit';
 import type { Env } from './types';
+import { guardPresence } from './presence';
+
+export { AtlasPresence } from './presence';
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+
+    if (url.pathname === '/api/presence') {
+      const rejection = guardPresence(request);
+      if (rejection) return rejection;
+      if (!env.ATLAS_PRESENCE) return jsonResponse({ ok: false, online: 0 }, 503);
+      return env.ATLAS_PRESENCE.getByName('global').fetch(request);
+    }
 
     if (url.pathname === '/api/config') {
       if (request.method !== 'GET') {

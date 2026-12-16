@@ -3,6 +3,7 @@ import Icon from './Icon.astro';
 import { UI_DICT, LOCALES, formatCatalogNo, type Locale } from '../lib/i18n';
 import { getCatalog } from '../lib/catalog';
 import AtlasAstrolabe from './AtlasAstrolabe.astro';
+import AtlasPresence from './AtlasPresence.astro';
 interface Props {
   locale: Locale;
 }
@@ -37,6 +38,7 @@ const portals = items.reduce((n, i) => (i.access === 'community-channel' ? n : n
         <span>
           <b>{String(LOCALES.length).padStart(2, '0')}</b> {t.localeCount}
         </span>
+        <AtlasPresence label={t.onlineNowLabel} />
       </div>
     </div>
     <AtlasAstrolabe />

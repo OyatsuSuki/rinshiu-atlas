@@ -1,8 +1,10 @@
 ---
 import '../styles/atlas.css';
+import { ClientRouter } from 'astro:transitions';
 import AtlasHeader from '../components/AtlasHeader.astro';
 import AtlasFooter from '../components/AtlasFooter.astro';
 import AtlasSkyCanvas from '../components/AtlasSkyCanvas.astro';
+import AtlasConjurationSeal from '../components/AtlasConjurationSeal.astro';
 import { LOCALES, UI_DICT, stripLocalePrefix, localizePath, type Locale } from '../lib/i18n';
 interface Props {
   locale: Locale;
@@ -22,6 +24,8 @@ const url = (l: Locale) => new URL(localizePath(basePath, l), Astro.site);
     <meta charset="utf-8" />
     <script is:inline>
       (() => {
+        if (window.__atlasSkyBound) return;
+        window.__atlasSkyBound = true;
         const key = 'rinshiu:sky';
         const root = document.documentElement;
         const phases = ['dawn', 'daylight', 'twilight', 'midnight'];
@@ -44,6 +48,10 @@ const url = (l: Locale) => new URL(localizePath(basePath, l), Astro.site);
         } catch { /* Storage may be disabled. Keep the in-page setting usable. */ }
         apply(saved);
 
+        document.addEventListener('astro:before-swap', (event) => {
+          const { skyMode, sky, theme } = root.dataset;
+          Object.assign(event.newDocument.documentElement.dataset, { skyMode, sky, theme });
+        });
         window.addEventListener('storage', (event) => {
           if (event.key === key || event.key === null) apply(event.newValue);
         });
@@ -68,6 +76,7 @@ const url = (l: Locale) => new URL(localizePath(basePath, l), Astro.site);
         nextMinute();
       })();
     </script>
+    <ClientRouter fallback="swap" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title?title+' · RINSHIU Atlas':t.siteTagline}</title>
     <meta name="description" content={description || t.siteMetaDescription} />
@@ -87,7 +96,8 @@ const url = (l: Locale) => new URL(localizePath(basePath, l), Astro.site);
     )}
   </head>
   <body>
-    <AtlasSkyCanvas />
+    <AtlasSkyCanvas transition:persist="atlas-sky" />
+    <AtlasConjurationSeal transition:persist="atlas-conjure" />
     <a class="sr-only focus:not-sr-only" href="#main">
       {t.skipToContent}
     </a>
@@ -96,5 +106,9 @@ const url = (l: Locale) => new URL(localizePath(basePath, l), Astro.site);
       <slot />
     </main>
     <AtlasFooter locale={locale} />
+    <script>
+      import '../scripts/page-transitions';
+      import '../scripts/presence';
+    </script>
   </body>
 </html>

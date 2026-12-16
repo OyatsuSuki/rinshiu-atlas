@@ -11,7 +11,7 @@ const bright = sky.stars
   });
 ---
 
-<div class="sky-aperture" aria-hidden="true">
+<div {...Astro.props} class="sky-aperture" aria-hidden="true">
   <svg viewBox="0 0 360 180" preserveAspectRatio="none" fill="var(--accent)" opacity=".5">
     {bright.map(({ x, y, r }) => (
       <circle cx={x} cy={y} r={r} />

@@ -1,0 +1,91 @@
+---
+import { polaris } from '../scripts/celestial-geometry';
+---
+
+<div {...Astro.props} class="conjuration-seal" data-state="idle" aria-hidden="true">
+  <svg viewBox="-160 -160 320 320" fill="none" stroke="var(--accent)">
+    <g class="limb">
+      <circle r="144" />
+      <circle r="140" opacity=".62" />
+      <circle r="136" stroke-width="5" pathLength="144" stroke-dasharray=".16 .84" />
+      <circle r="126" stroke="var(--accent-warm)" />
+      {Array.from({ length: 24 }, (_, i) => (
+        <g transform={`rotate(${i * 15})`}>
+          {i % 3 === 0 ? (
+            <g transform="translate(0 -144)">
+              <circle r="7" fill="var(--bg-page)" stroke="var(--accent-warm)" />
+              <path d={polaris} transform="scale(.86)" fill="var(--accent-warm)" stroke="none" />
+              <circle r="1.8" fill="#fff9e6" stroke="none" />
+            </g>
+          ) : (
+            <path d="M0-140V-128M0-123V-120" stroke="var(--accent-warm)" />
+          )}
+        </g>
+      ))}
+    </g>
+    <g class="triangles" stroke="var(--accent-warm)" stroke-width="1.2">
+      { [0, 30, 60, 90].map((angle) => (
+        <path d="M0-126 109.12 63H-109.12Z" transform={`rotate(${angle})`} />
+      )) }
+      <circle r="108" opacity=".66" />
+    </g>
+    <g class="octagram">
+      <circle r="104" />
+      {[22.5, 67.5].map((angle) => (
+        <rect x="-73.54" y="-73.54" width="147.08" height="147.08" transform={`rotate(${angle})`} />
+      ))}
+      <circle r="61" />
+      <circle r="56" stroke-dasharray="1 4" />
+      {Array.from({ length: 8 }, (_, i) => (
+        <path d="M0-58V-39M-3-46 0-53 3-46 0-42Z" transform={`rotate(${i * 45})`} fill="var(--accent)" />
+      ))}
+    </g>
+    <g class="meridian">
+      <ellipse rx="34" ry="126" />
+      <path d="M0-144V144" stroke="var(--accent-warm)" />
+    </g>
+    <g class="seal-core">
+      <circle r="35" stroke="var(--accent-warm)" />
+      <circle r="30" />
+      <path d={polaris} transform="scale(2.88)" fill="var(--accent-warm)" stroke="none" />
+      <path d={polaris} transform="scale(1.05)" fill="#fff9e6" stroke="none" />
+      <circle r="3" fill="#fff9e6" stroke="none" />
+    </g>
+  </svg>
+</div>
+
+<style>
+  .conjuration-seal {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    pointer-events: none;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+  }
+  svg {
+    width: clamp(200px, 34vmin, 320px);
+  }
+  svg > g {
+    transform-box: view-box;
+    transform-origin: 0 0;
+  }
+  .meridian {
+    opacity: 0;
+  }
+  [data-route="locale"] .meridian {
+    opacity: 1;
+  }
+  [data-route="locale"] :is(.triangles, .octagram) {
+    opacity: 0.16;
+  }
+  [data-route="chamber"] :is(.triangles, .octagram) {
+    opacity: 0.54;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .conjuration-seal {
+      display: none;
+    }
+  }
+</style>

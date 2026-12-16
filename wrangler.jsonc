@@ -28,6 +28,14 @@
       "custom_domain": true
     }
   ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "ATLAS_PRESENCE", "class_name": "AtlasPresence" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["AtlasPresence"] }
+  ],
   "kv_namespaces": [
     {
       "binding": "ATLAS_RATE_LIMIT",

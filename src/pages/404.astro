@@ -19,7 +19,9 @@ import { UI_DICT, LOCALES, localizePath } from '../lib/i18n';
 </AtlasLayout>
 <script>
   import { stripLocalePrefix } from '../lib/i18n';
-  const { locale } = stripLocalePrefix(location.pathname);
-  for (const section of document.querySelectorAll<HTMLElement>('[data-error]'))
-    section.hidden = section.lang !== locale;
+  document.addEventListener('astro:page-load', () => {
+    const { locale } = stripLocalePrefix(location.pathname);
+    for (const section of document.querySelectorAll<HTMLElement>('[data-error]'))
+      section.hidden = section.lang !== locale;
+  });
 </script>

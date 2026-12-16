@@ -97,7 +97,11 @@ async function open(width, height, sky, path = '/', reducedMotion = 'no-preferen
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(message.text());
   });
-  await page.addInitScript((phase) => localStorage.setItem('rinshiu:sky', phase), sky);
+  await page.addInitScript((phase) => {
+    localStorage.setItem('rinshiu:sky', phase);
+    // Measure input from idle. check-v8.mjs separately observes the first-visit wave.
+    sessionStorage.setItem('atlas:entered', '1');
+  }, sky);
   await page.addInitScript(watchCanvas);
   // A static preview has no Worker. Exercise the submit page in its disabled configuration.
   if (path === '/submit/')

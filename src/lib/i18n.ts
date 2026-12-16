@@ -97,6 +97,7 @@ export function resolveLocalizedText(
 export interface UiDictionary {
   portalCount: string;
   localeCount: string;
+  onlineNowLabel: string;
   snapshot: string;
   specimen: string;
   siteName: string;
@@ -249,6 +250,7 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
   zh: {
     portalCount: '入口',
     localeCount: '语种',
+    onlineNowLabel: '在线观测',
     snapshot: '实景首页预览',
     specimen: '档案标本',
     siteName: '开放学术文献图谱',
@@ -399,6 +401,7 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
   en: {
     portalCount: 'Links',
     localeCount: 'Languages',
+    onlineNowLabel: 'online now',
     snapshot: 'Homepage preview',
     specimen: 'Archival plate',
     siteName: 'Open Academic Literature Atlas',
@@ -549,6 +552,7 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
   de: {
     portalCount: 'Zugänge',
     localeCount: 'Sprachen',
+    onlineNowLabel: 'gerade online',
     snapshot: 'Startseitenvorschau',
     specimen: 'Archivtafel',
     siteName: 'Atlas offener Forschungsliteratur',
@@ -699,6 +703,7 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
   fr: {
     portalCount: 'Accès',
     localeCount: 'Langues',
+    onlineNowLabel: 'en ligne',
     snapshot: 'Aperçu de l’accueil',
     specimen: 'Planche d’archives',
     siteName: 'Atlas des ressources académiques ouvertes',
@@ -849,6 +854,7 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
   ja: {
     portalCount: '入口',
     localeCount: '言語',
+    onlineNowLabel: 'オンライン閲覧中',
     snapshot: 'トップページのプレビュー',
     specimen: '資料図版',
     siteName: 'オープン学術文献図譜',

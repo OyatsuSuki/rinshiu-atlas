@@ -759,8 +759,13 @@ footer > div,
 }
 .brand .polaris-ring,
 .brand svg > path {
-  transform-origin: center;
+  transform-box: view-box;
+  transform-origin: 0 0;
   transition: transform 300ms var(--spring);
+}
+.brand svg > path {
+  /* The shared Polaris reaches ±16. Leave room for its 1.12× enlargement. */
+  scale: 0.875;
 }
 .brand:is(:hover, :focus-visible) .polaris-ring {
   transform: rotate(45deg);
@@ -980,8 +985,39 @@ footer > div {
   flex-wrap: wrap;
   padding-block: 1.5rem 2.5rem;
 }
-footer span {
+footer > div > span:first-of-type {
   margin-left: auto;
+}
+footer .atlas-presence {
+  font: 0.78rem var(--font-mono);
+}
+.atlas-presence {
+  display: inline-flex;
+  align-items: baseline;
+  column-gap: 0.4em;
+  font-variant-numeric: tabular-nums;
+}
+.presence-beacon {
+  position: relative;
+  align-self: center;
+  flex: 0 0 6px;
+  height: 6px;
+  margin-inline: 3px;
+  background: var(--accent-warm);
+  border-radius: 50%;
+}
+.presence-beacon::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 1px solid var(--accent-warm);
+  border-radius: inherit;
+  opacity: 0.38;
+  animation: beacon 4.8s ease-in-out infinite;
+}
+@keyframes beacon {
+  0%, 100% { opacity: 0.16; transform: scale(1.4); }
+  50% { opacity: 0.6; transform: scale(1); }
 }
 footer a,
 .record dd a,
@@ -2073,7 +2109,7 @@ main :is(h1, h2) {
   .record-title {
     padding: 1rem 1rem 2rem;
   }
-  footer span {
+  footer > div > span:first-of-type {
     margin-left: 0;
     width: 100%;
   }
@@ -2219,18 +2255,33 @@ body:has(main > .sky-band) body > header {
 }
 .census {
   display: flex;
-  gap: 1em;
+  flex-wrap: wrap;
+  gap: 0.4em 1em;
   margin-top: 1.5rem;
   font-size: 0.8rem;
   align-items: baseline;
 }
-.census span + span {
+.census > span + span {
   border-left: 1px solid var(--rule-strong);
   padding-left: 1em;
 }
 .census b {
   font: 500 1.5rem var(--font-mono);
   color: var(--accent);
+}
+.mast .stage-copy {
+  container-type: inline-size;
+}
+@container (width < 34rem) {
+  .census:has(.atlas-presence:not([hidden])) {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: 1.4em;
+  }
+  .census > span:nth-child(3):has(+ .atlas-presence:not([hidden])) {
+    border: 0;
+    padding: 0;
+  }
 }
 .topic > .sky-band {
   margin-top: 1rem;
@@ -2520,7 +2571,7 @@ body:has(main > .sky-band) body > header {
     font-size: 0.72rem;
     gap: 0.7em;
   }
-  .census span + span {
+  .census > span + span {
     padding-left: 0.7em;
   }
   .census b {
@@ -2605,4 +2656,26 @@ footer a {
     min-width: 44px;
     justify-content: center;
   }
+}
+
+/* The mounted dome stays live between the two halves of the seal's turn. */
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .observatory-entrance :is(.stage-copy, .ruler, #explorer) {
+    animation: observatory-arrive 480ms var(--spring) backwards;
+  }
+  .observatory-entrance .ruler {
+    animation-delay: 50ms;
+  }
+  .observatory-entrance #explorer {
+    animation-delay: 100ms;
+  }
+}
+@keyframes observatory-arrive {
+  from { opacity: 0.32; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
 }

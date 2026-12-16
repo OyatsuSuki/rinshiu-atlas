@@ -80,21 +80,28 @@ const modes = [
 <script>
   import { bindMenu } from '../scripts/disclosures';
 
-  const skyMenu = document.querySelector<HTMLDetailsElement>('#sky-menu')!;
-  const choices = skyMenu.querySelectorAll('input');
-  function syncSky() {
-    const { skyMode } = document.documentElement.dataset;
-    for (const choice of choices) choice.checked = choice.value === skyMode;
-  }
-  syncSky();
-  window.addEventListener('atlas:sky', syncSky);
-  bindMenu(skyMenu);
+  document.addEventListener('astro:page-load', () => {
+    const skyMenu = document.querySelector<HTMLDetailsElement>('#sky-menu')!;
+    if (skyMenu.dataset.mounted) return;
+    skyMenu.dataset.mounted = '1';
+    const controller = new AbortController();
+    const { signal } = controller;
+    document.addEventListener('astro:before-swap', () => controller.abort(), { once: true });
+    const choices = skyMenu.querySelectorAll('input');
+    function syncSky() {
+      const { skyMode } = document.documentElement.dataset;
+      for (const choice of choices) choice.checked = choice.value === skyMode;
+    }
+    syncSky();
+    window.addEventListener('atlas:sky', syncSky, { signal });
+    bindMenu(skyMenu, signal);
 
-  const menu = document.querySelector<HTMLDetailsElement>('#languages')!;
-  function sync() {
-    for (const a of menu.querySelectorAll('a')) a.search = location.search;
-  }
-  sync();
-  window.addEventListener('atlas:search', sync);
-  bindMenu(menu);
+    const menu = document.querySelector<HTMLDetailsElement>('#languages')!;
+    function sync() {
+      for (const a of menu.querySelectorAll('a')) a.search = location.search;
+    }
+    sync();
+    window.addEventListener('atlas:search', sync, { signal });
+    bindMenu(menu, signal);
+  });
 </script>

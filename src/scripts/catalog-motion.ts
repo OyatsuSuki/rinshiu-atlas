@@ -2,7 +2,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const hover = matchMedia('(hover: hover)');
 const easing = getComputedStyle(document.documentElement).getPropertyValue('--spring').trim();
 
-export function trackCards(root: HTMLElement, rows: Iterable<HTMLElement>) {
+export function trackCards(root: HTMLElement, rows: Iterable<HTMLElement>, signal: AbortSignal) {
   let frame = 0;
   let pointer: PointerEvent;
   root.addEventListener('pointermove', (event) => {
@@ -19,7 +19,7 @@ export function trackCards(root: HTMLElement, rows: Iterable<HTMLElement>) {
       card.style.setProperty('--mx', pointer.clientX - rect.left + 'px');
       card.style.setProperty('--my', pointer.clientY - rect.top + 'px');
     });
-  });
+  }, { signal });
 
   // Never pre-hide rows. Only animate after a real intersection from below the fold.
   const below = new WeakSet<Element>();
@@ -48,13 +48,19 @@ export function trackCards(root: HTMLElement, rows: Iterable<HTMLElement>) {
     active.set(row, animation);
     animation.onfinish = () => active.delete(row);
   }
-  reduced.addEventListener('change', () => {
+  function stop() {
     for (const animation of active.values()) animation.cancel();
     active.clear();
-  });
+  }
+  reduced.addEventListener('change', stop, { signal });
+  signal.addEventListener('abort', () => {
+    observer.disconnect();
+    cancelAnimationFrame(frame);
+    stop();
+  }, { once: true });
 
   return function stagger() {
-    if (reduced.matches) return;
+    if (signal.aborted || reduced.matches) return;
     const visible: Element[] = [];
     for (const row of root.querySelectorAll('[data-entry]:not([hidden])')) {
       const rect = row.getBoundingClientRect();

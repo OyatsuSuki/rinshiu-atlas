@@ -10,8 +10,9 @@ import { polaris } from '../scripts/celestial-geometry';
   fill="none"
   stroke="var(--accent)"
 >
+  <!-- The circular rim is invariant under rotation. Only the indexed ring turns. -->
+  <circle r="13.5" stroke-width="1.5" />
   <g class="polaris-ring">
-    <circle r="13.5" stroke-width="1.5" />
     <circle r="9" opacity=".65" />
     <path d="M-11-11l4 4m14 14 4 4M11-11 7-7M-7 7l-4 4" />
   </g>

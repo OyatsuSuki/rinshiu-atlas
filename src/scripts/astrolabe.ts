@@ -2,8 +2,9 @@ import { drawFront, diamond, greek, moon, planets, polaris, roman, zodiac } from
 import { polarChain } from './sky-projection';
 import {
   advanceRipples,
-  advanceWaves,
   connectCircle,
+  consumeTransitMomentum,
+  disconnectCircle,
   duration,
   launchRipple,
   siderealSpeed,
@@ -77,6 +78,10 @@ class Plane {
 }
 
 function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
+  if (canvas.dataset.mounted) return;
+  canvas.dataset.mounted = '1';
+  const controller = new AbortController();
+  const { signal } = controller;
   const host = canvas.parentElement!;
   const clock = host.querySelector<HTMLElement>('[data-lst]')!;
   const projected = (line: number[]) =>
@@ -88,7 +93,8 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
     yaw = 0,
     targetPitch = 0,
     targetYaw = 0;
-  let speed = 0,
+  let speed = consumeTransitMomentum(),
+    entrance = 0,
     momentum = 0,
     elapsed = 0,
     counterSpin = 0;
@@ -276,6 +282,11 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
 
   function draw(dt: number) {
     ctx.clearRect(-280, -194, 560, 388);
+    if (entrance > 0) {
+      ctx.save();
+      const settle = 1 - 0.1 * (entrance / 0.58) ** 3;
+      ctx.scale(settle, settle);
+    }
     const rotation = state.spin;
     const level = state.chargeLevel;
     const beat = Math.sin(elapsed * 2 + level * 2);
@@ -424,6 +435,7 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
     }
     ctx.restore();
     dot(pivot, 3.5, '#fff9e6');
+    if (entrance > 0) ctx.restore();
   }
 
   function ripple(intensity: number) {
@@ -448,6 +460,13 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
   function absorb(input: Impulse) {
     if (reduceMotion?.matches) return;
     switch (input.type) {
+      case 'entrance':
+        entrance = 0.58;
+        return impulse(1.18, 0.62);
+      case 'transit':
+        speed = 1.85 * input.direction;
+        charge = 0.7;
+        return;
       case 'focus':
         focused = true;
         return;
@@ -502,6 +521,7 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
     wheelAngle = 0;
   function advance(dt: number) {
     elapsed += dt;
+    entrance = Math.max(0, entrance - dt);
     tilt(dt);
     // Keep direct momentum separate from catalog torque. Only a human
     // turning the brasswork can light the eight sigils.
@@ -540,14 +560,13 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
     focus += (1 - state.focusRatio - focus) * (1 - Math.exp(-5 * dt));
     state.charge = Math.min(1, charge + focus * 0.35 + opening * 0.8);
 
-    advanceWaves(state.waves, innerWidth, innerHeight, dt);
     advanceRipples(ripples, state.waves, state, dt);
   }
 
   function rest() {
     targetPitch = targetYaw = pitch = yaw = pitchVelocity = yawVelocity = 0;
     charge = focus = speed = momentum = draggedAngle = wheelAngle = 0;
-    opening = bloom = flash = elapsed = counterSpin = 0;
+    entrance = opening = bloom = flash = elapsed = counterSpin = 0;
     state.spin = state.angularVelocity = state.tiltX = state.tiltY = 0;
     state.charge = state.awakening = state.chargeLevel = 0;
     state.focusRatio = 1;
@@ -620,14 +639,14 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
     requestPaint();
   }
 
-  canvas.onpointerdown = (event) => {
+  canvas.addEventListener('pointerdown', (event) => {
     if (reduceMotion?.matches || !event.isPrimary || event.button !== 0) return;
     canvas.setPointerCapture(event.pointerId);
     drag = event;
     gesture = null;
     wheelAngle = momentum = 0;
-  };
-  canvas.onpointermove = (event) => {
+  }, { signal });
+  canvas.addEventListener('pointermove', (event) => {
     if (reduceMotion?.matches || !event.isPrimary || !scale) return;
     const x = event.clientX - state.originX,
       y = event.clientY - state.originY;
@@ -658,23 +677,23 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
     ritual.turn(delta, dt);
     charge = Math.min(1, charge + Math.abs(delta) * 0.46);
     drag = event;
-  };
-  canvas.onpointercancel = () => {
+  }, { signal });
+  canvas.addEventListener('pointercancel', () => {
     momentum = 0;
     drag = null;
-  };
-  canvas.onlostpointercapture = () => {
+  }, { signal });
+  canvas.addEventListener('lostpointercapture', () => {
     drag = null;
-  };
-  canvas.onpointerleave = () => {
+  }, { signal });
+  canvas.addEventListener('pointerleave', () => {
     targetYaw = targetPitch = 0;
     cursor = null;
-  };
-  canvas.onclick = () => {
+  }, { signal });
+  canvas.addEventListener('click', () => {
     if (reduceMotion?.matches || gesture) return;
     ritual.click();
     impulse(0.46, 0.55);
-  };
+  }, { signal });
   canvas.addEventListener(
     'wheel',
     (event) => {
@@ -693,30 +712,41 @@ function mount(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
         speed = Math.max(-4, Math.min(4, speed + Math.sign(pixels) * Math.min(0.45, Math.abs(pixels) * 0.002)));
       }
     },
-    { passive: false },
+    { passive: false, signal },
   );
 
   function tick() {
     clock.textContent = 'LST ' + siderealTime(new Date());
   }
   tick();
-  setInterval(tick, 1000);
+  const interval = setInterval(tick, 1000);
   palette();
   resize();
-  new ResizeObserver(resize).observe(canvas);
-  new IntersectionObserver(([entry]) => {
+  const sizes = new ResizeObserver(resize);
+  sizes.observe(canvas);
+  const visibility = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     needsMeasure = true;
     requestPaint();
-  }).observe(canvas);
+  });
+  visibility.observe(canvas);
   window.addEventListener('atlas:sky', () => {
     absorb({ type: 'sky' });
     palette();
     requestPaint();
-  });
+  }, { signal });
   connectCircle(paint, absorb);
+  document.addEventListener('astro:before-swap', () => {
+    clearInterval(interval);
+    sizes.disconnect();
+    visibility.disconnect();
+    controller.abort();
+    disconnectCircle();
+  }, { once: true });
 }
 
-const canvas = document.querySelector<HTMLCanvasElement>('.astrolabe-canvas');
-const ctx = canvas?.getContext('2d');
-if (canvas && ctx) mount(canvas, ctx);
+document.addEventListener('astro:page-load', () => {
+  const canvas = document.querySelector<HTMLCanvasElement>('.astrolabe-canvas');
+  const ctx = canvas?.getContext('2d');
+  if (canvas && ctx) mount(canvas, ctx);
+});

@@ -1,8 +1,8 @@
 // One clock, two passes. Only the instrument accepts catalog input. The sky
 // samples the finished pose and outgoing fronts on the very same paint.
 export type Impulse =
-  | { type: 'focus' | 'blur' | 'type' | 'erase' | 'hover' | 'sort' | 'sky' }
-  | { type: 'ruler' | 'facet' | 'view' | 'shelf'; direction: 1 | -1 }
+  | { type: 'focus' | 'blur' | 'type' | 'erase' | 'hover' | 'sort' | 'sky' | 'entrance' }
+  | { type: 'ruler' | 'facet' | 'view' | 'shelf' | 'transit'; direction: 1 | -1 }
   | { type: 'results'; focusRatio: number };
 
 type Frame = (dt: number, reduced: boolean) => void;
@@ -12,6 +12,17 @@ let field: Frame | undefined;
 let receive: Receiver | undefined;
 let pending = 0;
 let last = 0;
+let transitMomentum = 0;
+
+export function setTransitMomentum(velocity: number) {
+  transitMomentum = velocity;
+}
+
+export function consumeTransitMomentum() {
+  const velocity = transitMomentum;
+  transitMomentum = 0;
+  return velocity;
+}
 
 export function nudgeMagicCircle(impulse: Impulse) {
   receive?.(impulse);
@@ -20,6 +31,25 @@ export function nudgeMagicCircle(impulse: Impulse) {
 export function connectCircle(frame: Frame, nudge: Receiver) {
   instrument = frame;
   receive = nudge;
+  requestPaint();
+}
+
+export function isCircleConnected() {
+  return !!instrument;
+}
+
+export function disconnectCircle() {
+  instrument = receive = undefined;
+  const pole = resonanceState;
+  pole.angularVelocity = pole.tiltX = pole.tiltY = 0;
+  pole.charge = pole.chargeLevel = pole.awakening = 0;
+  pole.focusRatio = 1;
+  requestPaint();
+}
+
+export function emitSkyWave(x: number, y: number, intensity: number, velocity = Math.hypot(innerWidth, innerHeight) * 0.54) {
+  if (reduceMotion?.matches) return;
+  resonanceState.waves.push({ x, y, intensity, velocity, scale: 1, radius: 0 });
   requestPaint();
 }
 
@@ -39,6 +69,11 @@ function paint(now: number) {
   const reduced = !!reduceMotion?.matches;
   const dt = last && !reduced ? Math.min((now - last) / 1000, 0.1) : 0;
   last = reduced ? 0 : now;
+  // Move existing fronts before the dial transfers any that crossed its rim
+  // this frame. The clock survives swaps, even between two dial-free pages.
+  const { waves } = resonanceState;
+  if (reduced) waves.length = 0;
+  else if (waves.length) advanceWaves(waves, innerWidth, innerHeight, dt);
   instrument?.(dt, reduced);
   field?.(dt, reduced);
   if (!reduced) requestPaint();

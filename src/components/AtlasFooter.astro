@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import AtlasPresence from './AtlasPresence.astro';
 import { UI_DICT, type Locale } from '../lib/i18n';
 interface Props {
   locale: Locale;
@@ -10,9 +11,10 @@ const t = UI_DICT[Astro.props.locale];
 <footer>
   <div class="atlas-container">
     {t.footerExports}
-    <a href="/catalog.json">catalog.json</a>
-    <a href="/llms.txt">llms.txt</a>
+    <a href="/catalog.json" data-astro-reload>catalog.json</a>
+    <a href="/llms.txt" data-astro-reload>llms.txt</a>
     <a href="https://github.com/OyatsuSuki/rinshiu-atlas">{t.footerGithub} <Icon name="arrow-up-right" /></a>
     <span>{t.footerLicense}</span>
+    <AtlasPresence label={t.onlineNowLabel} />
   </div>
 </footer>

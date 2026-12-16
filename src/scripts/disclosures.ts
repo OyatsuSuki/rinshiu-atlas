@@ -36,7 +36,7 @@ export async function dismiss(popup: Popup) {
   popup.classList.remove('is-folded');
 }
 
-export function bindMenu(menu: HTMLDetailsElement) {
+export function bindMenu(menu: HTMLDetailsElement, signal?: AbortSignal) {
   const trigger = menu.querySelector('summary')!;
   const items = Array.from(menu.querySelectorAll<HTMLAnchorElement | HTMLInputElement>('a, input'));
   const expanded = () => menu.open && !menu.classList.contains('is-folded');
@@ -72,12 +72,13 @@ export function bindMenu(menu: HTMLDetailsElement) {
   const outside = (event: Event) => {
     if (expanded() && !menu.contains(event.target as Node)) dismiss(menu);
   };
-  document.addEventListener('click', outside);
-  document.addEventListener('focusin', outside);
+  document.addEventListener('click', outside, { signal });
+  document.addEventListener('focusin', outside, { signal });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && expanded()) {
       event.preventDefault();
       close();
     }
-  });
+  }, { signal });
+  signal?.addEventListener('abort', () => { menu.open = false; }, { once: true });
 }

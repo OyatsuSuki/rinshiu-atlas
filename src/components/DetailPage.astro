@@ -242,24 +242,29 @@ const reading = [
   </div>
 </AtlasLayout>
 <script>
-  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
-    const label = b.querySelector('[aria-live]');
-    const original = b.textContent!.trim();
-    let timer = 0;
-    b.onclick = async () => {
-      const value = b.dataset.copy || location.href;
-      try {
-        await navigator.clipboard.writeText(value);
-        b.dataset.copied = '';
-        if (label) label.textContent = b.dataset.done!;
-        clearTimeout(timer);
-        timer = window.setTimeout(() => {
-          delete b.dataset.copied;
-          if (label) label.textContent = original;
-        }, 1800);
-      } catch {
-        window.prompt(original, value);
-      }
-    };
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+      if (b.onclick) return;
+      const label = b.querySelector('[aria-live]');
+      const original = b.textContent!.trim();
+      let timer = 0;
+      document.addEventListener('astro:before-swap', () => clearTimeout(timer), { once: true });
+      b.onclick = async () => {
+        const value = b.dataset.copy || location.href;
+        try {
+          await navigator.clipboard.writeText(value);
+          if (!b.isConnected) return;
+          b.dataset.copied = '';
+          if (label) label.textContent = b.dataset.done!;
+          clearTimeout(timer);
+          timer = window.setTimeout(() => {
+            delete b.dataset.copied;
+            if (label) label.textContent = original;
+          }, 1800);
+        } catch {
+          if (b.isConnected) window.prompt(original, value);
+        }
+      };
+    });
   });
 </script>

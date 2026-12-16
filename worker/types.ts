@@ -1,5 +1,6 @@
 export interface Env {
   ASSETS: Fetcher;
+  ATLAS_PRESENCE?: DurableObjectNamespace;
   ATLAS_RATE_LIMIT?: KVNamespace;
   GITHUB_REPO?: string;
   TURNSTILE_SITE_KEY?: string;

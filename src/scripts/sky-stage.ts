@@ -1,12 +1,11 @@
 import { drawFront, polaris } from './celestial-geometry';
 import { chartPoint, type SkyCatalog } from './sky-projection';
 import {
-  advanceWaves,
   connectSky,
   duration,
-  launchRipple,
+  emitSkyWave,
+  isCircleConnected,
   siderealSpeed,
-  reduceMotion,
   requestPaint,
   resonanceState as pole,
   smooth,
@@ -106,9 +105,8 @@ function mountSky(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, cata
   const { lines, ecliptic, stars } = makeChart(catalog);
   const sparkle = new Path2D(polaris);
   const orbits = makeOrbits();
-  const coupled = !!document.querySelector('.astrolabe-canvas');
-  const localWaves: Wave[] = [];
-  const waves = coupled ? pole.waves : localWaves;
+  let coupled = isCircleConnected();
+  const { waves } = pole;
   let colors = palette(stars);
   let align: ReturnType<typeof createAlignment>;
   let width = 0,
@@ -119,7 +117,7 @@ function mountSky(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, cata
     mobile = false,
     portrait = false;
   let seconds = 0,
-    previousSpin = 0,
+    previousSpin = pole.spin,
     target = 0,
     drift = 0,
     speed = 0;
@@ -135,12 +133,10 @@ function mountSky(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, cata
     const delta = pole.spin - previousSpin;
     previousSpin = pole.spin;
     const inertia = 1 - Math.exp(-5.5 * dt);
-    if (coupled) {
-      target += (delta - siderealSpeed * dt) * 0.031;
-      const velocity = Math.max(-14, Math.min(14, pole.angularVelocity - siderealSpeed));
-      speed += (velocity - speed) * inertia;
-      drift += (target + speed * 0.0016 - drift) * inertia;
-    }
+    if (coupled) target += (delta - siderealSpeed * dt) * 0.031;
+    const velocity = coupled ? Math.max(-14, Math.min(14, pole.angularVelocity - siderealSpeed)) : 0;
+    speed += (velocity - speed) * inertia;
+    drift += (target + speed * 0.0016 - drift) * inertia;
     const travel = (0.045 * height * scrollY) / (scrollY + 1.5 * height);
     dx += (pole.tiltY * 45 + speed * 0.65 - dx) * inertia;
     dy += (pole.tiltX * 38 + 9 * Math.sin(turn * drift) - travel - dy) * inertia;
@@ -256,13 +252,17 @@ function mountSky(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, cata
 
   function paint(dt: number, reduced: boolean) {
     if (!width || !height) return;
+    const connected = isCircleConnected();
+    if (connected !== coupled) {
+      previousSpin = pole.spin;
+      coupled = connected;
+    }
     if (reduced) {
-      localWaves.length = 0;
-      seconds = previousSpin = target = drift = speed = dx = dy = 0;
+      previousSpin = pole.spin;
+      seconds = target = drift = speed = dx = dy = 0;
     } else {
       seconds += dt;
       follow(dt);
-      if (!coupled) advanceWaves(localWaves, width, height, dt);
     }
     ox = coupled ? pole.originX : width / 2;
     oy = coupled ? pole.originY : height / 2;
@@ -298,19 +298,22 @@ function mountSky(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, cata
 
   window.addEventListener('atlas:sky', () => {
     colors = palette(stars);
-    if (coupled) align = createAlignment(ctx, width, height, colors, sparkle);
-    else if (!reduceMotion?.matches && width && height) {
-      launchRipple(localWaves, 0.64, Math.hypot(width, height) * 0.54, 1);
-      const wave = localWaves[localWaves.length - 1];
-      wave.x = width / 2;
-      wave.y = height / 2;
-      wave.radius = 0;
+    if (!width || !height) return;
+    align = createAlignment(ctx, width, height, colors, sparkle);
+    if (!isCircleConnected()) {
+      emitSkyWave(width / 2, height / 2, 0.64, Math.hypot(width, height) * 0.54);
     }
     requestPaint();
   });
   new ResizeObserver(([entry]) => {
-    ({ width, height } = entry.contentRect);
-    ratio = Math.min(window.devicePixelRatio, 2);
+    const nextRatio = Math.min(window.devicePixelRatio, 2);
+    const rect = entry.contentRect;
+    // Reparenting the persisted element can notify observers. Reassigning
+    // even an unchanged canvas width would erase its current frame.
+    if (!rect.width || !rect.height) return;
+    if (rect.width === width && rect.height === height && nextRatio === ratio) return;
+    ({ width, height } = rect);
+    ratio = nextRatio;
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     // Put the 24 hours of right ascension on the longer axis, including on phones.
@@ -318,7 +321,7 @@ function mountSky(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, cata
     mobile = Math.min(width, height) < 540;
     w = Math.max(width, height) * 1.12;
     h = Math.min(width, height) * 1.12;
-    if (coupled) align = createAlignment(ctx, width, height, colors, sparkle);
+    align = createAlignment(ctx, width, height, colors, sparkle);
     canvas.previousElementSibling?.remove();
     requestPaint();
   }).observe(canvas);
@@ -327,7 +330,8 @@ function mountSky(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, cata
 
 const canvas = document.querySelector<HTMLCanvasElement>('.sky-chart');
 const ctx = canvas?.getContext('2d');
-if (canvas && ctx) {
+if (canvas && ctx && !canvas.dataset.mounted) {
+  canvas.dataset.mounted = '1';
   fetch('/data/sky/core.json')
     .then((response) => {
       if (!response.ok) throw new Error(response.statusText);
