@@ -5,29 +5,98 @@ import { describe, expect, it } from 'vitest';
 const root = process.cwd();
 const cssPath = path.join(root, 'src/styles/atlas.css');
 
+function parseCustomPropsInSelector(css: string, selector: string): Record<string, string> {
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const match = css.match(new RegExp(`(?:^|\\n)${escaped}\\s*\\{([^}]*)\\}`));
+  if (!match) return {};
+  const vars: Record<string, string> = {};
+  for (const [, name, value] of match[1].matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/gi)) {
+    vars[name] = value.trim().toUpperCase();
+  }
+  return vars;
+}
+
 describe('RINSHIU Atlas Swiss-optical tokens and 5-language typographic guardrails', () => {
-  it('defines all four sky phases’ Precision Optical Lab palette tokens and anti-slop guards', () => {
+  it('assigns exact Precision Optical Lab palette variables per sky phase and enforces anti-slop guards', () => {
     const css = fs.readFileSync(cssPath, 'utf-8');
 
-    for (const token of [
-      '#F2F4F6', '#F8F9FA', '#E6EAEE', '#10141A', '#343D48', '#535E6B', '#154A8A', '#9A5408',
-      '#EAECEB', '#F2F4F3', '#DFE3E4', '#12171D', '#36404B', '#515C68', '#184E86', '#924F08',
-      '#12161E', '#181D27', '#1F2633', '#EBF0F5', '#A9B5C4', '#8594A6', '#6BC2DF', '#D89A46',
-      '#090C11', '#0F131B', '#161C27', '#EEF2F6', '#A6B2C1', '#7E8C9E', '#72CBE8', '#DFA24C',
-    ]) {
-      expect(css.toUpperCase()).toContain(token);
+    const rootVars = parseCustomPropsInSelector(css, ':root');
+    const dawnVars = { ...rootVars, ...parseCustomPropsInSelector(css, ':root[data-sky="dawn"]') };
+    const darkBaseVars = {
+      ...rootVars,
+      ...parseCustomPropsInSelector(css, ':root:is([data-sky="midnight"], [data-sky="twilight"])'),
+    };
+    const twilightVars = {
+      ...darkBaseVars,
+      ...parseCustomPropsInSelector(css, ':root[data-sky="twilight"]'),
+    };
+
+    const expectedByPhase: Record<string, { actual: Record<string, string>; expected: Record<string, string> }> = {
+      daylight: {
+        actual: rootVars,
+        expected: {
+          '--bg-page': '#F2F4F6',
+          '--surface-solid': '#F8F9FA',
+          '--surface-elevated': '#E6EAEE',
+          '--ink': '#10141A',
+          '--ink-2': '#343D48',
+          '--ink-3': '#535E6B',
+          '--accent': '#154A8A',
+          '--accent-warm': '#9A5408',
+          '--accent-ink': '#F8F9FA',
+        },
+      },
+      dawn: {
+        actual: dawnVars,
+        expected: {
+          '--bg-page': '#EAECEB',
+          '--surface-solid': '#F2F4F3',
+          '--surface-elevated': '#DFE3E4',
+          '--ink': '#12171D',
+          '--ink-2': '#36404B',
+          '--ink-3': '#515C68',
+          '--accent': '#184E86',
+          '--accent-warm': '#924F08',
+          '--accent-ink': '#F2F4F3',
+        },
+      },
+      twilight: {
+        actual: twilightVars,
+        expected: {
+          '--bg-page': '#12161E',
+          '--surface-solid': '#181D27',
+          '--surface-elevated': '#1F2633',
+          '--ink': '#EBF0F5',
+          '--ink-2': '#A9B5C4',
+          '--ink-3': '#8594A6',
+          '--accent': '#6BC2DF',
+          '--accent-warm': '#D89A46',
+          '--accent-ink': '#090C11',
+        },
+      },
+      midnight: {
+        actual: darkBaseVars,
+        expected: {
+          '--bg-page': '#090C11',
+          '--surface-solid': '#0F131B',
+          '--surface-elevated': '#161C27',
+          '--ink': '#EEF2F6',
+          '--ink-2': '#A6B2C1',
+          '--ink-3': '#7E8C9E',
+          '--accent': '#72CBE8',
+          '--accent-warm': '#DFA24C',
+          '--accent-ink': '#090C11',
+        },
+      },
+    };
+
+    for (const [phase, { actual, expected }] of Object.entries(expectedByPhase)) {
+      for (const [varName, hex] of Object.entries(expected)) {
+        expect(actual[varName], `${phase} ${varName}`).toBe(hex);
+      }
     }
 
     for (const cssVar of [
-      '--bg-page',
-      '--surface-solid',
-      '--surface-elevated',
-      '--ink',
-      '--ink-2',
-      '--ink-3',
-      '--accent',
-      '--accent-warm',
-      '--accent-ink',
       '--cat-edition',
       '--cat-dict',
       '--cat-book',

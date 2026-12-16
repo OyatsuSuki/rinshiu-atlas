@@ -58,54 +58,130 @@ let fallback = 0;
  * scholarly homepage rather than a dimmed legal dialog.
  */
 async function dismissCookieOverlays(page) {
-  const buttonPatterns = [
+  // Prioritize rejecting/essential-only choices; buttons are ONLY searched inside
+  // verified cookie-consent containers so unrelated page forms/buttons are never clicked.
+  const rejectOrDismissPatterns = [
     /^ablehnen$/i,
-    /^nur erforderliche/i,
     /^alle ablehnen$/i,
+    /^nur erforderliche/i,
     /^reject all/i,
     /^reject optional/i,
     /^decline/i,
     /^only essential/i,
     /^necessary only/i,
+    /^すべて拒否$/,
+    /^必須のみ$/,
     /^alles akzeptieren$/i,
     /^alle cookies akzeptieren$/i,
     /^ich stimme zu$/i,
     /^accept all/i,
     /^同意する$/,
-    /^すべて拒否$/,
-    /^必須のみ$/,
     /^閉じる$/,
-    /^ok$/i,
+  ];
+
+  const cmpSelectors = [
+    '.ccm-root',
+    '#ccm-widget',
+    '.ccm-modal',
+    '.ccm-modal-inner',
+    '#klaro',
+    '.klaro',
+    '#usercentrics-root',
+    '#onetrust-consent-sdk',
+    '#CybotCookiebotDialog',
+    '.cc-window',
+    '.cc-banner',
+    '.cc-dialog',
+    '.cookie-banner',
+    '.cookie-modal',
+    '.cookie-notice',
+    '.cookie-consent',
+    '.cookie-overlay',
+    '#cookie-banner',
+    '#cookie-notice',
+    '#cookie-consent',
+    '#cookieConsent',
+    '[data-cc-banner]',
+    '[class*="cookie-banner"]',
+    '[class*="cookieBanner"]',
+    '[class*="CookieBanner"]',
+    '[class*="consent-banner"]',
+    '[id*="cookie-consent"]',
+    '[id*="cookieBanner"]',
+    '[aria-label*="cookie" i]',
+    '[aria-label*="consent" i]',
+    'ddb-cookie-banner',
+  ];
+
+  const cmpBackdropSelectors = [
+    '#CybotCookiebotDialogBodyUnderlay',
+    '.ccm-backdrop',
+    '.ccm-overlay',
+    '.cookie-modal-backdrop',
+    '.onetrust-pc-dark-filter',
+    '#onetrust-pc-sdk',
   ];
 
   const tryClickInRoot = async (frameOrPage) => {
     try {
-      const clicked = await frameOrPage.evaluate((rawPatterns) => {
-        const regexes = rawPatterns.map((p) => new RegExp(p.source, p.flags));
-        const collectButtons = (rootNode, out = []) => {
-          const els = rootNode.querySelectorAll('button, a[role="button"], input[type="button"], input[type="submit"], .ccm--decline-cookies, .ccm--save-settings, .cc-btn, .cm-btn');
-          for (const el of els) out.push(el);
-          for (const host of rootNode.querySelectorAll('*')) {
-            if (host.shadowRoot) collectButtons(host.shadowRoot, out);
-          }
-          return out;
-        };
+      return await frameOrPage.evaluate(
+        ({ rawPatterns, selectors }) => {
+          const regexes = rawPatterns.map((p) => new RegExp(p.source, p.flags));
+          const cookieTextRe = /cookie|クッキー|datenschutz|privacy|consent|einwilligung|technologien/i;
+          const containers = new Set();
 
-        const candidates = collectButtons(document);
-        for (const re of regexes) {
-          for (const el of candidates) {
-            const rect = el.getBoundingClientRect();
-            if (rect.width < 12 || rect.height < 12) continue;
-            const text = (el.innerText || el.textContent || el.value || '').trim().replace(/\s+/g, ' ');
-            if (text && text.length <= 45 && re.test(text)) {
-              el.click();
-              return text;
+          const findContainers = (rootNode) => {
+            for (const sel of selectors) {
+              for (const el of rootNode.querySelectorAll(sel)) containers.add(el);
+            }
+            for (const el of rootNode.querySelectorAll('dialog, [role="dialog"], [role="alertdialog"], div, section, aside')) {
+              const style = getComputedStyle(el);
+              if (style.position !== 'fixed' && style.position !== 'sticky' && el.tagName !== 'DIALOG') continue;
+              const text = (el.innerText || '').trim();
+              if (text.length > 0 && text.length < 1800 && cookieTextRe.test(text)) {
+                containers.add(el);
+              }
+            }
+            for (const host of rootNode.querySelectorAll('*')) {
+              if (host.shadowRoot) findContainers(host.shadowRoot);
+            }
+          };
+
+          const collectButtons = (rootNode, out = []) => {
+            for (const el of rootNode.querySelectorAll('button, a[role="button"], input[type="button"], input[type="submit"], .ccm--decline-cookies, .ccm--save-settings, .cc-btn, .cm-btn')) {
+              out.push(el);
+            }
+            for (const host of rootNode.querySelectorAll('*')) {
+              if (host.shadowRoot) collectButtons(host.shadowRoot, out);
+            }
+            return out;
+          };
+
+          findContainers(document);
+          const candidates = [];
+          for (const container of containers) {
+            collectButtons(container, candidates);
+            if (container.shadowRoot) collectButtons(container.shadowRoot, candidates);
+          }
+
+          for (const re of regexes) {
+            for (const el of candidates) {
+              const rect = el.getBoundingClientRect();
+              if (rect.width < 12 || rect.height < 12) continue;
+              const text = (el.innerText || el.textContent || el.value || '').trim().replace(/\s+/g, ' ');
+              if (text && text.length <= 45 && re.test(text)) {
+                el.click();
+                return text;
+              }
             }
           }
-        }
-        return null;
-      }, buttonPatterns.map((r) => ({ source: r.source, flags: r.flags })));
-      return clicked;
+          return null;
+        },
+        {
+          rawPatterns: rejectOrDismissPatterns.map((r) => ({ source: r.source, flags: r.flags })),
+          selectors: cmpSelectors,
+        },
+      );
     } catch {
       return null;
     }
@@ -127,77 +203,73 @@ async function dismissCookieOverlays(page) {
     }
   }
 
-  // Fallback CSS cleanup for stubborn CMP overlays / backdrops / body scroll locks
-  await page.evaluate(() => {
-    const cmpSelectors = [
-      '.ccm-root',
-      '#ccm-widget',
-      '.ccm-modal',
-      '.ccm-modal-inner',
-      '#klaro',
-      '.klaro',
-      '#usercentrics-root',
-      '#onetrust-consent-sdk',
-      '#CybotCookiebotDialog',
-      '#CybotCookiebotDialogBodyUnderlay',
-      '.cc-window',
-      '.cc-banner',
-      '.cc-dialog',
-      '.cookie-banner',
-      '.cookie-modal',
-      '.cookie-notice',
-      '.cookie-consent',
-      '.cookie-overlay',
-      '#cookie-banner',
-      '#cookie-notice',
-      '#cookie-consent',
-      '#cookieConsent',
-      '[data-cc-banner]',
-      '[class*="cookie-banner"]',
-      '[class*="cookieBanner"]',
-      '[class*="CookieBanner"]',
-      '[class*="consent-banner"]',
-      '[id*="cookie-consent"]',
-      '[id*="cookieBanner"]',
-      '[aria-label*="cookie" i]',
-      '[aria-label*="consent" i]',
-      'ddb-cookie-banner',
-    ];
+  // Fallback CSS cleanup strictly scoped to identified CMP modals and their linked backdrops
+  await page.evaluate(
+    ({ selectors, backdropSelectors }) => {
+      const cookieTextRe = /cookie|クッキー|datenschutz|privacy|consent|einwilligung|technologien/i;
+      const backdropHintRe = /backdrop|overlay|underlay|dimmer|mask|modal/i;
+      const removedParents = new Set();
+      let removedAny = false;
 
-    for (const sel of cmpSelectors) {
-      for (const el of document.querySelectorAll(sel)) {
-        el.remove();
+      const removeAssociatedBackdrop = (el) => {
+        for (const sibling of [el.previousElementSibling, el.nextElementSibling]) {
+          if (!sibling) continue;
+          const meta = `${sibling.id} ${typeof sibling.className === 'string' ? sibling.className : ''}`;
+          const textLen = (sibling.innerText || '').trim().length;
+          if (textLen === 0 && backdropHintRe.test(meta)) {
+            sibling.remove();
+          }
+        }
+      };
+
+      for (const sel of selectors) {
+        for (const el of document.querySelectorAll(sel)) {
+          removeAssociatedBackdrop(el);
+          if (el.parentElement) removedParents.add(el.parentElement);
+          el.remove();
+          removedAny = true;
+        }
       }
-    }
 
-    // Remove fixed/sticky full-screen backdrops or modal overlays mentioning cookies/consent
-    for (const el of Array.from(document.querySelectorAll('div, section, aside, dialog'))) {
-      const style = getComputedStyle(el);
-      if (style.position !== 'fixed' && style.position !== 'sticky') continue;
-      const z = Number.parseInt(style.zIndex || '0', 10);
-      if (Number.isNaN(z) || z < 20) continue;
-      const text = (el.innerText || '').trim();
-      const looksLikeCookie =
-        /cookie|クッキー|datenschutz|privacy|consent|einwilligung|technologien/i.test(text) &&
-        text.length < 1800;
-      const rect = el.getBoundingClientRect();
-      const isBackdrop =
-        text.length === 0 &&
-        rect.width >= window.innerWidth * 0.85 &&
-        rect.height >= window.innerHeight * 0.85 &&
-        style.backgroundColor !== 'rgba(0, 0, 0, 0)' &&
-        style.backgroundColor !== 'transparent';
-      if (looksLikeCookie || isBackdrop) {
-        el.remove();
+      for (const el of Array.from(document.querySelectorAll('dialog, [role="dialog"], [role="alertdialog"], div, section, aside'))) {
+        const style = getComputedStyle(el);
+        if (style.position !== 'fixed' && style.position !== 'sticky' && el.tagName !== 'DIALOG') continue;
+        const z = Number.parseInt(style.zIndex || '0', 10);
+        if (el.tagName !== 'DIALOG' && (Number.isNaN(z) || z < 20)) continue;
+        const text = (el.innerText || '').trim();
+        if (text.length > 0 && text.length < 1800 && cookieTextRe.test(text)) {
+          removeAssociatedBackdrop(el);
+          if (el.parentElement) removedParents.add(el.parentElement);
+          el.remove();
+          removedAny = true;
+        }
       }
-    }
 
-    // Restore body/html visibility and scroll state
-    document.documentElement.style.overflow = '';
-    document.body.style.overflow = '';
-    document.body.style.filter = '';
-    document.body.classList.remove('ccm-blocked', 'modal-open', 'no-scroll');
-  });
+      for (const sel of backdropSelectors) {
+        for (const el of document.querySelectorAll(sel)) {
+          el.remove();
+          removedAny = true;
+        }
+      }
+
+      // Remove empty modal backdrop wrappers that directly contained a removed cookie modal
+      for (const parent of removedParents) {
+        if (!parent || parent === document.body || parent === document.documentElement) continue;
+        const meta = `${parent.id} ${typeof parent.className === 'string' ? parent.className : ''}`;
+        if ((parent.innerText || '').trim().length === 0 && backdropHintRe.test(meta)) {
+          parent.remove();
+        }
+      }
+
+      if (removedAny) {
+        document.documentElement.style.overflow = '';
+        document.body.style.overflow = '';
+        document.body.style.filter = '';
+        document.body.classList.remove('ccm-blocked', 'modal-open', 'no-scroll');
+      }
+    },
+    { selectors: cmpSelectors, backdropSelectors: cmpBackdropSelectors },
+  );
 
   await page.waitForTimeout(350);
 }
