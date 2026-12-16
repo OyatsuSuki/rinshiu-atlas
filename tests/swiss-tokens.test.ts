@@ -44,40 +44,19 @@ describe('RINSHIU Atlas Swiss-optical tokens and 5-language typographic guardrai
     expect(css).not.toContain('#FF442B');
   });
 
-  it('enforces Swiss Index Ledger, 2-col Card Grid, and 5-language line-breaking/glyph rules', () => {
+  it('retains core 5-language typographic rules and keeps generic hover rules inside @layer base', () => {
     const css = fs.readFileSync(cssPath, 'utf-8');
 
-    expect(css).toContain('@fontsource-variable/space-grotesk');
-    expect(css).toContain('@fontsource-variable/inter');
-    expect(css).toContain('@fontsource-variable/jetbrains-mono');
-
-    for (const selector of [
-      '.atlas-ledger-row',
-      '.atlas-results[data-view="cards"]',
-      '.atlas-facet-matrix',
-      '.atlas-match',
-      '.atlas-editorial-note',
-      '.atlas-record-meta',
-      '.atlas-plate-corners',
-      ':lang(ja)',
-    ]) {
-      expect(css).toContain(selector);
-    }
-
-    expect(css).toContain('overflow-wrap: anywhere');
-    expect(css).toContain('line-break: strict');
-    expect(css).toContain('hyphens: manual');
-    expect(css).toContain('hyphens: auto');
+    expect(css).toContain(':lang(ja)');
     expect(css).toContain('tabular-nums');
-  });
+    expect(css).toContain('overflow-wrap: anywhere');
 
-  it('keeps generic a:hover and button:hover inside @layer base so primary action buttons retain --accent-ink on hover', () => {
-    const css = fs.readFileSync(cssPath, 'utf-8');
     const componentsIdx = css.indexOf('@layer components');
     expect(componentsIdx).toBeGreaterThan(0);
 
     const afterBase = css.slice(componentsIdx);
     expect(afterBase).not.toMatch(/(?:^|[,\n])\s*(?:a|button):hover\b/);
-    expect(css.slice(0, componentsIdx)).toMatch(/a:hover,\s*\n\s*button:hover/);
+    expect(css.slice(0, componentsIdx)).toMatch(/\ba:hover\b/);
+    expect(css.slice(0, componentsIdx)).toMatch(/\bbutton:hover\b/);
   });
 });

@@ -1,7 +1,10 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { loadCatalogFromDir, normalizeUrlKey } from '../src/lib/catalog';
 import { DEFAULT_FILTER_STATE, filterCatalogEntries, type SearchableEntry } from '../src/lib/filter-engine';
 import { LOCALES } from '../src/lib/i18n';
+import { getPreviewManifest } from '../src/lib/previews';
 
 const ORIGINAL_60_URLS = [
   // Section 1 (2)
@@ -137,5 +140,31 @@ describe('V1 seed catalog data integrity and 60-URL completeness', () => {
     checkHit('Bohlau', 'vr-elibrary');
     checkHit('SEP', 'stanford-encyclopedia-of-philosophy');
     checkHit('LSJ', 'perseus-digital-library');
+  });
+
+  it('tracks a valid preview record for every catalog item and verifies every captured WebP exists on disk', () => {
+    const dataset = loadCatalogFromDir(process.cwd(), false);
+    const manifest = getPreviewManifest();
+    const itemIds = new Set(dataset.items.map((item) => item.id));
+
+    expect(Object.keys(manifest).sort()).toEqual([...itemIds].sort());
+
+    let capturedCount = 0;
+    for (const item of dataset.items) {
+      const entry = manifest[item.id];
+      expect(entry, `Missing preview manifest entry for ${item.id}`).toBeDefined();
+      if (entry.status === 'captured') {
+        capturedCount += 1;
+        expect(entry.src).toBe(`/previews/${item.id}.webp`);
+        const filePath = path.join(process.cwd(), 'public', entry.src!.replace(/^\//, ''));
+        expect(fs.existsSync(filePath), `Missing preview asset ${filePath}`).toBe(true);
+        expect(fs.statSync(filePath).size, `Empty preview asset ${filePath}`).toBeGreaterThan(1024);
+      } else {
+        expect(entry.status).toBe('fallback');
+        expect(entry.reason, `Missing fallback reason for ${item.id}`).toBeTruthy();
+      }
+    }
+
+    expect(capturedCount).toBeGreaterThanOrEqual(35);
   });
 });
