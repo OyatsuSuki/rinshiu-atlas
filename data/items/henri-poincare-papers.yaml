@@ -1,0 +1,48 @@
+id: henri-poincare-papers
+catalogNo: 79
+title: Henri Poincaré Papers
+titleLang: en
+localizedTitle:
+  zh: 亨利·庞加莱书信与手稿数字库
+  fr: Papiers Henri Poincaré
+aliases:
+  - Henri Poincaré
+  - Archives Henri-Poincaré
+  - CNRS
+  - Université de Lorraine
+  - Université de Nantes
+  - 庞加莱
+  - アンリ・ポアンカレ
+summary:
+  zh: 亨利·庞加莱档案馆（CNRS / 洛林大学 / 南特大学）整理的庞加莱科学哲学与数学文献库。开放逾两千封通信、手稿影印转写及七百余种著述书目，支持按通信人与时间轴检索。
+  en: Curated by the Archives Henri-Poincaré (CNRS, Université de Lorraine, Université de Nantes), this digital repository collects Henri Poincaré's scientific, philosophical, and mathematical papers. It offers over 2,000 letters, manuscript facsimiles and transcriptions, and a bibliography of more than 730 publications.
+  de: Eine von den Archives Henri-Poincaré (CNRS, Université de Lorraine, Université de Nantes) betreute digitale Sammlung zu Henri Poincaré. Sie erschließt über 2.000 Briefe, Faksimiles und Transkriptionen von Manuskripten sowie eine Bibliographie von mehr als 730 Schriften.
+  fr: Corpus numérique des Archives Henri-Poincaré (CNRS, Université de Lorraine, Université de Nantes) consacré à Henri Poincaré. Il met en ligne plus de 2 000 lettres, des fac-similés et transcriptions de manuscrits ainsi qu'une bibliographie de plus de 730 publications.
+  ja: アンリ・ポアンカレ・アーカイブ（CNRS・ロレーヌ大学・ナント大学）によるデジタル資料館。2,000通超の書簡、草稿の影印と翻刻、730点以上の著作書誌を公開し、受信者別・年表別の検索に対応する。
+links:
+  - url: https://henripoincarepapers.univ-nantes.fr/
+    label:
+      zh: 打开 Henri Poincaré Papers
+      en: Open Henri Poincaré Papers
+      de: Henri Poincaré Papers öffnen
+      fr: Ouvrir Henri Poincaré Papers
+      ja: Henri Poincaré Papers を開く
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - facsimile
+  - metadata-index
+languages:
+  - fr
+  - de
+  - en
+subjects:
+  - history-of-science
+  - philosophy
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

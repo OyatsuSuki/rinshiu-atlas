@@ -1,0 +1,46 @@
+id: archivportal-d
+catalogNo: 148
+title: Archivportal-D
+titleLang: de
+localizedTitle:
+  zh: 德国档案馆统一检索门户（Archivportal-D）
+  en: Archivportal-D (German Archives Portal)
+abbreviations:
+  - DDB
+aliases:
+  - Deutsche Digitale Bibliothek
+  - FIZ Karlsruhe
+  - Landesarchiv Baden-Württemberg
+  - Findbücher
+  - 德国档案馆检索门户
+summary:
+  zh: 德国数字图书馆（DDB）旗下的全国档案专业子门户，一站式检索联邦、各州、高校及机构档案馆的藏品信息、案卷检索工具（Findbücher）与部分直接公开的数字化档案影像。
+  en: As the archival sub-portal of the German Digital Library (DDB), Archivportal-D provides unified access to holdings metadata, finding aids (Findbücher), and digitized archival records from federal, state, university, and institutional archives across Germany.
+  de: Als spartenspezifisches Portal der Deutschen Digitalen Bibliothek bietet Archivportal-D einen gebündelten Zugang zu Bestandsinformationen, Findbüchern und ausgewählten Digitalisaten aus Bundes-, Landes-, Hochschul- und weiteren Archiven.
+  fr: Portail spécialisé de la Bibliothèque numérique allemande (DDB), Archivportal-D centralise la recherche dans les inventaires (Findbücher), notices de fonds et documents numérisés d'archives fédérales, régionales, universitaires et institutionnelles d'Allemagne.
+  ja: ドイツ・デジタル図書館（DDB）傘下の全国公文書館統合検索ポータル。連邦・州・大学・研究機関文書館の所蔵情報、検索目録（Findbücher）、および公開済みデジタル化文書画像を横断検索できる。
+links:
+  - url: https://www.archivportal-d.de/
+    label:
+      zh: 打开 Archivportal-D
+      en: Open Archivportal-D
+      de: Archivportal-D öffnen
+      fr: Ouvrir Archivportal-D
+      ja: Archivportal-D を開く
+    primary: true
+access: partial-oa
+kind:
+  - index-bibliography
+  - digital-archive
+capabilities:
+  - metadata-index
+  - facsimile
+  - citation-locator
+languages:
+  - de
+subjects:
+  - humanities
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

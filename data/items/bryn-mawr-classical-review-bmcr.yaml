@@ -1,0 +1,49 @@
+id: bryn-mawr-classical-review-bmcr
+catalogNo: 174
+title: Bryn Mawr Classical Review (BMCR)
+titleLang: en
+localizedTitle:
+  zh: 布林莫尔古典学书评（BMCR）
+abbreviations:
+  - BMCR
+aliases:
+  - BMCR
+  - Bryn Mawr Classical Review
+  - Bryn Mawr College
+  - 布林莫尔古典学书评
+  - bmcr.brynmawr.edu
+summary:
+  zh: 美国布林莫尔学院主办的古典学、古代哲学与古典语文学开放获取书评期刊，以多语种及时评介全球新出的希腊罗马原典校勘本、注疏本与研究专著，全部过刊免费检索阅读。
+  en: An open-access review journal hosted by Bryn Mawr College covering classics, ancient philosophy, and classical philology, publishing timely multilingual reviews of new Greek and Latin critical editions, commentaries, and scholarly monographs with full archive access.
+  de: Eine Open-Access-Rezensionszeitschrift des Bryn Mawr College für Klassische Altertumswissenschaft, antike Philosophie und Philologie, die zeitnah mehrsprachige Besprechungen zu griechischen und lateinischen Editionen, Kommentaren und Monographien frei zugänglich macht.
+  fr: Revue de recensions en libre accès hébergée par le Bryn Mawr College, consacrée aux études classiques, à la philosophie antique et à la philologie, publiant en plusieurs langues des comptes rendus d'éditions critiques, de commentaires et de monographies avec archives gratuites.
+  ja: ブリンマー大学（Bryn Mawr College）が運営する古典学・古代哲学・古典文献学のオープンアクセス書評誌。ギリシア・ラテン原典の校訂本、注釈書、研究書に対する多言語の書評を刊行し、バックナンバーを無償公開している。
+links:
+  - url: https://bmcr.brynmawr.edu/
+    label:
+      zh: 打开 BMCR
+      en: Open BMCR
+      de: BMCR öffnen
+      fr: Ouvrir BMCR
+      ja: BMCR を開く
+    primary: true
+access: open
+kind:
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - metadata-index
+  - citation-locator
+languages:
+  - en
+  - de
+  - fr
+  - mul
+subjects:
+  - ancient-medieval
+  - manuscripts-philology
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

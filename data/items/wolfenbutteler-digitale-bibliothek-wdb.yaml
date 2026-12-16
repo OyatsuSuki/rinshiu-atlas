@@ -1,0 +1,53 @@
+id: wolfenbutteler-digitale-bibliothek-wdb
+catalogNo: 154
+title: Wolfenbütteler Digitale Bibliothek (WDB)
+titleLang: de
+localizedTitle:
+  zh: 沃尔芬比特尔数字图书馆（HAB / WDB）
+  en: Wolfenbüttel Digital Library (WDB / HAB)
+abbreviations:
+  - WDB
+  - HAB
+aliases:
+  - Herzog August Bibliothek Wolfenbüttel
+  - HAB Wolfenbüttel
+  - diglib.hab.de
+  - 奥古斯特公爵图书馆
+  - 沃尔芬比特尔数字图书馆
+summary:
+  zh: 莱布尼茨与莱辛曾任馆长的奥古斯特公爵图书馆数字平台，专擅中世纪与近代早期欧洲文化史珍本、手稿、专题数字版与研究数据库，提供持久引用链接（PURL）与开放知识共享许可。
+  en: The digital library of the Herzog August Bibliothek Wolfenbüttel—once directed by Leibniz and Lessing—presents medieval and early modern rare prints, manuscripts, and scholarly digital editions with persistent URLs (PURLs) under open licenses.
+  de: Die digitale Plattform der Herzog August Bibliothek Wolfenbüttel erschließt mittelalterliche und frühneuzeitliche Drucke, Handschriften sowie thematische Editionen mit persistenten Zitierlinks (PURL) unter offenen Creative-Commons-Lizenzen.
+  fr: La bibliothèque numérique de la Herzog August Bibliothek de Wolfenbüttel—dirigée jadis par Leibniz puis Lessing—met en ligne imprimés rares médiévaux et modernes, manuscrits et éditions thématiques dotés de liens pérennes (PURL) sous licences ouvertes.
+  ja: ライプニッツやレッシングが館長を務めたアウグスト公爵図書館（HAB）のデジタルプラットフォーム。中世・近世ヨーロッパ文化史の稀覯本、写本、主題別デジタル校訂版を永続引用リンク（PURL）とオープンライセンスのもとで公開している。
+links:
+  - url: https://diglib.hab.de/
+    label:
+      zh: 打开沃尔芬比特尔数字图书馆
+      en: Open Wolfenbüttel Digital Library
+      de: WDB öffnen
+      fr: Ouvrir la WDB
+      ja: WDB を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+  - digital-edition
+capabilities:
+  - facsimile
+  - full-text
+  - download
+  - citation-locator
+languages:
+  - de
+  - la
+  - fr
+subjects:
+  - early-modern
+  - ancient-medieval
+  - leibniz
+  - philosophy
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

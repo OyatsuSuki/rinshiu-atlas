@@ -1,0 +1,51 @@
+id: heidelberg-university-publishing-heiup
+catalogNo: 191
+title: Heidelberg University Publishing (heiUP)
+titleLang: en
+localizedTitle:
+  zh: 海德堡大学开放出版社（heiUP）
+abbreviations:
+  - heiUP
+  - UB Heidelberg
+aliases:
+  - heiUP
+  - Heidelberg University Publishing
+  - Universitätsbibliothek Heidelberg
+  - Heidelberg
+  - 海德堡大学开放出版社
+  - 海德堡大学图书馆
+  - heiup.uni-heidelberg.de
+summary:
+  zh: 海德堡大学图书馆运营的同行评审开放获取出版社，免费提供德英双语及多语种人文专著、丛书与期刊数字版，古典学、哲学、艺术史与思想史资源尤为丰富。
+  en: The peer-reviewed open-access university press operated by Heidelberg University Library, publishing monographs, series, and journals in German, English, and other languages, with particular strength in classics, philosophy, art history, and intellectual history.
+  de: Der von der Universitätsbibliothek Heidelberg betriebene begutachtete Open-Access-Verlag für Monographien, Schriftenreihen und Zeitschriften auf Deutsch, Englisch und weiteren Sprachen, mit Schwerpunkten in Klassischer Altertumswissenschaft, Philosophie, Kunst- und Ideengeschichte.
+  fr: Presse universitaire en libre accès évaluée par les pairs et gérée par la bibliothèque de l'Université de Heidelberg, publiant des monographies, collections et revues notamment en études classiques, philosophie, histoire de l'art et histoire des idées.
+  ja: ハイデルベルク大学図書館が運営する査読付きオープンアクセス出版局。ドイツ語・英語を中心とする多言語の単行本・叢書・学術誌を無償公開しており、とりわけ古典学・哲学・美術史・思想史分野に充実している。
+links:
+  - url: https://heiup.uni-heidelberg.de/
+    label:
+      zh: 打开 heiUP
+      en: Open heiUP
+      de: heiUP öffnen
+      fr: Ouvrir heiUP
+      ja: heiUP を開く
+    primary: true
+access: open
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+languages:
+  - de
+  - en
+  - mul
+subjects:
+  - humanities
+  - philosophy
+  - ancient-medieval
+  - east-asian
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

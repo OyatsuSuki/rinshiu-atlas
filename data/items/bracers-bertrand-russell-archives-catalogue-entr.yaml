@@ -1,0 +1,46 @@
+id: bracers-bertrand-russell-archives-catalogue-entr
+catalogNo: 101
+title: BRACERS (Bertrand Russell Archives Catalogue Entry and Research System)
+titleLang: en
+localizedTitle:
+  zh: 伯特兰·罗素档案目录检索系统
+abbreviations:
+  - BRACERS
+aliases:
+  - Bertrand Russell
+  - 伯特兰·罗素
+  - バートランド・ラッセル
+  - McMaster University
+  - 麦克马斯特大学
+  - Bertrand Russell Research Centre
+summary:
+  zh: 麦克马斯特大学伯特兰·罗素研究中心开放的档案目录检索系统，详尽著录数万件罗素往来书信与手稿的摘要、日期、地点及馆藏卷宗编号。
+  en: Operated by the Bertrand Russell Research Centre at McMaster University, BRACERS provides searchable catalogue records for tens of thousands of Bertrand Russell's letters and archival documents, including abstracts, provenance, dates, and call numbers.
+  de: Das vom Bertrand Russell Research Centre der McMaster University betriebene Katalogsystem BRACERS verzeichnet Zehntausende Briefe und Archivstücke Bertrand Russells mit Regesten, Datierungen, Ortsangaben und Signaturen.
+  fr: Géré par le Bertrand Russell Research Centre de l'Université McMaster, BRACERS indexe des dizaines de milliers de lettres et pièces d'archives de Bertrand Russell avec résumés, dates, lieux et cotes de conservation.
+  ja: マックマスター大学バートランド・ラッセル研究センターが公開する書簡・文書目録検索システム。数万点に及ぶラッセルの往復書簡や所蔵資料の要約、日付、場所、請求記号を検索できる。
+links:
+  - url: https://bracers.mcmaster.ca/
+    label:
+      zh: 打开 BRACERS 罗素档案目录
+      en: Open BRACERS
+      de: BRACERS öffnen
+      fr: Ouvrir BRACERS
+      ja: BRACERS を開く
+    primary: true
+access: index-only
+kind:
+  - index-bibliography
+capabilities:
+  - metadata-index
+  - citation-locator
+languages:
+  - en
+subjects:
+  - philosophy
+  - contemporary-philosophy
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

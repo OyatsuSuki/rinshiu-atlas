@@ -1,0 +1,53 @@
+id: patristic-text-archive-pta
+catalogNo: 106
+title: Patristic Text Archive (PTA)
+titleLang: en
+localizedTitle:
+  zh: 教父文献开放数字档案馆（PTA）
+  de: Patristisches Textarchiv (PTA)
+abbreviations:
+  - PTA
+  - BBAW
+aliases:
+  - Patristics
+  - Early Christian Texts
+  - 教父文献
+  - 教父学
+  - Berlin-Brandenburgische Akademie der Wissenschaften
+  - TEI-XML
+summary:
+  zh: 柏林—勃兰登堡科学院主持的早期基督教与教父文献开放校勘本库，依 TEI-XML 标准发布经同行评审的希腊语等古语原典与现代译文，并配套写本著录与异文比对工具。
+  en: Directed by the Berlin-Brandenburg Academy of Sciences and Humanities (BBAW), the Patristic Text Archive (PTA) publishes peer-reviewed TEI-XML critical editions and modern translations of early Christian texts alongside manuscript descriptions and variant-comparison tools.
+  de: Das von der Berlin-Brandenburgischen Akademie der Wissenschaften (BBAW) getragene Patristic Text Archive (PTA) veröffentlicht begutachtete TEI-XML-Editionen und moderne Übersetzungen frühchristlicher Texte samt Handschriftenbeschreibungen und Variantenvergleich.
+  fr: Portée par l'Académie des sciences et des humanités de Berlin-Brandebourg (BBAW), la Patristic Text Archive (PTA) diffuse en accès libre des éditions critiques en TEI-XML et des traductions modernes de textes chrétiens anciens, avec notices de manuscrits et comparaison de variantes.
+  ja: ベルリン・ブランデンブルク科学アカデミー（BBAW）が運営する初期キリスト教・教父文献のオープン校訂アーカイブ。査読済みのTEI-XML原典と現代語訳に加え、写本記述と異文比較ツールを公開している。
+links:
+  - url: https://pta.bbaw.de/
+    label:
+      zh: 打开教父文献开放数字档案馆 (PTA)
+      en: Open Patristic Text Archive (PTA)
+      de: Patristic Text Archive (PTA) öffnen
+      fr: Ouvrir Patristic Text Archive (PTA)
+      ja: Patristic Text Archive (PTA) を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - variant-compare
+  - download
+  - metadata-index
+languages:
+  - grc
+  - la
+  - de
+  - en
+subjects:
+  - ancient-medieval
+  - manuscripts-philology
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

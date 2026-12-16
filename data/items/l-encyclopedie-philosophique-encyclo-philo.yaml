@@ -1,0 +1,43 @@
+id: l-encyclopedie-philosophique-encyclo-philo
+catalogNo: 142
+title: L'Encyclopédie philosophique (Encyclo-philo)
+titleLang: fr
+localizedTitle:
+  zh: 法语开放哲学百科全书（Encyclo-philo）
+  fr: L'Encyclopédie philosophique
+aliases:
+  - Encyclo-philo
+  - L'Encyclopédie philosophique
+  - 法语哲学百科全书
+  - French Open Philosophy Encyclopedia
+summary:
+  zh: 仿照 SEP 模式运作的法语同行评审完全开放哲学百科，依托法国与法语区高校学术委员会审定，各主题分设面向研究者的“学术版”与面向公众的“通识版”双层词条。
+  en: Modeled on the Stanford Encyclopedia of Philosophy, this francophone peer-reviewed open-access encyclopedia offers scholarly entries vetted by an academic committee alongside general-audience versions on each philosophical topic.
+  de: Diese nach dem Vorbild der Stanford Encyclopedia of Philosophy aufgebaute französischsprachige Open-Access-Enzyklopädie wird von einem Hochschul-Fachbeirat betreut und bietet zu jedem Thema eine wissenschaftliche Fassung sowie eine allgemeinverständliche Version.
+  fr: Encyclopédie philosophique francophone en accès ouvert et à comité de lecture, inspirée du modèle de la SEP. Chaque thème y fait l'objet d'une notice académique destinée aux chercheurs et d'une version grand public.
+  ja: スタンフォード哲学百科事典（SEP）をモデルとしたフランス語圏の査読付き完全オープンアクセス哲学百科事典。学術委員会による審査のもと、各主題について研究者向けの学術版と一般向けの概説版の二層構成で記事を公開する。
+links:
+  - url: https://encyclo-philo.fr/
+    label:
+      zh: 打开 Encyclo-philo
+      en: Open Encyclo-philo
+      de: Encyclo-philo öffnen
+      fr: Ouvrir l'Encyclopédie philosophique
+      ja: Encyclo-philo を開く
+    primary: true
+access: open
+kind:
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - lexicon-search
+  - citation-locator
+languages:
+  - fr
+subjects:
+  - philosophy
+  - contemporary-philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

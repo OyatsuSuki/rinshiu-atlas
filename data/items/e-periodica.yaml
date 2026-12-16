@@ -1,0 +1,53 @@
+id: e-periodica
+catalogNo: 153
+title: E-Periodica
+titleLang: en
+localizedTitle:
+  zh: 瑞士数字化历史与学术期刊平台（E-Periodica）
+  de: E-Periodica – Schweizer Zeitschriften online
+  fr: E-Periodica – Revues suisses en ligne
+abbreviations:
+  - ETH
+aliases:
+  - ETH-Bibliothek Zürich
+  - Schweizer Zeitschriften online
+  - Revues suisses en ligne
+  - Swiss journals online
+  - Studia Philosophica
+  - 瑞士哲学年鉴
+summary:
+  zh: 苏黎世联邦理工图书馆维护的瑞士开放期刊库，收录逾千种德、法、意语学术与文化期刊（含《瑞士哲学年鉴》等），支持免费全文检索与 PDF 下载。
+  en: Operated by ETH Library Zurich, E-Periodica provides open-access full-text search and PDF downloads across more than a thousand digitized Swiss scholarly and cultural journals in German, French, Italian, and English, including Studia Philosophica.
+  de: Die von der ETH-Bibliothek Zürich betriebene Plattform bietet freien Volltextzugang und PDF-Downloads für über tausend digitalisierte Schweizer Wissenschafts- und Kulturzeitschriften—darunter Studia Philosophica—auf Deutsch, Französisch, Italienisch und Englisch.
+  fr: Gérée par la bibliothèque de l'ETH de Zurich, la plateforme E-Periodica donne un accès libre en texte intégral et en PDF à plus d'un millier de revues savantes et culturelles suisses en allemand, français, italien et anglais, dont Studia Philosophica.
+  ja: チューリッヒ工科大学図書館（ETH-Bibliothek）が運営するスイスのオープンアクセス学術・文化雑誌アーカイブ。『スイス哲学年報（Studia Philosophica）』を含む1,000誌以上の独・仏・伊・英語雑誌の全文検索とPDFダウンロードに対応する。
+links:
+  - url: https://www.e-periodica.ch/
+    label:
+      zh: 打开 E-Periodica
+      en: Open E-Periodica
+      de: E-Periodica öffnen
+      fr: Ouvrir E-Periodica
+      ja: E-Periodica を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - facsimile
+  - download
+  - citation-locator
+languages:
+  - de
+  - fr
+  - it
+  - en
+subjects:
+  - humanities
+  - philosophy
+  - history-of-science
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

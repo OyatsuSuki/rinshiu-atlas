@@ -1,0 +1,52 @@
+id: artfl-dictionnaires-d-autrefois
+catalogNo: 192
+title: ARTFL Dictionnaires d'autrefois
+titleLang: fr
+localizedTitle:
+  zh: 芝加哥大学 ARTFL 法语历史辞书合集
+  en: ARTFL Historical French Dictionaries
+abbreviations:
+  - ARTFL
+  - ATILF
+aliases:
+  - ARTFL Dictionnaires d'autrefois
+  - Dictionnaires d'autrefois
+  - ARTFL
+  - ATILF
+  - PhiloLogic
+  - Dictionnaire de l'Académie française
+  - Littré
+  - Nicot
+summary:
+  zh: 芝加哥大学 ARTFL 计划与法国 ATILF 基于 PhiloLogic 引擎共建的法语历史辞书检索平台，支持跨库比对尼科（1606）、法兰西学术院第 1 至 8 版、费罗、利特雷及埃斯蒂安拉法词典。
+  en: A PhiloLogic-powered historical French dictionary platform jointly developed by the University of Chicago's ARTFL Project and ATILF (CNRS), enabling cross-dictionary lookup across Nicot (1606), the Dictionnaire de l'Académie française (editions 1–8), Féraud, Littré, and Estienne.
+  de: Eine auf PhiloLogic basierende Plattform für historische französische Wörterbücher des ARTFL Project (University of Chicago) und des ATILF (CNRS), die eine übergreifende Suche in Nicot (1606), den Ausgaben 1–8 der Académie française, Féraud, Littré und Estienne ermöglicht.
+  fr: Plateforme d'interrogation sous PhiloLogic de dictionnaires français anciens réalisée par le projet ARTFL (Université de Chicago) et l'ATILF (CNRS), permettant de comparer Nicot (1606), les éditions 1 à 8 du Dictionnaire de l'Académie française, Féraud, Littré et Estienne.
+  ja: シカゴ大学 ARTFL プロジェクトとフランス ATILF（CNRS）が PhiloLogic 基盤上で共同構築したフランス語歴史辞典群。ニコ（1606）、アカデミー・フランセーズ辞典第 1–8 版、フェロー、リトレ、エティエンヌ羅仏辞典を横断対照検索できる。
+links:
+  - url: https://artflsrv04.uchicago.edu/philologic5/publicdicos/
+    label:
+      zh: 打开 ARTFL Dictionnaires d'autrefois
+      en: Open ARTFL Dictionnaires d'autrefois
+      de: ARTFL Dictionnaires d'autrefois öffnen
+      fr: Ouvrir ARTFL Dictionnaires d'autrefois
+      ja: ARTFL Dictionnaires d'autrefois を開く
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+capabilities:
+  - lexicon-search
+  - full-text
+  - citation-locator
+languages:
+  - fr
+  - la
+subjects:
+  - early-modern
+  - manuscripts-philology
+  - humanities
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

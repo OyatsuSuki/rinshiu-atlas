@@ -1,0 +1,53 @@
+id: scholastic-commentaries-and-texts-archive-scta
+catalogNo: 110
+title: Scholastic Commentaries and Texts Archive (SCTA)
+titleLang: en
+localizedTitle:
+  zh: 经院哲学评注与文本数字档案库（SCTA）
+abbreviations:
+  - SCTA
+aliases:
+  - Peter Lombard
+  - Sentences
+  - 彼得·伦巴第
+  - 经院哲学
+  - LombardPress
+  - IIIF
+  - Mirador
+  - Loyola University Maryland
+summary:
+  zh: 围绕彼得·伦巴第《箴言书》评注及中世纪经院文献构建的关联开放数据（LOD）档案库，以 LombardPress TEI 模式为每条问题与段落赋以永久 URI，并支持借助 IIIF 与 Mirador 并置比对转写与写本影像。
+  en: The Scholastic Commentaries and Texts Archive (SCTA) is an open linked-data archive for medieval scholastic texts—centered on Peter Lombard's Sentences commentaries—assigning persistent URIs per question and paragraph in LombardPress TEI with IIIF/Mirador manuscript comparison.
+  de: Das Scholastic Commentaries and Texts Archive (SCTA) ist ein Linked-Open-Data-Archiv scholastischer Texte rund um die Sentenzenkommentare zu Petrus Lombardus mit persistenten URIs in LombardPress TEI und IIIF/Mirador-Abgleich zwischen Transkription und Handschrift.
+  fr: La Scholastic Commentaries and Texts Archive (SCTA) est une archive ouverte en données liées consacrée aux textes scolastiques médiévaux, notamment aux commentaires des Sentences de Pierre Lombard, dotée d'URI pérennes en TEI LombardPress et de visionneuses IIIF/Mirador.
+  ja: ペトルス・ロンバルドゥス『命題集』注解を中心とする中世スコラ学文献のリンクト・オープン・データ（LOD）アーカイブ。LombardPress TEI形式で各問題・段落に恒久URIを付与し、IIIF/Miradorにより翻刻と写本画像の並置比較を提供する。
+links:
+  - url: https://scta.info/
+    label:
+      zh: 打开经院哲学评注档案库 (SCTA)
+      en: Open SCTA
+      de: SCTA öffnen
+      fr: Ouvrir SCTA
+      ja: SCTA を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+  - index-bibliography
+capabilities:
+  - full-text
+  - facsimile
+  - variant-compare
+  - citation-locator
+  - metadata-index
+languages:
+  - la
+  - en
+subjects:
+  - ancient-medieval
+  - philosophy
+  - aquinas
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

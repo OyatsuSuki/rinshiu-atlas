@@ -1,0 +1,50 @@
+id: buber-korrespondenzen-digital-bkd
+catalogNo: 61
+title: Buber-Korrespondenzen Digital (BKD)
+titleLang: de
+localizedTitle:
+  zh: 马丁·布伯书信数字版（美因茨科学院）
+abbreviations:
+  - BKD
+aliases:
+  - Martin Buber
+  - BKD
+  - Akademie der Wissenschaften und der Literatur Mainz
+  - Goethe-Universität Frankfurt
+  - Ich und Du
+  - 马丁·布伯
+  - マルティン・ブーバー
+summary:
+  zh: 美因茨科学与文学研究院及法兰克福大学主持的长期数字人文项目。以关联开放数据梳理马丁·布伯与二十世纪犹太及德语知识界之间的庞大书信网络。
+  en: A long-term digital humanities project by the Academy of Sciences and Literature Mainz and Goethe University Frankfurt. Using linked open data, it maps Martin Buber's extensive correspondence across twentieth-century Jewish and German intellectual networks.
+  de: Ein Langzeitvorhaben der Akademie der Wissenschaften und der Literatur Mainz und der Goethe-Universität Frankfurt. Es erschließt Martin Bubers weitreichendes Gelehrten- und Intellektuellennetzwerk des 20. Jahrhunderts auf Basis von Linked Open Data.
+  fr: Projet au long cours de l'Académie des sciences et des lettres de Mayence et de l'Université Goethe de Francfort. Il modélise en données ouvertes liées le vaste réseau épistolaire de Martin Buber dans les milieux intellectuels juifs et germanophones du XXe siècle.
+  ja: マインツ科学文学アカデミーとフランクフルト大学による長期デジタル・ヒューマニティーズ計画。リンクト・オープン・データを用いて、20世紀のユダヤ系・ドイツ語圏知識人社会におけるマルティン・ブーバーの書簡網を体系化する。
+links:
+  - url: https://buber-korrespondenzen.digital/
+    label:
+      zh: 打开 BKD
+      en: Open BKD
+      de: BKD öffnen
+      fr: Ouvrir BKD
+      ja: BKD を開く
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - metadata-index
+  - citation-locator
+languages:
+  - de
+  - he
+  - en
+subjects:
+  - philosophy
+  - islamic-judaic
+  - contemporary-philosophy
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

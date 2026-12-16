@@ -1,0 +1,49 @@
+id: the-euler-archive
+catalogNo: 65
+title: The Euler Archive
+titleLang: en
+localizedTitle:
+  zh: 欧拉全集在线档案馆
+aliases:
+  - Leonhard Euler
+  - Eneström Index
+  - University of the Pacific
+  - Mathematical Association of America
+  - Opera Omnia
+  - 欧拉
+  - レオンハルト・オイラー
+summary:
+  zh: 太平洋大学与美国数学协会维护的莱昂哈德·欧拉在线数字库。按恩斯特伦编号系统收录八百余篇拉丁语、法语与德语原印本及现代英译，服务于十八世纪数学与自然哲学研究。
+  en: An online repository of Leonhard Euler's works maintained by the University of the Pacific and the Mathematical Association of America. Indexed by Eneström numbers, it brings together over 800 original Latin, French, and German printings alongside modern English translations.
+  de: Ein von der University of the Pacific und der Mathematical Association of America betreutes Online-Archiv der Werke Leonhard Eulers. Nach Eneström-Nummern erschlossen, versammelt es über 800 lateinische, französische und deutsche Erstdrucke samt modernen englischen Übersetzungen.
+  fr: Archive en ligne des œuvres de Leonhard Euler maintenue par l'Université du Pacifique et la Mathematical Association of America. Classée selon l'index d'Eneström, elle réunit plus de 800 éditions originales en latin, français et allemand avec des traductions anglaises modernes.
+  ja: パシフィック大学と米国数学協会（MAA）が運営するレオンハルト・オイラー著作アーカイブ。エネストレーム番号に基づき800点以上のラテン語・フランス語・ドイツ語初版および現代英訳を収録し、18世紀自然哲学研究に資する。
+links:
+  - url: https://scholarlycommons.pacific.edu/euler/
+    label:
+      zh: 打开 The Euler Archive
+      en: Open The Euler Archive
+      de: The Euler Archive öffnen
+      fr: Ouvrir The Euler Archive
+      ja: The Euler Archive を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - facsimile
+  - download
+  - citation-locator
+languages:
+  - la
+  - fr
+  - de
+  - en
+subjects:
+  - history-of-science
+  - early-modern
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

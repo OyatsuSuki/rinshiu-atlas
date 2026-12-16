@@ -1,0 +1,48 @@
+id: core
+catalogNo: 181
+title: CORE
+titleLang: en
+localizedTitle:
+  zh: CORE 全球开放论文聚合搜索引擎
+abbreviations:
+  - CORE
+aliases:
+  - CORE
+  - core.ac.uk
+  - The Open University
+  - Jisc
+  - 英国开放大学
+  - 全球开放论文聚合搜索引擎
+summary:
+  zh: 由英国开放大学与 Jisc 联合运营的全球开放获取论文全文聚合平台，跨国收割上万家机构知识库、预印本库与开放期刊的全文与元数据，便于检索和下载人文与哲学自存档 PDF。
+  en: A global open-access research aggregator operated by The Open University and Jisc, harvesting full texts and metadata from thousands of institutional repositories, preprint servers, and open journals worldwide.
+  de: Ein von der Open University und Jisc betriebener globaler Aggregator für Open-Access-Forschungsliteratur, der Volltexte und Metadaten aus tausenden Hochschulrepositorien und offenen Zeitschriften bündelt.
+  fr: Agrégateur mondial d'articles en libre accès géré par The Open University et Jisc, moissonnant textes intégraux et métadonnées auprès de milliers de dépôts institutionnels et de revues ouvertes.
+  ja: 英国オープン大学と Jisc が運営する世界規模のオープンアクセス論文アグリゲーター。世界中の機関リポジトリ・プレプリント・オープン誌から全文とメタデータを収集し、自著アーカイブ PDF の検索・取得を可能にしている。
+links:
+  - url: https://core.ac.uk/
+    label:
+      zh: 打开 CORE
+      en: Open CORE
+      de: CORE öffnen
+      fr: Ouvrir CORE
+      ja: CORE を開く
+    primary: true
+access: open
+kind:
+  - encyclopedia-papers
+  - index-bibliography
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+  - citation-locator
+languages:
+  - en
+  - mul
+subjects:
+  - humanities
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

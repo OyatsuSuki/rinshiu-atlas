@@ -1,0 +1,52 @@
+id: fid-philosophie-philportal
+catalogNo: 175
+title: FID Philosophie / PhilPortal
+titleLang: de
+localizedTitle:
+  zh: 德国哲学专业信息服务门户（PhilPortal）
+  en: Specialized Information Service Philosophy (PhilPortal)
+abbreviations:
+  - FID Philosophie
+  - PhilPortal
+aliases:
+  - FID Philosophie
+  - PhilPortal
+  - Fachinformationsdienst Philosophie
+  - USB Köln
+  - Thomas-Institut
+  - CCeH
+  - DFG
+  - 德国哲学专业信息服务门户
+summary:
+  zh: 德国研究联合会（DFG）资助、科隆大学与市立图书馆及托马斯研究所等合建的国家级哲学学科信息门户，整合哲学专著书目、开放获取期刊与跨库文献检索。
+  en: A DFG-funded national specialized information service for philosophy operated by USB Köln, the Thomas-Institut, and CCeH, integrating philosophical bibliographies, open-access journals, and cross-repository literature discovery.
+  de: Der von der DFG geförderte Fachinformationsdienst Philosophie (betrieben von USB Köln, Thomas-Institut und CCeH), der philosophische Bibliographien, Open-Access-Zeitschriften und forschungsrelevante Literaturrecherchen bündelt.
+  fr: Service national d'information spécialisée en philosophie financé par la DFG et géré par l'USB Köln, le Thomas-Institut et le CCeH, fédérant bibliographies philosophiques, revues en libre accès et recherche documentaire fédérée.
+  ja: ドイツ研究振興協会（DFG）の支援によりケルン大学・市立図書館、トマス研究所、CCeH が共同運営する哲学専門情報サービスポータル。哲学書誌、オープンアクセス誌、横断的文献検索を統合している。
+links:
+  - url: https://www.philportal.de/
+    label:
+      zh: 打开 PhilPortal
+      en: Open PhilPortal
+      de: PhilPortal öffnen
+      fr: Ouvrir PhilPortal
+      ja: PhilPortal を開く
+    primary: true
+access: partial-oa
+kind:
+  - index-bibliography
+  - encyclopedia-papers
+capabilities:
+  - metadata-index
+  - full-text
+  - citation-locator
+languages:
+  - de
+  - en
+  - mul
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

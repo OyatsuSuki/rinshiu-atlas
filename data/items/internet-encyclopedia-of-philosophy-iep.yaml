@@ -1,0 +1,46 @@
+id: internet-encyclopedia-of-philosophy-iep
+catalogNo: 145
+title: Internet Encyclopedia of Philosophy (IEP)
+titleLang: en
+localizedTitle:
+  zh: 互联网哲学百科全书（IEP）
+  ja: インターネット哲学百科事典（IEP）
+abbreviations:
+  - IEP
+aliases:
+  - Internet Encyclopedia of Philosophy
+  - University of Tennessee at Martin
+  - 互联网哲学百科全书
+  - Peer-Reviewed Philosophy Encyclopedia
+summary:
+  zh: 创设于 1995 年的英语同行评审开放哲学百科，由专业哲学学者撰稿并持续更新，在哲学史人物、分支学科及非西方传统等条目上与斯坦福哲学百科（SEP）形成重要互补。
+  en: Founded in 1995 and hosted at the University of Tennessee at Martin, the IEP is a peer-reviewed open-access philosophy encyclopedia written by specialist scholars, complementing the Stanford Encyclopedia of Philosophy across historical figures, subfields, and non-Western traditions.
+  de: Die 1995 gegründete und an der University of Tennessee at Martin angesiedelte englischsprachige Online-Enzyklopädie bietet begutachtete Open-Access-Artikel aus allen Teilgebieten der Philosophie und ergänzt die SEP insbesondere zu philosophiehistorischen und nicht-westlichen Themen.
+  fr: Fondée en 1995 et hébergée à l'Université du Tennessee à Martin, l'IEP est une encyclopédie philosophique anglophone en accès ouvert et à comité de lecture, qui complète utilement la SEP sur les figures historiques, les sous-disciplines et les traditions non occidentales.
+  ja: 1995年創設の英語圏における査読付きオープンアクセス哲学百科事典。専門の研究者が執筆・更新を担い、哲学史上の人物、各下位分野、非西洋哲学の項目でスタンフォード哲学百科事典（SEP）を補完する。
+links:
+  - url: https://iep.utm.edu/
+    label:
+      zh: 打开互联网哲学百科全书
+      en: Open IEP
+      de: IEP öffnen
+      fr: Ouvrir l'IEP
+      ja: IEP を開く
+    primary: true
+access: open
+kind:
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - lexicon-search
+  - citation-locator
+languages:
+  - en
+subjects:
+  - philosophy
+  - contemporary-philosophy
+  - ancient-medieval
+  - early-modern
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

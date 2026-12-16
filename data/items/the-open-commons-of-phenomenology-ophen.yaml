@@ -1,0 +1,49 @@
+id: the-open-commons-of-phenomenology-ophen
+catalogNo: 58
+title: The Open Commons of Phenomenology (OPHEN)
+titleLang: en
+localizedTitle:
+  zh: 开放现象学共同体文献库
+abbreviations:
+  - OPHEN
+aliases:
+  - OPHEN
+  - Edmund Husserl
+  - Martin Heidegger
+  - Max Scheler
+  - Edith Stein
+  - Eugen Fink
+  - Jan Patočka
+  - 现象学
+summary:
+  zh: 国际非营利现象学开放文献仓储，致力于提供现象学完整语料与数字研究基础设施。汇集胡塞尔、海德格尔、舍勒、施泰因、芬克与帕托契卡等原典、开放期刊及书评索引。
+  en: An international non-profit repository providing open access to the phenomenological corpus and its digital research infrastructure. It gathers primary texts by Husserl, Heidegger, Scheler, Stein, Fink, and Patočka alongside open journals and book-review indices.
+  de: Ein internationales, gemeinnütziges Repositorium für den freien Zugang zum phänomenologischen Korpus und zur entsprechenden digitalen Forschungsinfrastruktur. Es vereint Quellentexte von Husserl, Heidegger, Scheler, Stein, Fink und Patočka sowie Open-Access-Zeitschriften und Rezensionsindizes.
+  fr: Dépôt international à but non lucratif offrant un accès libre au corpus phénoménologique et à son infrastructure numérique. Il rassemble les sources de Husserl, Heidegger, Scheler, Stein, Fink et Patočka, ainsi que des revues ouvertes et des index de recensions.
+  ja: 現象学の原典コーパスとデジタル研究基盤を無償公開する国際的非営利リポジトリ。フッサール、ハイデガー、シェーラー、シュタイン、フィンク、パトチカらの一次資料とオープンジャーナル・書評索引を収録する。
+links:
+  - url: https://ophen.org/
+    label:
+      zh: 打开 OPHEN
+      en: Open OPHEN
+      de: OPHEN öffnen
+      fr: Ouvrir OPHEN
+      ja: OPHEN を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - metadata-index
+languages:
+  - de
+  - en
+  - fr
+subjects:
+  - philosophy
+  - phenomenology
+  - contemporary-philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

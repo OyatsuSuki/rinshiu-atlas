@@ -1,0 +1,46 @@
+id: darwin-online
+catalogNo: 87
+title: Darwin Online
+titleLang: en
+localizedTitle:
+  zh: 达尔文全集在线库
+aliases:
+  - Charles Darwin
+  - John van Wyhe
+  - University of Cambridge
+  - National University of Singapore
+  - On the Origin of Species
+  - 达尔文
+  - チャールズ・ダーウィン
+summary:
+  zh: 新加坡国立大学与剑桥大学学者主持的查尔斯·达尔文全集数字平台。汇集达尔文全部已刊著作、野外笔记、未刊手稿高清书影与私人藏书复原清单，支持逐页对照与跨版本检索。
+  en: The Complete Work of Charles Darwin Online, directed by John van Wyhe at the National University of Singapore in collaboration with Cambridge. It assembles Darwin's published works, field notebooks, unpublished manuscripts, and reconstructed personal library with side-by-side page views and full-text search.
+  de: Die von John van Wyhe an der National University of Singapore in Verbindung mit Cambridge geleitete Gesamtausgabe Charles Darwins im Netz. Sie vereint sämtliche Druckschriften, Feldbücher, unveröffentlichte Manuskripte und den rekonstruierten Bibliotheksbestand im Faksimile- und Textvergleich.
+  fr: Édition complète en ligne des œuvres de Charles Darwin dirigée par John van Wyhe (National University of Singapore et Cambridge). Elle rassemble publications, carnets de terrain, manuscrits inédits et bibliothèque reconstituée, avec confrontation page à page et recherche plein texte.
+  ja: シンガポール国立大学とケンブリッジ大学の研究者によるチャールズ・ダーウィン全集オンライン版。全刊行著作、フィールドノート、未刊行草稿の高精細画像および蔵書復元目録を収録し、頁対照表示と横断的全文検索に対応する。
+links:
+  - url: http://darwin-online.org.uk/
+    label:
+      zh: 打开 Darwin Online
+      en: Open Darwin Online
+      de: Darwin Online öffnen
+      fr: Ouvrir Darwin Online
+      ja: Darwin Online を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - facsimile
+  - variant-compare
+  - metadata-index
+languages:
+  - en
+subjects:
+  - history-of-science
+  - philosophy
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

@@ -1,0 +1,50 @@
+id: scripta-sinica
+catalogNo: 130
+title: Scripta Sinica
+titleLang: la
+localizedTitle:
+  zh: 中央研究院汉籍电子文献资料库
+  en: Scripta Sinica (Academia Sinica)
+  ja: 中央研究院漢籍電子文獻資料庫
+abbreviations:
+  - IHP
+aliases:
+  - 漢籍全文資料庫
+  - 漢籍電子文獻資料庫
+  - 中央研究院历史语言研究所
+  - Academia Sinica IHP
+  - 十三經注疏
+  - 二十五史
+  - hanchi
+summary:
+  zh: 中央研究院历史语言研究所建设的权威汉籍全文数据库，底本精良且标点校勘严谨；免费公开版开放《十三经注疏》《二十五史》等核心典籍，机构版另含大型扩展库与文本比对工具。
+  en: Developed by the Institute of History and Philology at Academia Sinica, Scripta Sinica offers rigorously collated classical Chinese full texts. Its open edition provides core canons such as the Thirteen Classics and Twenty-Five Histories, while institutional access adds expanded corpora and text-comparison tools.
+  de: Die vom Institut für Geschichte und Philologie der Academia Sinica gepflegte Volltextdatenbank bietet sorgfältig kollationierte chinesische Klassiker. Die frei zugängliche Ausgabe umfasst zentrale Werke wie die Dreizehn Klassiker und die Fünfundzwanzig Dynastiegeschichten; die lizenzierte Version ergänzt erweiterte Korpora und Textvergleichswerkzeuge.
+  fr: Développée par l'Institut d'histoire et de philologie de l'Academia Sinica, cette base de textes classiques chinois repose sur des éditions critiques rigoureusement ponctuées. Son accès libre couvre des corpus fondamentaux tels que les Treize Classiques et les Vingt-Cinq Histoires, complétés sur abonnement par des outils de collation.
+  ja: 中央研究院歴史語言研究所が構築した漢籍全文データベース。厳密な底本選定と校訂に基づき、無料公開版では『十三経注疏』『二十五史』などの基本典籍を提供し、機関契約版では大規模拡張コーパスやテキスト比較機能を備える。
+links:
+  - url: https://hanchi.ihp.sinica.edu.tw/
+    label:
+      zh: 打开中央研究院汉籍资料库
+      en: Open Scripta Sinica
+      de: Scripta Sinica öffnen
+      fr: Ouvrir Scripta Sinica
+      ja: 漢籍電子文獻資料庫を開く
+    primary: true
+access: partial-oa
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - variant-compare
+  - citation-locator
+languages:
+  - zh
+subjects:
+  - east-asian
+  - ancient-medieval
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

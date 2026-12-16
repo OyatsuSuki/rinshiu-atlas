@@ -1,0 +1,48 @@
+id: kalliope-verbund
+catalogNo: 195
+title: Kalliope-Verbund
+titleLang: de
+localizedTitle:
+  zh: 德国遗稿与手迹联合总目（Kalliope-Verbund）
+  en: Kalliope Union Catalog for Archives and Estates
+aliases:
+  - Kalliope
+  - Kalliope-Verbund
+  - Nachlässe und Autographen
+  - Staatsbibliothek zu Berlin
+  - SBB-PK
+  - 德国遗稿与手迹联合总目
+  - kalliope-verbund.info
+summary:
+  zh: 柏林国家图书馆（SBB-PK）运营的德国国家遗稿（Nachlass）与手迹联合目录，汇集德、奥、瑞数百家图书馆与档案馆所藏哲学家手稿、书信、日记与私人文书的著录信息。
+  en: Germany's national union catalog for personal papers (Nachlässe), autographs, and archival holdings operated by the Staatsbibliothek zu Berlin (SBB-PK), indexing philosophical manuscripts, correspondence, and private papers across hundreds of German, Austrian, and Swiss institutions.
+  de: Der von der Staatsbibliothek zu Berlin (SBB-PK) betriebene überregionale Verbundkatalog und das nationale Nachweisinstrument für Nachlässe, Autographen, Briefe und Archivbestände in Bibliotheken, Archiven und Museen.
+  fr: Le catalogue collectif national des fonds d'archives personnelles (Nachlässe) et autographes géré par la Staatsbibliothek zu Berlin (SBB-PK), recensant manuscrits, correspondances et papiers privés conservés dans des centaines d'institutions germanophones.
+  ja: ベルリン州立図書館（SBB-PK）が運営するドイツの遺稿（Nachlass）・自筆資料・書簡の全国総合目録。ドイツ・オーストリア・スイスの数百の図書館・文書館が所蔵する哲学者の草稿・書簡・個人文書を検索できる。
+links:
+  - url: https://kalliope-verbund.info/
+    label:
+      zh: 打开 Kalliope-Verbund
+      en: Open Kalliope-Verbund
+      de: Kalliope-Verbund öffnen
+      fr: Ouvrir Kalliope-Verbund
+      ja: Kalliope-Verbund を開く
+    primary: true
+access: index-only
+kind:
+  - index-bibliography
+  - lexicon-correspondence
+capabilities:
+  - metadata-index
+  - citation-locator
+languages:
+  - de
+  - mul
+subjects:
+  - manuscripts-philology
+  - philosophy
+  - german-idealism
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

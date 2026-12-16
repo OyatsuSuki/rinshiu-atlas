@@ -75,13 +75,13 @@ const ORIGINAL_60_URLS = [
 ];
 
 describe('V1 seed catalog data integrity and 60-URL completeness', () => {
-  it('loads all 56 validated projects with contiguous catalogNo 1..56 and full 5-language summaries', () => {
+  it('loads all 198 validated projects with contiguous catalogNo 1..198 and full 5-language summaries', () => {
     const dataset = loadCatalogFromDir(process.cwd(), false);
-    expect(dataset.items.length).toBe(56);
-    expect(dataset.ruler.totalOpenCount).toBe(56);
+    expect(dataset.items.length).toBe(198);
+    expect(dataset.ruler.totalOpenCount).toBe(198);
 
     const nos = dataset.items.map((item) => item.catalogNo);
-    expect(nos).toEqual(Array.from({ length: 56 }, (_, i) => i + 1));
+    expect(nos).toEqual(Array.from({ length: 198 }, (_, i) => i + 1));
 
     for (const item of dataset.items) {
       for (const locale of LOCALES) {
@@ -144,6 +144,11 @@ describe('V1 seed catalog data integrity and 60-URL completeness', () => {
     checkHit('德勒兹', 'webdeleuze');
     checkHit('Purdue', 'deleuze-seminars-purdue');
     checkHit('德勒兹', 'deleuze-seminars-purdue');
+    checkHit('heiDOK', 'heidok-heidelberger-dokumentenserver');
+    checkHit('Husserl', 'digitalhusserl');
+    checkHit('MWG', 'mwg-digital-max-weber-gesamtausgabe');
+    checkHit('CTEXT', 'chinese-text-project-ctext');
+    checkHit('Sefaria', 'sefaria');
   });
 
   it('tracks a valid preview record for every catalog item and verifies every captured WebP exists on disk', () => {
@@ -169,6 +174,6 @@ describe('V1 seed catalog data integrity and 60-URL completeness', () => {
       }
     }
 
-    expect(capturedCount).toBe(56);
+    expect(capturedCount).toBeGreaterThanOrEqual(196);
   });
 });

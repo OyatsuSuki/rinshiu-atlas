@@ -1,0 +1,50 @@
+id: nssd
+catalogNo: 69
+title: 国家哲学社会科学文献中心 (NSSD)
+titleLang: zh
+localizedTitle:
+  zh: 国家哲学社会科学文献中心（中国社科院）
+  en: National Social Sciences Database (NSSD)
+  ja: 中国国家哲学社会科学文献センター (NSSD)
+abbreviations:
+  - NSSD
+aliases:
+  - NSSD
+  - 中国社会科学院
+  - CASS
+  - 哲学研究
+  - National Social Sciences Database
+  - ncpssd
+  - 中文哲学期刊
+summary:
+  zh: 中国社会科学院牵头建设的国家级哲学社会科学开放文献平台。免费注册后即可在线阅读与下载《哲学研究》等核心中文哲学期刊、集刊、外文期刊及古籍全文。
+  en: The national open-access platform for philosophy and social sciences led by the Chinese Academy of Social Sciences. Free registration grants online reading and PDF downloads of core Chinese journals such as Philosophical Research alongside collections and classical texts.
+  de: Das von der Chinesischen Akademie der Sozialwissenschaften getragene nationale Portal für Philosophie und Sozialwissenschaften. Nach kostenloser Registrierung stehen Volltexte und PDF-Downloads chinesischer Kernzeitschriften, Sammelbände und alter Drucke zur Verfügung.
+  fr: Plateforme nationale en libre accès pour la philosophie et les sciences sociales, dirigée par l'Académie chinoise des sciences sociales. Une inscription gratuite donne accès à la lecture et au téléchargement en PDF des principales revues chinoises de philosophie et de fonds anciens.
+  ja: 中国社会科学院が主導して構築した国家規模の哲学・社会科学文献プラットフォーム。無料登録により『哲学研究』をはじめとする中国語哲学核心誌、外文誌、古籍の全文閲覧と PDF ダウンロードが可能。
+links:
+  - url: https://www.ncpssd.cn/
+    label:
+      zh: 打开 NSSD
+      en: Open NSSD
+      de: NSSD öffnen
+      fr: Ouvrir NSSD
+      ja: NSSD を開く
+    primary: true
+access: free-registration
+kind:
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+languages:
+  - zh
+  - en
+subjects:
+  - philosophy
+  - east-asian
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

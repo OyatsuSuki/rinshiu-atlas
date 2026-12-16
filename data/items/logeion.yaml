@@ -1,0 +1,50 @@
+id: logeion
+catalogNo: 105
+title: Logeion
+titleLang: en
+localizedTitle:
+  zh: Logeion 古希腊与拉丁语联合辞典平台
+aliases:
+  - λογεῖον
+  - LSJ
+  - Lewis & Short
+  - Bailly
+  - Gaffiot
+  - Du Cange
+  - University of Chicago
+  - Perseus
+summary:
+  zh: 芝加哥大学维护的古希腊语与拉丁语联合辞书平台，一站检索 LSJ、Bailly、Lewis & Short、Georges、Gaffiot、DMLBS、Du Cange 等权威词典，并联动 Perseus 词频统计与语料例句。
+  en: Hosted by the University of Chicago, Logeion aggregates simultaneous lookup across standard Ancient Greek and Latin lexica—including LSJ, Bailly, Lewis & Short, Georges, Gaffiot, DMLBS, and Du Cange—paired with Perseus corpus frequencies and attestations.
+  de: Das an der University of Chicago betriebene Portal Logeion ermöglicht die parallele Abfrage maßgeblicher altgriechischer und lateinischer Wörterbücher wie LSJ, Bailly, Lewis & Short, Georges, Gaffiot, DMLBS und Du Cange samt Perseus-Belegstellen und Frequenzdaten.
+  fr: Hébergée par l'Université de Chicago, la plateforme Logeion permet d'interroger simultanément les dictionnaires de référence du grec ancien et du latin (LSJ, Bailly, Lewis & Short, Georges, Gaffiot, DMLBS, Du Cange) en lien avec les corpus et fréquences de Perseus.
+  ja: シカゴ大学が運営する古典ギリシア語・ラテン語統合辞書プラットフォーム。LSJ、Bailly、Lewis & Short、Georges、Gaffiot、DMLBS、Du Cange等の主要辞典を一括検索し、Perseusコーパスの用例・語頻データを連動表示する。
+links:
+  - url: https://logeion.uchicago.edu/
+    label:
+      zh: 打开 Logeion
+      en: Open Logeion
+      de: Logeion öffnen
+      fr: Ouvrir Logeion
+      ja: Logeion を開く
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+capabilities:
+  - lexicon-search
+  - citation-locator
+languages:
+  - grc
+  - la
+  - en
+  - de
+  - fr
+subjects:
+  - ancient-medieval
+  - manuscripts-philology
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

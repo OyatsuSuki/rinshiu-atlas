@@ -1,0 +1,50 @@
+id: musisque-deoque-mqdq
+catalogNo: 108
+title: Musisque Deoque (MQDQ)
+titleLang: la
+localizedTitle:
+  zh: Musisque Deoque 拉丁诗歌数字档案库
+abbreviations:
+  - MQDQ
+aliases:
+  - Latin Poetry
+  - 拉丁诗歌
+  - Pedecerto
+  - Università Ca' Foscari Venezia
+  - 威尼斯东方大学
+  - Critical Apparatus
+  - Metrical Scansion
+summary:
+  zh: 威尼斯东方大学主持的拉丁诗歌数字档案库，涵盖古罗马至中世纪与文艺复兴诗作，将校勘记异文一并纳入全文检索，并集成 Pedecerto 格律自动扫描与词语共现分析工具。
+  en: Developed at Università Ca' Foscari Venezia, Musisque Deoque (MQDQ) covers Latin poetry from antiquity through the Middle Ages and Renaissance, indexing critical apparatus variants alongside full texts with automated Pedecerto metrical scansion and co-occurrence search.
+  de: Das an der Università Ca' Foscari Venezia entwickelte Archiv Musisque Deoque (MQDQ) erfasst lateinische Dichtung von der Antike bis in Mittelalter und Renaissance, bezieht Varianten des kritischen Apparats in die Suche ein und integriert die metrische Analyse von Pedecerto.
+  fr: Développée à l'Université Ca' Foscari de Venise, la base Musisque Deoque (MQDQ) couvre la poésie latine de l'Antiquité à la Renaissance en intégrant les variantes d'apparat critique à la recherche plein texte ainsi que l'analyse métrique automatique Pedecerto.
+  ja: ヴェネツィア・カ・フォスカリ大学が運営するラテン語詩歌デジタルアーカイブ。古代ローマから中世・ルネサンスまでの作品を対象に、校訂装置の異文を含めた全文検索とPedecertoによる韻律自動スキャン・共起検索を提供する。
+links:
+  - url: https://www.mqdq.it/
+    label:
+      zh: 打开 Musisque Deoque (MQDQ)
+      en: Open Musisque Deoque (MQDQ)
+      de: Musisque Deoque (MQDQ) öffnen
+      fr: Ouvrir Musisque Deoque (MQDQ)
+      ja: Musisque Deoque (MQDQ) を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - variant-compare
+  - lexicon-search
+  - citation-locator
+languages:
+  - la
+  - it
+  - en
+subjects:
+  - ancient-medieval
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

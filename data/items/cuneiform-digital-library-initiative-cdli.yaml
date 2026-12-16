@@ -1,0 +1,49 @@
+id: cuneiform-digital-library-initiative-cdli
+catalogNo: 73
+title: Cuneiform Digital Library Initiative (CDLI)
+titleLang: en
+localizedTitle:
+  zh: 楔形文字数字图书馆计划（CDLI）
+abbreviations:
+  - CDLI
+aliases:
+  - CDLI
+  - UCLA
+  - University of Oxford
+  - MPIWG
+  - Mesopotamia
+  - Sumerian
+  - Akkadian
+  - 楔形文字
+summary:
+  zh: 加州大学洛杉矶分校、牛津大学与马普科学史所协作建设的古代近东楔形文字开放数字库。收录逾 35 万件泥板高清影像、转写与元数据，支撑美索不达米亚法典与早期思想史研究。
+  en: An international open repository led by UCLA, the University of Oxford, and the MPIWG Berlin for ancient Near Eastern cuneiform artifacts. It gathers images, transliterations, and metadata for over 350,000 tablets across Mesopotamian legal, administrative, and wisdom traditions.
+  de: Ein internationales Repositorium der UCLA, der University of Oxford und des MPIWG Berlin für altorientalische Keilschriftquellen. Es erschließt über 350.000 Tontafeln mit hochauflösenden Aufnahmen, Transliterationen und Metadaten.
+  fr: Initiative numérique internationale portée par UCLA, l'Université d'Oxford et le MPIWG Berlin pour les sources cunéiformes du Proche-Orient ancien. Elle réunit images, translittérations et métadonnées de plus de 350 000 tablettes mésopotamiennes.
+  ja: UCLA・オックスフォード大学・マックス・プランク科学史研究所が連携する古代近東楔形文字資料のオープンライブラリ。35万点以上の粘土板の高精細画像、翻字、メタデータを収録し、メソポタミア法典や初期思想史研究を支える。
+links:
+  - url: https://cdli.earth/
+    label:
+      zh: 打开 CDLI
+      en: Open CDLI
+      de: CDLI öffnen
+      fr: Ouvrir CDLI
+      ja: CDLI を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - full-text
+  - facsimile
+  - metadata-index
+languages:
+  - mul
+  - en
+subjects:
+  - ancient-medieval
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

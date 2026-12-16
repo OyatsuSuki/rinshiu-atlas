@@ -1,0 +1,56 @@
+id: worterbuchnetz
+catalogNo: 133
+title: Wörterbuchnetz
+titleLang: de
+localizedTitle:
+  zh: 特里尔历史辞书联合检索网（Wörterbuchnetz）
+  en: Trier Wörterbuchnetz
+  de: Trierer Wörterbuchnetz
+abbreviations:
+  - TCDH
+  - DWB
+  - 1DWb
+  - 2DWb
+  - DRW
+aliases:
+  - Trierer Wörterbuchnetz
+  - Trier Center for Digital Humanities
+  - Deutsches Wörterbuch
+  - Grimmsches Wörterbuch
+  - Adelung
+  - Deutsches Rechtswörterbuch
+  - Goethe-Wörterbuch
+  - Krünitz
+summary:
+  zh: 特里尔大学数字人文中心维护的德语历史辞书联合平台，整合格林《德语大词典》、阿德隆、坎佩、《歌德词典》、德语法律词典及克吕尼茨《经济百科全书》等 40 余部辞书并支持跨库互链检索，为德语概念史研究基准。
+  en: Maintained by the Trier Center for Digital Humanities, Wörterbuchnetz cross-links over 40 historical German dictionaries and encyclopedias—including Grimm's Deutsches Wörterbuch, Adelung, Campe, Goethe-Wörterbuch, DRW, and Krünitz—for unified lexical and conceptual-history research.
+  de: Das vom Trier Center for Digital Humanities betriebene Verbundnetz verknüpft über 40 historische Wörterbücher und Enzyklopädien des Deutschen—darunter das Deutsche Wörterbuch (1DWb/2DWb), Adelung, Campe, Goethe-Wörterbuch, DRW und Krünitz—zur übergreifenden Recherche.
+  fr: Maintenu par le Trier Center for Digital Humanities, ce réseau fédère et relie plus de 40 dictionnaires historiques et encyclopédies de la langue allemande—dont le Deutsches Wörterbuch des frères Grimm, Adelung, Campe, le Goethe-Wörterbuch, le DRW et Krünitz.
+  ja: トリーア大学デジタル・ヒューマニティーズ・センターが運営するドイツ語歴史辞典統合プラットフォーム。グリム『ドイツ語大辞典』、アーデルング、カンペ、『ゲーテ辞典』、ドイツ法制辞典（DRW）、クリューニッツ百科事典など40種以上の辞典を横断・相互リンク検索できる。
+links:
+  - url: https://woerterbuchnetz.de/
+    label:
+      zh: 打开 Wörterbuchnetz
+      en: Open Wörterbuchnetz
+      de: Wörterbuchnetz öffnen
+      fr: Ouvrir Wörterbuchnetz
+      ja: Wörterbuchnetz を開く
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+capabilities:
+  - lexicon-search
+  - full-text
+  - citation-locator
+languages:
+  - de
+  - la
+subjects:
+  - manuscripts-philology
+  - philosophy
+  - german-idealism
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

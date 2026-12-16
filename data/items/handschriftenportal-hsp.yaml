@@ -1,0 +1,53 @@
+id: handschriftenportal-hsp
+catalogNo: 115
+title: Handschriftenportal (HSP)
+titleLang: de
+localizedTitle:
+  zh: 德国中世纪写本总门户（Handschriftenportal）
+abbreviations:
+  - HSP
+  - SBB
+  - BSB
+  - HAB
+aliases:
+  - Manuscripta Mediaevalia
+  - Staatsbibliothek zu Berlin
+  - Bayerische Staatsbibliothek
+  - Herzog August Bibliothek
+  - Universitätsbibliothek Leipzig
+  - IIIF
+  - TEI-XML
+summary:
+  zh: 接替 Manuscripta Mediaevalia 的德国国家级写本总门户，汇聚柏林、慕尼黑、沃尔芬比特尔及莱比锡等馆藏的数万条 TEI-XML 写本著录与历史目录全文，并通过内置 Mirador 与 IIIF 聚合调用高清书影。
+  en: Replacing Manuscripta Mediaevalia, Handschriftenportal (HSP) serves as Germany's central portal for medieval and early modern manuscripts across major libraries, uniting TEI-XML descriptions, digitized catalogues, and IIIF/Mirador image viewing.
+  de: Als Nachfolger von Manuscripta Mediaevalia bündelt das Handschriftenportal (HSP) Zehntausende TEI-XML-Handschriftenbeschreibungen und Retrodigitalisate deutscher Bibliotheken und verknüpft sie direkt mit IIIF-Digitalisaten im integrierten Mirador-Viewer.
+  fr: Succédant à Manuscripta Mediaevalia, le Handschriftenportal (HSP) centralise les notices en TEI-XML et catalogues numérisés de dizaines de milliers de manuscrits conservés dans les bibliothèques allemandes, avec consultation directe des images IIIF sous Mirador.
+  ja: 旧Manuscripta Mediaevaliaの後継となるドイツ国立の写本統合ポータル。ベルリン、ミュンヘン、ヴォルフェンビュッテル、ライプツィヒ等の数万件のTEI-XML写本記述・旧目録を集約し、内蔵MiradorとIIIFを通じて高精細画像を表示する。
+links:
+  - url: https://handschriftenportal.de/
+    label:
+      zh: 打开 Handschriftenportal (HSP)
+      en: Open Handschriftenportal (HSP)
+      de: Handschriftenportal (HSP) öffnen
+      fr: Ouvrir Handschriftenportal (HSP)
+      ja: Handschriftenportal (HSP) を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+  - index-bibliography
+capabilities:
+  - facsimile
+  - metadata-index
+  - citation-locator
+languages:
+  - de
+  - la
+  - mul
+subjects:
+  - manuscripts-philology
+  - ancient-medieval
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

@@ -1,0 +1,51 @@
+id: artfl-encyclopedie
+catalogNo: 198
+title: ARTFL Encyclopédie
+titleLang: fr
+localizedTitle:
+  zh: 芝加哥大学 ARTFL《百科全书》检索引擎
+abbreviations:
+  - ARTFL
+aliases:
+  - ARTFL Encyclopédie
+  - ARTFL
+  - Encyclopédie
+  - Diderot
+  - d'Alembert
+  - PhiloLogic
+  - University of Chicago
+  - 百科全书
+summary:
+  zh: 芝加哥大学 ARTFL 计划基于 PhiloLogic 引擎开放狄德罗与达朗贝尔《百科全书》全 17 卷正文与 11 卷图版的高速词频、学科分类与著者多维检索，并与 ENCCRE 形成互补。
+  en: A PhiloLogic-powered digital edition of Diderot and d'Alembert's Encyclopédie by the University of Chicago's ARTFL Project, enabling multi-faceted search by word frequency, subject class, and contributor across all 17 text volumes and 11 plate volumes.
+  de: Eine auf PhiloLogic basierende digitale Ausgabe der Encyclopédie von Diderot und d'Alembert durch das ARTFL Project der University of Chicago, die sämtliche 17 Textbände und 11 Tafelbände nach Wortfrequenz, Sachgebiet und Autor durchsuchbar macht.
+  fr: Édition numérique sous PhiloLogic de l'Encyclopédie de Diderot et d'Alembert réalisée par le projet ARTFL (Université de Chicago), offrant une recherche multidimensionnelle par fréquence, domaine et contributeur sur les 17 volumes de texte et 11 volumes de planches.
+  ja: シカゴ大学 ARTFL プロジェクトが PhiloLogic 基盤上で提供するディドロ＝ダランベール『百科全書』デジタル版。本文全 17 巻・図版全 11 巻に対し、語彙頻度・分野分類・執筆者別の高速多次元検索を可能にする。
+links:
+  - url: https://encyclopedie.uchicago.edu/
+    label:
+      zh: 打开 ARTFL《百科全书》
+      en: Open ARTFL Encyclopédie
+      de: ARTFL Encyclopédie öffnen
+      fr: Ouvrir ARTFL Encyclopédie
+      ja: ARTFL Encyclopédie を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - facsimile
+  - lexicon-search
+  - citation-locator
+languages:
+  - fr
+subjects:
+  - early-modern
+  - philosophy
+  - history-of-science
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

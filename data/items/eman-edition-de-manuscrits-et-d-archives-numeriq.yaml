@@ -1,0 +1,49 @@
+id: eman-edition-de-manuscrits-et-d-archives-numeriq
+catalogNo: 66
+title: EMAN (Édition de Manuscrits et d'Archives Numériques)
+titleLang: fr
+localizedTitle:
+  zh: 法国现代手稿与数字档案出版平台（CNRS）
+abbreviations:
+  - EMAN
+aliases:
+  - EMAN
+  - CNRS
+  - THALIM
+  - ITEM
+  - Michel Foucault
+  - Pierre Bourdieu
+  - Roland Barthes
+  - Henri Bergson
+summary:
+  zh: 法国国家科研中心（CNRS）联合 THALIM 与 ITEM 主持的数字手稿出版平台。承载福柯读书卡片、布迪厄、巴特与柏格森等数十个现当代法语思想家档案库。
+  en: A digital manuscript publishing platform directed by CNRS, THALIM, and ITEM. It hosts dozens of modern and contemporary French intellectual archives, including reading notes and papers of Foucault, Bourdieu, Barthes, and Bergson.
+  de: Eine von CNRS, THALIM und ITEM getragene Plattform für digitale Handschriften- und Archivpublikationen. Sie beherbergt Dutzende Nachlassprojekte französischer Denker wie Foucault, Bourdieu, Barthes und Bergson.
+  fr: Plateforme d'édition numérique de manuscrits et d'archives portée par le CNRS, THALIM et l'ITEM. Elle héberge plusieurs dizaines de corpus de penseurs francophones modernes et contemporains, dont Foucault, Bourdieu, Barthes et Bergson.
+  ja: フランス国立科学研究センター（CNRS）、THALIM、ITEMが主導するデジタル草稿・アーカイブ公開基盤。フーコーの読書カードをはじめ、ブルデュー、バルト、ベルクソンら近現代フランス思想家の手稿群を収蔵する。
+links:
+  - url: https://eman-archives.org/
+    label:
+      zh: 打开 EMAN
+      en: Open EMAN
+      de: EMAN öffnen
+      fr: Ouvrir EMAN
+      ja: EMAN を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - full-text
+  - facsimile
+  - metadata-index
+languages:
+  - fr
+subjects:
+  - philosophy
+  - contemporary-philosophy
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

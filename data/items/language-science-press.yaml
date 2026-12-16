@@ -1,0 +1,47 @@
+id: language-science-press
+catalogNo: 171
+title: Language Science Press
+titleLang: en
+localizedTitle:
+  zh: Language Science Press 语言科学开放出版社
+abbreviations:
+  - LangSci
+aliases:
+  - Language Science Press
+  - LangSci
+  - langsci-press.org
+  - 语言科学开放出版社
+  - Berlin
+summary:
+  zh: 由学者共同体与全球图书馆联盟支持的钻石开放获取语言学出版社，免费提供同行评审专著与文集的 PDF 及开放 LaTeX 源码，涵盖语义学、语用学、历史语言学与逻辑语言接口研究。
+  en: A scholar-led diamond open-access publisher supported by an international library consortium, releasing peer-reviewed linguistics monographs and edited volumes—spanning semantics, pragmatics, historical linguistics, and logic-language interfaces—with free PDFs and open LaTeX sources.
+  de: Ein wissenschaftsgeführter Diamond-Open-Access-Verlag mit internationaler Bibliotheksunterstützung, der begutachtete linguistische Monographien und Sammelbände—etwa zu Semantik, Pragmatik, historischer Sprachwissenschaft und Logik—frei als PDF samt LaTeX-Quellen veröffentlicht.
+  fr: Éditeur en libre accès diamant piloté par des chercheurs et soutenu par un consortium international de bibliothèques, publiant gratuitement en PDF avec sources LaTeX ouvertes des ouvrages évalués par les pairs en sémantique, pragmatique, linguistique historique et logique.
+  ja: 研究者主導・国際図書館コンソーシアム支援によるダイヤモンドオープンアクセスの言語学出版局。意味論・語用論・歴史言語学・論理と言語の接点などの査読付き書籍を PDF とオープンな LaTeX ソース付きで無償公開している。
+links:
+  - url: https://langsci-press.org/
+    label:
+      zh: 打开 Language Science Press
+      en: Open Language Science Press
+      de: Language Science Press öffnen
+      fr: Ouvrir Language Science Press
+      ja: Language Science Press を開く
+    primary: true
+access: open
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+languages:
+  - en
+  - de
+  - mul
+subjects:
+  - philosophy
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

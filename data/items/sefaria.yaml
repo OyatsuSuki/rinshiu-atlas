@@ -1,0 +1,48 @@
+id: sefaria
+catalogNo: 75
+title: Sefaria
+titleLang: en
+localizedTitle:
+  zh: Sefaria 犹太经典与哲学开放文库
+aliases:
+  - Sefaria
+  - Maimonides
+  - Guide for the Perplexed
+  - Talmud
+  - Kabbalah
+  - Judah Halevi
+  - 迈蒙尼德
+  - ユダヤ哲学
+summary:
+  zh: 非营利组织建设的结构化互链犹太原典开放库。囊括塔木德、圣经注疏以及迈蒙尼德《迷途指津》、哈列维与卡巴拉希伯来语原典及英译，便于追溯斯宾诺莎的犹太思想背景。
+  en: A non-profit, interlinked open library of Jewish classical and philosophical texts in Hebrew and English. It includes the Talmud, biblical commentaries, Maimonides' Guide for the Perplexed, Judah Halevi, and Kabbalistic sources illuminating the Jewish background to Spinoza.
+  de: Eine gemeinnützige, strukturiert verknüpfte Open-Access-Bibliothek jüdischer Primärtexte auf Hebräisch und Englisch. Sie umfasst Talmud, Kommentare sowie Werke von Maimonides, Jehuda ha-Levi und kabbalistische Schriften bis in das geistesgeschichtliche Umfeld Spinozas.
+  fr: Bibliothèque ouverte à but non lucratif offrant des textes juifs interconnectés en hébreu et en anglais. Elle rassemble le Talmud, les commentaires, le Guide des égarés de Maïmonide, Juda Halévi et la kabbale, éclairant l'arrière-plan juif de la pensée de Spinoza.
+  ja: ヘブライ語原典と英訳を相互リンクで構造化した非営利のユダヤ古典・哲学オープンライブラリ。タルムードや聖書注解に加え、マイモニデス『迷える者の導き』、ハレヴィ、カバラ文献を収録し、スピノザの思想的背景にも接続する。
+links:
+  - url: https://www.sefaria.org/
+    label:
+      zh: 打开 Sefaria
+      en: Open Sefaria
+      de: Sefaria öffnen
+      fr: Ouvrir Sefaria
+      ja: Sefaria を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - citation-locator
+  - lexicon-search
+languages:
+  - he
+  - en
+  - ar
+subjects:
+  - islamic-judaic
+  - ancient-medieval
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

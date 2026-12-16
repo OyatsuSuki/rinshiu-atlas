@@ -1,0 +1,48 @@
+id: wilhelm-von-humboldt-sprachwissenschaftliche-kor
+catalogNo: 88
+title: "Wilhelm von Humboldt: Sprachwissenschaftliche Korrespondenz"
+titleLang: de
+localizedTitle:
+  zh: 威廉·冯·洪堡语言学通信数字版
+  en: "Wilhelm von Humboldt: Linguistic Correspondence"
+aliases:
+  - Wilhelm von Humboldt
+  - BBAW
+  - Sprachwissenschaft
+  - Sprachphilosophie
+  - 威廉·冯·洪堡
+  - ヴィルヘルム・フォン・フンボルト
+summary:
+  zh: 柏林—勃兰登堡科学院编纂的威廉·冯·洪堡语言学通信数字版。首次依据手稿遗存系统校勘公开其 1820 至 1835 年间探讨比较语言学与语言哲学的国际学者往来书信。
+  en: An online critical edition from the Berlin-Brandenburg Academy of Sciences presenting Wilhelm von Humboldt's linguistic correspondence (1820–1835). Edited directly from archival manuscripts, it documents his international scholarly exchanges on comparative linguistics and the philosophy of language.
+  de: Eine Online-Edition der Berlin-Brandenburgischen Akademie der Wissenschaften zur sprachwissenschaftlichen Korrespondenz Wilhelm von Humboldts aus den Jahren 1820 bis 1835. Sie erschließt erstmals systematisch seinen handschriftlich überlieferten internationalen Austausch zu Sprachwissenschaft und Sprachphilosophie.
+  fr: Édition critique en ligne de l'Académie des sciences de Berlin-Brandebourg consacrée à la correspondance linguistique de Wilhelm von Humboldt (1820–1835). Établie d'après les manuscrits conservés, elle éclaire ses échanges internationaux sur la linguistique comparée et la philosophie du langage.
+  ja: ベルリン・ブランデンブルク科学アカデミー（BBAW）によるヴィルヘルム・フォン・フンボルト言語学書簡デジタル版。1820〜1835年の草稿資料に基づき、比較言語学と言語哲学をめぐる国際的な学術往復書簡を初めて体系的に校訂・公開する。
+links:
+  - url: https://wvh-briefe.bbaw.de/
+    label:
+      zh: 打开 WvH Korrespondenz
+      en: Open WvH Correspondence
+      de: WvH Korrespondenz öffnen
+      fr: Ouvrir WvH Korrespondenz
+      ja: WvH 書簡集を開く
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - metadata-index
+languages:
+  - de
+  - fr
+  - en
+  - la
+subjects:
+  - philosophy
+  - german-idealism
+  - humanities
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

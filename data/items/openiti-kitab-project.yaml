@@ -1,0 +1,54 @@
+id: openiti-kitab-project
+catalogNo: 118
+title: OpenITI / KITAB Project
+titleLang: en
+localizedTitle:
+  zh: 前现代伊斯兰文献开放语料库（OpenITI / KITAB）
+abbreviations:
+  - OpenITI
+  - KITAB
+  - ISMC
+aliases:
+  - Open Islamicate Texts Initiative
+  - Aga Khan University
+  - University of Maryland
+  - Universität Leipzig
+  - Islamic Philosophy
+  - Text Reuse
+  - Zenodo
+summary:
+  zh: 阿迦汗大学、马里兰大学与莱比锡大学等机构协作维护的前现代伊斯兰文献开放语料库，收录逾万份阿拉伯语与波斯语结构化文本（约二十亿词），并在 Zenodo 与 GitHub 定期释放以支持大规模文本复用分析。
+  en: Co-led by Aga Khan University (ISMC), the University of Maryland, and Universität Leipzig, OpenITI / KITAB is an open machine-readable corpus of over 10,200 pre-modern Arabic and Persian texts (roughly two billion words), released via GitHub and Zenodo for text-reuse research.
+  de: Das von der Aga Khan University (ISMC), der University of Maryland und der Universität Leipzig getragene OpenITI / KITAB-Projekt stellt ein offenes Korpus von über 10.200 vormodernen arabischen und persischen Texten (rund zwei Milliarden Wörter) auf GitHub und Zenodo für Text-Reuse-Analysen bereit.
+  fr: Porté par l'Aga Khan University (ISMC), l'Université du Maryland et l'Université de Leipzig, le projet OpenITI / KITAB met à disposition sur GitHub et Zenodo un corpus ouvert de plus de 10 200 textes prémodernes arabes et persans (environ deux milliards de mots) pour l'analyse de réutilisation textuelle.
+  ja: アガ・カーン大学、メリーランド大学、ライプツィヒ大学などが共同推進する前近代イスラーム文献のオープン・コーパス。アラビア語・ペルシア語を中心とする1万200点超（約20億語）の構造化テキストをGitHubとZenodoで公開し、大規模テキスト再利用分析を支援する。
+links:
+  - url: https://kitab-project.org/
+    label:
+      zh: 打开 OpenITI / KITAB
+      en: Open OpenITI / KITAB
+      de: OpenITI / KITAB öffnen
+      fr: Ouvrir OpenITI / KITAB
+      ja: OpenITI / KITAB を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - download
+  - variant-compare
+  - metadata-index
+languages:
+  - ar
+  - en
+  - mul
+subjects:
+  - islamic-judaic
+  - ancient-medieval
+  - philosophy
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

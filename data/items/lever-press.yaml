@@ -1,0 +1,43 @@
+id: lever-press
+catalogNo: 164
+title: Lever Press
+titleLang: en
+localizedTitle:
+  zh: Lever Press 美国文理学院开放出版社
+aliases:
+  - Lever Press
+  - Michigan Publishing
+  - University of Michigan
+  - Liberal Arts Libraries
+  - Diamond Open Access
+  - Fulcrum
+summary:
+  zh: 由五十余所美国文理学院图书馆共同资助的钻石开放获取人文社科出版社，依托密歇根大学出版平台发布同行评审的数字原生专著，免收作者出版费且全书免费开放。
+  en: Supported by over 50 US liberal arts college libraries and hosted with Michigan Publishing, Lever Press is a diamond open-access scholarly publisher releasing peer-reviewed, born-digital monographs across the humanities at no cost to authors or readers.
+  de: Der von über 50 US-amerikanischen Liberal-Arts-Hochschulbibliotheken getragene und bei Michigan Publishing verankerte Verlag publiziert begutachtete, digital konzipierte geisteswissenschaftliche Monographien im Diamond Open Access.
+  fr: Soutenu par plus de cinquante bibliothèques d'universités américaines d'arts libéraux et hébergé par Michigan Publishing, Lever Press publie des monographies nativement numériques évaluées par les pairs en accès ouvert diamant, sans frais pour les auteurs ni les lecteurs.
+  ja: 米国50校以上のリベラル・アーツ・カレッジ図書館が共同出資し、ミシガン大学出版基盤と連携して運営するダイヤモンド・オープンアクセス出版社。査読付きデジタル・ネイティブの人文社会科学専門書を著者負担・読者負担ともに無料で刊行している。
+links:
+  - url: https://www.leverpress.org/
+    label:
+      zh: 打开 Lever Press
+      en: Open Lever Press
+      de: Lever Press öffnen
+      fr: Ouvrir Lever Press
+      ja: Lever Press を開く
+    primary: true
+access: open
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+languages:
+  - en
+subjects:
+  - humanities
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

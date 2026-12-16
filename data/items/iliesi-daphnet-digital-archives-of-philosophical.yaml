@@ -1,0 +1,57 @@
+id: iliesi-daphnet-digital-archives-of-philosophical
+catalogNo: 99
+title: ILIESI Daphnet (Digital Archives of Philosophical Texts on the NET)
+titleLang: en
+localizedTitle:
+  zh: 意大利欧洲思想词汇研究所哲学数字档案
+abbreviations:
+  - ILIESI
+  - CNR
+  - Daphnet
+aliases:
+  - Istituto per il Lessico Intellettuale Europeo
+  - Giambattista Vico
+  - Tommaso Campanella
+  - Descartes
+  - Leibniz
+  - Presocratics
+  - 维柯
+  - 康帕内拉
+summary:
+  zh: 意大利国家研究委员会欧洲思想词汇研究所（CNR-ILIESI）主持的多语种哲学原典门户，分设古代与近代板块，汇集前苏格拉底、维柯、康帕内拉、笛卡尔与莱布尼茨等原典文本与书影。
+  en: Developed by CNR-ILIESI, ILIESI Daphnet is an open multilingual archive of ancient and early modern philosophical texts, assembling editions and facsimiles from the Presocratics to Campanella, Descartes, Leibniz, and Vico.
+  de: Das vom CNR-ILIESI betriebene Portal ILIESI Daphnet versammelt antike und frühneuzeitliche philosophische Quellentexte und Faksimiles in mehreren Sprachen, darunter Vorsokratiker sowie Werke von Campanella, Descartes, Leibniz und Vico.
+  fr: Développé par le CNR-ILIESI, ILIESI Daphnet propose des éditions numériques et fac-similés de textes philosophiques antiques et modernes en plusieurs langues, des Présocratiques à Campanella, Descartes, Leibniz et Vico.
+  ja: イタリア学術会議（CNR-ILIESI）が運営する多言語哲学原典デジタルアーカイブ。古代と近代の二部門から成り、ソクラテス以前、カンパネッラ、デカルト、ライプニッツ、ヴィーコらのテキストと影印を公開する。
+links:
+  - url: http://www.daphnet.iliesi.cnr.it/
+    label:
+      zh: 打开 ILIESI Daphnet
+      en: Open ILIESI Daphnet
+      de: ILIESI Daphnet öffnen
+      fr: Ouvrir ILIESI Daphnet
+      ja: ILIESI Daphnet を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - facsimile
+  - lexicon-search
+  - metadata-index
+languages:
+  - it
+  - la
+  - grc
+  - fr
+  - de
+subjects:
+  - philosophy
+  - ancient-medieval
+  - early-modern
+  - leibniz
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

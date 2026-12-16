@@ -1,0 +1,50 @@
+id: irdb-institutional-repositories-database
+catalogNo: 177
+title: IRDB (Institutional Repositories DataBase)
+titleLang: en
+localizedTitle:
+  zh: IRDB 日本高校机构知识库总库
+  ja: 学術機関リポジトリデータベース（IRDB）
+abbreviations:
+  - IRDB
+aliases:
+  - IRDB
+  - Institutional Repositories DataBase
+  - 学術機関リポジトリデータベース
+  - NII
+  - 国立情報学研究所
+  - 日本国立信息学研究所
+  - CiNii
+summary:
+  zh: 日本国立信息学研究所（NII）维护的全国大学机构知识库收割总库，汇集日本各高校纪要论文、博士论文与研究报告元数据及开放全文链接，可与 CiNii 互补检索。
+  en: The national institutional repositories aggregator maintained by Japan's National Institute of Informatics (NII), harvesting metadata and open full-text links for university bulletins, doctoral dissertations, and research papers across Japan alongside CiNii.
+  de: Die vom japanischen National Institute of Informatics (NII) gepflegte nationale Aggregationsdatenbank japanischer Hochschulrepositorien mit Metadaten und Open-Access-Volltextlinks zu Universitätszeitschriften und Dissertationen.
+  fr: L'agrégateur national des dépôts institutionnels japonais géré par le National Institute of Informatics (NII), moissonnant métadonnées et liens vers les textes intégraux en libre accès des revues universitaires et thèses de doctorat.
+  ja: 国立情報学研究所（NII）が運用する日本の学術機関リポジトリ横断データベース。全国大学の紀要論文・博士論文・研究報告のメタデータとオープンアクセス本文リンクを収集し、CiNii と相補的に検索できる。
+links:
+  - url: https://irdb.nii.ac.jp/
+    label:
+      zh: 打开 IRDB
+      en: Open IRDB
+      de: IRDB öffnen
+      fr: Ouvrir IRDB
+      ja: IRDB を開く
+    primary: true
+access: partial-oa
+kind:
+  - encyclopedia-papers
+  - index-bibliography
+capabilities:
+  - metadata-index
+  - full-text
+  - citation-locator
+languages:
+  - ja
+  - en
+subjects:
+  - humanities
+  - east-asian
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

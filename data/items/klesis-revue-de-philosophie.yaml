@@ -1,0 +1,44 @@
+id: klesis-revue-de-philosophie
+catalogNo: 176
+title: Klēsis – Revue de philosophie
+titleLang: fr
+localizedTitle:
+  zh: 《Klēsis》法语开放哲学电子期刊
+aliases:
+  - Klēsis
+  - Klesis
+  - Klēsis – Revue de philosophie
+  - revue-klesis.org
+  - 法语开放哲学电子期刊
+summary:
+  zh: 创刊于 2006 年的法国钻石开放获取哲学电子期刊，兼收欧陆哲学与分析哲学专题及自由投稿，免费刊载法、英、德三语同行评审论文与全文下载。
+  en: A French diamond open-access philosophy journal founded in 2006, publishing peer-reviewed articles in French, English, and German across both continental and analytic philosophy with free full-text access.
+  de: Eine 2006 gegründete französische Diamond-Open-Access-Zeitschrift für Philosophie, die begutachtete Aufsätze aus kontinentaler wie analytischer Philosophie auf Französisch, Englisch und Deutsch frei zugänglich veröffentlicht.
+  fr: Revue philosophique électronique en libre accès diamant fondée en 2006, publiant en français, anglais et allemand des articles évalués par les pairs relevant aussi bien de la philosophie continentale qu'analytique.
+  ja: 2006 年創刊のフランス発ダイヤモンドオープンアクセス哲学電子ジャーナル。大陸哲学・分析哲学双方の特集および査読論文をフランス語・英語・ドイツ語で無償公開している。
+links:
+  - url: http://www.revue-klesis.org/
+    label:
+      zh: 打开 Klēsis
+      en: Open Klēsis
+      de: Klēsis öffnen
+      fr: Ouvrir Klēsis
+      ja: Klēsis を開く
+    primary: true
+access: open
+kind:
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+languages:
+  - fr
+  - en
+  - de
+subjects:
+  - philosophy
+  - contemporary-philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

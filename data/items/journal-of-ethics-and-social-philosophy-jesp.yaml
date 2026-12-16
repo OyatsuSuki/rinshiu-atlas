@@ -1,0 +1,46 @@
+id: journal-of-ethics-and-social-philosophy-jesp
+catalogNo: 180
+title: Journal of Ethics and Social Philosophy (JESP)
+titleLang: en
+localizedTitle:
+  zh: 《伦理学与社会哲学杂志》（JESP）
+abbreviations:
+  - JESP
+aliases:
+  - JESP
+  - Journal of Ethics and Social Philosophy
+  - University of Southern California
+  - NYU Center for Bioethics
+  - 伦理学与社会哲学杂志
+  - jesp.org
+summary:
+  zh: 道德哲学、政治哲学与法哲学领域的同行评审钻石开放获取期刊，对读者与作者均不收取费用，创刊至今全量开放 PDF 全文。
+  en: A peer-reviewed diamond open-access journal in moral, political, and legal philosophy, charging no fees to readers or authors and providing open PDFs for its entire archive.
+  de: Eine begutachtete Diamond-Open-Access-Zeitschrift für Moral-, Politik- und Rechtsphilosophie, die weder von Lesenden noch von Autorinnen und Autoren Gebühren erhebt und sämtliche Ausgaben frei als PDF bereitstellt.
+  fr: Revue en libre accès diamant évaluée par les pairs en philosophie morale, politique et juridique, sans frais pour les lecteurs ni pour les auteurs, offrant l'intégralité de ses numéros en PDF.
+  ja: 道徳哲学・政治哲学・法哲学分野の査読付きダイヤモンドオープンアクセス誌。読者・著者の双方に費用を課さず、創刊号から全巻の PDF を無償公開している。
+links:
+  - url: https://www.jesp.org/
+    label:
+      zh: 打开 JESP
+      en: Open JESP
+      de: JESP öffnen
+      fr: Ouvrir JESP
+      ja: JESP を開く
+    primary: true
+access: open
+kind:
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+  - citation-locator
+languages:
+  - en
+subjects:
+  - philosophy
+  - contemporary-philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

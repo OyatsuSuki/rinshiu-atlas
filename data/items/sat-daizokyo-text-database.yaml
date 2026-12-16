@@ -1,0 +1,53 @@
+id: sat-daizokyo-text-database
+catalogNo: 119
+title: SAT Daizōkyō Text Database
+titleLang: en
+localizedTitle:
+  zh: 东京大学 SAT《大正新脩大藏经》文本数据库
+  ja: 大正新脩大藏經テキストデータベース (SAT)
+abbreviations:
+  - SAT
+aliases:
+  - 大正新脩大藏經
+  - 大正藏
+  - Taishō Tripiṭaka
+  - 東京大学
+  - 东京大学
+  - IIIF
+  - Buddhist Canon
+summary:
+  zh: 东京大学大藏经文本数据库研究会（SAT）主持的《大正新脩大藏经》全八十五卷权威检索库，融合 IIIF 高清藏经影像与外字 Unicode 支持，并可直连佛教辞典及巴利语、藏文平行研究资源。
+  en: Maintained by the SAT Daizōkyō Text Database Committee at the University of Tokyo, this database offers full-text search across all 85 volumes of the Taishō Tripiṭaka, integrated with IIIF page facsimiles, extended Unicode support, and linked Buddhist lexica.
+  de: Die vom SAT-Komitee der Universität Tokio gepflegte Datenbank erschließt alle 85 Bände des Taishō Tripiṭaka im Volltext, verknüpft mit IIIF-Faksimiles, umfassender Unicode-Zeichenunterstützung sowie buddhistischen Wörterbüchern und Paralleltexten.
+  fr: Maintenue par le comité SAT de l'Université de Tokyo, cette base permet la recherche plein texte dans les 85 volumes du Taishō Tripiṭaka, avec fac-similés IIIF intégrés, prise en charge Unicode étendue et renvois vers des dictionnaires bouddhiques.
+  ja: 東京大学大蔵経テキストデータベース研究会（SAT）が運営する『大正新脩大藏經』全85巻のテキストデータベース。IIIF高精細画像連携や外字Unicode対応を備え、仏教辞典やパーリ語・チベット語文献との横断参照が可能。
+links:
+  - url: https://21dzk.l.u-tokyo.ac.jp/SAT/
+    label:
+      zh: 打开 SAT 大正藏数据库
+      en: Open SAT Daizōkyō Database
+      de: SAT Daizōkyō Database öffnen
+      fr: Ouvrir SAT Daizōkyō Database
+      ja: SAT 大正新脩大藏經データベースを開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+  - digital-archive
+capabilities:
+  - full-text
+  - facsimile
+  - lexicon-search
+  - citation-locator
+languages:
+  - zh
+  - ja
+  - en
+subjects:
+  - buddhist-indic
+  - east-asian
+  - philosophy
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

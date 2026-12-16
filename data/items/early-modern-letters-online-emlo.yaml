@@ -1,0 +1,53 @@
+id: early-modern-letters-online-emlo
+catalogNo: 144
+title: Early Modern Letters Online (EMLO)
+titleLang: en
+localizedTitle:
+  zh: 牛津早期现代书信联合总目（EMLO）
+abbreviations:
+  - EMLO
+  - WEMLO
+aliases:
+  - Cultures of Knowledge
+  - Bodleian Libraries
+  - University of Oxford
+  - Women's Early Modern Letters Online
+  - Republic of Letters
+  - 牛津博德利图书馆
+summary:
+  zh: 牛津大学博德利图书馆主持的 16 至 18 世纪书信联合目录与检索枢纽，汇聚欧洲“文人共和国”散落全球档案馆的通信元数据、发收地点与人物关系，并内置女性书信子库（WEMLO）。
+  en: Led by Oxford's Bodleian Libraries under the Cultures of Knowledge project, EMLO is a union catalog aggregating metadata, sender-recipient links, and archival locations for 16th- to 18th-century correspondence across the Republic of Letters, including Women's Early Modern Letters Online.
+  de: Der von den Bodleian Libraries der Universität Oxford betreute Verbundkatalog bündelt Metadaten, Korrespondenznetzwerke und Archivstandorte zur Gelehrtenkorrespondenz des 16. bis 18. Jahrhunderts einschließlich der Teilsammlung Women's Early Modern Letters Online (WEMLO).
+  fr: Piloté par les bibliothèques bodléiennes d'Oxford, le catalogue collectif EMLO recense les métadonnées, lieux d'expédition et réseaux épistolaires de la République des Lettres aux XVIe–XVIIIe siècles, y compris le fonds Women's Early Modern Letters Online.
+  ja: オックスフォード大学ボドリアン図書館が主導する16–18世紀書簡総合目録。世界中の文書館に分散する「文芸共和国」往復書簡のメタデータ、発信・受信地、人物相関を集約し、女性書簡サブコレクション（WEMLO）も収録する。
+links:
+  - url: https://emlo.bodleian.ox.ac.uk/
+    label:
+      zh: 打开 EMLO 书信总目
+      en: Open EMLO
+      de: EMLO öffnen
+      fr: Ouvrir EMLO
+      ja: EMLO を開く
+    primary: true
+access: index-only
+kind:
+  - lexicon-correspondence
+  - index-bibliography
+capabilities:
+  - metadata-index
+  - citation-locator
+languages:
+  - en
+  - la
+  - fr
+  - de
+  - nl
+  - mul
+subjects:
+  - early-modern
+  - history-of-science
+  - manuscripts-philology
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

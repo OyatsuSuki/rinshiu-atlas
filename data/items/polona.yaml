@@ -1,0 +1,52 @@
+id: polona
+catalogNo: 167
+title: Polona
+titleLang: pl
+localizedTitle:
+  zh: 波兰国家图书馆数字平台（Polona）
+  en: Polona Digital Library
+  de: Digitale Bibliothek Polona
+  fr: Bibliothèque numérique Polona
+  ja: ポーランド国立図書館デジタルアーカイブ（Polona）
+aliases:
+  - Polona
+  - Biblioteka cyfrowa Polona
+  - Biblioteka Narodowa
+  - National Library of Poland
+  - 波兰国家图书馆
+  - polona.pl
+summary:
+  zh: 波兰国家图书馆建设的大规模公版数字典藏平台，免费开放数百万件波兰及中东欧古籍善本、中世纪手稿、德语与拉丁语早期印本、历史报刊及图像档案，支持 OCR 检索与高清自由下载。
+  en: The large-scale public-domain digital library of the National Library of Poland (Biblioteka Narodowa), providing free access to millions of rare books, medieval manuscripts, early German and Latin prints, historical periodicals, and visual archives with OCR search and high-resolution downloads.
+  de: Die großangelegte digitale Bibliothek der Polnischen Nationalbibliothek (Biblioteka Narodowa), die Millionen gemeinfreier Rara, mittelalterlicher Handschriften, früher deutscher und lateinischer Drucke sowie historischer Periodika mit OCR-Suche und hochauflösendem Download zugänglich macht.
+  fr: La grande bibliothèque numérique de la Bibliothèque nationale de Pologne (Biblioteka Narodowa), donnant accès librement à des millions de livres rares, manuscrits médiévaux, imprimés anciens allemands et latins et périodiques historiques avec recherche OCR et téléchargement haute résolution.
+  ja: ポーランド国立図書館（Biblioteka Narodowa）が運営する大規模デジタルアーカイブ。中世写本、ドイツ語・ラテン語初期刊本、古書善本、歴史新聞・図像資料など数百万点のパブリックドメイン資料を OCR 検索および高精細ダウンロード付きで無償公開している。
+links:
+  - url: https://polona.pl/
+    label:
+      zh: 打开 Polona
+      en: Open Polona
+      de: Polona öffnen
+      fr: Ouvrir Polona
+      ja: Polona を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - full-text
+  - download
+  - metadata-index
+languages:
+  - la
+  - de
+  - mul
+subjects:
+  - manuscripts-philology
+  - humanities
+  - ancient-medieval
+  - early-modern
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

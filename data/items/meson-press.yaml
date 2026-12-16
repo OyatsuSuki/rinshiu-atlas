@@ -1,0 +1,44 @@
+id: meson-press
+catalogNo: 166
+title: meson press
+titleLang: en
+localizedTitle:
+  zh: meson press 媒介与技术哲学开放出版社
+aliases:
+  - meson press
+  - meson press 媒介与技术哲学开放出版社
+  - After Simondon
+  - Leuphana University Lüneburg
+  - 吕讷堡大学
+  - Hybrid Publishing Lab
+summary:
+  zh: 源起德国吕讷堡大学混合出版实验室的开放获取学术出版合作社，专注数字文化、网络媒介、媒介哲学与技术哲学研究，出版 After Simondon 等开放书系并提供全本免费下载。
+  en: An open-access scholarly publishing cooperative originating from Leuphana University Lüneburg's Hybrid Publishing Lab, specializing in digital cultures, networked media, and philosophy of media and technology, with full-book free downloads including the After Simondon series.
+  de: Eine aus dem Hybrid Publishing Lab der Leuphana Universität Lüneburg hervorgegangene Open-Access-Verlagsgenossenschaft für digitale Kulturen, vernetzte Medien sowie Medien- und Technikphilosophie, unter anderem mit der Reihe After Simondon zum freien Download.
+  fr: Coopérative d'édition scientifique en libre accès issue du Hybrid Publishing Lab de l'université Leuphana de Lunebourg, dédiée aux cultures numériques, aux médias en réseau et à la philosophie de la technique, avec téléchargement intégral gratuit notamment dans la collection After Simondon.
+  ja: リューネブルク大学（Leuphana）の Hybrid Publishing Lab に由来するオープンアクセス学術出版協同組合。デジタル文化・メディア哲学・技術哲学を専門とし、After Simondon 叢書などの全文を無償公開している。
+links:
+  - url: https://meson.press/
+    label:
+      zh: 打开 meson press
+      en: Open meson press
+      de: meson press öffnen
+      fr: Ouvrir meson press
+      ja: meson press を開く
+    primary: true
+access: open
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+languages:
+  - en
+  - de
+subjects:
+  - contemporary-philosophy
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

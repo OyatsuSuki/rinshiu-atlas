@@ -1,0 +1,55 @@
+id: cbeta-online
+catalogNo: 127
+title: CBETA Online
+titleLang: en
+localizedTitle:
+  zh: 中华电子佛典协会在线阅读器（CBETA Online）
+  ja: CBETA オンライン
+abbreviations:
+  - CBETA
+  - DILA
+aliases:
+  - 中華電子佛典協會
+  - 法鼓文理學院
+  - 大正藏
+  - 卍續藏
+  - 嘉興藏
+  - 房山石經
+  - Chinese Buddhist Canon
+  - 大蔵経
+summary:
+  zh: 中华电子佛典协会与法鼓文理学院维护的汉文大藏经电子阅读与检索平台，完整囊括《大正藏》《卍续藏》《嘉兴藏》《房山石经》等历代藏经，严格保留册、页、栏、行引文定位并集成校勘记。
+  en: Maintained by CBETA and the Dharma Drum Institute of Liberal Arts (DILA), CBETA Online provides full-text search and reading across Chinese Buddhist canons—including Taishō, Xuzangjing, and Jiaxing—preserving volume-page-register-line citations and critical apparatus notes.
+  de: Das von CBETA und dem Dharma Drum Institute of Liberal Arts (DILA) betriebene Portal CBETA Online erschließt chinesische buddhistische Kanonsammlungen wie Taishō, Xuzangjing und Jiaxing im Volltext samt exakten Band-Seiten-Spalten-Zeilen-Nachweisen und textkritischen Apparaten.
+  fr: Maintenu par la CBETA et le Dharma Drum Institute of Liberal Arts (DILA), CBETA Online offre la lecture et la recherche plein texte dans les canons bouddhiques chinois (Taishō, Xuzangjing, Jiaxing, etc.) avec repérage exact par tome, page, registre et ligne ainsi que notes critiques.
+  ja: 中華電子佛典協会（CBETA）と法鼓文理学院（DILA）が運営する漢文大蔵経の閲覧・検索プラットフォーム。『大正蔵』『卍続蔵』『嘉興蔵』『房山石経』などを網羅し、冊・頁・段・行の標準引用定位と校勘記を保持する。
+links:
+  - url: https://cbetaonline.dila.edu.tw/
+    label:
+      zh: 打开 CBETA Online
+      en: Open CBETA Online
+      de: CBETA Online öffnen
+      fr: Ouvrir CBETA Online
+      ja: CBETA Online を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - variant-compare
+  - lexicon-search
+  - citation-locator
+  - download
+languages:
+  - zh
+  - ja
+  - en
+subjects:
+  - buddhist-indic
+  - east-asian
+  - philosophy
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

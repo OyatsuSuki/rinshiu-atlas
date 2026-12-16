@@ -1,0 +1,51 @@
+id: cerl-thesaurus
+catalogNo: 152
+title: CERL Thesaurus
+titleLang: en
+localizedTitle:
+  zh: 欧洲研究图书馆联盟历史典据词库（CERL Thesaurus）
+abbreviations:
+  - CERL
+aliases:
+  - Consortium of European Research Libraries
+  - CERL Data
+  - Hand Press Book Authority
+  - 欧洲研究图书馆联盟
+  - 历史印刷商规范库
+summary:
+  zh: 专攻手工印刷时代（约 1450–1850 年）的欧洲历史印刷商、出版地、著者异名与拉丁化地名规范库，考证 16–18 世纪古籍版刻信息极其实用。
+  en: Maintained by the Consortium of European Research Libraries, the CERL Thesaurus serves as an authority file for printers, publishers, imprint places, variant author names, and Latinized toponyms of the hand-press era (ca. 1450–1850).
+  de: Der vom Consortium of European Research Libraries geführte Normdatenbestand erschließt historische Drucker, Verlagsorte, Namensvarianten sowie latinisierte Ortsnamen der Handpressenzeit (ca. 1450–1850).
+  fr: Maintenu par le Consortium of European Research Libraries, le thésaurus du CERL constitue un référentiel d'autorité pour les imprimeurs, lieux d'édition, variantes de noms d'auteurs et toponymes latinisés de l'ère de la presse manuelle (env. 1450–1850).
+  ja: 欧州研究図書館コンソーシアム（CERL）が提供する手刷り印刷時代（約1450–1850年）の歴史典拠データベース。印刷者・出版地・著者名異表記・ラテン語化地名の同定に有用であり、16–18世紀古版本の書誌考証に適する。
+links:
+  - url: https://thesaurus.cerl.org/
+    label:
+      zh: 打开 CERL Thesaurus
+      en: Open CERL Thesaurus
+      de: CERL Thesaurus öffnen
+      fr: Ouvrir le CERL Thesaurus
+      ja: CERL Thesaurus を開く
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+  - index-bibliography
+capabilities:
+  - lexicon-search
+  - metadata-index
+  - citation-locator
+languages:
+  - en
+  - la
+  - de
+  - fr
+  - it
+  - mul
+subjects:
+  - manuscripts-philology
+  - early-modern
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

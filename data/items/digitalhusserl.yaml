@@ -1,0 +1,47 @@
+id: digitalhusserl
+catalogNo: 60
+title: digitalHusserl
+titleLang: en
+localizedTitle:
+  zh: 胡塞尔遗稿数字档案馆（鲁汶大学）
+aliases:
+  - Edmund Husserl
+  - Husserl Archives
+  - KU Leuven
+  - Nachlass
+  - Gabelsberger
+  - 胡塞尔
+  - エトムント・フッサール
+summary:
+  zh: 鲁汶大学胡塞尔档案馆主导的开放数字研究环境，收录胡塞尔四万余页加贝尔斯贝格速记手稿。提供高清影印、档案元数据与可检索转写文本。
+  en: An open digital environment led by the Husserl Archives at KU Leuven, housing over 40,000 pages of Edmund Husserl's Gabelsberger shorthand manuscripts. It provides high-resolution facsimiles, archival metadata, and searchable transcriptions.
+  de: Eine offene digitale Forschungsumgebung des Husserl-Archivs an der KU Leuven mit über 40.000 Seiten von Husserls Nachlassmanuskripten in Gabelsberger-Kurzschrift. Sie bietet hochauflösende Faksimiles, Metadaten und durchsuchbare Transkriptionen.
+  fr: Environnement numérique ouvert dirigé par les Archives Husserl à la KU Leuven, réunissant plus de 40 000 pages des manuscrits sténographiques (système Gabelsberger) de Husserl. Il offre des fac-similés haute résolution, des métadonnées et des transcriptions interrogeables.
+  ja: ルーヴェン大学フッサール文庫が主導するオープン・デジタル環境で、4万頁超のガーベルスベルガー速記草稿を収録する。高精細画像、アーカイブ・メタデータ、検索可能な翻刻テキストを公開している。
+links:
+  - url: https://hiw.kuleuven.be/digitalhusserl/
+    label:
+      zh: 打开 digitalHusserl
+      en: Open digitalHusserl
+      de: digitalHusserl öffnen
+      fr: Ouvrir digitalHusserl
+      ja: digitalHusserl を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - facsimile
+  - metadata-index
+languages:
+  - de
+  - en
+subjects:
+  - philosophy
+  - phenomenology
+  - contemporary-philosophy
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

@@ -1,0 +1,51 @@
+id: biblioteca-italiana
+catalogNo: 159
+title: Biblioteca Italiana
+titleLang: it
+localizedTitle:
+  zh: 意大利经典文本数字库（Biblioteca Italiana）
+  en: Biblioteca Italiana Digital Archive
+abbreviations:
+  - CiBIT
+  - BiBit
+aliases:
+  - Sapienza Università di Roma
+  - BiBit
+  - Scrittori d'Italia
+  - Archivio digitale Biblioteca Italiana
+  - 罗马第一大学
+summary:
+  zh: 罗马第一大学协作运营的意大利经典文献开放电子库，依据权威批判版收录中世纪至 20 世纪的意大利文学、哲学、书信与史料文本，含 XML-TEI 编码的 BiBit 语料、摇篮本与《意大利作家丛书》数字本。
+  en: Operated with Sapienza University of Rome, Biblioteca Italiana offers open-access texts from medieval to 20th-century Italian literature, philosophy, letters, and historiography based on critical editions, including the XML-TEI BiBit corpus and Scrittori d'Italia.
+  de: Die in Zusammenarbeit mit der Universität La Sapienza betriebene digitale Bibliothek stellt maßgebliche kritische Editionen italienischer Literatur, Philosophie, Briefe und Geschichtsquellen vom Mittelalter bis ins 20. Jahrhundert—inklusive des XML-TEI-Korpus BiBit—frei bereit.
+  fr: Animée avec l'Université La Sapienza de Rome, Biblioteca Italiana donne accès à des textes italiens et latins du Moyen Âge au XXe siècle (littérature, philosophie, correspondances, histoire) établis d'après des éditions critiques, dont le corpus XML-TEI BiBit et la collection Scrittori d'Italia.
+  ja: ローマ・ラ・サピエンツァ大学等が運営するイタリア古典テクストのオープン電子図書館。中世から20世紀のイタリア文学・哲学・書簡・史料の定評ある批判校訂版に基づき、XML-TEI 構造化の BiBit コーパスや『イタリア作家叢書』デジタル版を公開している。
+links:
+  - url: http://www.bibliotecaitaliana.it/
+    label:
+      zh: 打开 Biblioteca Italiana
+      en: Open Biblioteca Italiana
+      de: Biblioteca Italiana öffnen
+      fr: Ouvrir Biblioteca Italiana
+      ja: Biblioteca Italiana を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+  - digital-edition
+capabilities:
+  - full-text
+  - download
+  - citation-locator
+languages:
+  - it
+  - la
+subjects:
+  - humanities
+  - philosophy
+  - early-modern
+  - ancient-medieval
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

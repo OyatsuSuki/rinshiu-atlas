@@ -1,0 +1,53 @@
+id: dmgh-digitale-monumenta-germaniae-historica
+catalogNo: 112
+title: dMGH (digitale Monumenta Germaniae Historica)
+titleLang: de
+localizedTitle:
+  zh: 《德意志历史文献集成》数字版（dMGH）
+  en: Digital Monumenta Germaniae Historica (dMGH)
+abbreviations:
+  - dMGH
+  - MGH
+  - BSB
+aliases:
+  - Monumenta Germaniae Historica
+  - openMGH
+  - Bayerische Staatsbibliothek
+  - 巴伐利亚州立图书馆
+  - Medieval Latin
+  - TEI-XML
+summary:
+  zh: 《德意志历史文献集成》（MGH）与巴伐利亚州立图书馆联合推出的开放数字平台，覆盖欧洲中世纪编年史、敕令、书信与法典等核心系列，支持按卷页检索、原书影像对照及 openMGH TEI-XML 数据获取。
+  en: Jointly maintained by Monumenta Germaniae Historica and the Bayerische Staatsbibliothek, dMGH provides open access to core medieval chronicle, legal, and epistolary series with volume-and-page search, page facsimiles, and openMGH TEI-XML exports.
+  de: Die gemeinsam von den Monumenta Germaniae Historica und der Bayerischen Staatsbibliothek betriebene Plattform dMGH stellt zentrale Quelleneditionen des europäischen Mittelalters im Volltext, als Faksimile nach Band und Seite sowie über openMGH als TEI-XML bereit.
+  fr: Développée par les Monumenta Germaniae Historica et la Bayerische Staatsbibliothek, dMGH donne un accès libre aux grandes séries d'éditions médiévales (chroniques, lois, lettres) avec recherche par tome et page, fac-similés et données TEI-XML via openMGH.
+  ja: モヌメンタ・ゲルマニアエ・ヒストリカ（MGH）とバイエルン州立図書館が共同公開する中世史料・思想文献デジタル版。年代記・勅令・書簡・法典などを巻・頁単位で検索でき、原本影印対照およびopenMGHのTEI-XMLデータを提供する。
+links:
+  - url: https://www.dmgh.de/
+    label:
+      zh: 打开 dMGH
+      en: Open dMGH
+      de: dMGH öffnen
+      fr: Ouvrir dMGH
+      ja: dMGH を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+  - digital-archive
+capabilities:
+  - full-text
+  - facsimile
+  - download
+  - citation-locator
+  - metadata-index
+languages:
+  - la
+  - de
+subjects:
+  - ancient-medieval
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

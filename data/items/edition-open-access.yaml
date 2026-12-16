@@ -1,0 +1,45 @@
+id: edition-open-access
+catalogNo: 162
+title: Edition Open Access
+titleLang: en
+localizedTitle:
+  zh: 马普科学史研究所开放出版丛书（Edition Open Access）
+abbreviations:
+  - EOA
+  - MPIWG
+aliases:
+  - Max Planck Institute for the History of Science
+  - MPIWG Berlin
+  - 马克斯·普朗克科学史研究所
+  - Edition Open Access
+summary:
+  zh: 马普科学史研究所牵头建立的开放学术书系平台，收录科学史、认识论与知识史研究专著及论文集；平台现已暂停新增出版，既有全本 PDF 与电子书档案长期免费开放。
+  en: Established by the Max Planck Institute for the History of Science in Berlin, Edition Open Access published monographs and edited volumes on the history of science, epistemology, and knowledge; although new publishing is paused, its complete PDF and e-book catalog remains freely accessible.
+  de: Die vom Max-Planck-Institut für Wissenschaftsgeschichte initiierte Open-Access-Buchreihe umfasst Monographien und Sammelbände zur Wissenschaftsgeschichte und Epistemologie; trotz eingestellter Neuaufnahmen bleiben sämtliche PDF- und E-Book-Ausgaben dauerhaft frei verfügbar.
+  fr: Initiative éditoriale de l'Institut Max-Planck d'histoire des sciences à Berlin, Edition Open Access rassemble des monographies et recueils sur l'histoire des sciences et l'épistémologie, dont les fichiers PDF et livres numériques restent durablement accessibles sans frais.
+  ja: マックス・プランク科学史研究所（ベルリン）が設立したオープンアクセス学術叢書プラットフォーム。科学史・認識論・知の歴史に関する研究書・論文集を収録し、新規出版休止後も既刊の全文 PDF・電子書籍アーカイブを継続無償公開している。
+links:
+  - url: https://edition-open-access.de/
+    label:
+      zh: 打开 Edition Open Access
+      en: Open Edition Open Access
+      de: Edition Open Access öffnen
+      fr: Ouvrir Edition Open Access
+      ja: Edition Open Access を開く
+    primary: true
+access: open
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+languages:
+  - en
+  - de
+subjects:
+  - history-of-science
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

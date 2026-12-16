@@ -1,0 +1,45 @@
+id: unpaywall
+catalogNo: 182
+title: Unpaywall
+titleLang: en
+localizedTitle:
+  zh: Unpaywall 合法开放全文检索库与插件
+aliases:
+  - Unpaywall
+  - unpaywall.org
+  - OurResearch
+  - DOI
+  - Open Access
+  - 合法开放全文检索库
+summary:
+  zh: 由非营利组织 OurResearch 维护的合法开放获取文献索引库与浏览器工具，从全球数万家出版社与机构库实时定位绿色及金色 OA 副本，辅助定位付费墙学术论文的合法免费全文。
+  en: A legal open-access scholarly index and browser tool maintained by OurResearch, harvesting green and gold OA copies across tens of thousands of publishers and repositories to locate free versions of paywalled articles.
+  de: Eine von der gemeinnützigen Organisation OurResearch gepflegte Datenbank und Browser-Erweiterung für legale Open-Access-Versionen, die grüne und goldene OA-Kopien wissenschaftlicher Artikel weltweit nachweist.
+  fr: Base de données et extension de navigateur gérées par l'organisme sans but lucratif OurResearch, recensant les versions légales en libre accès (voies verte et dorée) de millions d'articles scientifiques à travers éditeurs et archives ouvertes.
+  ja: 非営利団体 OurResearch が維持する合法オープンアクセス論文データベースおよびブラウザツール。世界中の出版社と機関リポジトリからグリーン・ゴールド OA 版を収集し、ペイウォール論文の合法的な無料全文を特定できる。
+links:
+  - url: https://unpaywall.org/
+    label:
+      zh: 打开 Unpaywall
+      en: Open Unpaywall
+      de: Unpaywall öffnen
+      fr: Ouvrir Unpaywall
+      ja: Unpaywall を開く
+    primary: true
+access: open
+kind:
+  - index-bibliography
+capabilities:
+  - metadata-index
+  - citation-locator
+  - full-text
+languages:
+  - en
+  - mul
+subjects:
+  - humanities
+  - philosophy
+  - history-of-science
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

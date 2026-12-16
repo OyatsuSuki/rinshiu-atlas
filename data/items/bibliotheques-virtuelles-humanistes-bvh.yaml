@@ -1,0 +1,52 @@
+id: bibliotheques-virtuelles-humanistes-bvh
+catalogNo: 63
+title: Bibliothèques Virtuelles Humanistes (BVH)
+titleLang: fr
+localizedTitle:
+  zh: 人文主义虚拟图书馆（图尔大学 CESR）
+  en: Virtual Humanist Libraries (BVH)
+abbreviations:
+  - BVH
+aliases:
+  - BVH
+  - Epistemon
+  - CESR
+  - Université de Tours
+  - Michel de Montaigne
+  - François Rabelais
+  - Desiderius Erasmus
+  - 蒙田
+summary:
+  zh: 图尔大学文艺复兴高级研究中心主持的早期现代善本与数字文本库。通过高清影印馆藏及 Epistemon TEI 全文语料，覆盖蒙田、拉伯雷与伊拉斯谟等思想史关键印本。
+  en: A Renaissance and early modern digital library maintained by the Centre d'études supérieures de la Renaissance at the University of Tours. Combining high-resolution rare-book facsimiles with the Epistemon TEI full-text corpus, it covers key printings of Montaigne, Rabelais, and Erasmus.
+  de: Eine digitale Bibliothek für Renaissance- und Frühneuzeitdrucke des Centre d'études supérieures de la Renaissance an der Universität Tours. Sie verbindet hochauflösende Faksimiles mit dem TEI-Volltextkorpus Epistemon zu Autoren wie Montaigne, Rabelais und Erasmus.
+  fr: Bibliothèque numérique dédiée aux imprimés de la Renaissance et de la première modernité, portée par le CESR de l'Université de Tours. Elle associe fac-similés haute résolution et corpus TEI Epistemon autour de Montaigne, Rabelais ou Érasme.
+  ja: トゥール大学ルネサンス高等研究センター（CESR）によるルネサンス・近世初期文献ライブラリ。稀覯本の高精細影印と Epistemon TEI 全文コーパスを通じて、モンテーニュ、ラブレー、エラスムスらの重要刊本を収録する。
+links:
+  - url: https://www.bvh.univ-tours.fr/
+    label:
+      zh: 打开 BVH
+      en: Open BVH
+      de: BVH öffnen
+      fr: Ouvrir BVH
+      ja: BVH を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - full-text
+  - facsimile
+  - metadata-index
+languages:
+  - fr
+  - la
+  - it
+subjects:
+  - early-modern
+  - philosophy
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

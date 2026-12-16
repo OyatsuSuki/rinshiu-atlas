@@ -1,0 +1,54 @@
+id: ptolemaeus-arabus-et-latinus-pal
+catalogNo: 113
+title: Ptolemaeus Arabus et Latinus (PAL)
+titleLang: la
+localizedTitle:
+  zh: 阿拉伯语与拉丁语托勒密文献项目（PAL）
+abbreviations:
+  - PAL
+  - BAdW
+aliases:
+  - Claudius Ptolemy
+  - Almagest
+  - 托勒密
+  - 天文学大成
+  - プトレマイオス
+  - Bayerische Akademie der Wissenschaften
+  - Universität Würzburg
+summary:
+  zh: 巴伐利亚科学院与维尔茨堡大学合作的长期学术工程，系统普查公元 1700 年前托勒密天文学与自然哲学著作及其注疏在阿拉伯语和拉丁语世界的写本传流，并开放目录、研究工具与校勘成果。
+  en: A long-term research project of the Bavarian Academy of Sciences (BAdW) and the University of Würzburg surveying Arabic and Latin manuscripts of Ptolemy's astronomical and philosophical works and commentaries before 1700, alongside open catalogues and textual editions.
+  de: Das Langzeitvorhaben Ptolemaeus Arabus et Latinus (PAL) der Bayerischen Akademie der Wissenschaften und der Universität Würzburg erforscht die arabische und lateinische Handschriftenüberlieferung der Werke Ptolemaios' und ihrer Kommentare bis 1700 mit offenen Katalogen und Editionen.
+  fr: Projet de recherche de l'Académie bavaroise des sciences (BAdW) et de l'Université de Wurtzbourg, Ptolemaeus Arabus et Latinus (PAL) recense la tradition manuscrite arabe et latine des œuvres astronomiques et philosophiques de Ptolémée avant 1700 et publie catalogues et éditions.
+  ja: バイエルン科学アカデミー（BAdW）とヴュルツブルク大学による長期学術プロジェクト。1700年以前のアラビア語・ラテン語世界におけるプトレマイオスの天文学・自然哲学著作および注解書の写本伝承を悉皆調査し、目録・研究ツール・校訂成果を公開する。
+links:
+  - url: https://ptolemaeus.badw.de/
+    label:
+      zh: 打开 Ptolemaeus Arabus et Latinus (PAL)
+      en: Open Ptolemaeus Arabus et Latinus (PAL)
+      de: Ptolemaeus Arabus et Latinus (PAL) öffnen
+      fr: Ouvrir Ptolemaeus Arabus et Latinus (PAL)
+      ja: Ptolemaeus Arabus et Latinus (PAL) を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+  - index-bibliography
+capabilities:
+  - full-text
+  - metadata-index
+  - lexicon-search
+  - citation-locator
+languages:
+  - ar
+  - la
+  - en
+subjects:
+  - history-of-science
+  - ancient-medieval
+  - islamic-judaic
+  - manuscripts-philology
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

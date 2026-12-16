@@ -1,0 +1,47 @@
+id: phenomenological-reviews
+catalogNo: 178
+title: Phenomenological Reviews
+titleLang: en
+localizedTitle:
+  zh: 现象学书评（Phenomenological Reviews）
+aliases:
+  - Phenomenological Reviews
+  - Open Commons of Phenomenology
+  - reviews.ophen.org
+  - ophen
+  - 现象学书评
+  - 开放现象学共享平台
+summary:
+  zh: 开放现象学共享平台主办的国际开放获取同行评审书评期刊，专注现象学运动与欧陆哲学新著，附规范 DOI 并将全部文章同步归档于开放现象学库。
+  en: An international open-access peer-reviewed journal hosted by the Open Commons of Phenomenology, publishing substantial DOI-indexed book reviews on phenomenology and continental philosophy.
+  de: Eine internationale Open-Access-Rezensionszeitschrift der Open Commons of Phenomenology, die begutachtete, mit DOI versehene Besprechungen zu Phänomenologie und Kontinentalphilosophie frei veröffentlicht.
+  fr: Revue internationale de recensions évaluées par les pairs en libre accès, hébergée par Open Commons of Phenomenology et dédiée aux ouvrages récents en phénoménologie et philosophie continentale, avec attribution de DOI.
+  ja: Open Commons of Phenomenology が運営する現象学・大陸哲学専門のオープンアクセス査読付き書評誌。各書評に DOI を付与し、公開遅滞なく全文を公開・アーカイブしている。
+links:
+  - url: https://reviews.ophen.org/
+    label:
+      zh: 打开 Phenomenological Reviews
+      en: Open Phenomenological Reviews
+      de: Phenomenological Reviews öffnen
+      fr: Ouvrir Phenomenological Reviews
+      ja: Phenomenological Reviews を開く
+    primary: true
+access: open
+kind:
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - metadata-index
+  - citation-locator
+languages:
+  - en
+  - de
+  - fr
+  - mul
+subjects:
+  - phenomenology
+  - contemporary-philosophy
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

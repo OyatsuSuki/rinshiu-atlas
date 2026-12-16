@@ -1,0 +1,53 @@
+id: heidok-heidelberger-dokumentenserver
+catalogNo: 197
+title: heiDOK – Heidelberger Dokumentenserver
+titleLang: de
+localizedTitle:
+  zh: 海德堡大学开放学术文献库（heiDOK）
+  en: heiDOK – Heidelberg Document Server
+abbreviations:
+  - heiDOK
+  - UB Heidelberg
+aliases:
+  - heiDOK
+  - Heidelberger Dokumentenserver
+  - Heidelberg
+  - Universitätsbibliothek Heidelberg
+  - 海德堡大学开放学术文献库
+  - 海德堡大学图书馆
+  - archiv.ub.uni-heidelberg.de
+summary:
+  zh: 海德堡大学图书馆运营的机构开放获取文献仓储，免费收录博士论文、专著、学刊以及古典学、哲学、艺术史与东亚研究等领域的开放学术文献。
+  en: The institutional open-access repository operated by Heidelberg University Library, providing free access to doctoral dissertations, monographs, journal articles, and scholarly publications across classics, philosophy, art history, and East Asian studies.
+  de: Der institutionelle Volltextserver der Universitätsbibliothek Heidelberg (heiDOK), der Dissertationen, Monographien, Zeitschriften und Publikationen aus Altertumswissenschaft, Philosophie, Kunstgeschichte und Ostasienwissenschaften frei bereitstellt.
+  fr: Le serveur institutionnel de documents en libre accès de la bibliothèque de l'Université de Heidelberg (heiDOK), diffusant gratuitement thèses, monographies et articles en études classiques, philosophie, histoire de l'art et études est-asiatiques.
+  ja: ハイデルベルク大学図書館が運営する機関リポジトリ（heiDOK）。博士論文、単行本、学術誌のほか、古典学・哲学・美術史・東アジア研究などの学術文献を無償公開している。
+links:
+  - url: http://archiv.ub.uni-heidelberg.de/
+    label:
+      zh: 打开 heiDOK
+      en: Open heiDOK
+      de: heiDOK öffnen
+      fr: Ouvrir heiDOK
+      ja: heiDOK を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+languages:
+  - de
+  - en
+  - mul
+subjects:
+  - humanities
+  - philosophy
+  - ancient-medieval
+  - east-asian
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

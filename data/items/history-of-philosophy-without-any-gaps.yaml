@@ -1,0 +1,47 @@
+id: history-of-philosophy-without-any-gaps
+catalogNo: 70
+title: History of Philosophy Without Any Gaps
+titleLang: en
+localizedTitle:
+  zh: 无缺口哲学史学术音频项目（LMU/KCL）
+aliases:
+  - Peter Adamson
+  - LMU Munich
+  - King's College London
+  - Ancient Philosophy
+  - Islamic Philosophy
+  - Indian Philosophy
+  - Africana Philosophy
+  - 彼得·亚当森
+summary:
+  zh: 由慕尼黑大学与伦敦国王学院哲学史家彼得·亚当森主持的数百集哲学史音频项目。系统覆盖古希腊、阿拉伯—伊斯兰、拜占庭、印度、中世纪、文艺复兴与非洲哲学脉络。
+  en: An ongoing multi-hundred-episode audio history of philosophy hosted by Peter Adamson (LMU Munich and King's College London). It systematically covers ancient Greek, Islamic, Byzantine, Indian, medieval, Renaissance, and Africana philosophical traditions.
+  de: Ein von Peter Adamson (LMU München und King's College London) verantwortetes, mehrere hundert Folgen umfassendes Audioprojekt zur Philosophiegeschichte. Es behandelt systematisch antike, islamische, byzantinische, indische, mittelalterliche, frühneuzeitliche und afrikanische Traditionen.
+  fr: Projet audio d'histoire de la philosophie en plusieurs centaines d'épisodes dirigé par Peter Adamson (LMU Munich et King's College London). Il parcourt systématiquement les traditions grecque antique, islamique, byzantine, indienne, médiévale, renaissante et africaine.
+  ja: ミュンヘン大学およびロンドン大学キングス・カレッジの哲学史家ピーター・アダムソンによる数百回規模の哲学史オーディオ・シリーズ。古代ギリシア、イスラーム、ビザンツ、インド、中世、ルネサンス、アフリカ哲学を体系的に扱う。
+links:
+  - url: https://historyofphilosophy.net/
+    label:
+      zh: 打开 History of Philosophy
+      en: Open History of Philosophy
+      de: History of Philosophy öffnen
+      fr: Ouvrir History of Philosophy
+      ja: History of Philosophy を開く
+    primary: true
+access: open
+kind:
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+languages:
+  - en
+subjects:
+  - philosophy
+  - ancient-medieval
+  - islamic-judaic
+  - buddhist-indic
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

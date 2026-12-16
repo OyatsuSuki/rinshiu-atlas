@@ -1,0 +1,46 @@
+id: les-classiques-des-sciences-sociales
+catalogNo: 168
+title: Les Classiques des sciences sociales
+titleLang: fr
+localizedTitle:
+  zh: 法语社会科学与哲学经典数字图书馆
+  en: Classics of the Social Sciences
+aliases:
+  - Les Classiques des sciences sociales
+  - classiques.uqam.ca
+  - UQAM
+  - UQAC
+  - Jean-Marie Tremblay
+  - 法语社会科学与哲学经典数字图书馆
+summary:
+  zh: 由让-马里·特朗布莱创立、原依托魁北克大学希库蒂米分校并现由魁北克大学蒙特利尔分校（UQAM）维护的法语公益开放数字图书馆，免费提供公版哲学经典及获授权的当代法语社会与政治哲学著作下载。
+  en: A nonprofit Francophone open digital library founded by Jean-Marie Tremblay in collaboration with UQAC and now maintained by UQAM, offering free downloads of public-domain philosophical classics and authorized contemporary works in the social sciences and humanities.
+  de: Eine gemeinnützige französischsprachige digitale Bibliothek, gegründet von Jean-Marie Tremblay in Zusammenarbeit mit der UQAC und heute von der UQAM betreut, die gemeinfreie philosophische Klassiker sowie autorisierte geistes- und sozialwissenschaftliche Werke frei zum Download anbietet.
+  fr: Bibliothèque numérique francophone sans but lucratif fondée par Jean-Marie Tremblay avec l'UQAC et désormais maintenue par l'UQAM, offrant en libre téléchargement des classiques philosophiques du domaine public ainsi que des travaux contemporains autorisés en sciences humaines et sociales.
+  ja: ジャン＝マリー・トランブレーが UQAC と連携して創設し、現在 UQAM が維持運営するフランス語圏の非営利オープン電子図書館。パブリックドメインの哲学古典および許諾済みの現代社会・政治哲学著作を無償でダウンロード提供している。
+links:
+  - url: https://classiques.uqam.ca/
+    label:
+      zh: 打开法语社会科学与哲学经典数字图书馆
+      en: Open Les Classiques des sciences sociales
+      de: Les Classiques des sciences sociales öffnen
+      fr: Ouvrir Les Classiques des sciences sociales
+      ja: Les Classiques des sciences sociales を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+languages:
+  - fr
+subjects:
+  - philosophy
+  - humanities
+  - contemporary-philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

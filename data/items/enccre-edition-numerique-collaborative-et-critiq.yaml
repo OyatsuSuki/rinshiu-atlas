@@ -1,0 +1,49 @@
+id: enccre-edition-numerique-collaborative-et-critiq
+catalogNo: 84
+title: ENCCRE (Édition Numérique Collaborative et Critique de l'Encyclopédie)
+titleLang: fr
+localizedTitle:
+  zh: 《百科全书》协同批判数字版
+  en: ENCCRE (Digital Critical Edition of the Encyclopédie)
+abbreviations:
+  - ENCCRE
+aliases:
+  - ENCCRE
+  - Encyclopédie
+  - Denis Diderot
+  - Jean le Rond d'Alembert
+  - Louis de Jaucourt
+  - Académie des sciences
+  - Bibliothèque Mazarine
+  - 狄德罗
+summary:
+  zh: 法国科学院、CNRS 与马扎然图书馆联合主持的狄德罗与达朗贝尔《百科全书》协同批判数字版。以马扎然图书馆藏 28 卷初版为底本，提供高清正文书影与图版、作者及学科检索和学界持续增补的批判注释。
+  en: A collaborative digital critical edition of Diderot, d'Alembert, and Jaucourt's Encyclopédie led by the Académie des sciences, CNRS, and Bibliothèque Mazarine. Based on the 28-volume Mazarine first edition, it pairs high-resolution text and plate facsimiles with author, domain, and scholarly commentary indexing.
+  de: Eine kollaborative digitale kritische Ausgabe der Encyclopédie von Diderot, d'Alembert und Jaucourt unter Leitung der Académie des sciences, des CNRS und der Bibliothèque Mazarine. Sie verbindet hochauflösende Faksimiles der 28-bändigen Erstausgabe mit Autoren-, Sach- und Kommentarerschließung.
+  fr: Édition numérique collaborative et critique de l'Encyclopédie de Diderot, d'Alembert et Jaucourt, portée par l'Académie des sciences, le CNRS et la Bibliothèque Mazarine. Fondée sur l'exemplaire en 28 volumes de la Mazarine, elle associe fac-similés, indexation des contributeurs et appareil critique évolutif.
+  ja: フランス科学アカデミー・CNRS・マザラン図書館によるディドロ＝ダランベール『百科全書』協働批判デジタル版。マザラン図書館所蔵28巻初版を底本に、本文・図版の高精細画像、執筆者・学問領域別検索、継続更新される批判的注解を提供する。
+links:
+  - url: http://enccre.academie-sciences.fr/encyclopedie/
+    label:
+      zh: 打开 ENCCRE
+      en: Open ENCCRE
+      de: ENCCRE öffnen
+      fr: Ouvrir ENCCRE
+      ja: ENCCRE を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - facsimile
+  - metadata-index
+languages:
+  - fr
+subjects:
+  - philosophy
+  - early-modern
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

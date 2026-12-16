@@ -1,0 +1,44 @@
+id: projekt-runeberg
+catalogNo: 163
+title: Projekt Runeberg
+titleLang: sv
+localizedTitle:
+  zh: 鲁内贝里计划北欧数字典藏（Projekt Runeberg）
+  en: Project Runeberg
+aliases:
+  - Project Runeberg
+  - Lysator
+  - Linköping University
+  - Nordisk familjebok
+  - runeberg.org
+  - 鲁内贝里计划
+summary:
+  zh: 瑞典林雪平大学 Lysator 学术社团自 1992 年运营的北欧公版文献数字库，免费开放瑞典、丹麦、挪威、芬兰与冰岛的经典著作、历史大百科（如 Nordisk familjebok）与人物传记辞典，提供影印与校对文本对照。
+  en: Operated since 1992 by Lysator at Linköping University, Project Runeberg digitizes public-domain Nordic literature, encyclopedias such as Nordisk familjebok, and biographical dictionaries in Swedish, Danish, Norwegian, Finnish, and Icelandic with side-by-side facsimiles and proofread text.
+  de: Das seit 1992 von der studentischen Vereinigung Lysator an der Universität Linköping betriebene Projekt digitalisiert gemeinfreie nordische Literatur, Enzyklopädien wie Nordisk familjebok und biographische Lexika mit Gegenüberstellung von Faksimile und korrigiertem Text.
+  fr: Animé depuis 1992 par l'association Lysator de l'Université de Linköping, le Projet Runeberg numérise des œuvres nordiques du domaine public, des encyclopédies (telles que Nordisk familjebok) et des dictionnaires biographiques, en associant fac-similés et texte corrigé.
+  ja: 1992年よりスウェーデン・リンショーピング大学の学術団体 Lysator が運営する北欧パブリックドメイン文献デジタル庫。スウェーデン・デンマーク・ノルウェー・フィンランド・アイスランドの古典や『北欧家族百科事典』等を影印と校正テクスト対照で公開している。
+links:
+  - url: https://runeberg.org/
+    label:
+      zh: 打开 Projekt Runeberg
+      en: Open Project Runeberg
+      de: Projekt Runeberg öffnen
+      fr: Ouvrir Projekt Runeberg
+      ja: Projekt Runeberg を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - full-text
+  - facsimile
+languages:
+  - da
+  - mul
+subjects:
+  - humanities
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

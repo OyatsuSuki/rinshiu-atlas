@@ -1,0 +1,54 @@
+id: digivatlib
+catalogNo: 114
+title: DigiVatLib
+titleLang: en
+localizedTitle:
+  zh: 梵蒂冈宗座图书馆数字馆藏（DigiVatLib）
+abbreviations:
+  - BAV
+aliases:
+  - Biblioteca Apostolica Vaticana
+  - Vatican Library
+  - 梵蒂冈图书馆
+  - バチカン図書館
+  - IIIF
+  - Mirador
+  - Incunabula
+summary:
+  zh: 梵蒂冈宗座图书馆官方数字馆藏平台，免费开放馆藏希腊语、拉丁语及东方诸语中世纪写本与摇篮本的高清整本影像，支持 IIIF 协议与 Mirador 细部对照阅览。
+  en: The official digitization platform of the Biblioteca Apostolica Vaticana, offering free high-resolution facsimiles of Greek, Latin, and Oriental medieval manuscripts and incunabula with full IIIF and Mirador support.
+  de: Die offizielle Digitalisierungsplattform der Biblioteca Apostolica Vaticana bietet frei zugängliche hochauflösende Faksimiles griechischer, lateinischer und orientalischer Handschriften sowie Inkunabeln mit IIIF- und Mirador-Unterstützung.
+  fr: La plateforme numérique officielle de la Biblioteca Apostolica Vaticana offre un accès libre aux reproductions haute résolution de manuscrits médiévaux grecs, latins et orientaux ainsi que d'incunables, compatibles IIIF et Mirador.
+  ja: バチカン図書館の公式デジタルアーカイブ。所蔵するギリシア語・ラテン語・東方諸語の中世写本およびインキュナブラの全頁高精細画像を無償公開し、IIIFおよびMiradorによる拡大閲覧に対応する。
+links:
+  - url: https://digi.vatlib.it/
+    label:
+      zh: 打开 DigiVatLib
+      en: Open DigiVatLib
+      de: DigiVatLib öffnen
+      fr: Ouvrir DigiVatLib
+      ja: DigiVatLib を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - metadata-index
+  - citation-locator
+languages:
+  - mul
+  - la
+  - grc
+  - ar
+  - he
+  - it
+  - en
+subjects:
+  - manuscripts-philology
+  - ancient-medieval
+  - humanities
+  - islamic-judaic
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

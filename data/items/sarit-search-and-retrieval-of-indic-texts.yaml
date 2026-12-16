@@ -1,0 +1,51 @@
+id: sarit-search-and-retrieval-of-indic-texts
+catalogNo: 122
+title: SARIT (Search and Retrieval of Indic Texts)
+titleLang: en
+localizedTitle:
+  zh: SARIT 印度学原典 TEI 检索库
+abbreviations:
+  - SARIT
+  - IKGA
+aliases:
+  - Universität Heidelberg
+  - Österreichische Akademie der Wissenschaften
+  - Sanskrit
+  - Pramāṇa
+  - Nyāya
+  - Dharmaśāstra
+  - TEI-XML
+summary:
+  zh: 海德堡大学与奥地利科学院等机构协作维护的印度学 TEI-XML 电子文本库，侧重梵语哲学、量论、语法与文学经典，支持转写与天城体检索并严格著录底本与修订史。
+  en: Maintained by Universität Heidelberg, the Austrian Academy of Sciences (IKGA), and partners, SARIT provides scholarly TEI-XML editions of Sanskrit philosophical, logical, grammatical, and literary works searchable in IAST or Devanagari with documented source editions.
+  de: Das von der Universität Heidelberg und der Österreichischen Akademie der Wissenschaften (IKGA) getragene Korpus SARIT bietet streng nach TEI-XML kodierte Sanskrit-Texte aus Philosophie, Logik, Grammatik und Literatur zur Suche in IAST oder Devanagari samt Editionsnachweisen.
+  fr: Maintenu par l'Université de Heidelberg et l'Académie autrichienne des sciences (IKGA), le corpus SARIT rassemble des éditions TEI-XML de textes sanskrits philosophiques, logiques, grammaticaux et littéraires interrogeables en IAST ou devanagari avec références éditoriales.
+  ja: ハイデルベルク大学やオーストリア科学アカデミー（IKGA）等が共同運営するインド学TEI-XMLコーパス。サンスクリット哲学・論理学（量論）・文法学・文学の古典を収録し、IASTおよびデーヴァナーガリー双方での検索と底本・校訂履歴の明示に対応する。
+links:
+  - url: https://sarit.indology.info/
+    label:
+      zh: 打开 SARIT 检索库
+      en: Open SARIT
+      de: SARIT öffnen
+      fr: Ouvrir SARIT
+      ja: SARIT を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - download
+  - lexicon-search
+  - citation-locator
+languages:
+  - sa
+  - en
+subjects:
+  - buddhist-indic
+  - philosophy
+  - ancient-medieval
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

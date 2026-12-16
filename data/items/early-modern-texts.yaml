@@ -1,0 +1,50 @@
+id: early-modern-texts
+catalogNo: 95
+title: Early Modern Texts
+titleLang: en
+localizedTitle:
+  zh: 近代早期哲学经典文本库
+abbreviations:
+  - EMT
+aliases:
+  - Jonathan Bennett
+  - 乔纳森·本内特
+  - Descartes
+  - Hobbes
+  - Berkeley
+  - Leibniz
+  - Hume
+  - Kant
+summary:
+  zh: 哲学史家乔纳森·本内特整理的近代早期哲学经典与重要书信现代英语研读本库，涵盖笛卡尔、霍布斯、贝克莱、莱布尼茨、休谟与康德等著作，在保留完整论证结构的前提下免费提供 PDF 下载。
+  en: Prepared by philosopher Jonathan Bennett, Early Modern Texts offers modernized English study editions of major works and letters by Descartes, Hobbes, Berkeley, Leibniz, Hume, Kant, and others as free downloadable PDFs while preserving their original arguments.
+  de: Die von dem Philosophiehistoriker Jonathan Bennett betreute Sammlung Early Modern Texts bietet sprachlich modernisierte englische Studienausgaben zentraler Schriften und Briefe von Descartes, Hobbes, Berkeley, Leibniz, Hume, Kant und weiteren Autoren zum freien PDF-Download.
+  fr: Établie par l'historien de la philosophie Jonathan Bennett, Early Modern Texts propose en téléchargement PDF gratuit des éditions d'étude en anglais modernisé de textes et lettres majeurs de Descartes, Hobbes, Berkeley, Leibniz, Hume ou Kant, tout en préservant l'intégrité de leurs arguments.
+  ja: 哲学史家ジョナサン・ベネットが編纂した近世哲学の現代英語学習版ライブラリ。デカルト、ホッブズ、バークリー、ライプニッツ、ヒューム、カントなどの主著と書簡について、元の論証構造を保持したまま無償PDFで提供する。
+links:
+  - url: https://www.earlymoderntexts.com/
+    label:
+      zh: 打开 Early Modern Texts
+      en: Open Early Modern Texts
+      de: Early Modern Texts öffnen
+      fr: Ouvrir Early Modern Texts
+      ja: Early Modern Texts を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - download
+languages:
+  - en
+subjects:
+  - philosophy
+  - early-modern
+  - kant
+  - leibniz
+  - hume
+  - spinoza
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

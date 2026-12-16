@@ -1,0 +1,50 @@
+id: pinakes
+catalogNo: 187
+title: Pinakes
+titleLang: fr
+localizedTitle:
+  zh: Pinakes 希腊语写本与文本总目数据库
+  en: Pinakes – Greek Manuscripts and Texts
+  fr: Pinakes – Manuscrits et textes grecs
+abbreviations:
+  - IRHT
+aliases:
+  - Pinakes
+  - Πίνακες
+  - IRHT
+  - CNRS
+  - Diktyon
+  - Greek manuscripts
+  - 希腊语写本总目
+summary:
+  zh: 法国国家科研中心文本史研究所（IRHT–CNRS）维护的全球希腊语写本权威总目，为各地馆藏数万部写本分配稳定的 Diktyon 识别码，支持按作者、作品、抄手、藏家与起首语追踪传本。
+  en: The authoritative catalog of Greek manuscripts maintained by the Institut de recherche et d'histoire des textes (IRHT–CNRS), assigning persistent Diktyon identifiers to tens of thousands of manuscripts worldwide and indexing authors, works, scribes, owners, and incipits.
+  de: Das vom Institut de recherche et d'histoire des textes (IRHT–CNRS) gepflegte maßgebliche Verzeichnis griechischer Handschriften weltweit, das zehntausende Codices über persistente Diktyon-Kennungen sowie nach Autoren, Werken, Schreibern, Vorbesitzern und Incipits erschließt.
+  fr: Le catalogue de référence des manuscrits grecs maintenu par l'Institut de recherche et d'histoire des textes (IRHT–CNRS), attribuant un identifiant Diktyon pérenne à des dizaines de milliers de témoins et permettant la recherche par auteur, œuvre, copiste, possesseur et incipit.
+  ja: フランス国立科学研究センター・テクスト歴史研究所（IRHT–CNRS）が維持するギリシア語写本の標準総目録。世界各地の写本に永続的識別子 Diktyon 番号を付与し、著者・作品・書写者・旧蔵者・冒頭句（インキピト）による伝本追跡を支援する。
+links:
+  - url: https://pinakes.irht.cnrs.fr/
+    label:
+      zh: 打开 Pinakes
+      en: Open Pinakes
+      de: Pinakes öffnen
+      fr: Ouvrir Pinakes
+      ja: Pinakes を開く
+    primary: true
+access: open
+kind:
+  - index-bibliography
+capabilities:
+  - metadata-index
+  - citation-locator
+languages:
+  - grc
+  - fr
+  - en
+subjects:
+  - manuscripts-philology
+  - ancient-medieval
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

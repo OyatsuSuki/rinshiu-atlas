@@ -1,0 +1,53 @@
+id: historisches-lexikon-der-schweiz-hls-dhs-dss
+catalogNo: 139
+title: Historisches Lexikon der Schweiz (HLS / DHS / DSS)
+titleLang: de
+localizedTitle:
+  zh: 瑞士历史百科全书（HLS）
+  en: Historical Dictionary of Switzerland (HLS / DHS / DSS)
+  fr: Dictionnaire historique de la Suisse (DHS)
+abbreviations:
+  - HLS
+  - DHS
+  - DSS
+  - SAGW
+aliases:
+  - Dictionnaire historique de la Suisse
+  - Dizionario storico della Svizzera
+  - Schweizerische Akademie der Geistes- und Sozialwissenschaften
+  - 瑞士历史百科全书
+  - Historical Dictionary of Switzerland
+summary:
+  zh: 瑞士人文与社会科学院主持的德、法、意三语同行评审开放百科，系统收录瑞士及欧洲思想史关联人物、宗教改革、启蒙机构、出版印刷与地域史词条并附详尽书目。
+  en: Published by the Swiss Academy of Humanities and Social Sciences, the Historical Dictionary of Switzerland provides peer-reviewed open-access articles in German, French, and Italian on figures, institutions, Reformation history, print culture, and regions with curated bibliographies.
+  de: Das von der Schweizerischen Akademie der Geistes- und Sozialwissenschaften herausgegebene wissenschaftliche Nachschlagewerk bietet begutachtete Open-Access-Artikel auf Deutsch, Französisch und Italienisch zu Personen, Reformationsgeschichte, Geistesleben und Regionen mit ausführlichen Bibliographien.
+  fr: Édité par l'Académie suisse des sciences humaines et sociales, le Dictionnaire historique de la Suisse propose en libre accès des notices scientifiques en français, allemand et italien sur les acteurs, les institutions, la Réforme et la vie intellectuelle, assorties de bibliographies.
+  ja: スイス人文社会科学アカデミーが編纂する独・仏・伊3言語の査読付きオープンアクセス歴史百科事典。思想史上の人物、宗教改革、啓蒙期諸機関、印刷文化、地域史に関する項目と詳細文献表を収録する。
+links:
+  - url: https://www.hls-dhs-dss.ch/
+    label:
+      zh: 打开瑞士历史百科全书
+      en: Open HLS / DHS / DSS
+      de: HLS / DHS / DSS öffnen
+      fr: Ouvrir le DHS / HLS
+      ja: スイス歴史事典を開く
+    primary: true
+access: open
+kind:
+  - encyclopedia-papers
+  - lexicon-correspondence
+capabilities:
+  - lexicon-search
+  - full-text
+  - citation-locator
+languages:
+  - de
+  - fr
+  - it
+subjects:
+  - humanities
+  - early-modern
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

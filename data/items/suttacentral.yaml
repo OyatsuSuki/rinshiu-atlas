@@ -1,0 +1,54 @@
+id: suttacentral
+catalogNo: 121
+title: SuttaCentral
+titleLang: en
+localizedTitle:
+  zh: SuttaCentral 早期佛教圣典库
+abbreviations:
+  - SC
+aliases:
+  - Pali Canon
+  - Tipitaka
+  - 巴利三藏
+  - 阿含经
+  - Agama
+  - Parallels
+  - Early Buddhism
+summary:
+  zh: 专注早期佛教圣典的开放研究平台，汇聚巴利三藏、汉译四阿含、梵文与藏文早期经典残卷及多语种现代译文，按段落精准标注跨语种平行经对应关系并内置即时查词。
+  en: An open digital platform for early Buddhist texts uniting the Pali Tipiṭaka, Chinese Āgamas, and Sanskrit and Tibetan parallels with modern translations, segment-level parallel alignments, and built-in Pali/Sanskrit dictionary lookup.
+  de: Eine offene Plattform für frühbuddhistische Texte, die den Pali-Kanon, die chinesischen Āgamas sowie sanskritische und tibetische Parallelen mit modernen Übersetzungen, abschnittsgenauen Konkordanzen und integriertem Wörterbuch verbindet.
+  fr: Plateforme ouverte dédiée aux textes bouddhiques anciens, réunissant le Tipiṭaka pāli, les Āgamas chinois et les parallèles sanskrits et tibétains avec traductions modernes, alignements segmentés et lexiques intégrés.
+  ja: 初期仏教聖典のオープン研究プラットフォーム。パーリ三蔵、漢訳阿含経、サンスクリット・チベット語並行経典および多言語現代訳を集成し、段落単位の並行経典（パラレル）対応表と即時辞書引き機能を備える。
+links:
+  - url: https://suttacentral.net/
+    label:
+      zh: 打开 SuttaCentral
+      en: Open SuttaCentral
+      de: SuttaCentral öffnen
+      fr: Ouvrir SuttaCentral
+      ja: SuttaCentral を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - variant-compare
+  - lexicon-search
+  - citation-locator
+languages:
+  - pi
+  - zh
+  - sa
+  - bo
+  - en
+  - mul
+subjects:
+  - buddhist-indic
+  - east-asian
+  - philosophy
+  - ancient-medieval
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

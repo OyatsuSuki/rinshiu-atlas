@@ -1,0 +1,47 @@
+id: mwg-digital-max-weber-gesamtausgabe
+catalogNo: 64
+title: MWG digital (Max Weber-Gesamtausgabe)
+titleLang: de
+localizedTitle:
+  zh: 马克斯·韦伯全集数字版（巴伐利亚科学院）
+abbreviations:
+  - MWG
+aliases:
+  - Max Weber
+  - MWG
+  - Bayerische Akademie der Wissenschaften
+  - BAdW
+  - Wirtschaft und Gesellschaft
+  - 马克斯·韦伯
+  - マックス・ヴェーバー
+summary:
+  zh: 巴伐利亚科学院开放的《马克斯·韦伯全集》历史考证版数字平台，涵盖 47 卷、逾 3.5 万页文献。支持韦伯著作、演讲、讲义与书信的全文检索及权威卷页引用。
+  en: The open digital platform of the historical-critical Max Weber-Gesamtausgabe published by the Bavarian Academy of Sciences, spanning 47 volumes and over 35,000 pages. It offers full-text search and canonical volume-page citation across Weber's writings, lectures, and letters.
+  de: Die offene digitale Plattform der historisch-kritischen Max Weber-Gesamtausgabe der Bayerischen Akademie der Wissenschaften mit 47 Bänden und über 35.000 Seiten. Sie bietet Volltextsuche sowie verlässliche Band- und Seitenzitation für Schriften, Vorlesungen und Briefe.
+  fr: Plateforme numérique ouverte de l'édition historico-critique Max Weber-Gesamtausgabe de l'Académie bavaroise des sciences, couvrant 47 volumes et plus de 35 000 pages. Elle permet la recherche plein texte et la citation canonique des écrits, cours et lettres de Weber.
+  ja: バイエルン科学アカデミーが公開する歴史批判版『マックス・ヴェーバー全集』（全47巻・3万5千頁超）のデジタル版。著作・講演・講義録・書簡の全文検索と標準巻頁による典拠参照に対応する。
+links:
+  - url: https://mwg-digital.badw.de/
+    label:
+      zh: 打开 MWG digital
+      en: Open MWG digital
+      de: MWG digital öffnen
+      fr: Ouvrir MWG digital
+      ja: MWG digital を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - citation-locator
+  - metadata-index
+languages:
+  - de
+subjects:
+  - philosophy
+  - humanities
+  - contemporary-philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

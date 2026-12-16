@@ -1,0 +1,46 @@
+id: anno-austrian-newspapers-online
+catalogNo: 156
+title: ANNO – AustriaN Newspapers Online
+titleLang: en
+localizedTitle:
+  zh: 奥地利历史报刊在线库（ANNO）
+abbreviations:
+  - ANNO
+  - ÖNB
+aliases:
+  - AustriaN Newspapers Online
+  - Österreichische Nationalbibliothek
+  - Austrian National Library
+  - 奥地利国家图书馆
+  - 奥地利历史报刊在线
+summary:
+  zh: 奥地利国家图书馆建设的德语及中欧历史报纸杂志全文检索库，收录 16 世纪后期至 20 世纪中叶的大量报刊、学术评论与文化副刊，支持跨刊 OCR 全文检索与单页高清阅读。
+  en: Developed by the Austrian National Library (ÖNB), ANNO provides OCR full-text search and high-resolution page viewing across historical Austrian and Central European newspapers, scholarly reviews, and cultural periodicals from the late 16th to the mid-20th century.
+  de: Das Zeitungs- und Zeitschriftenportal der Österreichischen Nationalbibliothek erschließt historische Presse, Feuilletons und Kulturzeitschriften vom späten 16. bis zur Mitte des 20. Jahrhunderts mittels Volltext-OCR und hochauflösender Einzelblattansicht.
+  fr: Conçu par la Bibliothèque nationale d'Autriche (ÖNB), le portail ANNO propose la recherche OCR en texte intégral et la lecture haute définition de journaux, revues savantes et suppléments culturels autrichiens et centre-européens de la fin du XVIe siècle au milieu du XXe siècle.
+  ja: オーストリア国立図書館（ÖNB）が構築したドイツ語・中欧歴史新聞雑誌アーカイブ。16世紀後半から20世紀半ばまでの新聞、学術書評、文化欄を横断 OCR 全文検索および高精細単ページ閲覧で公開している。
+links:
+  - url: https://anno.onb.ac.at/
+    label:
+      zh: 打开 ANNO 历史报刊库
+      en: Open ANNO
+      de: ANNO öffnen
+      fr: Ouvrir ANNO
+      ja: ANNO を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - full-text
+  - facsimile
+  - citation-locator
+languages:
+  - de
+  - mul
+subjects:
+  - humanities
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

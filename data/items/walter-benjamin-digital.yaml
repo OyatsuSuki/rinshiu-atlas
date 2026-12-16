@@ -1,0 +1,46 @@
+id: walter-benjamin-digital
+catalogNo: 59
+title: Walter Benjamin Digital
+titleLang: de
+localizedTitle:
+  zh: 瓦尔特·本雅明数字批判版
+aliases:
+  - Walter Benjamin
+  - Walter Benjamin Archiv
+  - Akademie der Künste
+  - Suhrkamp
+  - Passagen-Werk
+  - 本雅明
+  - ヴァルター・ベンヤミン
+summary:
+  zh: 与苏尔坎普历史批判全集互补的交互式数字工作平台，由柏林艺术学院本雅明档案馆建设。提供手稿、巴黎通讯录与笔记高清影印、逐层可叠加转写及多维全文检索。
+  en: An interactive digital edition from the Walter Benjamin Archive at the Akademie der Künste, complementing the Suhrkamp critical print edition. It offers manuscript and notebook facsimiles, layered transcriptions, and filterable full-text search.
+  de: Eine interaktive digitale Teiledition des Walter Benjamin Archivs an der Akademie der Künste in Ergänzung zur gedruckten kritischen Gesamtausgabe. Sie bietet Faksimiles von Manuskripten, Notizbüchern und dem Pariser Adressbuch mit überlagerbaren Transkriptionen und filterbarer Volltextrecherche.
+  fr: Édition numérique interactive réalisée par les Archives Walter Benjamin à l'Akademie der Künste en complément de l'édition critique Suhrkamp. Elle propose les fac-similés des manuscrits et carnets avec transcriptions superposables et recherche plein texte filtrable.
+  ja: ベルリン芸術アカデミーのヴァルター・ベンヤミン・アーカイブが構築し、ズーアカンプ歴史批判全集を補完する対話型デジタル版。草稿・パリ住所録・ノートの手稿影印、重層的な翻刻表示、多角的全文検索を提供する。
+links:
+  - url: https://walter-benjamin.online/
+    label:
+      zh: 打开 Walter Benjamin Digital
+      en: Open Walter Benjamin Digital
+      de: Walter Benjamin Digital öffnen
+      fr: Ouvrir Walter Benjamin Digital
+      ja: Walter Benjamin Digital を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - facsimile
+  - variant-compare
+languages:
+  - de
+subjects:
+  - philosophy
+  - contemporary-philosophy
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

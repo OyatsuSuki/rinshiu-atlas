@@ -1,0 +1,47 @@
+id: universitatsverlag-gottingen
+catalogNo: 165
+title: Universitätsverlag Göttingen
+titleLang: de
+localizedTitle:
+  zh: 哥廷根大学出版社
+  en: Göttingen University Press
+  ja: ゲッティンゲン大学出版局
+aliases:
+  - Universitätsverlag Göttingen
+  - Göttingen University Press
+  - 哥廷根大学出版社
+  - SUB Göttingen
+  - Niedersächsische Staats- und Universitätsbibliothek Göttingen
+  - univerlag.uni-goettingen.de
+summary:
+  zh: 由哥廷根下萨克森州立与大学图书馆（SUB Göttingen）主办的开放获取大学出版社，绝大多数专著、论文集与丛书在出版当日即以 CC 协议开放整本 PDF 下载，涵括哲学、语文学与历史人文研究。
+  en: An open-access university press hosted by the Göttingen State and University Library (SUB Göttingen), releasing monographs, edited volumes, and series in philosophy, philology, and the humanities under Creative Commons licenses with full PDF downloads upon publication.
+  de: Ein Open-Access-Universitätsverlag der Niedersächsischen Staats- und Universitätsbibliothek Göttingen (SUB Göttingen), der Monographien, Sammelbände und Reihen aus Philosophie, Philologie und Geisteswissenschaften unmittelbar zum Erscheinen unter CC-Lizenzen als Volltext-PDF bereitstellt.
+  fr: Presse universitaire en libre accès gérée par la Bibliothèque d'État et universitaire de Göttingen (SUB Göttingen), diffusant dès leur parution des monographies, recueils et collections en philosophie, philologie et sciences humaines sous licence Creative Commons.
+  ja: ゲッティンゲン州立・大学図書館（SUB Göttingen）が運営するオープンアクセス大学出版局。哲学・文献学・人文学の単行本や論文集・叢書を刊行と同時に CC ライセンスで全文 PDF 公開している。
+links:
+  - url: https://univerlag.uni-goettingen.de/
+    label:
+      zh: 打开哥廷根大学出版社
+      en: Open Universitätsverlag Göttingen
+      de: Universitätsverlag Göttingen öffnen
+      fr: Ouvrir Universitätsverlag Göttingen
+      ja: Universitätsverlag Göttingen を開く
+    primary: true
+access: open
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+languages:
+  - de
+  - en
+subjects:
+  - humanities
+  - philosophy
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

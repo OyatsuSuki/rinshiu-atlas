@@ -1,0 +1,44 @@
+id: notre-dame-philosophical-reviews-ndpr
+catalogNo: 169
+title: Notre Dame Philosophical Reviews (NDPR)
+titleLang: en
+localizedTitle:
+  zh: 圣母大学哲学书评（NDPR）
+abbreviations:
+  - NDPR
+aliases:
+  - NDPR
+  - Notre Dame Philosophical Reviews
+  - University of Notre Dame
+  - 圣母大学哲学书评
+  - ndpr.nd.edu
+summary:
+  zh: 美国圣母大学主办的开放获取哲学书评电子期刊，持续邀约领域专家对新出版的重要哲学专著撰写深度书评，是追踪各哲学分支学术动态的重要参考。
+  en: An open-access online review journal published by the University of Notre Dame, devoted to commissioning substantive scholarly reviews of newly published philosophy monographs across all subfields.
+  de: Eine Open-Access-Rezensionszeitschrift der University of Notre Dame, die substantielle Fachrezensionen zu neu erschienenen philosophischen Monographien aus sämtlichen Teilgebieten veröffentlicht.
+  fr: Revue en ligne en libre accès publiée par l'Université de Notre-Dame, consacrée à la publication de recensions critiques approfondies d'ouvrages philosophiques récents dans tous les domaines de la discipline.
+  ja: ノートルダム大学が刊行するオープンアクセスの哲学書評電子ジャーナル。哲学各分野の新刊専門書に対する研究者による詳細な書評を継続的に公開している。
+links:
+  - url: https://ndpr.nd.edu/
+    label:
+      zh: 打开 NDPR
+      en: Open NDPR
+      de: NDPR öffnen
+      fr: Ouvrir NDPR
+      ja: NDPR を開く
+    primary: true
+access: open
+kind:
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - metadata-index
+  - citation-locator
+languages:
+  - en
+subjects:
+  - philosophy
+  - contemporary-philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

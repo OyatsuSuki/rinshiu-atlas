@@ -1,0 +1,48 @@
+id: biblioteca-virtual-miguel-de-cervantes
+catalogNo: 155
+title: Biblioteca Virtual Miguel de Cervantes
+titleLang: es
+localizedTitle:
+  zh: 塞万提斯虚拟图书馆
+  en: Miguel de Cervantes Virtual Library
+abbreviations:
+  - BVMC
+aliases:
+  - Cervantes Virtual
+  - Fundación Biblioteca Virtual Miguel de Cervantes
+  - Universidad de Alicante
+  - 塞万提斯虚拟图书馆
+summary:
+  zh: 由阿利坎特大学于 1999 年发起的西班牙语世界首座大型开放虚拟图书馆，收录海量西班牙及伊比利亚美洲文学、思想史、哲学原典、历史档案、研究论著与古籍影印。
+  en: Initiated in 1999 at the University of Alicante, the Biblioteca Virtual Miguel de Cervantes is the premier open-access digital library for the Hispanic world, spanning literature, intellectual history, philosophical sources, archival holdings, and facsimiles.
+  de: Die 1999 von der Universität Alicante begründete virtuelle Bibliothek ist das erste große spanischsprachige Open-Access-Portal und versammelt Literatur, Philosophie, Ideengeschichte, Forschungsliteratur sowie historische Digitalisate aus Spanien und Iberoamerika.
+  fr: Initiée en 1999 par l'Université d'Alicante, la Bibliothèque virtuelle Miguel de Cervantes est la principale bibliothèque numérique hispanophone en accès libre, rassemblant œuvres littéraires, textes philosophiques, archives historiques, études critiques et fac-similés.
+  ja: 1999年にアリカンテ大学が創設したスペイン語圏初の大規模オープンアクセス仮想図書館。スペインおよびイベロアメリカの文学、思想史、哲学原典、歴史アーカイブ、研究論文、古籍ファクシミリを幅広く収録する。
+links:
+  - url: https://www.cervantesvirtual.com/
+    label:
+      zh: 打开塞万提斯虚拟图书馆
+      en: Open Cervantes Virtual Library
+      de: Biblioteca Virtual Cervantes öffnen
+      fr: Ouvrir Cervantes Virtual
+      ja: セルバンテス仮想図書館を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+  - digital-edition
+capabilities:
+  - full-text
+  - facsimile
+  - download
+  - metadata-index
+languages:
+  - es
+subjects:
+  - humanities
+  - philosophy
+  - early-modern
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

@@ -1,0 +1,48 @@
+id: project-vox
+catalogNo: 94
+title: Project Vox
+titleLang: en
+localizedTitle:
+  zh: 近代早期女性哲学家数字门户
+aliases:
+  - Duke University
+  - 杜克大学
+  - Émilie Du Châtelet
+  - Margaret Cavendish
+  - Anne Conway
+  - Elisabeth of Bohemia
+  - Women Philosophers
+summary:
+  zh: 杜克大学主持的数字研究门户，聚焦近代早期常被经典叙事忽略的女性哲学家（如沙特莱侯爵夫人、玛格丽特·卡文迪许、安妮·康威与波希米亚伊丽莎白公主），提供原典索引、通信脉络与研究教学导引。
+  en: Developed at Duke University, Project Vox focuses on early modern women philosophers—including Émilie Du Châtelet, Margaret Cavendish, Anne Conway, and Princess Elisabeth of Bohemia—offering primary-source indexes, correspondence contexts, and teaching guides.
+  de: Das von der Duke University getragene Portal Project Vox widmet sich frühneuzeitlichen Philosophinnen wie Émilie Du Châtelet, Margaret Cavendish, Anne Conway und Elisabeth von der Pfalz und bietet Quellenverzeichnisse, Korrespondenzkontexte sowie Lehr- und Forschungsleitfäden.
+  fr: Développé à l'Université Duke, Project Vox met en lumière les philosophes femmes de la première modernité — telles qu'Émilie Du Châtelet, Margaret Cavendish, Anne Conway et Élisabeth de Bohême — à travers des index de sources primaires, réseaux épistolaires et guides pédagogiques.
+  ja: デューク大学による近世女性哲学者のデジタル研究ポータル。デュ・シャトレ侯爵夫人、マーガレット・キャヴェンディッシュ、アン・コンウェイ、ボヘミア王女エリザベスらの原典索引、書簡の文脈、教育・研究ガイドを提供する。
+links:
+  - url: https://projectvox.org/
+    label:
+      zh: 打开 Project Vox
+      en: Open Project Vox
+      de: Project Vox öffnen
+      fr: Ouvrir Project Vox
+      ja: Project Vox を開く
+    primary: true
+access: open
+kind:
+  - index-bibliography
+capabilities:
+  - metadata-index
+  - citation-locator
+  - full-text
+languages:
+  - en
+  - fr
+  - la
+subjects:
+  - philosophy
+  - early-modern
+  - history-of-science
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

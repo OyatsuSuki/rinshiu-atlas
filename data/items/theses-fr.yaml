@@ -1,0 +1,46 @@
+id: theses-fr
+catalogNo: 179
+title: theses.fr
+titleLang: fr
+localizedTitle:
+  zh: theses.fr 法国全国博士论文检索平台
+aliases:
+  - theses.fr
+  - Theses.fr
+  - ABES
+  - HAL
+  - Agence bibliographique de l'enseignement supérieur
+  - 法国全国博士论文检索平台
+summary:
+  zh: 法国高等教育书目局（ABES）运营的全国博士论文官方搜索引擎，覆盖 1985 年以来已答辩及在研博士论文，关联导师、院校与 HAL 开放档案，支持非保密论文免费阅览或下载。
+  en: The official French national search engine for doctoral dissertations operated by ABES, indexing defended and ongoing theses since 1985 with links to supervisors, institutions, and open full-text deposits in HAL.
+  de: Die offizielle französische Suchmaschine für Dissertationen der ABES, die verteidigte und laufende Doktorarbeiten seit 1985 verzeichnet und mit Betreuern, Hochschulen sowie frei zugänglichen Volltexten in HAL verknüpft.
+  fr: Le moteur de recherche national des thèses de doctorat en France géré par l'ABES, recensant les thèses soutenues ou en préparation depuis 1985 avec liens vers les établissements, directeurs de thèse et textes intégraux en libre accès sur HAL.
+  ja: フランス高等教育書誌局（ABES）が運営する全国博士論文検索エンジン。1985 年以降の既提出・進行中の博士論文を網羅し、指導教員・大学・HAL リポジトリと連携して公開論文の全文閲覧やダウンロードを提供している。
+links:
+  - url: https://www.theses.fr/
+    label:
+      zh: 打开 theses.fr
+      en: Open theses.fr
+      de: theses.fr öffnen
+      fr: Ouvrir theses.fr
+      ja: theses.fr を開く
+    primary: true
+access: partial-oa
+kind:
+  - encyclopedia-papers
+  - index-bibliography
+capabilities:
+  - metadata-index
+  - full-text
+  - download
+  - citation-locator
+languages:
+  - fr
+  - en
+subjects:
+  - humanities
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

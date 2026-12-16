@@ -1,0 +1,58 @@
+id: marxists-internet-archive-mia
+catalogNo: 97
+title: Marxists Internet Archive (MIA)
+titleLang: en
+localizedTitle:
+  zh: 马克思主义文库（多语种开放档案）
+  fr: Archive Internet des Marxistes
+  ja: マルクス主義インターネット・アーカイブ
+abbreviations:
+  - MIA
+aliases:
+  - Karl Marx
+  - Friedrich Engels
+  - 马克思
+  - 恩格斯
+  - マルクス
+  - Western Marxism
+  - German Idealism
+  - marxists.org
+summary:
+  zh: 多语种开放志愿文献库，收录八十余种语言、七百二十余位作者的著作与数百种期刊，集中呈现马克思主义、古典德国哲学、西方马克思主义及近现代左翼思想史核心原典与译本。
+  en: A volunteer-run multilingual open archive spanning 80 languages and works by over 720 authors alongside hundreds of periodicals, gathering core primary texts and translations in Marxism, classical German philosophy, and modern critical thought.
+  de: Ein ehrenamtlich gepflegtes mehrsprachiges Open-Access-Archiv in rund 80 Sprachen mit Werken von über 720 Autorinnen und Autoren sowie Hunderten Zeitschriften zu Marxismus, klassischer deutscher Philosophie und moderner Ideengeschichte.
+  fr: Archive ouverte multilingue animée par des bénévoles, réunissant en 80 langues les œuvres de plus de 720 auteurs et des centaines de périodiques consacrés au marxisme, à la philosophie classique allemande et à la pensée critique moderne.
+  ja: 80言語にわたり720名以上の著者の著作と数百種の定期刊行物を収録するボランティア運営のオープンアーカイブ。マルクス主義、ドイツ古典哲学、西洋マルクス主義および批判思想の原典と翻訳を網羅する。
+links:
+  - url: https://www.marxists.org/
+    label:
+      zh: 打开马克思主义文库 (MIA)
+      en: Open Marxists Internet Archive (MIA)
+      de: Marxists Internet Archive (MIA) öffnen
+      fr: Ouvrir Marxists Internet Archive (MIA)
+      ja: Marxists Internet Archive (MIA) を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+languages:
+  - en
+  - de
+  - fr
+  - ru
+  - zh
+  - mul
+subjects:
+  - marx-engels
+  - philosophy
+  - german-idealism
+  - hegel
+  - contemporary-philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

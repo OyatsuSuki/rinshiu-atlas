@@ -1,0 +1,48 @@
+id: shuge
+catalogNo: 71
+title: 书格 (Shuge)
+titleLang: zh
+localizedTitle:
+  zh: 书格数字古籍图书馆
+  en: Shuge Digital Rare Book Library
+  ja: 書格デジタル古籍図書館
+aliases:
+  - 书格
+  - Shuge
+  - 古籍善本
+  - 经史子集
+  - 公版古籍
+  - Rare Books
+  - 書格
+summary:
+  zh: 致力于整理全球公藏机构公版高清彩色古籍善本的公益数字图书馆。提供无水印高分辨率 PDF 直接下载，广泛覆盖经史子集与东亚珍本。
+  en: A public-interest digital library curating public-domain, high-resolution color scans of East Asian rare books held in major world collections. It provides direct, watermark-free PDF downloads across classical Chinese and Japanese editions.
+  de: Eine gemeinnützige digitale Bibliothek für gemeinfreie, hochauflösende Farbdigitalisate ostasiatischer Rara aus internationalen Sammlungen. Sie bietet direkte, wasserzeichenfreie PDF-Downloads chinesischer und japanischer Klassikerausgaben.
+  fr: Bibliothèque numérique d'intérêt général réunissant des numérisations couleur haute résolution et libres de droits de livres anciens d'Asie orientale issus de grandes collections publiques. Elle propose des téléchargements PDF directs et sans filigrane.
+  ja: 世界各地の公的所蔵機関が公開するパブリックドメインの古籍善本カラー画像を精選・整理する公益デジタル図書館。透かしなしの高解像度 PDF を直接ダウンロードでき、経史子集や東アジアの貴重書を広く網羅する。
+links:
+  - url: https://www.shuge.org/
+    label:
+      zh: 打开书格
+      en: Open Shuge
+      de: Shuge öffnen
+      fr: Ouvrir Shuge
+      ja: 書格を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - download
+  - metadata-index
+languages:
+  - zh
+  - ja
+subjects:
+  - east-asian
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

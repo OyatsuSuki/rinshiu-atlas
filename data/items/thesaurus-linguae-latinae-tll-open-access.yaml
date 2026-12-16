@@ -1,0 +1,51 @@
+id: thesaurus-linguae-latinae-tll-open-access
+catalogNo: 134
+title: Thesaurus Linguae Latinae (TLL) Open Access
+titleLang: la
+localizedTitle:
+  zh: 巴伐利亚科学院《拉丁语大词典》开放获取平台（TLL）
+  de: BAdW · Thesaurus Linguae Latinae
+abbreviations:
+  - TLL
+  - ThLL
+  - BAdW
+aliases:
+  - Thesaurus Linguae Latinae
+  - Bayerische Akademie der Wissenschaften
+  - BAdW
+  - De Gruyter TLL
+  - 拉丁语大词典
+  - 巴伐利亚科学院
+summary:
+  zh: 古典至公元 600 年拉丁语最权威的历史语料大词典，由巴伐利亚科学院联合 De Gruyter 开放 A–M、O–P 及 N/R 大部分词条的高清扫描 PDF 与词头检索索引，仅最近三年出版的分册设移动访问墙。
+  en: The standard historical dictionary of Latin from antiquity to 600 CE, published by the Bavarian Academy of Sciences and Humanities with De Gruyter. High-resolution PDFs and lemma indexes for A–M, O–P, and most of N and R are open access, subject to a three-year moving wall.
+  de: Das maßgebliche historische Wörterbuch des Lateinischen bis 600 n. Chr., herausgegeben von der Bayerischen Akademie der Wissenschaften in Kooperation mit De Gruyter. Die Bände A–M, O–P sowie weite Teile von N und R stehen bis auf eine dreijährige Moving Wall als durchsuchbare PDF-Scans frei bereit.
+  fr: Dictionnaire historique de référence pour le latin de l'Antiquité à 600 ap. J.-C., publié par l'Académie bavaroise des sciences avec De Gruyter. Les fascicules A–M, O–P ainsi qu'une grande partie de N et R sont accessibles en PDF numérisés avec index des lemmes, sous réserve d'une barrière mobile de trois ans.
+  ja: 古典期から紀元600年までのラテン語を網羅する歴史語彙大辞典。バイエルン科学アカデミーと De Gruyter により、直近3年刊行分を除く A–M、O–P および N・R 大半の見出し語索引と高精細 PDF がオープンアクセス公開されている。
+links:
+  - url: https://publikationen.badw.de/de/thesaurus/lemmata
+    label:
+      zh: 打开 TLL 开放获取平台
+      en: Open TLL Open Access
+      de: TLL Open Access öffnen
+      fr: Ouvrir le TLL en accès ouvert
+      ja: TLL Open Access を開く
+    primary: true
+access: partial-oa
+kind:
+  - lexicon-correspondence
+capabilities:
+  - lexicon-search
+  - facsimile
+  - download
+  - citation-locator
+languages:
+  - la
+  - de
+subjects:
+  - ancient-medieval
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

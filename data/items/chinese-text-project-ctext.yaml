@@ -1,0 +1,54 @@
+id: chinese-text-project-ctext
+catalogNo: 120
+title: Chinese Text Project (CTEXT)
+titleLang: en
+localizedTitle:
+  zh: 中国哲学书电子化计划（CTEXT）
+  ja: 中國哲學書電子化計劃 (CTEXT)
+abbreviations:
+  - CTEXT
+aliases:
+  - 中国哲学书电子化计划
+  - 中國哲學書電子化計劃
+  - Donald Sturgeon
+  - Durham University
+  - 先秦两汉
+  - 宋明理学
+  - Chinese Philosophy
+summary:
+  zh: 开放中文古籍全文与影印库，以先秦两汉子部哲学典籍为主体并延展至宋明理学与历代史集，支持原典与经典英译对照、文本复用比对、字书检索及古籍影印页联动查看。
+  en: An open digital library of pre-modern Chinese texts centered on pre-Qin, Han, and Neo-Confucian philosophy alongside historical works, featuring parallel English translations, text-reuse comparison, character dictionaries, and linked scanned page images.
+  de: Eine offene digitale Bibliothek vormoderner chinesischer Schriften mit Schwerpunkt auf der Philosophie der Vor-Qin-Zeit, der Han-Epoche und des Neokonfuzianismus, einschließlich englischer Parallelübersetzungen, Textvergleich, Zeichenlexika und verlinkter Faksimiles.
+  fr: Bibliothèque numérique ouverte de textes chinois prémodernes centrée sur la philosophie des périodes pré-Qin, Han et néoconfucéenne, offrant traductions anglaises en regard, comparaison de réemplois textuels, dictionnaires de caractères et fac-similés liés.
+  ja: 先秦・両漢の諸子百家から宋明理学・歴史文献までを網羅する中国古典籍のオープン・デジタルライブラリ。古典原文と英訳の対照表示、テキスト再利用比較、字書検索および古籍影印ページの連動閲覧に対応する。
+links:
+  - url: https://ctext.org/
+    label:
+      zh: 打开中国哲学书电子化计划 (CTEXT)
+      en: Open Chinese Text Project (CTEXT)
+      de: Chinese Text Project (CTEXT) öffnen
+      fr: Ouvrir Chinese Text Project (CTEXT)
+      ja: Chinese Text Project (CTEXT) を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+  - digital-archive
+capabilities:
+  - full-text
+  - facsimile
+  - variant-compare
+  - lexicon-search
+  - citation-locator
+languages:
+  - zh
+  - en
+subjects:
+  - east-asian
+  - philosophy
+  - ancient-medieval
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

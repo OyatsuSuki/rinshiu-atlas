@@ -1,0 +1,49 @@
+id: grundtvigs-v-rker
+catalogNo: 100
+title: Grundtvigs Værker
+titleLang: da
+localizedTitle:
+  zh: 格伦特维全集数字历史批判版
+  en: Works of Grundtvig
+abbreviations:
+  - GV
+aliases:
+  - N. F. S. Grundtvig
+  - Nikolaj Frederik Severin Grundtvig
+  - 格伦特维
+  - グルントヴィ
+  - Aarhus Universitet
+  - Center for Grundtvig Studies
+  - TEI
+summary:
+  zh: 奥胡斯大学格伦特维研究中心主持的数字历史批判版，基于 TEI 标准收录丹麦哲学家与神学家格伦特维生前印行著作，提供全文检索、初版书影对照、异文校勘记与学术导论。
+  en: Produced by the Center for Grundtvig Studies at Aarhus University, Grundtvigs Værker is a TEI-based historical-critical digital edition of N. F. S. Grundtvig's printed works, with full-text search, first-edition facsimiles, textual variants, and introductions.
+  de: Die vom Center for Grundtvig Studies der Universität Aarhus herausgegebene Edition Grundtvigs Værker bietet eine historisch-kritische TEI-Ausgabe der gedruckten Schriften N. F. S. Grundtvigs samt Volltextsuche, Erstdruckfaksimiles, Variantenapparat und Einleitungen.
+  fr: Éditée par le Center for Grundtvig Studies de l'Université d'Aarhus, Grundtvigs Værker est une édition historico-critique en TEI des écrits imprimés de N. F. S. Grundtvig, dotée d'une recherche plein texte, de fac-similés d'éditions originales, d'un apparat de variantes et d'introductions.
+  ja: オーフス大学グルントヴィ研究センターによるTEI準拠のデジタル歴史批判版全集。デンマークの哲学者・神学者グルントヴィの刊行著作について、全文検索、初版影印対照、異文校訂注記および解説を提供する。
+links:
+  - url: https://www.grundtvigsvaerker.dk/
+    label:
+      zh: 打开 Grundtvigs Værker
+      en: Open Grundtvigs Værker
+      de: Grundtvigs Værker öffnen
+      fr: Ouvrir Grundtvigs Værker
+      ja: Grundtvigs Værker を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - facsimile
+  - variant-compare
+  - citation-locator
+languages:
+  - da
+subjects:
+  - philosophy
+  - humanities
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

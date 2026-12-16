@@ -1,0 +1,46 @@
+id: rousseau-online
+catalogNo: 77
+title: Rousseau Online
+titleLang: en
+localizedTitle:
+  zh: 卢梭全集在线版
+aliases:
+  - Jean-Jacques Rousseau
+  - Bibliothèque de Genève
+  - infoclio.ch
+  - e-rara
+  - Du contrat social
+  - Émile
+  - 卢梭
+  - ルソー
+summary:
+  zh: 由 infoclio.ch 与日内瓦图书馆、e-rara.ch 协作发布的卢梭全集数字版。以 1780–1789 年日内瓦 17 卷参考本为基础，提供近万页著作全文检索、卷页定位与 PDF/ePub 下载。
+  en: An open digital edition of Jean-Jacques Rousseau's complete works produced by infoclio.ch, the Bibliothèque de Genève, and e-rara.ch. Based on the 1780–1789 seventeen-volume Geneva reference edition, it offers full-text search, pagination locators, and free PDF/ePub downloads.
+  de: Eine von infoclio.ch, der Bibliothèque de Genève und e-rara.ch bereitgestellte Online-Edition der Werke Jean-Jacques Rousseaus. Auf Grundlage der siebzehnbändigen Genfer Referenzausgabe (1780–1789) bietet sie Volltextsuche, Seitennachweise sowie kostenlose PDF- und ePub-Downloads.
+  fr: Édition numérique libre des œuvres de Jean-Jacques Rousseau réalisée par infoclio.ch, la Bibliothèque de Genève et e-rara.ch. Fondée sur l'édition de référence genevoise en 17 volumes (1780–1789), elle propose recherche plein texte, repérage paginal et téléchargement PDF/ePub.
+  ja: infoclio.ch、ジュネーヴ図書館、e-rara.ch によるジャン＝ジャック・ルソー全集デジタル版。1780〜1789年刊行のジュネーヴ17巻本を底本とし、約1万頁の全文検索、巻頁位置参照、PDF/ePub 無料ダウンロードを提供する。
+links:
+  - url: https://www.rousseauonline.ch/
+    label:
+      zh: 打开 Rousseau Online
+      en: Open Rousseau Online
+      de: Rousseau Online öffnen
+      fr: Ouvrir Rousseau Online
+      ja: Rousseau Online を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - download
+  - citation-locator
+languages:
+  - fr
+subjects:
+  - philosophy
+  - early-modern
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

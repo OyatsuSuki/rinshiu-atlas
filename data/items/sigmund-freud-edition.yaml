@@ -1,0 +1,46 @@
+id: sigmund-freud-edition
+catalogNo: 57
+title: Sigmund Freud Edition
+titleLang: en
+localizedTitle:
+  zh: 西格蒙德·弗洛伊德历史批判数字版
+aliases:
+  - Sigmund Freud
+  - Freud
+  - Universität Wien
+  - Sigmund Freud Privatstiftung
+  - Historisch-kritische Gesamtausgabe
+  - 弗洛伊德
+  - ジークムント・フロイト
+summary:
+  zh: 维也纳大学与弗洛伊德私人基金会合作构建的历史批判数字全集，汇集弗洛伊德著作、手稿与版本异文。支持初版与修订版逐行比对，并提供标准卷页定位。
+  en: A historical-critical digital edition of Sigmund Freud's works and manuscripts developed by the University of Vienna and the Sigmund Freud Foundation. It supports line-by-line variant comparison between first and revised editions alongside standard volume-page citations.
+  de: Eine historisch-kritische digitale Gesamtausgabe der Werke und Manuskripte Sigmund Freuds, erarbeitet von der Universität Wien und der Sigmund Freud Privatstiftung. Sie ermöglicht den zeilenweisen Variantenvergleich zwischen Erst- und Folgedrucken sowie die Zitation nach Standardband und -seite.
+  fr: Édition numérique historico-critique des œuvres et manuscrits de Sigmund Freud, réalisée par l'Université de Vienne et la Sigmund Freud Privatstiftung. Elle permet la comparaison ligne à ligne des variantes éditoriales et le repérage par tome et page de référence.
+  ja: ウィーン大学とジークムント・フロイト私設財団による歴史批判デジタル全集で、フロイトの著作・草稿・異文を収録する。初版と改訂版の行単位での異文対照および標準巻頁での典拠参照に対応する。
+links:
+  - url: https://www.freudedition.net/
+    label:
+      zh: 打开 Sigmund Freud Edition
+      en: Open Sigmund Freud Edition
+      de: Sigmund Freud Edition öffnen
+      fr: Ouvrir Sigmund Freud Edition
+      ja: Sigmund Freud Edition を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - variant-compare
+  - citation-locator
+languages:
+  - de
+subjects:
+  - philosophy
+  - contemporary-philosophy
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

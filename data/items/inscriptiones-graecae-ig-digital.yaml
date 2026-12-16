@@ -1,0 +1,49 @@
+id: inscriptiones-graecae-ig-digital
+catalogNo: 72
+title: Inscriptiones Graecae (IG) Digital
+titleLang: la
+localizedTitle:
+  zh: 希腊碑铭集成数字版（BBAW）
+abbreviations:
+  - IG
+aliases:
+  - IG
+  - Inscriptiones Graecae
+  - BBAW
+  - Berlin-Brandenburgische Akademie der Wissenschaften
+  - Greek Epigraphy
+  - 古希腊碑铭
+  - ギリシア碑文集成
+summary:
+  zh: 柏林—勃兰登堡科学院百年古希腊碑铭考证工程的开放数字门户。提供古希腊文校勘原文、现代语译文与高清拓片影像，服务古代史与铭刻学研究。
+  en: The open digital portal of the Berlin-Brandenburg Academy of Sciences' long-running Inscriptiones Graecae epigraphic corpus. It supplies critical Greek texts, modern translations, and high-resolution squeeze and stone photographs.
+  de: Das offene digitale Portal des Langzeitunternehmens Inscriptiones Graecae an der Berlin-Brandenburgischen Akademie der Wissenschaften. Es bietet kritische griechische Editionstexte, moderne Übersetzungen sowie hochauflösende Abklatsch- und Inschriftenfotos.
+  fr: Portail numérique ouvert du corpus épigraphique Inscriptiones Graecae de l'Académie des sciences de Berlin-Brandebourg. Il propose les textes grecs critiques, des traductions modernes et des photographies haute résolution d'estampages et de stèles.
+  ja: ベルリン・ブランデンブルク科学アカデミー（BBAW）による長期ギリシア碑文考証事業『Inscriptiones Graecae』のオープン・デジタルポータル。校訂ギリシア語原文、現代語訳、高精細拓本画像を公開する。
+links:
+  - url: https://ig.bbaw.de/
+    label:
+      zh: 打开 IG Digital
+      en: Open IG Digital
+      de: IG Digital öffnen
+      fr: Ouvrir IG Digital
+      ja: IG Digital を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - facsimile
+  - citation-locator
+languages:
+  - grc
+  - de
+  - en
+subjects:
+  - ancient-medieval
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

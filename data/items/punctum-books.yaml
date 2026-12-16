@@ -1,0 +1,45 @@
+id: punctum-books
+catalogNo: 160
+title: punctum books
+titleLang: en
+localizedTitle:
+  zh: punctum books 独立开放学术出版社
+aliases:
+  - punctum books
+  - punctum
+  - Open Access Academic Press
+  - Diamond OA Humanities
+  - Santa Barbara
+summary:
+  zh: 学者自主运营的钻石开放获取独立出版社，不向作者收取出版费，全部专著免费提供 PDF 下载，尤以批判理论、思辨哲学、中世纪与跨学科人文实验著作著称。
+  en: A scholar-led, non-profit diamond open-access press in Santa Barbara that charges no author fees and provides free PDF downloads across all monographs, noted for critical theory, speculative philosophy, medieval studies, and experimental humanities.
+  de: Der von Wissenschaftlerinnen und Wissenschaftlern getragene gemeinnützige Diamond-Open-Access-Verlag veröffentlicht Monographien ohne Autorengebühren und stellt sämtliche Bände mit Schwerpunkt auf kritischer Theorie, Philosophie und Mediävistik als kostenlose PDFs bereit.
+  fr: Maison d'édition universitaire indépendante à accès ouvert diamant (sans frais pour les auteurs), punctum books propose en téléchargement PDF gratuit des monographies en théorie critique, philosophie spéculative, études médiévales et humanités transdisciplinaires.
+  ja: 研究者主導の非営利ダイヤモンド・オープンアクセス独立出版社（米国サンタバーバラ）。著者出版費を徴収せず全刊行書の PDF を無償公開しており、批判理論、思弁哲学、中世研究、学際的人文学に強みを持つ。
+links:
+  - url: https://punctumbooks.com/
+    label:
+      zh: 打开 punctum books
+      en: Open punctum books
+      de: punctum books öffnen
+      fr: Ouvrir punctum books
+      ja: punctum books を開く
+    primary: true
+access: open
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+languages:
+  - en
+  - mul
+subjects:
+  - contemporary-philosophy
+  - philosophy
+  - ancient-medieval
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

@@ -1,0 +1,52 @@
+id: text-nfdi
+catalogNo: 149
+title: Text+ (NFDI)
+titleLang: en
+localizedTitle:
+  zh: 德国文本与语言研究数据基础设施（Text+）
+  de: Text+ (NFDI-Konsortium)
+abbreviations:
+  - NFDI
+  - IDS
+  - BBAW
+  - DNB
+aliases:
+  - NFDI-Konsortium Text+
+  - Text+ Registry
+  - IDS Mannheim
+  - SUB Göttingen
+  - FAIR Research Data
+  - 德国文本研究基础设施
+summary:
+  zh: 德国国家研究数据基础设施（NFDI）核心人文联合体，围绕数字文本集、历史辞书资源与学术版本三大支柱提供符合 FAIR 原则的数据注册中心、标准规范与跨库发现服务。
+  en: A humanities consortium within Germany's National Research Data Infrastructure (NFDI), Text+ provides FAIR-compliant registries, standards, and cross-repository discovery across digital text collections, lexical resources, and scholarly editions.
+  de: Als geisteswissenschaftliches Konsortium der Nationalen Forschungsdateninfrastruktur (NFDI) bündelt Text+ Datenregister, Standards und Nachweissysteme für digitale Sammlungen, lexikalische Ressourcen und wissenschaftliche Editionen nach den FAIR-Prinzipien.
+  fr: Consortium des humanités au sein de l'Infrastructure nationale allemande pour les données de recherche (NFDI), Text+ propose des registres conformes aux principes FAIR, des standards et des outils de découverte pour corpus textuels, dictionnaires et éditions savantes.
+  ja: ドイツ国家研究データ基盤（NFDI）の人文学中核コンソーシアム。デジタルテクスト集、語彙・辞典資源、学術校訂版の3領域にわたり、FAIR原則に準拠したデータ登録基盤・標準規格・横断検索サービスを提供する。
+links:
+  - url: https://text-plus.org/
+    label:
+      zh: 打开 Text+ (NFDI)
+      en: Open Text+ (NFDI)
+      de: Text+ (NFDI) öffnen
+      fr: Ouvrir Text+ (NFDI)
+      ja: Text+ (NFDI) を開く
+    primary: true
+access: open
+kind:
+  - index-bibliography
+  - lexicon-correspondence
+capabilities:
+  - metadata-index
+  - lexicon-search
+  - citation-locator
+languages:
+  - de
+  - en
+  - mul
+subjects:
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

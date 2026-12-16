@@ -1,0 +1,51 @@
+id: heidelberger-historische-bestande-digital
+catalogNo: 158
+title: Heidelberger historische Bestände – digital
+titleLang: de
+localizedTitle:
+  zh: 海德堡大学图书馆历史馆藏数字平台
+  en: Heidelberg Historic Literature – Digitized
+abbreviations:
+  - UB Heidelberg
+aliases:
+  - Universitätsbibliothek Heidelberg
+  - Bibliotheca Palatina
+  - Heidi
+  - Heidelberger historische Bestände
+  - 海德堡大学图书馆
+summary:
+  zh: 海德堡大学图书馆开放历史数字库，囊括帕拉丁图书馆（Bibliotheca Palatina）写本虚拟重建、修道院古籍、VD 16–18 早期印本、艺术史与考古学经典期刊及 1609 年《斯特拉斯堡新闻》等珍稀报刊。
+  en: Heidelberg University Library's open historical repository encompasses the virtual reconstruction of the Bibliotheca Palatina manuscripts, monastic collections, VD 16–18 early imprints, classic art-history and archaeology journals, and early newspapers such as the 1609 Strassburg Relation.
+  de: Das Digitalisierungsportal der Universitätsbibliothek Heidelberg umfasst die virtuelle Rekonstruktion der Bibliotheca Palatina, Klosterbestände, Drucke des VD 16–18, kunst- und altertumswissenschaftliche Zeitschriften sowie frühe Zeitungen wie die Straßburger Relation von 1609.
+  fr: La bibliothèque numérique patrimoniale de l'Université de Heidelberg réunit la reconstitution virtuelle des manuscrits de la Bibliotheca Palatina, des fonds monastiques, des imprimés allemands des XVIe–XVIIIe siècles (VD 16–18), des revues d'histoire de l'art et d'anciens périodiques.
+  ja: ハイデルベルク大学図書館のオープン歴史資料デジタル庫。パラティナ図書館（Bibliotheca Palatina）写本の仮想再構成、修道院旧蔵本、VD 16–18 初期印刷本、美術史・考古学古典学術誌、1609年『ストラスブール新聞』等の稀覯新聞を収録する。
+links:
+  - url: https://digi.ub.uni-heidelberg.de/
+    label:
+      zh: 打开海德堡大学数字馆藏
+      en: Open Heidelberg Digital Collections
+      de: Heidelberger Digitalisate öffnen
+      fr: Ouvrir les collections d'Heidelberg
+      ja: ハイデルベルク大学歴史資料を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - full-text
+  - download
+  - metadata-index
+languages:
+  - de
+  - la
+  - grc
+  - mul
+subjects:
+  - ancient-medieval
+  - early-modern
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

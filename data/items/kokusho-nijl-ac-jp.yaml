@@ -1,0 +1,53 @@
+id: kokusho-nijl-ac-jp
+catalogNo: 128
+title: 国書データベース
+titleLang: ja
+localizedTitle:
+  zh: 国文学研究资料馆国书数据库
+  en: Kokusho Database (NIJL)
+  de: Kokusho-Datenbank (NIJL)
+  fr: Base de données Kokusho (NIJL)
+abbreviations:
+  - NIJL
+aliases:
+  - 国文学研究資料館
+  - 新日本古典籍総合データベース
+  - 日本古典籍総合目録
+  - Kokusho Database
+  - 和刻本
+  - 漢籍
+  - IIIF
+summary:
+  zh: 日本国文学研究资料馆（NIJL）整合而成的国家级古典籍总库，跨馆汇集江户及以前和刻本、写本与汉籍的联合书目、著作著者典据及数十万件 IIIF 高清影像。
+  en: Operated by the National Institute of Japanese Literature (NIJL), the Kokusho Database unifies union catalogue records, work and author authorities, and hundreds of thousands of IIIF images of pre-modern Japanese books, manuscripts, and Chinese classics in Japan.
+  de: Die vom National Institute of Japanese Literature (NIJL) betriebene Kokusho-Datenbank führt Verbundkatalogdaten, Werk- und Normdateien sowie Hunderttausende IIIF-Digitalisate vormoderner japanischer Drucke, Handschriften und sinologischer Bestände zusammen.
+  fr: Gérée par l'Institut national de littérature japonaise (NIJL), la base Kokusho réunit le catalogue collectif, les notices d'autorité d'œuvres et d'auteurs ainsi que des centaines de milliers d'images IIIF d'ouvrages japonais prémodernes, de manuscrits et de classiques chinois.
+  ja: 国文学研究資料館（NIJL）が「日本古典籍総合目録」と「新日本古典籍総合データベース」を統合した日本古典籍の総合データベース。江戸時代以前の和書・写本・漢籍の書誌情報、著作・著者典拠、および数十万点のIIIF高精細画像を一括検索・閲覧できる。
+links:
+  - url: https://kokusho.nijl.ac.jp/
+    label:
+      zh: 打开国书数据库
+      en: Open Kokusho Database
+      de: Kokusho-Datenbank öffnen
+      fr: Ouvrir Kokusho Database
+      ja: 国書データベースを開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+  - index-bibliography
+capabilities:
+  - facsimile
+  - metadata-index
+  - citation-locator
+languages:
+  - ja
+  - zh
+  - en
+subjects:
+  - east-asian
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

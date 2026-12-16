@@ -1,0 +1,51 @@
+id: digital-corpus-of-sanskrit-dcs
+catalogNo: 125
+title: Digital Corpus of Sanskrit (DCS)
+titleLang: en
+localizedTitle:
+  zh: 数字梵语标注语料库（DCS）
+abbreviations:
+  - DCS
+aliases:
+  - Oliver Hellwig
+  - Universität Zürich
+  - Universität Düsseldorf
+  - Sanskrit Corpus
+  - Sandhi-split
+  - Lemmatized Sanskrit
+  - 梵语语料库
+summary:
+  zh: 覆盖吠陀至古典与中世纪梵语文献的深度语言学标注语料库，对文本进行连声切分（sandhi-split）、词元归并、词性句法标注及词义消歧，支持跨时代哲学与文献词汇共现统计。
+  en: Developed by Oliver Hellwig (University of Zurich / Heinrich Heine University Düsseldorf), the Digital Corpus of Sanskrit (DCS) offers sandhi-split, lemmatized, POS-tagged, and word-sense-disambiguated Sanskrit texts across Vedic, classical, and medieval strata.
+  de: Das von Oliver Hellwig entwickelte Digital Corpus of Sanskrit (DCS) bietet tiefenannotierte Sanskrit-Texte von vedischer bis mittelalterlicher Zeit mit Sandhi-Auflösung, Lemmatisierung, morphosyntaktischer Annotation und Kollokationsstatistik.
+  fr: Développé par Oliver Hellwig, le Digital Corpus of Sanskrit (DCS) propose un corpus annoté de textes sanskrits védiques, classiques et médiévaux avec segmentation du sandhi, lemmatisation, étiquetage morphosyntaxique et statistiques de cooccurrence.
+  ja: オリヴァー・ヘルヴィヒらが構築するサンスクリット語言語学注釈付きコーパス。ヴェーダから古典・中世に至る文献に対し、連声分割（サンディ解析）、見出し語化、品詞・統語タグ付け、語義曖昧性解消を施し、通時的な語彙共起分析を可能にする。
+links:
+  - url: https://www.sanskrit-linguistics.org/dcs/
+    label:
+      zh: 打开数字梵语标注语料库 (DCS)
+      en: Open Digital Corpus of Sanskrit (DCS)
+      de: Digital Corpus of Sanskrit (DCS) öffnen
+      fr: Ouvrir Digital Corpus of Sanskrit (DCS)
+      ja: Digital Corpus of Sanskrit (DCS) を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - lexicon-search
+  - citation-locator
+languages:
+  - sa
+  - en
+subjects:
+  - buddhist-indic
+  - philosophy
+  - ancient-medieval
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

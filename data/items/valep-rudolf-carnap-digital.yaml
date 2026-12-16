@@ -1,0 +1,50 @@
+id: valep-rudolf-carnap-digital
+catalogNo: 62
+title: VALEP & Rudolf Carnap Digital
+titleLang: en
+localizedTitle:
+  zh: 逻辑经验主义虚拟档案馆与卡尔纳普数字全集（维也纳学派）
+abbreviations:
+  - VALEP
+aliases:
+  - Rudolf Carnap
+  - Otto Neurath
+  - Moritz Schlick
+  - Frank Ramsey
+  - Vienna Circle
+  - Wiener Kreis
+  - 卡尔纳普
+  - ウィーン学団
+summary:
+  zh: 维也纳学派研究所联合匹兹堡科学哲学档案馆与巴伐利亚科学院共建的虚拟档案与编辑平台。开放卡尔纳普、纽拉特、石里克与拉姆齐等逻辑经验主义学者的手稿、日记及近万封书信。
+  en: A virtual archive and edition platform for the history of Logical Empiricism developed by the Institute Vienna Circle, the University of Pittsburgh, and the Bavarian Academy of Sciences. It provides open access to manuscripts, diaries, and nearly 10,000 letters by Carnap, Neurath, Schlick, Ramsey, and peers.
+  de: Eine virtuelle Archiv- und Editionsplattform zur Geschichte des Logischen Empirismus des Instituts Wiener Kreis, der University of Pittsburgh und der BAdW. Sie erschließt Manuskripte, Tagebücher und rund zehntausend Briefe von Carnap, Neurath, Schlick, Ramsey und weiteren Autoren.
+  fr: Plateforme d'archives virtuelles et d'édition pour l'histoire de l'empirisme logique portée par l'Institut Cercle de Vienne, l'Université de Pittsburgh et l'Académie bavaroise des sciences. Elle ouvre l'accès aux manuscrits, journaux et près de dix mille lettres de Carnap, Neurath, Schlick et Ramsey.
+  ja: ウィーン学団研究所・ピッツバーグ大学・バイエルン科学アカデミーが連携する論理実証主義の仮想アーカイブ・編集基盤。カルナップ、ノイラート、シュリック、ラムゼイらの草稿・日記および約1万通の書簡を公開する。
+links:
+  - url: https://valep.vc.univie.ac.at/
+    label:
+      zh: 打开 VALEP
+      en: Open VALEP
+      de: VALEP öffnen
+      fr: Ouvrir VALEP
+      ja: VALEP を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - facsimile
+  - metadata-index
+languages:
+  - de
+  - en
+subjects:
+  - philosophy
+  - contemporary-philosophy
+  - history-of-science
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

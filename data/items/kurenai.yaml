@@ -1,0 +1,53 @@
+id: kurenai
+catalogNo: 68
+title: KURENAI (京都大学学術情報リポジトリ)
+titleLang: ja
+localizedTitle:
+  zh: 京都大学学术信息知识库（KURENAI）
+  en: KURENAI (Kyoto University Research Information Repository)
+abbreviations:
+  - KURENAI
+aliases:
+  - KURENAI
+  - 京都大学
+  - Kyoto University
+  - 西田幾多郎
+  - 田辺元
+  - 京都学派
+  - Kyoto School
+  - Kitaro Nishida
+summary:
+  zh: 京都大学附属图书馆维护的开放学术机构知识库，收录哲学、宗教学研究纪要、博士论文与专刊全文 PDF。保存有大量关于西田几多郎、田边元、京都学派及欧陆哲学的研究文献。
+  en: Kyoto University Library's open institutional repository providing full-text PDFs of departmental bulletins, dissertations, and scholarly monographs. It holds extensive scholarship on Kitarō Nishida, Hajime Tanabe, the Kyoto School, and Continental philosophy.
+  de: Das institutionelle Open-Access-Repositorium der Universitätsbibliothek Kyoto mit Volltext-PDFs von Institutsschriften, Dissertationen und Fachpublikationen. Es enthält zahlreiche Studien zu Kitarō Nishida, Hajime Tanabe, der Kyoto-Schule und der Kontinentalphilosophie.
+  fr: Dépôt institutionnel en libre accès de la bibliothèque de l'Université de Kyoto donnant accès en PDF aux revues académiques, thèses et monographies. Il rassemble d'importants travaux sur Kitarō Nishida, Hajime Tanabe, l'École de Kyoto et la philosophie continentale.
+  ja: 京都大学附属図書館が運営する学術情報リポジトリ。哲学・宗教学関連の紀要、博士論文、専門誌の全文 PDF を無償公開し、西田幾多郎・田辺元・京都学派および大陸哲学に関する研究文献を多数収蔵する。
+links:
+  - url: https://repository.kulib.kyoto-u.ac.jp/
+    label:
+      zh: 打开 KURENAI
+      en: Open KURENAI
+      de: KURENAI öffnen
+      fr: Ouvrir KURENAI
+      ja: KURENAI を開く
+    primary: true
+access: open
+kind:
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+languages:
+  - ja
+  - en
+  - de
+  - fr
+subjects:
+  - east-asian
+  - philosophy
+  - phenomenology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

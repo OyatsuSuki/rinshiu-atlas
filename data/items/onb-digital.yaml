@@ -1,0 +1,53 @@
+id: onb-digital
+catalogNo: 196
+title: ÖNB Digital
+titleLang: de
+localizedTitle:
+  zh: 奥地利国家图书馆数字馆藏（ÖNB Digital）
+  en: Austrian National Library Digital Collections (ÖNB Digital)
+abbreviations:
+  - ÖNB
+aliases:
+  - ÖNB
+  - ONB
+  - ÖNB Digital
+  - Österreichische Nationalbibliothek
+  - Austrian National Library
+  - 奥地利国家图书馆
+  - onb.ac.at
+summary:
+  zh: 奥地利国家图书馆的综合数字化典藏门户，免费开放数百万件中欧及哈布斯堡历史古籍、手稿、地图、版画与全文可检图书，是查考奥地利哲学及中欧文献的重要资源。
+  en: The digital collections portal of the Austrian National Library (ÖNB), providing free access to millions of historical books, manuscripts, maps, prints, and full-text searchable holdings from Central Europe and the Habsburg domains.
+  de: Das digitale Sammlungsportal der Österreichischen Nationalbibliothek (ÖNB) mit Millionen frei zugänglicher historischer Drucke, Handschriften, Karten, Graphiken und im Volltext durchsuchbarer Bestände aus Mitteleuropa.
+  fr: Le portail des collections numériques de la Bibliothèque nationale d'Autriche (ÖNB), donnant librement accès à des millions d'imprimés anciens, manuscrits, cartes, estampes et ouvrages interrogeables en texte intégral.
+  ja: オーストリア国立図書館（ÖNB）の総合デジタルコレクション。中欧およびハプスブルク圏の古書・写本・地図・版画および全文検索可能な蔵書数百万点を無償公開しており、オーストリア哲学や中欧文献の調査に資する。
+links:
+  - url: https://www.onb.ac.at/
+    label:
+      zh: 打开 ÖNB Digital
+      en: Open ÖNB Digital
+      de: ÖNB Digital öffnen
+      fr: Ouvrir ÖNB Digital
+      ja: ÖNB Digital を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - full-text
+  - download
+  - metadata-index
+languages:
+  - de
+  - la
+  - mul
+subjects:
+  - manuscripts-philology
+  - humanities
+  - early-modern
+  - ancient-medieval
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

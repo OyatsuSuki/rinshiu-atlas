@@ -1,0 +1,49 @@
+id: topostext
+catalogNo: 109
+title: ToposText
+titleLang: en
+localizedTitle:
+  zh: ToposText 古典地理与原典关联文献库
+aliases:
+  - Aikaterini Laskaridis Foundation
+  - Classical Geography
+  - Ancient Greece
+  - 古典地理
+  - ギリシア古典
+  - Homer
+  - Byzantine
+summary:
+  zh: 拉斯卡里迪斯基金会主持的古典文献与历史地理关联平台，将荷马至早期拜占庭的数百部文献（以英译为主并链接希腊语和拉丁语原文）锚定至数千处古代遗址坐标，支持空间地图与专名检索。
+  en: Created by the Aikaterini Laskaridis Foundation, ToposText links hundreds of classical, historical, and geographical texts from Homer to early Byzantium—in English translation and original Greek or Latin—to thousands of geolocated ancient sites.
+  de: Die von der Aikaterini Laskaridis Foundation getragene Plattform ToposText verknüpft Hunderte antike bis frühbyzantinische Texte in englischer Übersetzung und griechischem bzw. lateinischem Original mit Tausenden georeferenzierter antiker Stätten.
+  fr: Réalisée par la Fondation Aikaterini Laskaridis, ToposText relie des centaines de textes classiques, historiques et géographiques d'Homère aux débuts de Byzance — en traduction anglaise et en langues originales — à des milliers de sites antiques géolocalisés.
+  ja: アイカテリニ・ラスカリディス財団による古典文献・歴史地理連携プラットフォーム。ホメロスから初期ビザンツまでの文献（英訳およびギリシア語・ラテン語原文）を数千の古代遺跡座標と双方向に結びつけ、地図・固有名検索を可能にする。
+links:
+  - url: https://topostext.org/
+    label:
+      zh: 打开 ToposText
+      en: Open ToposText
+      de: ToposText öffnen
+      fr: Ouvrir ToposText
+      ja: ToposText を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+  - index-bibliography
+capabilities:
+  - full-text
+  - lexicon-search
+  - metadata-index
+  - citation-locator
+languages:
+  - en
+  - grc
+  - la
+subjects:
+  - ancient-medieval
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

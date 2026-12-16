@@ -1,0 +1,51 @@
+id: darwin-correspondence-project
+catalogNo: 93
+title: Darwin Correspondence Project
+titleLang: en
+localizedTitle:
+  zh: 达尔文书信数字批判工程
+abbreviations:
+  - DCP
+aliases:
+  - Charles Darwin
+  - 达尔文
+  - チャールズ・ダーウィン
+  - University of Cambridge
+  - 剑桥大学
+  - TEI
+  - Evolutionary Theory
+summary:
+  zh: 剑桥大学主持的达尔文书信数字批判工程，开放截至 1878 年逾一万两千封往来信件的校订全文、学术注疏、通信人传记及 TEI 结构化检索数据，并著录另外三千余封书信的档案信息。
+  en: Hosted by the University of Cambridge, the Darwin Correspondence Project provides critical transcripts, scholarly notes, correspondent biographies, and TEI-structured search data for over 12,000 letters written or received by Charles Darwin up to 1878, alongside records for 3,000 further letters.
+  de: Das von der University of Cambridge getragene Darwin Correspondence Project erschließt über 12.000 Briefe von und an Charles Darwin bis 1878 im kritisch edierten Volltext samt Kommentar, Korrespondentenbiographien und TEI-Daten sowie Nachweise zu rund 3.000 weiteren Briefen.
+  fr: Dirigé par l'Université de Cambridge, le Darwin Correspondence Project met en accès libre les transcriptions critiques, notes savantes, biographies de correspondants et données TEI de plus de 12 000 lettres de Charles Darwin jusqu'en 1878, ainsi que les notices de 3 000 autres lettres.
+  ja: ケンブリッジ大学が運営するダーウィン書簡校訂プロジェクト。1878年までに書かれた・受領された1万2,000通以上の書簡の校訂全文、学術注記、書簡相手の伝記情報およびTEI検索データを公開し、さらに約3,000通の書誌記録を収載する。
+links:
+  - url: https://www.darwinproject.ac.uk/
+    label:
+      zh: 打开达尔文书信数字批判工程
+      en: Open Darwin Correspondence Project
+      de: Darwin Correspondence Project öffnen
+      fr: Ouvrir Darwin Correspondence Project
+      ja: Darwin Correspondence Project を開く
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - lexicon-search
+  - citation-locator
+  - metadata-index
+languages:
+  - en
+  - de
+  - fr
+subjects:
+  - history-of-science
+  - philosophy
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

@@ -1,0 +1,52 @@
+id: archivio-giordano-bruno-agb
+catalogNo: 98
+title: Archivio Giordano Bruno (AGB)
+titleLang: it
+localizedTitle:
+  zh: 焦尔达诺·布鲁诺数字档案
+  en: Giordano Bruno Digital Archive
+abbreviations:
+  - AGB
+  - CNR-ILIESI
+aliases:
+  - Giordano Bruno
+  - 焦尔达诺·布鲁诺
+  - ジョルダーノ・ブルーノ
+  - ILIESI
+  - CNR
+  - Renaissance Philosophy
+  - 文艺复兴哲学
+summary:
+  zh: 意大利国家研究委员会欧洲思想词汇研究所（CNR-ILIESI）主持的焦尔达诺·布鲁诺研究门户，汇集其意大利语与拉丁语批判文本、哲学词汇检索、生平超文本年表、档案文献与研究书目。
+  en: Maintained by CNR-ILIESI, Archivio Giordano Bruno (AGB) is an open research portal for Bruno's Italian and Latin works, combining critical texts, philosophical lexical search, an archival documentary corpus, a hypertext chronology, and bibliographies.
+  de: Das vom CNR-ILIESI betreute Archivio Giordano Bruno (AGB) erschließt Giordano Brunos italienische und lateinische Schriften mit kritischen Texten, philosophischer Wortsuche, Dokumentenarchiv, biographischer Chronologie und Forschungsbibliographie.
+  fr: Porté par le CNR-ILIESI, l'Archivio Giordano Bruno (AGB) réunit les œuvres italiennes et latines de Giordano Bruno avec textes critiques, recherche lexicale philosophique, archives documentaires, chronologie hypertextuelle et bibliographies.
+  ja: イタリア学術会議（CNR-ILIESI）が運営するジョルダーノ・ブルーノの公開研究ポータル。イタリア語・ラテン語著作の校訂テキスト、哲学語彙検索、関係文書、ハイパーテキスト年譜および研究書誌を統合する。
+links:
+  - url: http://www.iliesi.cnr.it/AGB/
+    label:
+      zh: 打开焦尔达诺·布鲁诺数字档案
+      en: Open Archivio Giordano Bruno (AGB)
+      de: Archivio Giordano Bruno (AGB) öffnen
+      fr: Ouvrir Archivio Giordano Bruno (AGB)
+      ja: Archivio Giordano Bruno (AGB) を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - lexicon-search
+  - metadata-index
+  - citation-locator
+languages:
+  - it
+  - la
+subjects:
+  - philosophy
+  - early-modern
+  - manuscripts-philology
+  - history-of-science
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

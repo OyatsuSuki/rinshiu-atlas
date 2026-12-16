@@ -1,0 +1,50 @@
+id: first1kgreek-open-greek-and-latin
+catalogNo: 107
+title: First1KGreek (Open Greek and Latin)
+titleLang: en
+localizedTitle:
+  zh: 荷马至公元 250 年希腊语开放语料库（First1KGreek）
+abbreviations:
+  - OGL
+  - First1KGreek
+aliases:
+  - Open Greek and Latin
+  - First Thousand Years of Greek
+  - CapiTainS
+  - Perseus Hopper
+  - Universität Leipzig
+  - Tufts University
+  - Harvard University
+  - TEI-XML
+summary:
+  zh: 莱比锡大学、塔夫茨大学与哈佛大学协作的 Open Greek and Latin 开放语料仓库，以符合 CapiTainS 规范的 TEI-XML 公开荷马至公元 250 年及以后的古希腊文献，支持批量下载与版本追踪。
+  en: Maintained by Universität Leipzig, Tufts University, and Harvard University within Open Greek and Latin, First1KGreek releases CapiTainS-compliant TEI-XML editions of Ancient Greek works from Homer through ca. 250 CE and beyond for open download and reuse.
+  de: Das von der Universität Leipzig, der Tufts University und der Harvard University getragene Korpus First1KGreek stellt im Rahmen von Open Greek and Latin altgriechische Texte von Homer bis etwa 250 n. Chr. und darüber hinaus als CapiTainS-konforme TEI-XML-Dateien frei bereit.
+  fr: Porté par l'Université de Leipzig, Tufts University et Harvard University au sein d'Open Greek and Latin, First1KGreek publie en TEI-XML conforme à CapiTainS un vaste corpus de textes grecs anciens d'Homère aux environs de 250 apr. J.-C. et au-delà, librement téléchargeables.
+  ja: ライプツィヒ大学・タフツ大学・ハーバード大学によるOpen Greek and Latin計画の中核コーパス。ホメロスから紀元250年以降に及ぶ古典ギリシア語文献をCapiTainS準拠のTEI-XMLで公開し、一括ダウンロードと版管理に対応する。
+links:
+  - url: https://github.com/OpenGreekAndLatin/First1KGreek
+    label:
+      zh: 打开 First1KGreek 语料库
+      en: Open First1KGreek
+      de: First1KGreek öffnen
+      fr: Ouvrir First1KGreek
+      ja: First1KGreek を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - download
+  - citation-locator
+languages:
+  - grc
+subjects:
+  - ancient-medieval
+  - philosophy
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

@@ -1,0 +1,52 @@
+id: deutsches-rechtsworterbuch-drw
+catalogNo: 189
+title: Deutsches Rechtswörterbuch (DRW)
+titleLang: de
+localizedTitle:
+  zh: 德语法学历史词典（海德堡科学院）
+  en: Dictionary of Historical German Legal Terms (DRW)
+abbreviations:
+  - DRW
+  - HAdW
+aliases:
+  - DRW
+  - Deutsches Rechtswörterbuch
+  - Heidelberger Akademie der Wissenschaften
+  - Heidelberg
+  - 海德堡科学院
+  - 德语法学历史词典
+  - drw.hadw-bw.de
+summary:
+  zh: 海德堡科学院编纂的德语法学历史词典开放数字版，系统收录西日耳曼语及历史德语中的法政概念词条与大量原始文献用例，是法哲学与政治概念史考据的核心工具。
+  en: The open digital edition of the Deutsches Rechtswörterbuch compiled by the Heidelberg Academy of Sciences and Humanities, documenting historical West Germanic and German legal-political terminology with extensive primary-source citations.
+  de: Die frei zugängliche digitale Ausgabe des Deutschen Rechtswörterbuchs der Heidelberger Akademie der Wissenschaften, die den historischen westgermanischen und deutschen Rechtswortschatz anhand zahlreicher Quellenbelege für Rechtsphilosophie und Begriffsgeschichte erschließt.
+  fr: L'édition numérique en libre accès du Deutsches Rechtswörterbuch de l'Académie des sciences de Heidelberg, recensant la terminologie juridique et politique historique germanique occidentale et allemande avec de nombreuses attestations textuelles.
+  ja: ハイデルベルク科学アカデミーが編纂する歴史的ドイツ法学辞典（DRW）のオープンデジタル版。西ゲルマン語および歴史的ドイツ語の法政概念と豊富な原典用例を収録し、法哲学・概念史研究の基礎資料となっている。
+links:
+  - url: https://drw.hadw-bw.de/
+    label:
+      zh: 打开 DRW
+      en: Open DRW
+      de: DRW öffnen
+      fr: Ouvrir DRW
+      ja: DRW を開く
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+capabilities:
+  - lexicon-search
+  - full-text
+  - citation-locator
+languages:
+  - de
+  - la
+subjects:
+  - philosophy
+  - manuscripts-philology
+  - humanities
+  - early-modern
+  - ancient-medieval
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

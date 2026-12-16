@@ -1,0 +1,52 @@
+id: zedlers-grosses-vollstandiges-universal-lexicon
+catalogNo: 132
+title: Zedlers Grosses vollständiges Universal-Lexicon
+titleLang: de
+localizedTitle:
+  zh: 采德勒《一切科学与艺术大百科全书》数字版
+  en: Zedler's Universal-Lexicon
+  de: Johann Heinrich Zedlers Universal-Lexicon
+abbreviations:
+  - BSB
+  - MDZ
+aliases:
+  - Johann Heinrich Zedler
+  - Grosses vollständiges Universal-Lexicon aller Wissenschafften und Künste
+  - Zedler-Lexikon
+  - Bayerische Staatsbibliothek
+  - Münchener DigitalisierungsZentrum
+  - 采德勒大百科全书
+summary:
+  zh: 巴伐利亚州立图书馆制作的 18 世纪德语最大百科全书（1732–1754）开放数字门户，完整收录 64 卷正文与 4 卷补编的约 28.4 万词条，支持按词头直达高清影印原页，便于查考启蒙时代哲学、法政与神学术语。
+  en: Digitized by the Bavarian State Library (BSB / MDZ), this portal provides open access to all 64 volumes and 4 supplements of Zedler's 18th-century German encyclopedia (1732–1754), linking roughly 284,000 headwords directly to high-resolution page facsimiles.
+  de: Das von der Bayerischen Staatsbibliothek (BSB / MDZ) bereitgestellte Digitalisat umfasst alle 64 Bände und 4 Supplementbände von Zedlers Enzyklopädie (1732–1754) und erschließt rund 284.000 Artikel samt Querverweisen direkt bis auf die Faksimileseite.
+  fr: Numérisée par la Bibliothèque d'État de Bavière (BSB / MDZ), cette édition ouverte donne accès aux 64 volumes et 4 suppléments de la grande encyclopédie allemande du XVIIIe siècle (1732–1754), reliant quelque 284 000 entrées aux fac-similés originaux.
+  ja: バイエルン州立図書館（BSB / MDZ）が公開する18世紀最大のドイツ語百科事典（1732–1754年、全64巻・補遺4巻）のデジタル版。約28万4千の見出し語と相互参照から高精細紙面画像へ直接アクセスでき、啓蒙期の哲学・法学・神学用語の調査に適する。
+links:
+  - url: https://www.zedler-lexikon.de/
+    label:
+      zh: 打开采德勒大百科全书
+      en: Open Zedler's Universal-Lexicon
+      de: Zedlers Universal-Lexicon öffnen
+      fr: Ouvrir le Zedler-Lexikon
+      ja: ツェードラー百科事典を開く
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+  - digital-archive
+capabilities:
+  - lexicon-search
+  - facsimile
+  - citation-locator
+languages:
+  - de
+  - la
+subjects:
+  - early-modern
+  - philosophy
+  - history-of-science
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

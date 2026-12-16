@@ -1,0 +1,45 @@
+id: faustedition
+catalogNo: 91
+title: Faustedition
+titleLang: de
+localizedTitle:
+  zh: 歌德《浮士德》数字历史批判版
+aliases:
+  - Johann Wolfgang von Goethe
+  - Faust
+  - Freies Deutsches Hochstift
+  - Klassik Stiftung Weimar
+  - Universität Würzburg
+  - 歌德
+  - ゲーテ
+summary:
+  zh: 自由德国高地学会、魏玛古典基金会与维尔茨堡大学协作推出的歌德《浮士德》数字历史批判版。汇集两千余页现存手稿与生前印本的高清影像、外交转写、逐行发生学异文校勘记与演进视图。
+  en: A historical-critical digital edition of Goethe's Faust created by the Freies Deutsches Hochstift, Klassik Stiftung Weimar, and the University of Würzburg. It brings together facsimiles of over 2,000 manuscript and lifetime print pages with diplomatic transcriptions, line-by-line genetic apparatus, and compositional visualizations.
+  de: Eine historisch-kritische digitale Ausgabe von Goethes Faust, erarbeitet vom Freien Deutschen Hochstift, der Klassik Stiftung Weimar und der Universität Würzburg. Sie vereint über 2.000 Faksimiles von Handschriften und Drucken mit diplomatischen Transkriptionen, textgenetischem Apparat und Entstehungsvisualisierungen.
+  fr: Édition numérique historico-critique du Faust de Goethe réalisée par le Freies Deutsches Hochstift, la Klassik Stiftung Weimar et l'Université de Wurtzbourg. Elle réunit plus de 2 000 pages de manuscrits et d'imprimés avec transcriptions diplomatiques, apparat génétique ligne à ligne et visualisations de genèse.
+  ja: 自由ドイツ高地研究所・ヴァイマル古典財団・ヴュルツブルク大学によるゲーテ『ファウスト』デジタル歴史批判版。2,000頁超の現存草稿・生前刊本の高精細画像、厳密翻刻、行単位の生成論的異文校訂記、成立過程の可視化ビューを提供する。
+links:
+  - url: https://faustedition.net/
+    label:
+      zh: 打开 Faustedition
+      en: Open Faustedition
+      de: Faustedition öffnen
+      fr: Ouvrir Faustedition
+      ja: Faustedition を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - facsimile
+  - variant-compare
+languages:
+  - de
+subjects:
+  - german-idealism
+  - humanities
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

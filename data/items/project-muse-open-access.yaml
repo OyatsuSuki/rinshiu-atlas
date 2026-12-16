@@ -1,0 +1,48 @@
+id: project-muse-open-access
+catalogNo: 172
+title: Project MUSE Open Access
+titleLang: en
+localizedTitle:
+  zh: Project MUSE 开放获取书刊专区
+abbreviations:
+  - MUSE
+aliases:
+  - Project MUSE
+  - Project MUSE Open Access
+  - Johns Hopkins University Press
+  - Milton S. Eisenhower Library
+  - muse.jhu.edu
+  - 约翰斯·霍普金斯大学出版社
+summary:
+  zh: 由约翰斯·霍普金斯大学出版社与艾森豪威尔图书馆联合运营的人文社科数字平台 Project MUSE 开放获取入口，汇集数百家大学出版社无 DRM 限制的免费专著与期刊。
+  en: The open-access program of Project MUSE, operated by Johns Hopkins University Press and the Sheridan/Eisenhower Libraries, aggregating DRM-free open-access monographs and journals from hundreds of university presses across the humanities and social sciences.
+  de: Das Open-Access-Portal von Project MUSE, betrieben von Johns Hopkins University Press und der Universitätsbibliothek, das DRM-freie Monographien und Zeitschriften zahlreicher Universitätsverlage in den Geistes- und Sozialwissenschaften bündelt.
+  fr: Le portail en libre accès de Project MUSE, géré par Johns Hopkins University Press et la bibliothèque Eisenhower, regroupant sans DRM des monographies et revues en libre accès de centaines de presses universitaires en sciences humaines et sociales.
+  ja: ジョンズ・ホプキンズ大学出版局とアイゼンハワー図書館が運営する人文学・社会科学プラットフォーム Project MUSE のオープンアクセス窓口。数百の大学出版局による DRM フリーの書籍・学術誌を検索し利用できる。
+links:
+  - url: https://muse.jhu.edu/about/open_access
+    label:
+      zh: 打开 Project MUSE
+      en: Open Project MUSE
+      de: Project MUSE öffnen
+      fr: Ouvrir Project MUSE
+      ja: Project MUSE を開く
+    primary: true
+access: partial-oa
+kind:
+  - oa-books-publisher
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+  - citation-locator
+languages:
+  - en
+  - mul
+subjects:
+  - humanities
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

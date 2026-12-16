@@ -1,0 +1,52 @@
+id: deutsche-biographie
+catalogNo: 141
+title: Deutsche Biographie
+titleLang: de
+localizedTitle:
+  zh: 德语人物传记总汇（Deutsche Biographie）
+  en: German Biography (Deutsche Biographie)
+abbreviations:
+  - ADB
+  - NDB
+  - BSB
+  - GND
+aliases:
+  - Allgemeine Deutsche Biographie
+  - Neue Deutsche Biographie
+  - NDB-online
+  - Historische Kommission bei der Bayerischen Akademie der Wissenschaften
+  - Bayerische Staatsbibliothek
+  - 德意志人物志
+summary:
+  zh: 整合《德意志人物志》（ADB）、《新德意志人物志》（NDB）与持续增补的 NDB-online，提供德语文化圈数万名哲学家、学者与历史人物的权威生平条目、GND 规范号及关联馆藏文献入口。
+  en: Combining the Allgemeine Deutsche Biographie (ADB), Neue Deutsche Biographie (NDB), and NDB-online, this portal maintained in Munich offers authoritative biographies, GND authority records, and linked archival and bibliographic resources for German-speaking intellectual figures.
+  de: Das gemeinsame Portal der Historischen Kommission bei der BAdW und der BSB vereint ADB, NDB und NDB-online zu einem zentralen biographischen Informationssystem mit GND-Verknüpfungen sowie Nachweisen zu Beständen und Literatur.
+  fr: Réunissant l'Allgemeine Deutsche Biographie (ADB), la Neue Deutsche Biographie (NDB) et NDB-online, ce portail de la Commission historique de Munich et de la BSB fournit des notices biographiques de référence, des identifiants GND et des liens vers les fonds documentaires.
+  ja: バイエルン科学アカデミー歴史委員会とバイエルン州立図書館が運営するドイツ語圏人物伝記ポータル。『ADB』『NDB』『NDB-online』を統合し、哲学者・学者・歴史人物の典拠伝記、GND識別子、関連所蔵文献への導線を提供する。
+links:
+  - url: https://www.deutsche-biographie.de/
+    label:
+      zh: 打开 Deutsche Biographie
+      en: Open Deutsche Biographie
+      de: Deutsche Biographie öffnen
+      fr: Ouvrir Deutsche Biographie
+      ja: Deutsche Biographie を開く
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+  - index-bibliography
+capabilities:
+  - lexicon-search
+  - metadata-index
+  - full-text
+  - citation-locator
+languages:
+  - de
+subjects:
+  - humanities
+  - german-idealism
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

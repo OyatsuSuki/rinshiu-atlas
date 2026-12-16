@@ -1,0 +1,47 @@
+id: holderlin-archiv-digitale-sammlungen
+catalogNo: 89
+title: Hölderlin-Archiv — Digitale Sammlungen
+titleLang: de
+localizedTitle:
+  zh: 斯图加特荷尔德林档案馆数字馆藏
+  en: Hölderlin Archive — Digital Collections
+aliases:
+  - Friedrich Hölderlin
+  - WLB Stuttgart
+  - Große Stuttgarter Ausgabe
+  - Homburger Folioheft
+  - 荷尔德林
+  - フリードリヒ・ヘルダーリン
+summary:
+  zh: 斯图加特符腾堡州立图书馆荷尔德林档案馆的数字开放馆藏。免费提供荷尔德林手稿原件高清影像、大斯图加特全集在线检索与下载以及国际荷尔德林书目。
+  en: The digital collections of the Hölderlin Archive at the Württembergische Landesbibliothek Stuttgart. They provide open access to high-resolution manuscript facsimiles, the searchable and downloadable Große Stuttgarter Ausgabe, and the International Hölderlin Bibliography.
+  de: Die digitalen Sammlungen des Hölderlin-Archivs an der Württembergischen Landesbibliothek Stuttgart. Sie bieten hochauflösende Faksimiles der Handschriften, Volltextrecherche und Download der Großen Stuttgarter Ausgabe sowie die Internationale Hölderlin-Bibliographie.
+  fr: Collections numériques des Archives Hölderlin à la Württembergische Landesbibliothek de Stuttgart. Elles offrent un accès libre aux fac-similés de manuscrits, à la Große Stuttgarter Ausgabe en recherche et téléchargement, ainsi qu'à la bibliographie internationale hölderlinienne.
+  ja: シュトゥットガルト・ヴュルテンベルク州立図書館ヘルダーリン・アーカイブのデジタル・コレクション。ホンブルク二つ折り稿を含む自筆草稿の高精細画像、大シュトゥットガルト全集の全文検索・ダウンロード、国際ヘルダーリン書誌を無償公開する。
+links:
+  - url: https://www.wlb-stuttgart.de/sammlungen/hoelderlin-archiv/
+    label:
+      zh: 打开 Hölderlin-Archiv
+      en: Open Hölderlin-Archiv
+      de: Hölderlin-Archiv öffnen
+      fr: Ouvrir Hölderlin-Archiv
+      ja: Hölderlin-Archiv を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - full-text
+  - facsimile
+  - download
+  - metadata-index
+languages:
+  - de
+subjects:
+  - german-idealism
+  - philosophy
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

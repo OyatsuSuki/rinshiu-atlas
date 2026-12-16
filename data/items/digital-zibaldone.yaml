@@ -1,0 +1,45 @@
+id: digital-zibaldone
+catalogNo: 102
+title: Digital Zibaldone
+titleLang: en
+localizedTitle:
+  zh: 莱奥帕尔迪《杂记》数字超文本版
+aliases:
+  - Giacomo Leopardi
+  - Zibaldone di pensieri
+  - 莱奥帕尔迪
+  - ジャコモ・レオパルディ
+  - Princeton University
+  - TEI-XML
+summary:
+  zh: 普林斯顿大学学者以 TEI-XML 构建的数字研究平台，重现意大利哲学诗人莱奥帕尔迪四千余页手稿《杂记》（Zibaldone）内部的交叉互参网络、作者自编主题索引及引书关系。
+  en: Developed at Princeton University, Digital Zibaldone is a TEI-XML research platform mapping the internal cross-references, thematic indexes, and bibliographic citations across the over 4,000 manuscript pages of Giacomo Leopardi's Zibaldone.
+  de: Die an der Princeton University entwickelte Forschungsplattform Digital Zibaldone erschließt auf TEI-XML-Basis das interne Verweisnetz, die Autorenregister und die Quellenbezüge in den über 4.000 Manuskriptseiten von Giacomo Leopardis Zibaldone.
+  fr: Développée à l'Université de Princeton, la plateforme Digital Zibaldone modélise en TEI-XML les renvois internes, index thématiques de l'auteur et références bibliographiques des plus de 4 000 pages manuscrites du Zibaldone de Giacomo Leopardi.
+  ja: プリンストン大学の研究チームがTEI-XMLで構築したデジタル研究プラットフォーム。イタリアの哲学者・詩人レオパルディの4,000頁超の手稿『雑記（Zibaldone）』における相互参照網、著者自編索引、引用文献関係を可視化・検索できる。
+links:
+  - url: http://digitalzibaldone.net/
+    label:
+      zh: 打开 Digital Zibaldone
+      en: Open Digital Zibaldone
+      de: Digital Zibaldone öffnen
+      fr: Ouvrir Digital Zibaldone
+      ja: Digital Zibaldone を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - lexicon-search
+  - citation-locator
+  - metadata-index
+languages:
+  - it
+subjects:
+  - philosophy
+  - humanities
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

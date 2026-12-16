@@ -1,0 +1,47 @@
+id: shidianguji-com
+catalogNo: 137
+title: 识典古籍
+titleLang: zh
+localizedTitle:
+  zh: 识典古籍开放古籍整理与阅读平台
+  en: Shidianguji Classical Chinese Texts
+  ja: 識典古籍
+aliases:
+  - Shidianguji
+  - 识典古籍
+  - 北京大学数字人文研究中心
+  - PKU Digital Humanities
+  - 古籍在线阅读平台
+  - 識典古籍
+summary:
+  zh: 北京大学数字人文研究中心与抖音公益共建的免费古籍阅读平台，汇集经史子集、佛典与道藏万余部古籍，支持图文逐叶对照、自动标点、繁简检索、专名实体识别及影印底本查阅。
+  en: Jointly developed by Peking University's Research Center for Digital Humanities and ByteDance Philanthropy, Shidianguji offers open access to over 10,000 classical Chinese works across Confucian, Buddhist, and Daoist canons with page-by-page image alignment, automated punctuation, and named-entity indexing.
+  de: Die gemeinsam vom Forschungszentrum für Digital Humanities der Universität Peking und der ByteDance-Stiftung aufgebaute Plattform bietet über 10.000 klassische chinesische Texte—darunter konfuzianische, buddhistische und daoistische Kanones—mit seitenweiser Faksimile-Text-Zuordnung und automatischer Interpunktion.
+  fr: Développée conjointement par le Centre de recherche en humanités numériques de l'Université de Pékin et le mécénat ByteDance, cette plateforme ouverte rassemble plus de 10 000 textes classiques chinois (confucéens, bouddhiques et taoïstes) avec alignement page à page sur fac-similé et repérage d'entités nommées.
+  ja: 北京大学デジタル・ヒューマニティーズ研究センター等が共同構築した古典籍公開プラットフォーム。経史子集・仏典・道蔵1万点以上を収録し、影印底本との見開き対照、自動句読点、繁体・簡体字横断検索、固有名詞認識を備える。
+links:
+  - url: https://www.shidianguji.com/
+    label:
+      zh: 打开识典古籍
+      en: Open Shidianguji
+      de: Shidianguji öffnen
+      fr: Ouvrir Shidianguji
+      ja: 識典古籍を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+  - digital-archive
+capabilities:
+  - full-text
+  - facsimile
+languages:
+  - zh
+subjects:
+  - east-asian
+  - buddhist-indic
+  - ancient-medieval
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

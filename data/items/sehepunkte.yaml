@@ -1,0 +1,46 @@
+id: sehepunkte
+catalogNo: 184
+title: sehepunkte
+titleLang: de
+localizedTitle:
+  zh: sehepunkte 德语史学与艺术史书评月刊
+aliases:
+  - sehepunkte
+  - sehepunkte.de
+  - LMU München
+  - Bayerische Staatsbibliothek
+  - Herder-Institut
+  - 德语史学与艺术史书评月刊
+summary:
+  zh: 由慕尼黑大学、巴伐利亚州立图书馆与赫尔德研究所合办的德语开放获取史学、思想史与艺术史书评月刊，按古典至现当代及理论方法分栏刊发深度长评并免费开放检阅。
+  en: A German open-access monthly review journal for history, intellectual history, and art history jointly hosted by LMU Munich, the Bavarian State Library, and the Herder Institute, publishing over a hundred scholarly reviews monthly.
+  de: Das gemeinsam von der LMU München, der Bayerischen Staatsbibliothek und dem Herder-Institut herausgegebene Open-Access-Rezensionsjournal für Geschichtswissenschaften, Ideengeschichte und Kunstgeschichte mit frei zugänglichen Monatsausgaben.
+  fr: Revue mensuelle allemande de recensions en libre accès pour l'histoire, l'histoire des idées et l'histoire de l'art, coéditée par la LMU de Munich, la Bibliothèque d'État de Bavière et l'Institut Herder.
+  ja: ミュンヘン大学・バイエルン州立図書館・ヘルダー研究所が共同刊行する歴史学・思想史・美術史のオープンアクセス月刊書評誌。古代から近現代・方法論まで多数の長編書評を無償公開している。
+links:
+  - url: https://www.sehepunkte.de/
+    label:
+      zh: 打开 sehepunkte
+      en: Open sehepunkte
+      de: sehepunkte öffnen
+      fr: Ouvrir sehepunkte
+      ja: sehepunkte を開く
+    primary: true
+access: open
+kind:
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - metadata-index
+  - citation-locator
+languages:
+  - de
+  - en
+  - fr
+subjects:
+  - humanities
+  - early-modern
+  - ancient-medieval
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

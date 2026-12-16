@@ -1,0 +1,47 @@
+id: harvard-yenching-library-chinese-rare-books
+catalogNo: 136
+title: Harvard-Yenching Library Chinese Rare Books
+titleLang: en
+localizedTitle:
+  zh: 哈佛燕京图书馆中文善本数字馆藏
+  ja: ハーバード燕京図書館中国善本デジタルコレクション
+abbreviations:
+  - HYL
+aliases:
+  - CURIOSity Digital Exhibits
+  - Harvard-Yenching Library
+  - Harvard Library
+  - 哈佛燕京图书馆
+  - 中文善本
+  - Chinese Rare Books
+summary:
+  zh: 哈佛大学图书馆 CURIOSity 平台向全球开放的中文善本特藏，数字化宋元明清珍本、明清诗文别集、地方志与稿钞本九千余种，全量支持 IIIF 高清缩放与整册影像在线阅览。
+  en: Hosted on Harvard Library's CURIOSity platform, this collection provides open IIIF access to over 9,600 digitized Chinese rare books—including Song, Yuan, Ming, and Qing imprints, literary collections, local gazetteers, and manuscripts.
+  de: Über die Plattform CURIOSity der Harvard Library erschließt diese Sammlung mehr als 9.600 digitalisierte chinesische Rara—darunter Drucke der Song- bis Qing-Zeit, Werkausgaben, Lokalchroniken und Handschriften—zur hochauflösenden IIIF-Ansicht.
+  fr: Hébergée sur la plateforme CURIOSity de l'Université Harvard, cette collection donne un accès ouvert au format IIIF à plus de 9 600 livres rares chinois numérisés, couvrant éditions Song à Qing, recueils littéraires, monographies locales et manuscrits.
+  ja: ハーバード大学図書館の CURIOSity プラットフォームで公開されている中国善本コレクション。宋・元・明・清の稀覯本や詩文別集、地方志、稿抄本など9,600点以上を収録し、IIIF による高精細拡大閲覧に対応する。
+links:
+  - url: https://curiosity.lib.harvard.edu/chinese-rare-books
+    label:
+      zh: 打开哈佛燕京中文善本馆藏
+      en: Open Harvard-Yenching Rare Books
+      de: Harvard-Yenching Rare Books öffnen
+      fr: Ouvrir le fonds Harvard-Yenching
+      ja: ハーバード燕京中国善本を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - metadata-index
+languages:
+  - zh
+  - en
+subjects:
+  - east-asian
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

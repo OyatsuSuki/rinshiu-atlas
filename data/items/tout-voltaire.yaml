@@ -1,0 +1,46 @@
+id: tout-voltaire
+catalogNo: 80
+title: Tout Voltaire
+titleLang: fr
+localizedTitle:
+  zh: 伏尔泰著作全文语料库
+aliases:
+  - Voltaire
+  - ARTFL
+  - PhiloLogic
+  - University of Chicago
+  - Voltaire Foundation
+  - Candide
+  - 伏尔泰
+  - ヴォルテール
+summary:
+  zh: 芝加哥大学 ARTFL 项目与牛津大学伏尔泰基金会合作开放的伏尔泰著作全文语料库。基于 PhiloLogic 文本分析平台，涵盖除书信外几乎全部伏尔泰作品的高速全文与词频检索。
+  en: An open full-text corpus of Voltaire's writings developed by the University of Chicago's ARTFL Project and the Voltaire Foundation at Oxford. Powered by PhiloLogic, it provides high-speed search and lexical frequency analysis across nearly all of Voltaire's non-correspondence works.
+  de: Ein vom ARTFL Project der University of Chicago und der Voltaire Foundation in Oxford bereitgestelltes Volltextkorpus der Schriften Voltaires. Auf Basis von PhiloLogic ermöglicht es schnelle Volltext- und Frequenzanalysen nahezu aller Werke außerhalb der Korrespondenz.
+  fr: Corpus plein texte en libre accès des œuvres de Voltaire, fruit de la collaboration entre le projet ARTFL (Université de Chicago) et la Voltaire Foundation (Oxford). Sous PhiloLogic, il offre une recherche rapide et des analyses lexicales sur la quasi-totalité des œuvres hors correspondance.
+  ja: シカゴ大学 ARTFL プロジェクトとオックスフォード大学ヴォルテール財団が協働公開するヴォルテール著作全文コーパス。PhiloLogic 基盤上で書簡を除くほぼ全著作の高速全文検索と語彙頻度分析を行える。
+links:
+  - url: https://artflsrv03.uchicago.edu/philologic4/toutvoltaire/
+    label:
+      zh: 打开 Tout Voltaire
+      en: Open Tout Voltaire
+      de: Tout Voltaire öffnen
+      fr: Ouvrir Tout Voltaire
+      ja: Tout Voltaire を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - lexicon-search
+  - citation-locator
+languages:
+  - fr
+subjects:
+  - philosophy
+  - early-modern
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

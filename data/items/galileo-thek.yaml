@@ -1,0 +1,48 @@
+id: galileo-thek
+catalogNo: 104
+title: Galileo//thek@
+titleLang: it
+localizedTitle:
+  zh: 伽利略博物馆综合数字文献库
+aliases:
+  - Galileo Galilei
+  - 伽利略
+  - ガリレオ・ガリレイ
+  - Museo Galileo
+  - Antonio Favaro
+  - Edizione Nazionale
+  - Firenze
+summary:
+  zh: 佛罗伦萨伽利略博物馆构建的综合数字文献平台，贯通法瓦罗主编《伽利略全集》国家版全文检索、佛罗伦萨国立中央图书馆藏手稿高清影像以及伽利略私人藏书库目录。
+  en: Created by Museo Galileo in Florence, Galileo//thek@ integrates full-text search across Antonio Favaro's National Edition of Galileo's works with high-resolution manuscript facsimiles from the Biblioteca Nazionale Centrale di Firenze and Galileo's personal library.
+  de: Die vom Museo Galileo in Florenz betriebene Plattform Galileo//thek@ verbindet die Volltextsuche in Favaros Nationalausgabe der Werke Galileis mit Manuskriptfaksimiles der Florentiner Nationalbibliothek und der Rekonstruktion seiner Privatbibliothek.
+  fr: Conçue par le Museo Galileo de Florence, Galileo//thek@ réunit la recherche plein texte dans l'édition nationale d'Antonio Favaro, les fac-similés de manuscrits de la Bibliothèque nationale centrale de Florence et la bibliothèque personnelle de Galilée.
+  ja: フィレンツェのガリレオ博物館が構築した統合デジタル文献基盤。ファヴァロ編『ガリレオ全集』国家版の全文検索、フィレンツェ国立中央図書館所蔵手稿の高精細画像、およびガリレオ旧蔵書目録を連係させる。
+links:
+  - url: https://galileoteca.museogalileo.it/
+    label:
+      zh: 打开 Galileo//thek@
+      en: Open Galileo//thek@
+      de: Galileo//thek@ öffnen
+      fr: Ouvrir Galileo//thek@
+      ja: Galileo//thek@ を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - facsimile
+  - metadata-index
+  - citation-locator
+languages:
+  - it
+  - la
+subjects:
+  - history-of-science
+  - early-modern
+  - philosophy
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

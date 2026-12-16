@@ -1,0 +1,46 @@
+id: a-catalog-of-digital-scholarly-editions-sahle
+catalogNo: 146
+title: A Catalog of Digital Scholarly Editions (Sahle)
+titleLang: en
+localizedTitle:
+  zh: 萨勒全球学术数字版总目（digitale-edition.de）
+  de: Katalog digitaler wissenschaftlicher Editionen (Sahle)
+aliases:
+  - Catalog of Digital Scholarly Editions
+  - digitale-edition.de
+  - Patrick Sahle
+  - Bergische Universität Wuppertal
+  - Institut für Dokumentologie und Editorik
+  - 萨勒数字版总目
+summary:
+  zh: 伍珀塔尔大学帕特里克·萨勒团队持续编纂的国际学术数字版经典总目，长时段系统收录并分类评介全球哲学、文学与历史领域的历史批判版与电子学术版本，与 ACDH-CH 目录互为补充。
+  en: Maintained by Patrick Sahle and colleagues at the University of Wuppertal, this long-running catalog systematically indexes and classifies digital scholarly and historical-critical editions across philosophy, literature, and history.
+  de: Das von Patrick Sahle an der Bergischen Universität Wuppertal betreute Verzeichnis erfasst und klassifiziert systematisch digitale wissenschaftliche und historisch-kritische Editionen aus Philosophie, Literatur und Geschichte in Ergänzung zum Katalog des ACDH-CH.
+  fr: Établi par Patrick Sahle et son équipe à l'Université de Wuppertal, ce répertoire de référence recense et classe de façon méthodique les éditions critiques et scientifiques numériques en philosophie, littérature et histoire.
+  ja: ヴッパータール大学のパトリック・ザーレらが継続編纂する国際的な学術デジタル版総合目録。哲学・文学・歴史分野の歴史批判版や電子学術校訂本を体系的に収録・分類し、ACDH-CH 目録と相補的な役割を果たす。
+links:
+  - url: https://www.digitale-edition.de/
+    label:
+      zh: 打开萨勒学术数字版总目
+      en: Open Sahle Digital Editions Catalog
+      de: Sahles Editionskatalog öffnen
+      fr: Ouvrir le catalogue Sahle
+      ja: ザーレ・デジタル版目録を開く
+    primary: true
+access: index-only
+kind:
+  - index-bibliography
+capabilities:
+  - metadata-index
+  - citation-locator
+languages:
+  - en
+  - de
+  - mul
+subjects:
+  - manuscripts-philology
+  - humanities
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

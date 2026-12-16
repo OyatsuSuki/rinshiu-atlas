@@ -1,0 +1,52 @@
+id: digitalisierte-sammlungen-der-staatsbibliothek-z
+catalogNo: 157
+title: Digitalisierte Sammlungen der Staatsbibliothek zu Berlin
+titleLang: de
+localizedTitle:
+  zh: 柏林国家图书馆数字化馆藏（SBB Digital）
+  en: Digitized Collections of the Berlin State Library (SBB)
+abbreviations:
+  - SBB
+  - SPK
+aliases:
+  - SBB Digital
+  - Staatsbibliothek zu Berlin
+  - Preußischer Kulturbesitz
+  - Stabi Berlin
+  - 柏林国家图书馆
+summary:
+  zh: 柏林国家图书馆普鲁士文化遗产数字典藏平台，免费开放馆藏善本古籍、16–19 世纪德国哲学与科学初印本、中世纪及近代手稿、东方文献与历史报刊影印，支持 IIIF 与 PDF 下载。
+  en: The Berlin State Library's digital collections platform offers free IIIF viewing and PDF downloads for rare books, 16th- to 19th-century German philosophical and scientific first editions, medieval and modern manuscripts, Oriental holdings, and historical periodicals.
+  de: Die digitalen Sammlungen der Staatsbibliothek zu Berlin stellen Rara, Erstausgaben der deutschen Philosophie und Wissenschaften des 16.–19. Jahrhunderts, mittelalterliche und neuzeitliche Handschriften sowie orientalische Bestände frei per IIIF und PDF-Download bereit.
+  fr: La plateforme de collections numérisées de la Bibliothèque d'État de Berlin offre en accès libre, via IIIF et téléchargement PDF, des livres rares, éditions originales allemandes de philosophie et de sciences (XVIe–XIXe s.), manuscrits, fonds orientaux et journaux anciens.
+  ja: ベルリン国立図書館（プロイセン文化財団）のデジタルコレクション。貴重古書、16–19世紀ドイツ哲学・科学の初版本、中世・近代写本、東洋文献、歴史新聞などを IIIF 閲覧および PDF ダウンロードで無料公開している。
+links:
+  - url: https://digital.staatsbibliothek-berlin.de/
+    label:
+      zh: 打开柏林国图数字馆藏
+      en: Open Berlin State Library Digital
+      de: Digitale Sammlungen SBB öffnen
+      fr: Ouvrir SBB Digital
+      ja: ベルリン国立図書館デジタルを開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - download
+  - metadata-index
+languages:
+  - de
+  - la
+  - mul
+subjects:
+  - german-idealism
+  - philosophy
+  - early-modern
+  - ancient-medieval
+  - history-of-science
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

@@ -1,0 +1,47 @@
+id: the-turing-digital-archive
+catalogNo: 96
+title: The Turing Digital Archive
+titleLang: en
+localizedTitle:
+  zh: 艾伦·图灵数字档案库
+abbreviations:
+  - TDA
+aliases:
+  - Alan Turing
+  - 艾伦·图灵
+  - アラン・チューリング
+  - King's College, Cambridge
+  - 剑桥大学国王学院
+  - Computability
+summary:
+  zh: 剑桥大学国王学院免费开放艾伦·图灵生前手稿、未刊论文草稿、往来信件、演讲转写与个人照片等档案高清影像，涵盖可计算性与人工智能哲学奠基文献。
+  en: Maintained by King's College, Cambridge, The Turing Digital Archive provides open high-resolution facsimiles of Alan Turing's manuscripts, unpublished papers, letters, talk transcripts, photographs, and biographical records.
+  de: Das vom King's College in Cambridge bereitgestellte Turing Digital Archive bietet frei zugängliche Digitalisate von Alan Turings Manuskripten, unveröffentlichten Aufsätzen, Briefen, Vortragstranskripten und biographischen Dokumenten.
+  fr: Conservée par le King's College de Cambridge, The Turing Digital Archive met en libre accès les fac-similés haute résolution des manuscrits, papiers inédits, lettres, transcriptions de conférences et archives biographiques d'Alan Turing.
+  ja: ケンブリッジ大学キングズ・カレッジが公開するアラン・チューリングのデジタルアーカイブ。草稿、未公刊論文、書簡、講演記録、写真および関連回想資料の高精細画像を無償で閲覧できる。
+links:
+  - url: https://turingarchive.kings.cam.ac.uk/
+    label:
+      zh: 打开艾伦·图灵数字档案库
+      en: Open The Turing Digital Archive
+      de: The Turing Digital Archive öffnen
+      fr: Ouvrir The Turing Digital Archive
+      ja: The Turing Digital Archive を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - metadata-index
+  - full-text
+languages:
+  - en
+subjects:
+  - history-of-science
+  - philosophy
+  - contemporary-philosophy
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

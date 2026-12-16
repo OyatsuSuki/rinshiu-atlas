@@ -1,0 +1,55 @@
+id: digital-bodleian
+catalogNo: 117
+title: Digital Bodleian
+titleLang: en
+localizedTitle:
+  zh: 牛津大学博德利图书馆数字馆藏（Digital Bodleian）
+aliases:
+  - Bodleian Libraries
+  - University of Oxford
+  - 牛津大学博德利图书馆
+  - ボドリアン図書館
+  - IIIF
+  - Sanskrit Manuscripts
+  - Hebrew Manuscripts
+summary:
+  zh: 牛津大学博德利图书馆开放数字馆藏平台，公开逾百万幅西方古典与中世纪写本、伊斯兰与希伯来写本、梵文写本及东亚善本高清影像，支持 IIIF 阅览与开放元数据检索。
+  en: Digital Bodleian provides open access to over a million high-resolution images of rare books and manuscripts from the Bodleian and Oxford college libraries—spanning Western, Islamic, Hebrew, Sanskrit, and East Asian collections—via IIIF and open metadata.
+  de: Digital Bodleian macht über eine Million hochauflösender Digitalisate seltener Drucke und Handschriften der Bodleian Libraries und Oxforder College-Bibliotheken – darunter westliche, islamische, hebräische, Sanskrit- und ostasiatische Bestände – per IIIF zugänglich.
+  fr: Digital Bodleian donne accès en IIIF à plus d'un million de vues haute résolution de livres rares et de manuscrits des bibliothèques bodléiennes et des collèges d'Oxford, couvrant les fonds occidentaux, islamiques, hébraïques, sanskrits et est-asiatiques.
+  ja: オックスフォード大学ボドリアン図書館および各カレッジ図書館の稀覯書・写本100万点超の画像を公開するプラットフォーム。西洋古典・中世写本、イスラーム・ヘブライ語写本、サンスクリット写本、東アジア善本などをIIIFで閲覧できる。
+links:
+  - url: https://digital.bodleian.ox.ac.uk/
+    label:
+      zh: 打开 Digital Bodleian
+      en: Open Digital Bodleian
+      de: Digital Bodleian öffnen
+      fr: Ouvrir Digital Bodleian
+      ja: Digital Bodleian を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - metadata-index
+  - citation-locator
+languages:
+  - mul
+  - en
+  - la
+  - grc
+  - ar
+  - he
+  - sa
+  - zh
+subjects:
+  - manuscripts-philology
+  - ancient-medieval
+  - humanities
+  - islamic-judaic
+  - buddhist-indic
+  - east-asian
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

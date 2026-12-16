@@ -1,0 +1,45 @@
+id: college-de-france-audio-video
+catalogNo: 82
+title: Collège de France — Audio & Vidéo
+titleLang: fr
+localizedTitle:
+  zh: 法兰西公学院公开课音视频库
+  en: Collège de France — Audio & Video
+aliases:
+  - Collège de France
+  - 法兰西公学院
+  - コレージュ・ド・フランス
+  - French Philosophy
+  - Lectures
+  - Podcasts
+summary:
+  zh: 法兰西公学院开放的学术讲座与公开课音视频数字档案。免费提供哲学与人文科学各讲席教授的完整年度课程录音、录像及播客资源，保存当代法语思想的一线授课实录。
+  en: The open audio and video lecture archive of the Collège de France. It offers free recordings and podcasts of full lecture cycles across philosophy and the humanities, preserving contemporary French scholarship as delivered by chairholders.
+  de: Das offene Audio- und Videoarchiv der Vorlesungen am Collège de France. Es stellt vollständige Lehrzyklen und Podcasts aus Philosophie und Geisteswissenschaften frei bereit und dokumentiert die gegenwärtige französische Forschungspraxis.
+  fr: Archives audio et vidéo en libre accès des enseignements du Collège de France. Elles diffusent gratuitement l'intégralité des cours et podcasts des chaires de philosophie et de sciences humaines, témoignant de la recherche contemporaine en acte.
+  ja: コレージュ・ド・フランスが無償公開する講義音声・映像アーカイブ。哲学・人文科学各講座の年間講義録音・録画およびポッドキャストを配信し、現代フランス思想の第一線の講義記録を保存する。
+links:
+  - url: https://www.college-de-france.fr/en/audio-video
+    label:
+      zh: 打开 Collège de France
+      en: Open Collège de France
+      de: Collège de France öffnen
+      fr: Ouvrir Collège de France
+      ja: Collège de France を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - download
+  - metadata-index
+languages:
+  - fr
+  - en
+subjects:
+  - philosophy
+  - contemporary-philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

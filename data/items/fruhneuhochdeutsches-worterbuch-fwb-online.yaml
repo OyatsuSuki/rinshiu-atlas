@@ -1,0 +1,47 @@
+id: fruhneuhochdeutsches-worterbuch-fwb-online
+catalogNo: 140
+title: Frühneuhochdeutsches Wörterbuch (FWB-online)
+titleLang: de
+localizedTitle:
+  zh: 早期新高地德语词典在线版（FWB-online）
+  en: Early New High German Dictionary (FWB-online)
+abbreviations:
+  - FWB
+aliases:
+  - FWB-online
+  - Niedersächsische Akademie der Wissenschaften zu Göttingen
+  - Göttinger Akademie
+  - Early New High German Dictionary
+  - 早期新高地德语词典
+summary:
+  zh: 哥廷根科学院编纂的 1350–1650 年早期新高地德语权威历史词典，是读解路德、帕拉塞尔苏斯、雅各布·伯麦与宗教改革时期德语思想原典的必备辞书。
+  en: Compiled under the Göttingen Academy of Sciences and Humanities, FWB-online is the standard historical dictionary of Early New High German (1350–1650), indispensable for reading Luther, Paracelsus, Jakob Böhme, and Reformation-era texts.
+  de: Das von der Niedersächsischen Akademie der Wissenschaften zu Göttingen getragene historische Wörterbuch erschließt das Frühneuhochdeutsche (1350–1650) und dient als unverzichtbares Hilfsmittel für die Lektüre von Luther, Paracelsus, Jakob Böhme und Texten der Reformationszeit.
+  fr: Élaboré sous l'égide de l'Académie des sciences de Göttingen, ce dictionnaire historique de référence couvre le haut-allemand précoce (1350–1650), offrant un appui essentiel pour l'étude de Luther, Paracelse, Jakob Böhme et des écrits de la Réforme.
+  ja: ゲッティンゲン科学アカデミーが編纂する1350–1650年の初期新高ドイツ語歴史辞典オンライン版。ルター、パラケルスス、ヤーコプ・ベーメや宗教改革期ドイツ語原典の読解に不可欠な語彙典拠を提供する。
+links:
+  - url: https://fwb-online.de/
+    label:
+      zh: 打开 FWB-online
+      en: Open FWB-online
+      de: FWB-online öffnen
+      fr: Ouvrir FWB-online
+      ja: FWB-online を開く
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+capabilities:
+  - lexicon-search
+  - full-text
+  - citation-locator
+languages:
+  - de
+subjects:
+  - manuscripts-philology
+  - early-modern
+  - ancient-medieval
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

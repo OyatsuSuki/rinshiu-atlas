@@ -1,0 +1,48 @@
+id: cambridge-core-open-access
+catalogNo: 173
+title: Cambridge Core Open Access
+titleLang: en
+localizedTitle:
+  zh: 剑桥大学出版社 Cambridge Core 开放获取专区
+abbreviations:
+  - CUP
+aliases:
+  - Cambridge Core
+  - Cambridge Core Open Access
+  - Cambridge University Press
+  - Cambridge Elements
+  - CUP
+  - 剑桥大学出版社
+summary:
+  zh: 剑桥大学出版社开放获取出版物总入口，涵盖哲学、思想史与古典学领域的金色开放获取期刊、开放专著及 Cambridge Elements 系列，支持在检索时按开放获取筛选下载。
+  en: The open-access portal of Cambridge University Press on Cambridge Core, encompassing Gold OA journals, open-access monographs, and Cambridge Elements across philosophy, intellectual history, and classics.
+  de: Das Open-Access-Portal von Cambridge University Press auf Cambridge Core mit Gold-OA-Zeitschriften, Open-Access-Monographien und Cambridge Elements aus Philosophie, Ideengeschichte und Klassischer Altertumswissenschaft.
+  fr: Le portail en libre accès de Cambridge University Press sur Cambridge Core, réunissant revues Gold OA, monographies en libre accès et Cambridge Elements en philosophie, histoire des idées et études classiques.
+  ja: ケンブリッジ大学出版局（Cambridge Core）のオープンアクセス公開窓口。哲学・思想史・古典学分野のゴールド OA 誌、オープンアクセス単行本、Cambridge Elements シリーズを収録し、OA 限定検索・ダウンロードに対応している。
+links:
+  - url: https://www.cambridge.org/core/what-we-publish/open-access
+    label:
+      zh: 打开 Cambridge Core OA
+      en: Open Cambridge Core OA
+      de: Cambridge Core OA öffnen
+      fr: Ouvrir Cambridge Core OA
+      ja: Cambridge Core OA を開く
+    primary: true
+access: partial-oa
+kind:
+  - oa-books-publisher
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+  - citation-locator
+languages:
+  - en
+subjects:
+  - philosophy
+  - humanities
+  - ancient-medieval
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

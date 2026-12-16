@@ -1,0 +1,53 @@
+id: lexicon-philosophicum
+catalogNo: 138
+title: Lexicon Philosophicum
+titleLang: la
+localizedTitle:
+  zh: 《哲学词汇》开放获取学刊（CNR-ILIESI）
+  en: Lexicon Philosophicum (CNR-ILIESI)
+abbreviations:
+  - CNR
+  - ILIESI
+aliases:
+  - CNR-ILIESI
+  - Istituto per il Lessico Intellettuale Europeo e Storia delle Idee
+  - Lexicon Philosophicum OJS
+  - Lessico Intellettuale Europeo
+  - 哲学词汇
+summary:
+  zh: 意大利国家研究委员会欧洲智识词汇与观念史研究所（CNR-ILIESI）出版的同行评审开放获取国际学刊，专注哲学文本史、概念词汇史、跨语种术语考证与原典校勘研究。
+  en: Published by Italy's CNR Institute for the European Intellectual Lexicon and History of Ideas (ILIESI), Lexicon Philosophicum is a peer-reviewed open-access journal devoted to the history of philosophical texts, conceptual terminology, and critical editions.
+  de: Die vom CNR-Institut für das europäische intellektuelle Lexikon und Ideengeschichte (ILIESI) herausgegebene Open-Access-Zeitschrift widmet sich der philosophischen Begriffs-, Text- und Editionsgeschichte sowie mehrsprachiger Terminologieforschung.
+  fr: Publiée par l'Institut pour le lexique intellectuel européen et l'histoire des idées (CNR-ILIESI), cette revue internationale en accès ouvert à comité de lecture se consacre à l'histoire des textes philosophiques, à la terminologie conceptuelle et à l'édition critique.
+  ja: イタリア国立研究評議会・欧州知的語彙および観念史研究所（CNR-ILIESI）が刊行する査読付きオープンアクセス国際学術誌。哲学テクスト史、概念語彙史、多言語間の術語考証および原典校訂研究に特化している。
+links:
+  - url: https://lexicon.cnr.it/
+    label:
+      zh: 打开 Lexicon Philosophicum
+      en: Open Lexicon Philosophicum
+      de: Lexicon Philosophicum öffnen
+      fr: Ouvrir Lexicon Philosophicum
+      ja: Lexicon Philosophicum を開く
+    primary: true
+access: open
+kind:
+  - encyclopedia-papers
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - download
+  - lexicon-search
+languages:
+  - en
+  - it
+  - fr
+  - de
+  - es
+subjects:
+  - philosophy
+  - manuscripts-philology
+  - early-modern
+  - ancient-medieval
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

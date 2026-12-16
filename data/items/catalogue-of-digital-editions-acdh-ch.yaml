@@ -1,0 +1,48 @@
+id: catalogue-of-digital-editions-acdh-ch
+catalogNo: 150
+title: Catalogue of Digital Editions (ACDH-CH)
+titleLang: en
+localizedTitle:
+  zh: 全球学术数字版目录（ACDH-CH / Franzini）
+  de: Katalog digitaler Editionen (ACDH-CH)
+abbreviations:
+  - ACDH-CH
+  - ÖAW
+  - TEI
+aliases:
+  - Catalogue Digital Editions
+  - dig-ed-cat
+  - Greta Franzini
+  - Austrian Centre for Digital Humanities and Cultural Heritage
+  - Österreichische Akademie der Wissenschaften
+  - Franzini Catalogue
+summary:
+  zh: 由 Greta Franzini 发起、奥地利科学院数字人文中心联合维护的全球学术数字版动态数据库，按时代、语种、TEI 编码标准、开放许可与技术架构提供多维筛选与关联开放数据。
+  en: Initiated by Greta Franzini and maintained with the Austrian Centre for Digital Humanities and Cultural Heritage (ÖAW), this dynamic database catalogs digital scholarly editions by period, language, TEI encoding, open licensing, and technical architecture.
+  de: Die von Greta Franzini begründete und gemeinsam mit dem ACDH-CH (ÖAW) gepflegte Datenbank verzeichnet digitale wissenschaftliche Editionen weltweit mit Filtermöglichkeiten nach Epoche, Sprache, TEI-Kodierung, Lizenz und technischer Infrastruktur.
+  fr: Initiée par Greta Franzini et maintenue avec le Centre autrichien pour les humanités numériques (ACDH-CH, ÖAW), cette base dynamique recense les éditions scientifiques numériques selon leur période, langue, encodage TEI, licence ouverte et architecture technique.
+  ja: グレタ・フランツィーニが創設し、オーストリア科学アカデミー・デジタル人文学センター（ACDH-CH）と共同維持される学術デジタル版データベース。時代、言語、TEI準拠状況、オープンライセンス、技術基盤による多角的な絞り込みに対応する。
+links:
+  - url: https://dig-ed-cat.acdh.oeaw.ac.at/
+    label:
+      zh: 打开 ACDH-CH 数字版目录
+      en: Open ACDH-CH Catalogue
+      de: ACDH-CH-Katalog öffnen
+      fr: Ouvrir le catalogue ACDH-CH
+      ja: ACDH-CH デジタル版目録を開く
+    primary: true
+access: index-only
+kind:
+  - index-bibliography
+capabilities:
+  - metadata-index
+  - citation-locator
+languages:
+  - en
+  - mul
+subjects:
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

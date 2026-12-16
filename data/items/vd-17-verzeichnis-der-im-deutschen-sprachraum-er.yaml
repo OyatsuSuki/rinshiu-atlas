@@ -1,0 +1,51 @@
+id: vd-17-verzeichnis-der-im-deutschen-sprachraum-er
+catalogNo: 194
+title: VD 17 – Verzeichnis der im deutschen Sprachraum erschienenen Drucke des 17. Jahrhunderts
+titleLang: de
+localizedTitle:
+  zh: 17 世纪德语区印本国家总目（VD 17）
+  en: VD 17 – Bibliography of 17th-Century German Prints
+abbreviations:
+  - VD 17
+  - VD17
+aliases:
+  - VD 17
+  - VD17
+  - Verzeichnis der im deutschen Sprachraum erschienenen Drucke des 17. Jahrhunderts
+  - Bayerische Staatsbibliothek
+  - Staatsbibliothek zu Berlin
+  - Herzog August Bibliothek
+  - 17世纪德语区印本国家总目
+summary:
+  zh: 慕尼黑、柏林与沃尔芬比特尔三大图书馆共建的 1601–1700 年德语区印本回顾性国家联合目录，著录数十万种 17 世纪德语与拉丁语著作、单页印品及学位论文，附关键书影与数字全文链接。
+  en: The retrospective national bibliography for prints published in the German-speaking world between 1601 and 1700, maintained by the Bavarian State Library, Berlin State Library, and Herzog August Bibliothek, cataloging German and Latin works with key title-page facsimiles and links to digitized copies.
+  de: Die retrospektive Nationalbibliographie der von 1601 bis 1700 im deutschen Sprachraum erschienenen sowie deutschsprachigen Drucke, getragen von BSB München, SBB-PK und HAB Wolfenbüttel, inklusive Schlüsselseiten und Digitalisat-Verknüpfungen.
+  fr: La bibliographie nationale rétrospective des imprimés parus dans l'espace germanophone entre 1601 et 1700, portée par les bibliothèques de Munich, Berlin et Wolfenbüttel, recensant ouvrages allemands et latins avec reproductions de pages clés et liens vers les numérisations.
+  ja: バイエルン州立図書館・ベルリン州立図書館・アウグスト公図書館が共同運営する 1601–1700 年ドイツ語圏刊本の遡及的国家書誌総目録。ドイツ語・ラテン語刊本や学位論文を収録し、扉絵等の画像および電子化全文へ連結している。
+links:
+  - url: https://www.vd17.de/
+    label:
+      zh: 打开 VD 17
+      en: Open VD 17
+      de: VD 17 öffnen
+      fr: Ouvrir VD 17
+      ja: VD 17 を開く
+    primary: true
+access: index-only
+kind:
+  - index-bibliography
+capabilities:
+  - metadata-index
+  - facsimile
+  - citation-locator
+languages:
+  - de
+  - la
+subjects:
+  - early-modern
+  - manuscripts-philology
+  - humanities
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

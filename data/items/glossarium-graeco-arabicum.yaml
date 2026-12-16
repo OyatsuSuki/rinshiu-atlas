@@ -1,0 +1,54 @@
+id: glossarium-graeco-arabicum
+catalogNo: 111
+title: Glossarium Graeco-Arabicum
+titleLang: la
+localizedTitle:
+  zh: 希腊语—阿拉伯语哲学与科学术语词典（GlossGA）
+abbreviations:
+  - GlossGA
+  - BBAW
+aliases:
+  - Graeco-Arabic
+  - Aristotle
+  - Galen
+  - 亚里士多德
+  - 盖伦
+  - Graeco-Arabic Translation Movement
+  - Ruhr-Universität Bochum
+  - 希腊—阿拉伯翻译运动
+summary:
+  zh: 柏林—勃兰登堡科学院与波鸿鲁尔大学合作编纂的双语历史词典，系统记录亚里士多德、盖伦等希腊哲学与科学典籍在中世纪阿拉伯语译本中的术语对应与原典出处用例。
+  en: Jointly developed by BBAW and Ruhr-Universität Bochum, Glossarium Graeco-Arabicum is a digital bilingual lexicon documenting Greek-to-Arabic philosophical and scientific terminology and manuscript attestations from the medieval Graeco-Arabic translation movement.
+  de: Das von der BBAW und der Ruhr-Universität Bochum getragene Glossarium Graeco-Arabicum ist ein historisches Fachwörterbuch, das die griechisch-arabische Terminologieübertragung philosophischer und medizinisch-naturwissenschaftlicher Texte samt Belegstellen erfasst.
+  fr: Élaboré par la BBAW et la Ruhr-Universität Bochum, le Glossarium Graeco-Arabicum est un lexique historique bilingue recensant les équivalences terminologiques et les attestations issues des traductions médiévales de textes philosophiques et scientifiques grecs en arabe.
+  ja: ベルリン・ブランデンブルク科学アカデミーとルール大学ボーフムが共同構築する歴史用語辞典。アリストテレスやガレノスなど古代ギリシア哲学・科学文献の中世アラビア語訳における訳語対応と典拠用例を収録する。
+links:
+  - url: https://glossga.bbaw.de/
+    label:
+      zh: 打开 Glossarium Graeco-Arabicum
+      en: Open Glossarium Graeco-Arabicum
+      de: Glossarium Graeco-Arabicum öffnen
+      fr: Ouvrir Glossarium Graeco-Arabicum
+      ja: Glossarium Graeco-Arabicum を開く
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+capabilities:
+  - lexicon-search
+  - citation-locator
+  - metadata-index
+languages:
+  - grc
+  - ar
+  - en
+  - de
+subjects:
+  - ancient-medieval
+  - islamic-judaic
+  - philosophy
+  - history-of-science
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

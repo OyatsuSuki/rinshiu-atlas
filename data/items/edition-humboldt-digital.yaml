@@ -1,0 +1,47 @@
+id: edition-humboldt-digital
+catalogNo: 85
+title: edition humboldt digital
+titleLang: de
+localizedTitle:
+  zh: 亚历山大·冯·洪堡数字版
+aliases:
+  - Alexander von Humboldt
+  - BBAW
+  - TEI-XML
+  - Reisetagebücher
+  - 亚历山大·冯·洪堡
+  - アレクサンダー・フォン・フンボルト
+summary:
+  zh: 柏林—勃兰登堡科学院主持的亚历山大·冯·洪堡长期数字编辑项目。以 TEI-XML 标准免费开放洪堡旅行日记、论著与通信的批判校订本、实体索引及开放研究数据。
+  en: A long-term digital scholarly edition of Alexander von Humboldt's writings hosted by the Berlin-Brandenburg Academy of Sciences. Built on TEI-XML, it provides open critical texts of his travel diaries, treatises, and correspondence alongside entity indices and open data.
+  de: Ein Langzeitvorhaben der Berlin-Brandenburgischen Akademie der Wissenschaften zu den Reisetagebüchern, Schriften und Briefen Alexander von Humboldts. Die Edition stellt kritisch edierte Texte, Register und offene Forschungsdaten nach TEI-XML-Standard bereit.
+  fr: Édition numérique au long cours des écrits d'Alexander von Humboldt menée par l'Académie des sciences de Berlin-Brandebourg. Fondée sur le standard TEI-XML, elle offre en libre accès ses journaux de voyage, traités et correspondances avec index d'entités et données ouvertes.
+  ja: ベルリン・ブランデンブルク科学アカデミー（BBAW）によるアレクサンダー・フォン・フンボルトの長期デジタル校訂計画。旅行記・論考・書簡の批判的校訂本文、固有名索引、TEI-XML 準拠のオープンデータを無償公開する。
+links:
+  - url: https://edition-humboldt.de/
+    label:
+      zh: 打开 edition humboldt digital
+      en: Open edition humboldt digital
+      de: edition humboldt digital öffnen
+      fr: Ouvrir edition humboldt digital
+      ja: edition humboldt digital を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+languages:
+  - de
+  - fr
+  - es
+  - la
+subjects:
+  - history-of-science
+  - humanities
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

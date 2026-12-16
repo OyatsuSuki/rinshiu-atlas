@@ -1,0 +1,53 @@
+id: 84000-translating-the-words-of-the-buddha
+catalogNo: 123
+title: "84000: Translating the Words of the Buddha"
+titleLang: en
+localizedTitle:
+  zh: 84000 藏文大藏经开放英译计划
+abbreviations:
+  - "84000"
+aliases:
+  - Kangyur
+  - Tengyur
+  - 甘珠尔
+  - 丹珠尔
+  - Degé Kangyur
+  - Tibetan Buddhist Canon
+  - 藏文大藏经
+  - チベット大蔵経
+summary:
+  zh: 致力于将藏文大藏经《甘珠尔》与《丹珠尔》系统英译并免费公开的国际学术工程，内置双语阅读器可对照英译与德格版电子藏文叶码，并配套藏—梵—英佛学术语表。
+  en: An international scholarly initiative translating the Tibetan Kangyur and Tengyur into open-access English, featuring a parallel reader aligned to Degé folio references and an interactive Tibetan–Sanskrit–English Buddhist glossary.
+  de: Ein internationales Übersetzungsprojekt zur freien englischen Erschließung des tibetischen Kanjur und Tanjur, ausgestattet mit einem Parallel-Reader nach der Derge-Foliierung und einem dreisprachigen Glossar (Tibetisch–Sanskrit–Englisch).
+  fr: Initiative internationale consacrée à la traduction anglaise en libre accès du Kangyour et du Tengyour tibétains, dotée d'un lecteur bilingue aligné sur la foliotation de Degé et d'un glossaire bouddhique tibétain–sanskrit–anglais.
+  ja: チベット大蔵経『カンギュル』および『テンギュル』の体系的な英訳と無償公開を進める国際学術プロジェクト。デルゲ版チベット語テキストの葉番号と対照できるバイリンガル・リーダーおよび蔵・梵・英の仏教用語集を備える。
+links:
+  - url: https://84000.co/
+    label:
+      zh: 打开 84000 藏文大藏经计划
+      en: Open 84000
+      de: 84000 öffnen
+      fr: Ouvrir 84000
+      ja: 84000 を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - variant-compare
+  - lexicon-search
+  - citation-locator
+languages:
+  - bo
+  - en
+  - sa
+subjects:
+  - buddhist-indic
+  - philosophy
+  - ancient-medieval
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

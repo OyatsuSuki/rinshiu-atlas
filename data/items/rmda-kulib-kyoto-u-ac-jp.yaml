@@ -1,0 +1,51 @@
+id: rmda-kulib-kyoto-u-ac-jp
+catalogNo: 129
+title: 京都大学貴重資料デジタルアーカイブ
+titleLang: ja
+localizedTitle:
+  zh: 京都大学珍贵资料数字档案馆
+  en: Kyoto University Rare Materials Digital Archive
+abbreviations:
+  - RMDA
+  - KULIB
+aliases:
+  - Kyoto University Rare Materials Digital Archive
+  - 京都大学図書館機構
+  - 京都大学貴重資料デジタルアーカイブ
+  - 清家文庫
+  - 谷村文庫
+  - Gozan-ban
+  - 五山版
+summary:
+  zh: 京都大学图书馆机构建设的开放数字典藏，公开馆藏国宝、重要文化财、古钞本、五山版及清家文库、谷村文库等珍稀汉籍高清影像，全面支持 IIIF 标准与宽松二次利用。
+  en: Maintained by the Kyoto University Library Network, this archive provides high-resolution IIIF images of national treasures, old manuscripts, Gozan-ban prints, and rare Chinese books from collections such as the Seike and Tanimura Bunko under open reuse licenses.
+  de: Das vom Bibliothekssystem der Universität Kyoto betriebene Digitalarchiv stellt hochauflösende IIIF-Digitalisate von Nationalschätzen, alten Handschriften, Gozan-Drucken sowie seltenen chinesischen Werken (u. a. aus den Sammlungen Seike und Tanimura) unter offenen Nachnutzungslizenzen bereit.
+  fr: Gérée par le réseau des bibliothèques de l'Université de Kyoto, cette archive numérique propose en libre accès et au format IIIF des reproductions haute résolution de trésors nationaux, manuscrits anciens, éditions Gozan et livres chinois rares issus notamment des fonds Seike et Tanimura.
+  ja: 京都大学図書館機構が公開するデジタルアーカイブ。国宝・重要文化財、古写本、五山版、清家文庫・谷村文庫をはじめとする貴重漢籍の高精細画像をIIIF準拠およびオープンな二次利用条件のもとで提供している。
+links:
+  - url: https://rmda.kulib.kyoto-u.ac.jp/
+    label:
+      zh: 打开京都大学珍贵资料数字档案馆
+      en: Open Kyoto Univ. Rare Materials Archive
+      de: Kyoto Univ. Rare Materials Archive öffnen
+      fr: Ouvrir l'archive de l'Université de Kyoto
+      ja: 京都大学貴重資料デジタルアーカイブを開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - download
+  - metadata-index
+languages:
+  - ja
+  - zh
+  - en
+subjects:
+  - east-asian
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

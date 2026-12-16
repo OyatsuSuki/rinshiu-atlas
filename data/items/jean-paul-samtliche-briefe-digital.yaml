@@ -1,0 +1,46 @@
+id: jean-paul-samtliche-briefe-digital
+catalogNo: 90
+title: Jean Paul – Sämtliche Briefe digital
+titleLang: de
+localizedTitle:
+  zh: 让·保罗全部书信数字版
+  en: Jean Paul – Complete Letters Digital
+aliases:
+  - Jean Paul
+  - Johann Paul Friedrich Richter
+  - Eduard Berend
+  - BBAW
+  - Frühromantik
+  - 让·保罗
+  - ジャン・パウル
+summary:
+  zh: 柏林—勃兰登堡科学院依托爱德华·贝伦德历史批判版修订发布的让·保罗书信数字版。完整开放让·保罗往来书信文本，呈示德国浪漫派与观念论时期的知识社群网络。
+  en: A revised digital edition of Jean Paul's correspondence from the Berlin-Brandenburg Academy of Sciences, based on Eduard Berend's historical-critical edition. It opens the complete letters to and from Jean Paul, illuminating intellectual networks of German Romanticism and Idealism.
+  de: Eine von der Berlin-Brandenburgischen Akademie der Wissenschaften überarbeitete digitale Neuausgabe der Briefe Jean Pauls auf Basis von Eduard Berends historisch-kritischer Edition. Sie dokumentiert das Briefkorpus im Kontext der deutschen Romantik und des Idealismus.
+  fr: Nouvelle édition numérique révisée de la correspondance de Jean Paul par l'Académie des sciences de Berlin-Brandebourg, fondée sur l'édition historico-critique d'Eduard Berend. Elle donne accès à l'ensemble des lettres et restitue les réseaux intellectuels du romantisme et de l'idéalisme allemands.
+  ja: ベルリン・ブランデンブルク科学アカデミー（BBAW）がエドゥアルト・ベーレント歴史批判版を改訂・公開するジャン・パウル全書簡デジタル版。往来書簡を網羅し、ドイツ・ロマン主義およびドイツ観念論期の知的ネットワークを立体的に示す。
+links:
+  - url: https://www.jeanpaul-edition.de/
+    label:
+      zh: 打开 Jean Paul Briefe
+      en: Open Jean Paul Letters
+      de: Jean Paul Briefe öffnen
+      fr: Ouvrir Jean Paul Briefe
+      ja: Jean Paul 書簡集を開く
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - citation-locator
+  - metadata-index
+languages:
+  - de
+subjects:
+  - german-idealism
+  - humanities
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

@@ -1,0 +1,51 @@
+id: cnrtl-tlfi
+catalogNo: 131
+title: CNRTL / TLFi
+titleLang: fr
+localizedTitle:
+  zh: 法国国家文本与词汇资源中心（CNRTL / TLFi）
+  en: CNRTL / TLFi French Lexical Portal
+  fr: Portail lexical CNRTL / TLFi
+abbreviations:
+  - CNRTL
+  - TLFi
+  - ATILF
+  - CNRS
+aliases:
+  - Centre National de Ressources Textuelles et Lexicales
+  - Trésor de la langue française informatisé
+  - Portail lexical
+  - Dictionnaire de l'Académie française
+  - ATILF
+  - Université de Lorraine
+summary:
+  zh: 法国国家科研中心 ATILF 实验室运营的法语权威词汇门户，集成《法语信息宝典》（TLFi）、法兰西学术院词典第 4、8、9 版及词源、同义词与历史语料检索，是查考法语概念演变的常备工具。
+  en: Operated by the ATILF laboratory (CNRS / Université de Lorraine), the CNRTL portal integrates the Trésor de la langue française informatisé (TLFi), historical editions of the Académie française dictionary, and etymological, synonymic, and corpus resources.
+  de: Das vom Labor ATILF (CNRS / Université de Lorraine) betriebene französische Lexikonportal vereint den Trésor de la langue française informatisé (TLFi), historische Ausgaben des Dictionnaire de l'Académie française sowie Werkzeuge zur Etymologie, Synonymie und Wortgeschichte.
+  fr: Piloté par le laboratoire ATILF (CNRS / Université de Lorraine), ce portail lexical réunit le Trésor de la langue française informatisé (TLFi), plusieurs éditions du Dictionnaire de l'Académie française ainsi que des ressources étymologiques, synonymiques et historiques.
+  ja: フランス国立科学研究センター（CNRS）のATILF研究所が運営するフランス語語彙ポータル。『TLFi（フランス語宝典電子版）』やアカデミー・フランセーズ辞典第4・8・9版、語源・類義語・歴史コーパス検索を統合する。
+links:
+  - url: https://www.cnrtl.fr/
+    label:
+      zh: 打开 CNRTL / TLFi
+      en: Open CNRTL / TLFi
+      de: CNRTL / TLFi öffnen
+      fr: Ouvrir CNRTL / TLFi
+      ja: CNRTL / TLFi を開く
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+capabilities:
+  - lexicon-search
+  - full-text
+  - citation-locator
+languages:
+  - fr
+subjects:
+  - philosophy
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

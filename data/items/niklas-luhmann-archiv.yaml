@@ -1,0 +1,46 @@
+id: niklas-luhmann-archiv
+catalogNo: 81
+title: Niklas Luhmann-Archiv
+titleLang: de
+localizedTitle:
+  zh: 尼克拉斯·卢曼档案与卡片盒在线版
+aliases:
+  - Niklas Luhmann
+  - Zettelkasten
+  - Universität Bielefeld
+  - AWK NRW
+  - Systemtheorie
+  - 卢曼
+  - ニクラス・ルーマン
+summary:
+  zh: 比勒费尔德大学与北威州科学与艺术院主持的尼克拉斯·卢曼遗稿数字研究库。持续开放约九万张手写卡片盒（Zettelkasten）与手稿的高清扫描、逐卡转写、层级编号结构及关键词检索。
+  en: A long-term digital edition of Niklas Luhmann's estate led by Bielefeld University and AWK NRW. It provides ongoing open access to scans, card-by-card transcriptions, hierarchical numbering structures, and search across roughly 90,000 Zettelkasten index cards and manuscripts.
+  de: Eine digitale Langzeitedition des wissenschaftlichen Nachlasses von Niklas Luhmann durch die Universität Bielefeld und die Nordrhein-Westfälische Akademie der Wissenschaften und der Künste. Sie erschließt rund 90.000 Zettel des Zettelkastens samt Scans, Transkriptionen und Verweisstruktur.
+  fr: Édition numérique du fonds Niklas Luhmann menée par l'Université de Bielefeld et l'Académie des sciences de Rhénanie-du-Nord-Westphalie. Elle met en ligne les numérisations, transcriptions et arborescences de quelque 90 000 fiches de son Zettelkasten et de ses manuscrits.
+  ja: ビーレフェルト大学とノルトライン＝ヴェストファーレン科学芸術アカデミーによるニクラス・ルーマン遺稿デジタル・アーカイブ。約9万枚の手書きカードボックス（Zettelkasten）と草稿の高精細画像、翻刻、階層番号構造、キーワード検索を順次公開する。
+links:
+  - url: https://niklas-luhmann-archiv.de/
+    label:
+      zh: 打开 Niklas Luhmann-Archiv
+      en: Open Niklas Luhmann-Archiv
+      de: Niklas Luhmann-Archiv öffnen
+      fr: Ouvrir Niklas Luhmann-Archiv
+      ja: Niklas Luhmann-Archiv を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - full-text
+  - facsimile
+  - metadata-index
+languages:
+  - de
+subjects:
+  - philosophy
+  - contemporary-philosophy
+  - humanities
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

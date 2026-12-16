@@ -1,0 +1,46 @@
+id: les-pensees-de-blaise-pascal-edition-electroniqu
+catalogNo: 78
+title: Les Pensées de Blaise Pascal (Édition électronique)
+titleLang: fr
+localizedTitle:
+  zh: 帕斯卡《思想录》电子批判版
+  en: Pensées of Blaise Pascal (Electronic Edition)
+aliases:
+  - Blaise Pascal
+  - Les Pensées
+  - Centre International Blaise Pascal
+  - Université Clermont Auvergne
+  - BnF
+  - 帕斯卡
+  - ブレーズ・パスカル
+summary:
+  zh: 克莱蒙奥弗涅大学布莱兹·帕斯卡国际中心主持的《思想录》电子批判版。完整呈现法国国家图书馆藏帕斯卡原稿与早期抄本的高清影印、古文书学转写、校订文本与发生学考辨。
+  en: An electronic critical edition of Blaise Pascal's Pensées produced by the Centre International Blaise Pascal at Université Clermont Auvergne. It brings together high-resolution BnF manuscript and early copy facsimiles, diplomatic transcriptions, edited texts, and genetic dossiers.
+  de: Eine elektronische kritische Ausgabe von Blaise Pascals Pensées des Centre International Blaise Pascal an der Université Clermont Auvergne. Sie vereint hochauflösende Faksimiles der Pariser Handschriften und Abschriften mit diplomatischen Transkriptionen, edierten Texten und textgenetischen Apparaten.
+  fr: Édition électronique critique des Pensées de Blaise Pascal réalisée par le Centre International Blaise Pascal de l'Université Clermont Auvergne. Elle réunit les fac-similés des manuscrits originaux et copies conservés à la BnF, leurs transcriptions diplomatiques, les textes établis et l'appareil génétique.
+  ja: クレルモン・オーヴェルニュ大学ブレーズ・パスカル国際センターによる『パンセ』電子批判版。フランス国立図書館所蔵の自筆稿および初期写本の高精細影印、厳密翻刻、校訂本文、生成論的考証を網羅する。
+links:
+  - url: https://www.penseesdepascal.fr/
+    label:
+      zh: 打开 Pensées de Pascal
+      en: Open Pensées de Pascal
+      de: Pensées de Pascal öffnen
+      fr: Ouvrir Pensées de Pascal
+      ja: Pensées de Pascal を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - facsimile
+  - variant-compare
+languages:
+  - fr
+subjects:
+  - philosophy
+  - early-modern
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

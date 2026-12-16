@@ -1,0 +1,53 @@
+id: dila-buddhist-studies-authority-databases
+catalogNo: 67
+title: DILA Buddhist Studies Authority Databases
+titleLang: en
+localizedTitle:
+  zh: 法鼓文理学院佛学规范资料库
+  ja: 法鼓文理学院仏学典拠データベース
+abbreviations:
+  - DILA
+aliases:
+  - DILA
+  - CBETA
+  - 法鼓文理学院
+  - 佛學規範資料庫
+  - Dharma Drum
+  - Buddhist Informatics
+  - 仏学規範データベース
+summary:
+  zh: 法鼓文理学院建置并与 CBETA 深度联动的佛学规范数据库。整合人名、地名、时间与经录权威标识，是考证东亚佛教哲学史译者、年代与经典流传的核心基础设施。
+  en: The Buddhist Studies Authority Databases built by Dharma Drum Institute of Liberal Arts in close integration with CBETA. Unifying authority records for persons, places, dates, and canonical catalogs, they provide core infrastructure for East Asian Buddhist philology and chronology.
+  de: Die vom Dharma Drum Institute of Liberal Arts entwickelten und eng mit CBETA verknüpften Normdatenbanken zur Buddhismusforschung. Sie erschließen Personen, Orte, Zeitangaben und Kanonverzeichnisse für die ostasiatische buddhistische Philologie und Philosophiegeschichte.
+  fr: Bases de données d'autorité en études bouddhiques développées par le Dharma Drum Institute of Liberal Arts en lien étroit avec CBETA. Elles structurent les notices de personnes, lieux, dates et catalogues canoniques pour la philologie bouddhique d'Asie orientale.
+  ja: 法鼓文理学院（DILA）が構築し CBETA と密接に連携する仏学典拠データベース群。人名・地名・年代・経録の典拠情報を体系化し、東アジア仏教思想史の訳者考証や伝承研究の基盤を提供する。
+links:
+  - url: https://authority.dila.edu.tw/
+    label:
+      zh: 打开 DILA 规范库
+      en: Open DILA Authority
+      de: DILA Authority öffnen
+      fr: Ouvrir DILA Authority
+      ja: DILA 規範データベースを開く
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+capabilities:
+  - lexicon-search
+  - metadata-index
+  - citation-locator
+languages:
+  - zh
+  - en
+  - sa
+  - bo
+  - ja
+subjects:
+  - buddhist-indic
+  - east-asian
+  - philosophy
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

@@ -1,0 +1,51 @@
+id: the-montaigne-project
+catalogNo: 186
+title: The Montaigne Project
+titleLang: en
+localizedTitle:
+  zh: 蒙田《随笔集》数字版
+  fr: Projet Montaigne – Les Essais
+abbreviations:
+  - ARTFL
+aliases:
+  - The Montaigne Project
+  - Montaigne
+  - Les Essais
+  - ARTFL
+  - University of Chicago
+  - Bordeaux Copy
+  - 蒙田随笔集
+summary:
+  zh: 芝加哥大学 ARTFL 计划建设的数字文本平台，整合蒙田《随笔集》1580 年本、1588 年本与波尔多手批本的全文检索及 IIIF/Mirador 高清书影，便于逐层比勘增订异文。
+  en: A digital edition by the University of Chicago's ARTFL Project integrating full-text search and IIIF/Mirador page facsimiles of the 1580, 1588, and Bordeaux Copy editions of Montaigne's Essais for textual variant comparison.
+  de: Eine digitale Edition des ARTFL Project der University of Chicago, die Volltextsuche und IIIF/Mirador-Faksimiles der Ausgaben von 1580, 1588 und des Exemplaire de Bordeaux von Montaignes Essais zum Variantenvergleich verbindet.
+  fr: Édition numérique du projet ARTFL de l'Université de Chicago réunissant la recherche en texte intégral et les fac-similés IIIF/Mirador des éditions de 1580, 1588 et de l'Exemplaire de Bordeaux des Essais de Montaigne pour l'étude des variantes.
+  ja: シカゴ大学 ARTFL プロジェクトによるモンテーニュ『エセー』のデジタル版。1580 年版・1588 年版およびボルドー手沢本の全文検索と IIIF/Mirador 高精細書影を統合し、加筆・異同の対照研究を可能にしている。
+links:
+  - url: https://www.lib.uchicago.edu/efts/ARTFL/projects/montaigne/
+    label:
+      zh: 打开蒙田《随笔集》数字版
+      en: Open The Montaigne Project
+      de: The Montaigne Project öffnen
+      fr: Ouvrir The Montaigne Project
+      ja: The Montaigne Project を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - facsimile
+  - variant-compare
+  - lexicon-search
+  - citation-locator
+languages:
+  - fr
+subjects:
+  - early-modern
+  - philosophy
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

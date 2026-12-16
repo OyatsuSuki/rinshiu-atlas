@@ -1,0 +1,53 @@
+id: epistolarium
+catalogNo: 143
+title: ePistolarium
+titleLang: en
+localizedTitle:
+  zh: 荷兰 17 世纪文人共和国书信研究平台（ePistolarium）
+  en: ePistolarium (Huygens Institute / CKCC)
+abbreviations:
+  - CKCC
+  - KNAW
+aliases:
+  - Circulation of Knowledge and Learned Practices in the 17th-century Dutch Republic
+  - Huygens Institute
+  - Huygens ING
+  - Descartes Centre
+  - Utrecht University
+  - 17世纪文人共和国书信
+summary:
+  zh: 荷兰皇家艺术与科学院惠更斯研究所建设的 CKCC 虚拟研究环境，开放检索与分析约两万通 17 世纪学者书信全文（含笛卡尔、格劳秀斯、惠更斯等），支持地理流向、时间线与共现网络可视化。
+  en: Built by the Huygens Institute (KNAW) and Utrecht's Descartes Centre, ePistolarium provides full-text search and network, timeline, and geographic visualizations across roughly 20,000 letters by 17th-century scholars including Descartes, Grotius, and Huygens.
+  de: Die vom Huygens-Institut (KNAW) und dem Descartes Centre Utrecht entwickelte Forschungsumgebung erschließt rund 20.000 Gelehrtenbriefe des 17. Jahrhunderts (u. a. von Descartes, Grotius und Huygens) im Volltext sowie über Zeit-, Orts- und Netzwerkvisualisierungen.
+  fr: Développé par l'Institut Huygens (KNAW) et le Centre Descartes d'Utrecht, ePistolarium permet d'interroger en texte intégral environ 20 000 lettres savantes du XVIIe siècle (dont celles de Descartes, Grotius et Huygens) avec visualisation chronologique, géographique et réticulaire.
+  ja: オランダ王立芸術科学アカデミー・ホイヘンス研究所とユトレヒト大学デカルト・センターが構築した17世紀書簡研究環境。デカルト、グロティウス、ホイヘンスら約2万通の書簡全文検索に加え、地理・時系列・共起ネットワークの可視化機能を備える。
+links:
+  - url: https://ckcc.huygens.knaw.nl/epistolarium/
+    label:
+      zh: 打开 ePistolarium
+      en: Open ePistolarium
+      de: ePistolarium öffnen
+      fr: Ouvrir ePistolarium
+      ja: ePistolarium を開く
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+  - digital-edition
+capabilities:
+  - full-text
+  - metadata-index
+  - citation-locator
+languages:
+  - nl
+  - fr
+  - la
+  - en
+subjects:
+  - early-modern
+  - philosophy
+  - history-of-science
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

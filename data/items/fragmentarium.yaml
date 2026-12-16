@@ -1,0 +1,51 @@
+id: fragmentarium
+catalogNo: 116
+title: Fragmentarium
+titleLang: la
+localizedTitle:
+  zh: Fragmentarium 中世纪写本残片数字实验室
+aliases:
+  - Manuscript Fragments
+  - Universität Freiburg
+  - University of Fribourg
+  - 弗里堡大学
+  - IIIF
+  - Codicology
+  - Palimpsest
+summary:
+  zh: 瑞士弗里堡大学牵头的国际中世纪写本残片数字实验室，支持全球机构与学者基于 IIIF 标准著录、转写并虚拟拼合散落于不同装帧与馆藏中的同源残叶。
+  en: Led by the University of Fribourg, Fragmentarium is an international IIIF-based digital laboratory enabling libraries and scholars to catalogue, describe, transcribe, and virtually reassemble medieval manuscript fragments across dispersed collections.
+  de: Das von der Universität Freiburg (Schweiz) geleitete digitale Labor Fragmentarium ermöglicht Bibliotheken und Forschenden auf IIIF-Basis die Katalogisierung, Transkription und virtuelle Zusammenführung verstreuter mittelalterlicher Handschriftenfragmente.
+  fr: Dirigé par l'Université de Fribourg (Suisse), Fragmentarium est un laboratoire numérique international fondé sur IIIF permettant de cataloguer, transcrire et réassembler virtuellement des fragments de manuscrits médiévaux dispersés.
+  ja: スイス・フリブール大学が主導する中世写本断片の国際デジタル研究室。IIIF規格に基づき、各地の装丁や所蔵先に散逸した同一写本由来の断片の目録化、翻刻および仮想的な接合研究を可能にする。
+links:
+  - url: https://fragmentarium.ms/
+    label:
+      zh: 打开 Fragmentarium
+      en: Open Fragmentarium
+      de: Fragmentarium öffnen
+      fr: Ouvrir Fragmentarium
+      ja: Fragmentarium を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+  - index-bibliography
+capabilities:
+  - facsimile
+  - full-text
+  - metadata-index
+  - citation-locator
+languages:
+  - la
+  - en
+  - de
+  - fr
+  - mul
+subjects:
+  - manuscripts-philology
+  - ancient-medieval
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

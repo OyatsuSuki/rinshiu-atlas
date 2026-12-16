@@ -1,0 +1,54 @@
+id: gretil-gottingen-register-of-electronic-texts-in
+catalogNo: 124
+title: GRETIL (Göttingen Register of Electronic Texts in Indian Languages)
+titleLang: en
+localizedTitle:
+  zh: 哥廷根印度语电子文本总目（GRETIL）
+abbreviations:
+  - GRETIL
+  - SUB Göttingen
+aliases:
+  - Universität Göttingen
+  - Sanskrit
+  - Veda
+  - Upanishads
+  - Pali
+  - Prakrit
+  - Mahāyāna
+  - TEI
+summary:
+  zh: 哥廷根州立与大学图书馆维护的印度学开放电子文本总目，收录吠陀、奥义书、六派哲学、大乘佛典、史诗及巴利语、俗语原典的标准化转写文本与 TEI 档案，便于下载与本地检索。
+  en: Maintained by SUB Göttingen, GRETIL is an open repository of Romanized e-texts and TEI files in Sanskrit, Pali, Prakrit, and related Indian languages, spanning Vedic, Upaniṣadic, classical philosophical, epic, and Mahāyāna Buddhist corpora.
+  de: Das von der SUB Göttingen gepflegte Register GRETIL stellt standardisiert transliterierte E-Texte und TEI-Dateien in Sanskrit, Pali, Prakrit und weiteren indischen Sprachen – von den Veden und Upanishaden über philosophische Systeme bis zu Mahāyāna-Sutren – frei bereit.
+  fr: Maintenu par la SUB Göttingen, le répertoire GRETIL rassemble en libre téléchargement des textes électroniques translittérés et fichiers TEI en sanskrit, pāli, prākrit et autres langues indiennes, des Védas et Upaniṣads aux corpus philosophiques et bouddhiques.
+  ja: ゲッティンゲン州立・大学図書館が維持管理するインド諸語電子テキスト総目録。ヴェーダ、ウパニシャッド、六派哲学、大乗仏典、叙事詩、パーリ語・プラークリット文献の標準化翻字テキストとTEIファイルを無償公開する。
+links:
+  - url: https://gretil.sub.uni-goettingen.de/
+    label:
+      zh: 打开 GRETIL
+      en: Open GRETIL
+      de: GRETIL öffnen
+      fr: Ouvrir GRETIL
+      ja: GRETIL を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+languages:
+  - sa
+  - pi
+  - mul
+  - en
+subjects:
+  - buddhist-indic
+  - philosophy
+  - ancient-medieval
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

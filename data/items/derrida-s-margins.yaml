@@ -1,0 +1,48 @@
+id: derrida-s-margins
+catalogNo: 76
+title: Derrida's Margins
+titleLang: en
+localizedTitle:
+  zh: 德里达私人藏书批注库
+aliases:
+  - Jacques Derrida
+  - Princeton University
+  - De la grammatologie
+  - Of Grammatology
+  - Marginalia
+  - 德里达
+  - ジャック・デリダ
+summary:
+  zh: 普林斯顿大学数字人文中心与图书馆共建的德里达私人藏书研究库。系统著录其藏书中的划线、边注、手写眉批与引文对应关系，重点关联《论文字学》追溯其多语种阅读史。
+  en: A scholarly project by Princeton University's Center for Digital Humanities and Library cataloging Jacques Derrida's personal book collection. It documents underlinings, marginalia, and citation links—anchored in Of Grammatology—to trace his multilingual reading practices.
+  de: Ein Projekt des Center for Digital Humanities und der Universitätsbibliothek Princeton zur Erschließung von Jacques Derridas Privatbibliothek. Es dokumentiert Unterstreichungen, Marginalien und Zitatverknüpfungen, insbesondere im Umfeld von De la grammatologie.
+  fr: Projet du Center for Digital Humanities et de la bibliothèque de l'Université de Princeton consacré à la bibliothèque personnelle de Jacques Derrida. Il recense soulignements, marginalia et renvois de lecture, notamment en lien avec De la grammatologie.
+  ja: プリンストン大学デジタル・ヒューマニティーズ・センターと図書館によるジャック・デリダ旧蔵書データベース。蔵書への傍線・欄外書き込みと引用関係を体系化し、『グラマトロジーについて』を軸に多言語的な読書史を辿る。
+links:
+  - url: https://derridas-margins.princeton.edu/
+    label:
+      zh: 打开 Derrida's Margins
+      en: Open Derrida's Margins
+      de: Derrida's Margins öffnen
+      fr: Ouvrir Derrida's Margins
+      ja: Derrida's Margins を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - citation-locator
+  - metadata-index
+languages:
+  - fr
+  - de
+  - en
+  - grc
+subjects:
+  - philosophy
+  - contemporary-philosophy
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

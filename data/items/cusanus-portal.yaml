@@ -1,0 +1,50 @@
+id: cusanus-portal
+catalogNo: 83
+title: Cusanus-Portal
+titleLang: de
+localizedTitle:
+  zh: 库萨的尼古拉数字研究门户
+aliases:
+  - Nicolaus Cusanus
+  - Nicholas of Cusa
+  - Opera omnia
+  - Institut für Cusanus-Forschung
+  - Universität Trier
+  - De docta ignorantia
+  - 库萨的尼古拉
+  - ニコラウス・クザーヌス
+summary:
+  zh: 特里尔大学库萨研究院与数字人文中心共建的库萨的尼古拉研究门户。完整开放海德堡科学院批判版拉丁文全集（Opera omnia）逐节对照德英译本、概念辞典与跨文本词形检索。
+  en: A digital research portal for Nicholas of Cusa maintained by the Cusanus Institute and the Trier Center for Digital Humanities. It provides open access to the Heidelberg critical Latin Opera omnia aligned section-by-section with German and English translations, lexica, and lemmatized search.
+  de: Das vom Institut für Cusanus-Forschung und dem Trier Center for Digital Humanities betriebene Forschungsportal zu Nikolaus von Kues. Es bietet die Heidelberger kritische Edition der Opera omnia im abschnittsweisen Abgleich mit deutschen und englischen Übersetzungen sowie Wörterbüchern.
+  fr: Portail de recherche sur Nicolas de Cues développé par l'Institut für Cusanus-Forschung et le Trier Center for Digital Humanities. Il donne accès à l'édition critique latine de Heidelberg (Opera omnia) alignée avec les traductions allemandes et anglaises et des outils lexicaux.
+  ja: トリーア大学クザーヌス研究所とデジタル・ヒューマニティーズ・センターが運営するニコラウス・クザーヌス研究ポータル。ハイデルベルク科学アカデミー批判版ラテン語全集（Opera omnia）を独英対訳・概念辞典・語形検索付きで公開する。
+links:
+  - url: https://cusanus-portal.de/
+    label:
+      zh: 打开 Cusanus-Portal
+      en: Open Cusanus-Portal
+      de: Cusanus-Portal öffnen
+      fr: Ouvrir Cusanus-Portal
+      ja: Cusanus-Portal を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - variant-compare
+  - lexicon-search
+  - citation-locator
+languages:
+  - la
+  - de
+  - en
+subjects:
+  - philosophy
+  - ancient-medieval
+  - early-modern
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

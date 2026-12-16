@@ -1,0 +1,48 @@
+id: amsterdam-university-press-open-access
+catalogNo: 170
+title: Amsterdam University Press Open Access
+titleLang: en
+localizedTitle:
+  zh: 阿姆斯特丹大学出版社开放获取书目
+abbreviations:
+  - AUP
+aliases:
+  - Amsterdam University Press
+  - AUP
+  - AUP Open Access
+  - OAPEN
+  - CEU Press
+  - 阿姆斯特丹大学出版社
+summary:
+  zh: OAPEN 创始成员阿姆斯特丹大学出版社的开放获取图书专区，汇集欧洲史、欧陆哲学、媒介与亚洲研究领域的同行评审专著与论文集，并与 OAPEN 书库同步提供直接下载。
+  en: The open-access books portal of Amsterdam University Press, a founding member of OAPEN, offering peer-reviewed monographs and edited collections in European history, continental philosophy, media, and Asian studies with direct downloads via OAPEN.
+  de: Das Open-Access-Buchportal von Amsterdam University Press, einem Gründungsmitglied von OAPEN, mit begutachteten Monographien und Sammelbänden zu europäischer Geschichte, Kontinentalphilosophie, Medien- und Asienforschung.
+  fr: Le portail de livres en libre accès d'Amsterdam University Press, membre fondateur d'OAPEN, rassemblant des monographies et ouvrages collectifs évalués par les pairs en histoire européenne, philosophie continentale, médias et études asiatiques.
+  ja: OAPEN 創設メンバーであるアムステルダム大学出版局（AUP）のオープンアクセス書籍ポータル。ヨーロッパ史、大陸哲学、メディア研究、アジア研究の査読付き単行本や論文集を公開し、OAPEN と連携して直接ダウンロードを提供している。
+links:
+  - url: https://www.aup.nl/en/open-access/books
+    label:
+      zh: 打开 AUP 开放获取专区
+      en: Open AUP Open Access
+      de: AUP Open Access öffnen
+      fr: Ouvrir AUP Open Access
+      ja: AUP Open Access を開く
+    primary: true
+access: open
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+languages:
+  - en
+  - nl
+  - mul
+subjects:
+  - humanities
+  - philosophy
+  - contemporary-philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

@@ -1,0 +1,57 @@
+id: buddhist-digital-resource-center-bdrc-buda
+catalogNo: 126
+title: Buddhist Digital Resource Center (BDRC / BUDA)
+titleLang: en
+localizedTitle:
+  zh: 佛教数字资源中心档案库（BDRC / BUDA）
+abbreviations:
+  - BDRC
+  - BUDA
+  - TBRC
+aliases:
+  - Tibetan Buddhist Resource Center
+  - Buddhist Digital Archives
+  - 藏文佛教文献
+  - Sanskrit Manuscripts
+  - Pali
+  - Tripiṭaka
+  - IIIF
+summary:
+  zh: 前身为藏文佛教资源中心（TBRC），现为藏文、梵文、巴利文与汉文佛教写本及刻本的大型开放数字馆藏，通过 BUDA 平台提供经论扫描影像、多版本大藏经目录及人物著作典据索引。
+  en: Formerly the Tibetan Buddhist Resource Center (TBRC), the Buddhist Digital Resource Center (BDRC) hosts an open archive of Tibetan, Sanskrit, Pali, and Chinese Buddhist manuscripts and blockprints through BUDA, with scanned images, canonical catalogues, and authority records.
+  de: Das aus dem Tibetan Buddhist Resource Center (TBRC) hervorgegangene Buddhist Digital Resource Center (BDRC) stellt über die Plattform BUDA Digitalisate tibetischer, sanskritischer, pali- und chinesischsprachiger Handschriften und Drucke sowie Kanonkataloge und Normdaten bereit.
+  fr: Issu du Tibetan Buddhist Resource Center (TBRC), le Buddhist Digital Resource Center (BDRC) donne accès via BUDA à une vaste bibliothèque numérique de manuscrits et xylographes bouddhiques tibétains, sanskrits, pālis et chinois, accompagnée de catalogues et notices d'autorité.
+  ja: 旧チベット仏教文献センター（TBRC）を前身とする仏教デジタルリソースセンター。BUDAプラットフォームを通じてチベット語・サンスクリット語・パーリ語・漢文の仏教写本・版本のスキャン画像、諸版大蔵経目録および著者・典拠索引を無償公開している。
+links:
+  - url: https://library.bdrc.io/
+    label:
+      zh: 打开 BDRC / BUDA
+      en: Open BDRC / BUDA
+      de: BDRC / BUDA öffnen
+      fr: Ouvrir BDRC / BUDA
+      ja: BDRC / BUDA を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+  - index-bibliography
+capabilities:
+  - facsimile
+  - metadata-index
+  - citation-locator
+  - full-text
+languages:
+  - bo
+  - sa
+  - pi
+  - zh
+  - en
+subjects:
+  - buddhist-indic
+  - east-asian
+  - manuscripts-philology
+  - philosophy
+  - ancient-medieval
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

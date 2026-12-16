@@ -1,0 +1,49 @@
+id: openaire-explore
+catalogNo: 185
+title: OpenAIRE Explore
+titleLang: en
+localizedTitle:
+  zh: OpenAIRE Explore 欧洲开放科研发现门户
+abbreviations:
+  - OpenAIRE
+aliases:
+  - OpenAIRE
+  - OpenAIRE Explore
+  - explore.openaire.eu
+  - European Open Science
+  - 欧洲开放科研发现门户
+summary:
+  zh: 依托 OpenAIRE 研究图谱的欧洲开放学术发现门户，聚合全欧高校机构库、博士论文、人文专著、开放期刊与资助项目成果，提供大规模去重检索记录。
+  en: The European scholarly discovery portal powered by the OpenAIRE Research Graph, aggregating institutional repositories, doctoral theses, humanities monographs, open journals, and funded research outputs across Europe.
+  de: Das auf dem OpenAIRE Research Graph basierende europäische Forschungsportal, das Hochschulrepositorien, Dissertationen, geisteswissenschaftliche Monographien, Open-Access-Zeitschriften und geförderte Forschungsergebnisse europaweit erschließt.
+  fr: Le portail européen de découverte scientifique reposant sur l'OpenAIRE Research Graph, fédérant dépôts institutionnels, thèses de doctorat, monographies en sciences humaines et revues ouvertes à l'échelle européenne.
+  ja: OpenAIRE 研究グラフに基づく欧州の学術発見ポータル。欧州全域の大学リポジトリ、博士論文、人文学単行本、オープン誌および助成研究成果を統合し、大規模な重複排除済みレコードを検索できる。
+links:
+  - url: https://explore.openaire.eu/
+    label:
+      zh: 打开 OpenAIRE Explore
+      en: Open OpenAIRE Explore
+      de: OpenAIRE Explore öffnen
+      fr: Ouvrir OpenAIRE Explore
+      ja: OpenAIRE Explore を開く
+    primary: true
+access: partial-oa
+kind:
+  - index-bibliography
+  - encyclopedia-papers
+capabilities:
+  - metadata-index
+  - citation-locator
+  - full-text
+languages:
+  - en
+  - de
+  - fr
+  - mul
+subjects:
+  - humanities
+  - history-of-science
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

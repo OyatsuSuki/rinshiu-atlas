@@ -1,0 +1,47 @@
+id: zenodo
+catalogNo: 183
+title: Zenodo
+titleLang: en
+localizedTitle:
+  zh: Zenodo 开放科研与数字人文仓储
+aliases:
+  - Zenodo
+  - zenodo.org
+  - CERN
+  - OpenAIRE
+  - 欧洲核子研究中心
+  - 开放科研与数字人文仓储
+summary:
+  zh: 由欧洲核子研究中心（CERN）与 OpenAIRE 运营的通用型非营利开放仓储，提供长期归档与 DOI 分配，广泛承载数字人文语料、哲学工作论文、会议资料与研究数据集。
+  en: A general-purpose nonprofit open repository operated by CERN and OpenAIRE, providing long-term preservation and DOI minting for digital humanities corpora, philosophical working papers, conference materials, and datasets.
+  de: Ein von CERN und OpenAIRE betriebenes gemeinnütziges Open-Access-Repositorium mit Langzeitarchivierung und DOI-Vergabe für digital-humanistische Korpora, philosophische Arbeitspapiere, Tagungsmaterialien und Forschungsdaten.
+  fr: Dépôt ouvert généraliste sans but lucratif exploité par le CERN et OpenAIRE, assurant l'archivage pérenne et l'attribution de DOI pour les corpus d'humanités numériques, documents de travail philosophiques et jeux de données.
+  ja: 欧州原子核研究機構（CERN）と OpenAIRE が運営する非営利の汎用オープンリポジトリ。長期保存と DOI 付与を提供し、デジタル・ヒューマニティーズのコーパスや哲学のワーキングペーパー、研究データセットを広く収蔵している。
+links:
+  - url: https://zenodo.org/
+    label:
+      zh: 打开 Zenodo
+      en: Open Zenodo
+      de: Zenodo öffnen
+      fr: Ouvrir Zenodo
+      ja: Zenodo を開く
+    primary: true
+access: open
+kind:
+  - encyclopedia-papers
+  - digital-archive
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+  - citation-locator
+languages:
+  - en
+  - mul
+subjects:
+  - humanities
+  - history-of-science
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

@@ -1,0 +1,48 @@
+id: erudit
+catalogNo: 193
+title: Érudit
+titleLang: fr
+localizedTitle:
+  zh: Érudit 法语人文社科期刊平台
+aliases:
+  - Érudit
+  - Erudit
+  - erudit.org
+  - Université de Montréal
+  - Université Laval
+  - UQAM
+  - 法语人文社科期刊平台
+summary:
+  zh: 蒙特利尔大学、拉瓦尔大学与 UQAM 校际联盟共建的北美法语人文社科出版平台，汇聚数百种哲学、史学与文化研究期刊、专著、会议录及硕博论文，过刊与多数内容免费开放。
+  en: A Francophone humanities and social sciences publishing consortium backed by Université de Montréal, Université Laval, and UQAM, hosting hundreds of journals, books, theses, and research reports in philosophy, history, and cultural studies with open backfiles and immediate-OA titles.
+  de: Eine französischsprachige geistes- und sozialwissenschaftliche Publikationsplattform der Universitäten Montreal, Laval und UQAM, die hunderte Zeitschriften, Bücher, Hochschulschriften und Tagungsbände mit frei zugänglichen Archiven bündelt.
+  fr: Plateforme interuniversitaire francophone de diffusion en sciences humaines et sociales portée par l'Université de Montréal, l'Université Laval et l'UQAM, réunissant des centaines de revues, livres, actes, thèses et rapports de recherche largement accessibles gratuitement.
+  ja: モントリオール大学・ラヴァル大学・UQAM の大学間コンソーシアムによる北米フランス語圏の人文・社会科学出版プラットフォーム。哲学・歴史学等の数百誌の学術誌（バックナンバー無償）や書籍・学位論文を収録している。
+links:
+  - url: https://www.erudit.org/
+    label:
+      zh: 打开 Érudit
+      en: Open Érudit
+      de: Érudit öffnen
+      fr: Ouvrir Érudit
+      ja: Érudit を開く
+    primary: true
+access: partial-oa
+kind:
+  - encyclopedia-papers
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+  - citation-locator
+languages:
+  - fr
+  - en
+subjects:
+  - humanities
+  - philosophy
+  - contemporary-philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

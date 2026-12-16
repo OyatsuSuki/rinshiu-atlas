@@ -1,0 +1,48 @@
+id: calames
+catalogNo: 151
+title: Calames
+titleLang: fr
+localizedTitle:
+  zh: 法国高校与研究机构手稿档案联合目录（Calames）
+  en: Calames – French Academic Archives and Manuscripts Catalogue
+abbreviations:
+  - ABES
+  - EAD
+aliases:
+  - Catalogue en ligne des archives et des manuscrits de l'enseignement supérieur
+  - ABES
+  - Manuscrits universitaires France
+  - 法国高校手稿联合目录
+summary:
+  zh: 法国高等教育书目局（ABES）维护的在线联合总目，采用 EAD 标准著录法国各大学及研究型图书馆藏中世纪写本、学者手稿、书信档案与遗稿藏品，是定位法语一手档案的必备入口。
+  en: Maintained by ABES, Calames is an EAD-based union catalog describing medieval manuscripts, scholars' papers, correspondence archives, and literary estates held in French university and research libraries.
+  de: Der von der ABES auf Basis des EAD-Standards geführte Online-Katalog erschließt mittelalterliche Handschriften, Gelehrtennachlässe, Briefsammlungen und Archivbestände in französischen Hochschul- und Forschungsbibliotheken.
+  fr: Administré par l'ABES selon la norme EAD, Calames est le catalogue en ligne des manuscrits médiévaux, archives de chercheurs, correspondances et fonds d'érudition conservés dans les bibliothèques de l'enseignement supérieur et de la recherche.
+  ja: フランス高等教育書誌庁（ABES）が EAD 規格に基づき運営する総合目録。フランスの大学図書館や研究図書館が所蔵する中世写本、学者自筆稿、書簡アーカイブ、遺稿コレクションの所在検索に不可欠な窓口である。
+links:
+  - url: https://calames.abes.fr/
+    label:
+      zh: 打开 Calames 手稿目录
+      en: Open Calames
+      de: Calames öffnen
+      fr: Ouvrir Calames
+      ja: Calames を開く
+    primary: true
+access: index-only
+kind:
+  - index-bibliography
+capabilities:
+  - metadata-index
+  - citation-locator
+languages:
+  - fr
+  - la
+  - mul
+subjects:
+  - manuscripts-philology
+  - ancient-medieval
+  - early-modern
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

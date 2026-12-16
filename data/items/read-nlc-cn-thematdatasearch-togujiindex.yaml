@@ -1,0 +1,50 @@
+id: read-nlc-cn-thematdatasearch-togujiindex
+catalogNo: 190
+title: 中华古籍资源库
+titleLang: zh
+localizedTitle:
+  zh: 中国国家图书馆中华古籍资源库
+  en: National Library of China Chinese Rare Books Repository
+  ja: 中国国家図書館中華古籍資源庫
+abbreviations:
+  - NLC
+aliases:
+  - 中华古籍资源库
+  - 中国国家图书馆
+  - 国家古籍保护中心
+  - National Library of China
+  - 敦煌遗珍
+  - 赵城金藏
+  - read.nlc.cn
+summary:
+  zh: 中国国家图书馆（国家古籍保护中心）联合全国藏馆建设的公益古籍影像库，涵盖数字古籍、敦煌遗珍、赵城金藏、数字方志与碑帖菁华等专题，免登录即可在线检索并阅览高清善本影像。
+  en: A public digital rare-book repository maintained by the National Library of China (National Center for Preservation and Conservation of Ancient Books), providing registration-free online viewing and search across classical editions, Dunhuang manuscripts, the Zhaocheng Jin Tripitaka, gazetteers, and rubbings.
+  de: Das öffentliche digitale Altbestandsrepositorium der Chinesischen Nationalbibliothek (NLC), das ohne Anmeldung Online-Einsicht und Suche in historischen Drucken, Dunhuang-Handschriften, dem Zhaocheng-Jin-Kanon, Regionalchroniken und Abreibungen ermöglicht.
+  fr: Le dépôt numérique public de livres anciens de la Bibliothèque nationale de Chine (NLC), offrant sans inscription la consultation en ligne et la recherche parmi les éditions rares, manuscrits de Dunhuang, le canon de Zhaocheng Jin, monographies locales et estampages.
+  ja: 中国国家図書館（国家古籍保護中心）が全国所蔵機関と連携して構築した公益古典籍画像データベース。漢籍善本、敦煌遺書、趙城金蔵、地方志、碑帖資料を登録不要でオンライン検索・高精細閲覧できる。
+links:
+  - url: http://read.nlc.cn/thematDataSearch/toGujiIndex
+    label:
+      zh: 打开中华古籍资源库
+      en: Open NLC Rare Books
+      de: NLC-Altbestände öffnen
+      fr: Ouvrir le fonds ancien NLC
+      ja: 中華古籍資源庫を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - metadata-index
+  - citation-locator
+languages:
+  - zh
+subjects:
+  - east-asian
+  - manuscripts-philology
+  - buddhist-indic
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

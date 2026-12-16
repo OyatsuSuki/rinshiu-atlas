@@ -1,0 +1,53 @@
+id: online-library-of-liberty-oll
+catalogNo: 103
+title: Online Library of Liberty (OLL)
+titleLang: en
+localizedTitle:
+  zh: 自由在线图书馆
+abbreviations:
+  - OLL
+aliases:
+  - Liberty Fund
+  - John Locke
+  - Adam Smith
+  - John Stuart Mill
+  - Hugo Grotius
+  - Samuel Pufendorf
+  - David Hume
+  - 政治哲学
+summary:
+  zh: Liberty Fund 维护的经典电子图书馆，免费提供政治哲学、法哲学、道德哲学与经济学权威校订本（涵盖洛克、休谟、亚当·斯密、密尔、格劳秀斯与普芬道夫等），支持在线阅读与多格式下载。
+  en: Curated by Liberty Fund, the Online Library of Liberty (OLL) provides authoritative scholarly editions in political, legal, moral philosophy, and economics—from Grotius and Locke to Hume, Smith, and Mill—for online reading and multi-format download.
+  de: Die vom Liberty Fund betreute Online Library of Liberty (OLL) stellt maßgebliche Werkausgaben der politischen Philosophie, Rechts- und Moralphilosophie sowie Ökonomie – etwa von Grotius, Pufendorf, Locke, Hume, Smith und Mill – frei online und zum Download bereit.
+  fr: Maintenue par le Liberty Fund, l'Online Library of Liberty (OLL) donne un accès libre à des éditions critiques de référence en philosophie politique, juridique, morale et économique (Grotius, Locke, Hume, Smith, Mill), consultables en ligne et téléchargeables.
+  ja: Liberty Fund が運営するオンライン古典図書館。ロック、ヒューム、アダム・スミス、J・S・ミル、グロティウス、プーフェンドルフなど政治・法・道徳哲学および経済学の標準校訂版を無償公開し、各種形式でのダウンロードに対応する。
+links:
+  - url: https://oll.libertyfund.org/
+    label:
+      zh: 打开自由在线图书馆 (OLL)
+      en: Open Online Library of Liberty (OLL)
+      de: Online Library of Liberty (OLL) öffnen
+      fr: Ouvrir Online Library of Liberty (OLL)
+      ja: Online Library of Liberty (OLL) を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - download
+  - citation-locator
+  - metadata-index
+languages:
+  - en
+  - fr
+  - de
+  - la
+subjects:
+  - philosophy
+  - early-modern
+  - hume
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

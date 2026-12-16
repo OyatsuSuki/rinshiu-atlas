@@ -1,0 +1,48 @@
+id: sudoc-systeme-universitaire-de-documentation
+catalogNo: 147
+title: SUDOC – Système Universitaire de Documentation
+titleLang: fr
+localizedTitle:
+  zh: 法国高校与研究图书馆联合目录（SUDOC）
+  en: SUDOC – French Academic Union Catalogue
+  fr: Catalogue SUDOC
+abbreviations:
+  - SUDOC
+  - ABES
+aliases:
+  - Système Universitaire de Documentation
+  - Catalogue SUDOC
+  - Agence bibliographique de l'enseignement supérieur
+  - ABES
+  - 法国高校联合目录
+summary:
+  zh: ABES 管理的法国国家级高校与科研图书馆联合总目，收录法国数千家高校及研究机构的图书、连续出版物、古籍与法国博士论文书目记录，是核验法语学术文献与博士论文的基准目录。
+  en: Managed by ABES, SUDOC is France's national union catalog for university and research libraries, indexing books, periodicals, early printed holdings, and French doctoral theses across thousands of institutions.
+  de: Das von der ABES betriebene französische Verbundsystem SUDOC verzeichnet Monographien, Zeitschriften, Altbestände und französische Dissertationen aus tausenden Hochschul- und Forschungsbibliotheken.
+  fr: Géré par l'ABES, le catalogue collectif national SUDOC recense les livres, périodiques, fonds anciens et thèses de doctorat conservés dans les bibliothèques universitaires et de recherche françaises.
+  ja: フランス高等教育書誌庁（ABES）が管理する国立大学・研究図書館総合目録。全国の大学・研究機関が所蔵する図書、逐次刊行物、貴重書およびフランス博士論文の書誌典拠を提供する。
+links:
+  - url: https://www.sudoc.abes.fr/
+    label:
+      zh: 打开 SUDOC 联合目录
+      en: Open SUDOC Catalogue
+      de: SUDOC-Katalog öffnen
+      fr: Ouvrir le catalogue SUDOC
+      ja: SUDOC 総合目録を開く
+    primary: true
+access: index-only
+kind:
+  - index-bibliography
+capabilities:
+  - metadata-index
+  - citation-locator
+languages:
+  - fr
+  - mul
+subjects:
+  - humanities
+  - philosophy
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

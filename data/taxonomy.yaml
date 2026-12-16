@@ -157,6 +157,62 @@ languages:
       de: Chinesisch
       fr: Chinois
       ja: 中国語
+  - id: it
+    label:
+      zh: 意大利语
+      en: Italian
+      de: Italienisch
+      fr: Italien
+      ja: イタリア語
+  - id: es
+    label:
+      zh: 西班牙语
+      en: Spanish
+      de: Spanisch
+      fr: Espagnol
+      ja: スペイン語
+  - id: sa
+    label:
+      zh: 梵语
+      en: Sanskrit
+      de: Sanskrit
+      fr: Sanscrit
+      ja: サンスクリット語
+  - id: pi
+    label:
+      zh: 巴利语
+      en: Pali
+      de: Pali
+      fr: Pali
+      ja: パーリ語
+  - id: bo
+    label:
+      zh: 藏语
+      en: Tibetan
+      de: Tibetisch
+      fr: Tibétain
+      ja: チベット語
+  - id: ar
+    label:
+      zh: 阿拉伯语
+      en: Arabic
+      de: Arabisch
+      fr: Arabe
+      ja: アラビア語
+  - id: he
+    label:
+      zh: 希伯来语
+      en: Hebrew
+      de: Hebräisch
+      fr: Hébreu
+      ja: ヘブライ語
+  - id: ru
+    label:
+      zh: 俄语
+      en: Russian
+      de: Russisch
+      fr: Russe
+      ja: ロシア語
   - id: mul
     label:
       zh: 多语种
@@ -393,12 +449,61 @@ subjects:
       fr: Antiquité & Moyen Âge
       ja: 古代・中世
   - id: contemporary-philosophy
+    featured: true
     label:
       zh: 现当代哲学
       en: Contemporary Philosophy
       de: Gegenwartsphilosophie
       fr: Philosophie contemporaine
       ja: 現代哲学
+  - id: phenomenology
+    featured: true
+    label:
+      zh: 现象学
+      en: Phenomenology
+      de: Phänomenologie
+      fr: Phénoménologie
+      ja: 現象学
+  - id: east-asian
+    featured: true
+    label:
+      zh: 东亚古籍与思想
+      en: East Asian Classics
+      de: Ostasiatische Klassik
+      fr: Classiques d’Asie de l’Est
+      ja: 東アジア古典籍
+  - id: buddhist-indic
+    featured: true
+    label:
+      zh: 佛典与印度哲学
+      en: Buddhist & Indic Studies
+      de: Buddhismus & Indologie
+      fr: Études bouddhiques & indiennes
+      ja: 仏典・インド哲学
+  - id: islamic-judaic
+    featured: true
+    label:
+      zh: 伊斯兰与犹太思想
+      en: Islamic & Jewish Thought
+      de: Islamische & Jüdische Philosophie
+      fr: Pensée islamique & juive
+      ja: イスラーム・ユダヤ思想
+  - id: history-of-science
+    featured: true
+    label:
+      zh: 科学史与数学哲学
+      en: History of Science
+      de: Wissenschaftsgeschichte
+      fr: Histoire des sciences
+      ja: 科学史・数学哲学
+  - id: manuscripts-philology
+    featured: true
+    label:
+      zh: 写本、文献学与数字人文
+      en: Manuscripts & Digital Philology
+      de: Handschriften & Digitale Philologie
+      fr: Manuscrits & philologie numérique
+      ja: 写本・文献学・デジタル人文学
   - id: humanities
     featured: true
     label:

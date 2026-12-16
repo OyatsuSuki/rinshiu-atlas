@@ -1,0 +1,49 @@
+id: dwds-digitales-worterbuch-der-deutschen-sprache
+catalogNo: 135
+title: DWDS – Digitales Wörterbuch der deutschen Sprache
+titleLang: de
+localizedTitle:
+  zh: 柏林—勃兰登堡科学院德语数字词典（DWDS）
+  en: DWDS – Digital Dictionary of the German Language
+abbreviations:
+  - DWDS
+  - BBAW
+  - DTA
+  - DWB
+aliases:
+  - Digitales Wörterbuch der deutschen Sprache
+  - Berlin-Brandenburgische Akademie der Wissenschaften
+  - Deutsches Textarchiv
+  - Pfeifer Etymologisches Wörterbuch
+  - 柏林—勃兰登堡科学院
+summary:
+  zh: 柏林—勃兰登堡科学院主持的长期德语词汇与历史语料基础设施，整合现代词典、普法伊费尔词源词典、DWB 修订本与 DTA 历史语料库，支持检索 16 世纪至今的词频历时曲线与语境搭配。
+  en: Maintained by the Berlin-Brandenburg Academy of Sciences and Humanities, DWDS combines contemporary dictionaries, Pfeifer's etymological dictionary, the revised DWB, and the Deutsches Textarchiv corpus to trace German word frequencies and collocations since the 16th century.
+  de: Das Langzeitvorhaben der Berlin-Brandenburgischen Akademie der Wissenschaften verbindet Gegenwarts- und Etymologiewörterbücher (Pfeifer), die Neubearbeitung des DWB sowie historische Korpora wie das Deutsche Textarchiv mit diachronen Frequenz- und Kookkurrenzanalysen seit dem 16. Jahrhundert.
+  fr: Porté par l'Académie des sciences de Berlin-Brandebourg, le DWDS associe dictionnaires contemporains, dictionnaire étymologique de Pfeifer, révision du DWB et corpus historiques (Deutsches Textarchiv) pour suivre l'évolution des fréquences et des cooccurrences depuis le XVIe siècle.
+  ja: ベルリン＝ブランデンブルク科学アカデミーが運営するドイツ語語彙・歴史コーパス基盤。現代語辞典、プファイファー語源辞典、改訂版DWB、DTA歴史コーパスを統合し、16世紀以降の語彙頻度推移と共起を検索できる。
+links:
+  - url: https://www.dwds.de/
+    label:
+      zh: 打开 DWDS 德语数字词典
+      en: Open DWDS
+      de: DWDS öffnen
+      fr: Ouvrir le DWDS
+      ja: DWDS を開く
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+capabilities:
+  - lexicon-search
+  - full-text
+  - citation-locator
+languages:
+  - de
+subjects:
+  - manuscripts-philology
+  - philosophy
+  - humanities
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

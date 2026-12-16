@@ -1,0 +1,51 @@
+id: edition-open-sources
+catalogNo: 161
+title: Edition Open Sources
+titleLang: en
+localizedTitle:
+  zh: 马普科学史研究所开放原典丛书（Edition Open Sources）
+abbreviations:
+  - EOS
+  - MPIWG
+aliases:
+  - Max Planck Institute for the History of Science
+  - MPIWG
+  - University of Oklahoma Libraries
+  - 马克斯·普朗克科学史研究所
+  - Edition Open Sources
+summary:
+  zh: 专注科学史与自然哲学罕见原典、手稿转录、英译与学术笺注的开放出版档案（MPIWG 与俄克拉荷马大学图书馆合作），虽已停止新增卷次，既有原典与影印文本仍永久免费阅读与下载。
+  en: An open-access archive from the Max Planck Institute for the History of Science and University of Oklahoma Libraries publishing rare primary sources, manuscript transcriptions, translations, and scholarly commentaries in the history of science and natural philosophy; no longer adding new volumes, its backlist remains permanently open.
+  de: Das vom Max-Planck-Institut für Wissenschaftsgeschichte und den University of Oklahoma Libraries getragene Open-Access-Archiv bietet Editionen seltener Quellen, Transkriptionen, Übersetzungen und Kommentare zur Wissenschafts- und Naturphilosophiegeschichte dauerhaft frei an.
+  fr: Archive ouverte dédiée aux sources rares, transcriptions de manuscrits, traductions et commentaires savants en histoire des sciences et philosophie naturelle (MPIWG et University of Oklahoma Libraries) ; bien que close aux nouveaux titres, sa collection reste librement consultable et téléchargeable.
+  ja: マックス・プランク科学史研究所（MPIWG）とオクラホマ大学図書館による科学史・自然哲学の稀覯原典オープン出版アーカイブ。新規刊行は終了しているが、既刊の原典翻刻・英訳・学術注釈および影印本は恒久的に無料閲覧・ダウンロード可能。
+links:
+  - url: https://edition-open-sources.org/
+    label:
+      zh: 打开 Edition Open Sources
+      en: Open Edition Open Sources
+      de: Edition Open Sources öffnen
+      fr: Ouvrir Edition Open Sources
+      ja: Edition Open Sources を開く
+    primary: true
+access: open
+kind:
+  - oa-books-publisher
+  - digital-edition
+capabilities:
+  - full-text
+  - facsimile
+  - download
+languages:
+  - en
+  - de
+  - la
+  - mul
+subjects:
+  - history-of-science
+  - early-modern
+  - philosophy
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

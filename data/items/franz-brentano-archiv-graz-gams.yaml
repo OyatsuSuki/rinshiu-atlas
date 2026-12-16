@@ -1,0 +1,49 @@
+id: franz-brentano-archiv-graz-gams
+catalogNo: 86
+title: Franz Brentano Archiv Graz (GAMS)
+titleLang: de
+localizedTitle:
+  zh: 格拉茨布伦塔诺档案数字版
+abbreviations:
+  - GAMS
+aliases:
+  - Franz Brentano
+  - GAMS
+  - Universität Graz
+  - Houghton Library
+  - Austrian Philosophy
+  - 布伦塔诺
+  - フランツ・ブレンターノ
+summary:
+  zh: 格拉茨大学与哈佛大学霍顿图书馆合作建设的弗朗茨·布伦塔诺数字档案。依托 GAMS 平台开放布伦塔诺逻辑学手稿与往来书信的在线校订文本，用以追溯现象学与奥地利哲学源流。
+  en: A digital edition hosted on the University of Graz's GAMS repository in collaboration with Harvard's Houghton Library. It publishes critical online transcriptions of Franz Brentano's logical manuscripts and correspondence, illuminating the roots of phenomenology and Austrian philosophy.
+  de: Eine digitale Edition auf der Plattform GAMS der Universität Graz in Kooperation mit der Houghton Library (Harvard). Sie erschließt Manuskripte Franz Brentanos etwa zur Logik sowie seinen Briefwechsel und dokumentiert die Ursprünge der Phänomenologie und österreichischen Philosophie.
+  fr: Édition numérique hébergée sur la plateforme GAMS de l'Université de Graz en collaboration avec la Houghton Library de Harvard. Elle publie les manuscrits logiques et la correspondance de Franz Brentano, retraçant les origines de la phénoménologie et de la philosophie autrichienne.
+  ja: グラーツ大学の GAMS 基盤上でハーバード大学ホートン図書館と連携して公開されるフランツ・ブレンターノ・アーカイブ。論理学草稿や往復書簡の校訂テキストを提供し、現象学とオーストリア哲学の源流を辿る。
+links:
+  - url: https://gams.uni-graz.at/context:bag
+    label:
+      zh: 打开 Brentano Archiv (GAMS)
+      en: Open Brentano Archive (GAMS)
+      de: Brentano Archiv (GAMS) öffnen
+      fr: Ouvrir Brentano Archiv (GAMS)
+      ja: Brentano Archiv (GAMS) を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - metadata-index
+languages:
+  - de
+  - en
+  - la
+subjects:
+  - philosophy
+  - phenomenology
+  - contemporary-philosophy
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

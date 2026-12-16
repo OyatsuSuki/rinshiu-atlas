@@ -1,0 +1,48 @@
+id: foucault-fiches-de-lecture-ffl
+catalogNo: 74
+title: Foucault Fiches de Lecture (FFL)
+titleLang: fr
+localizedTitle:
+  zh: 福柯读书卡片数字档案
+abbreviations:
+  - FFL
+aliases:
+  - Michel Foucault
+  - FFL
+  - EMAN
+  - BnF
+  - CAPHÉS
+  - ENS de Lyon
+  - 福柯
+  - ミシェル・フーコー
+summary:
+  zh: 依托 EMAN 平台、由 CNRS 与里昂高师、巴黎高师及法国国家图书馆协作建设的福柯档案库。开放数千页福柯读书笔记卡片的高清影印、转写与档案箱索引，还原其著作与课程的案头文献脉络。
+  en: A digital archive hosted on EMAN by CNRS, ENS de Lyon, CAPHÉS, and the BnF, opening thousands of pages of Michel Foucault's reading notes. High-resolution facsimiles, transcriptions, and box-level indices trace the documentary groundwork behind his books and lectures.
+  de: Ein auf EMAN gehostetes Digitalarchiv von CNRS, ENS de Lyon, CAPHÉS und BnF zu tausenden Lektürenotizkarten Michel Foucaults. Hochauflösende Faksimiles, Transkriptionen und Archivschachtel-Indizes rekonstruieren die Quellengrundlage seiner Werke und Vorlesungen.
+  fr: Archive numérique hébergée sur EMAN par le CNRS, l'ENS de Lyon, le CAPHÉS et la BnF, donnant accès à plusieurs milliers de fiches de lecture de Michel Foucault. Fac-similés, transcriptions et inventaires par boîtes restituent l'atelier documentaire de son œuvre et de ses cours.
+  ja: EMAN基盤上で CNRS・リヨン高等師範学校・パリ高等師範学校・フランス国立図書館が公開するミシェル・フーコーの読書カード・アーカイブ。数千頁の自筆カードの高精細画像、翻刻、アーカイブ箱別索引を提供し、著作と講義の文献的背景を辿る。
+links:
+  - url: https://eman-archives.org/Foucault-fiches/
+    label:
+      zh: 打开 FFL
+      en: Open FFL
+      de: FFL öffnen
+      fr: Ouvrir FFL
+      ja: FFL を開く
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - full-text
+  - facsimile
+  - metadata-index
+languages:
+  - fr
+subjects:
+  - philosophy
+  - contemporary-philosophy
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

@@ -1,0 +1,49 @@
+id: the-newton-project
+catalogNo: 92
+title: The Newton Project
+titleLang: en
+localizedTitle:
+  zh: 牛顿手稿与著作数字工程
+aliases:
+  - Isaac Newton
+  - University of Oxford
+  - Principia
+  - TEI-P5
+  - MathML
+  - Alchemy
+  - 牛顿
+  - アイザック・ニュートン
+summary:
+  zh: 牛津大学主导的艾萨克·牛顿手稿与印本数字出版工程。以 TEI-P5 与 MathML 标准全面开放牛顿科学、神学、炼金术及造币厂文献的外交转写版与规范阅读版，并支持查阅原始 XML 编码。
+  en: A University of Oxford digital edition publishing Isaac Newton's scientific, theological, alchemical, and Royal Mint manuscripts alongside printed works. Encoded in TEI-P5 and MathML, it provides both diplomatic and normalized reading texts with direct access to the underlying XML.
+  de: Eine an der University of Oxford angesiedelte digitale Ausgabe von Isaac Newtons Schriften und Manuskripten zu Naturforschung, Theologie, Alchemie und Münzwesen. In TEI-P5 und MathML kodiert, stellt sie diplomatische und normalisierte Lesefassungen samt XML-Quelltext bereit.
+  fr: Édition numérique de l'Université d'Oxford publiant les manuscrits et imprimés scientifiques, théologiques, alchimiques et monétaires d'Isaac Newton. Encodée en TEI-P5 et MathML, elle propose des transcriptions diplomatiques et normalisées ainsi que l'accès direct aux fichiers XML.
+  ja: オックスフォード大学が主導するアイザック・ニュートン草稿・著作デジタル出版計画。科学・神学・錬金術・造幣局関連資料を TEI-P5 および MathML で公開し、厳密翻刻版・標準閲覧版と XML ソースへの直接アクセスを提供する。
+links:
+  - url: https://www.newtonproject.ox.ac.uk/
+    label:
+      zh: 打开 The Newton Project
+      en: Open The Newton Project
+      de: The Newton Project öffnen
+      fr: Ouvrir The Newton Project
+      ja: The Newton Project を開く
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - variant-compare
+  - download
+languages:
+  - en
+  - la
+  - fr
+subjects:
+  - history-of-science
+  - early-modern
+  - philosophy
+  - manuscripts-philology
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2

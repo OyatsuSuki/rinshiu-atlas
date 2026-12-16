@@ -1,0 +1,48 @@
+id: diva-portal
+catalogNo: 188
+title: DiVA Portal
+titleLang: en
+localizedTitle:
+  zh: DiVA 北欧高校学术出版与论文仓储
+abbreviations:
+  - DiVA
+aliases:
+  - DiVA
+  - DiVA Portal
+  - Digitala Vetenskapliga Arkivet
+  - Uppsala University Library
+  - Nordic universities
+  - 北欧高校学术出版仓储
+summary:
+  zh: 由乌普萨拉大学图书馆及瑞典、北欧 50 余所高校共建的数字学术档案库，收录海量哲学、人文与思想史博士论文、研究报告及开放专著全文 PDF。
+  en: A shared digital academic archive maintained by Uppsala University Library and over 50 Nordic universities and research institutions, providing open full-text PDFs of doctoral theses, research reports, and monographs in philosophy and the humanities.
+  de: Ein gemeinsames digitales Forschungsarchiv der Universitätsbibliothek Uppsala und über 50 nordischer Hochschulen mit frei zugänglichen PDF-Volltexten von Dissertationen, Forschungsberichten und Monographien aus Philosophie und Geisteswissenschaften.
+  fr: Archive académique numérique mutualisée par la bibliothèque de l'Université d'Uppsala et plus de 50 établissements nordiques, donnant accès en PDF aux thèses de doctorat, rapports de recherche et monographies en philosophie et sciences humaines.
+  ja: ウプサラ大学図書館および北欧 50 以上の大学・研究機関が共同運営する学術リポジトリ。哲学・人文学・思想史分野の博士論文や研究報告、単行本の全文 PDF を無償公開している。
+links:
+  - url: https://www.diva-portal.org/
+    label:
+      zh: 打开 DiVA Portal
+      en: Open DiVA Portal
+      de: DiVA Portal öffnen
+      fr: Ouvrir DiVA Portal
+      ja: DiVA Portal を開く
+    primary: true
+access: open
+kind:
+  - encyclopedia-papers
+  - index-bibliography
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+  - citation-locator
+languages:
+  - en
+  - mul
+subjects:
+  - humanities
+  - philosophy
+addedAt: 2026-12-17
+verifiedAt: 2026-12-17
+sourceBatch: expansion-v2
