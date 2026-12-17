@@ -44,7 +44,7 @@ describe('home catalog shelves', () => {
       } else {
         expect(shelves.map(({ id, items }) => [id, items.length])).toEqual([
           ['de', 68],
-          ['en', 48],
+          ['en', 49],
           ['fr', 25],
           ['classical', 17],
           ['east-asian-lang', 17],

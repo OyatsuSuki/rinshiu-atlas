@@ -75,13 +75,13 @@ const ORIGINAL_60_URLS = [
 ];
 
 describe('V1 seed catalog data integrity and 60-URL completeness', () => {
-  it('loads all 198 validated projects with contiguous catalogNo 1..198 and full 5-language summaries', () => {
+  it('loads all 199 validated projects with contiguous catalogNo 1..199 and full 5-language summaries', () => {
     const dataset = loadCatalogFromDir(process.cwd(), false);
-    expect(dataset.items.length).toBe(198);
-    expect(dataset.ruler.totalOpenCount).toBe(198);
+    expect(dataset.items.length).toBe(199);
+    expect(dataset.ruler.totalOpenCount).toBe(199);
 
     const nos = dataset.items.map((item) => item.catalogNo);
-    expect(nos).toEqual(Array.from({ length: 198 }, (_, i) => i + 1));
+    expect(nos).toEqual(Array.from({ length: 199 }, (_, i) => i + 1));
 
     for (const item of dataset.items) {
       for (const locale of LOCALES) {
@@ -149,6 +149,9 @@ describe('V1 seed catalog data integrity and 60-URL completeness', () => {
     checkHit('MWG', 'mwg-digital-max-weber-gesamtausgabe');
     checkHit('CTEXT', 'chinese-text-project-ctext');
     checkHit('Sefaria', 'sefaria');
+    checkHit('SMP', 'shanghai-municipal-police-files');
+    checkHit('M1750', 'shanghai-municipal-police-files');
+    checkHit('工部局', 'shanghai-municipal-police-files');
   });
 
   it('tracks a valid preview record for every catalog item and verifies every captured WebP exists on disk', () => {
@@ -174,6 +177,6 @@ describe('V1 seed catalog data integrity and 60-URL completeness', () => {
       }
     }
 
-    expect(capturedCount).toBeGreaterThanOrEqual(196);
+    expect(capturedCount).toBeGreaterThanOrEqual(197);
   });
 });

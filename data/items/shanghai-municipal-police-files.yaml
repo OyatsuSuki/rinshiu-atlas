@@ -1,0 +1,85 @@
+id: shanghai-municipal-police-files
+catalogNo: 199
+title: Shanghai Municipal Police Files, 1894–1949
+titleLang: en
+localizedTitle:
+  zh: 上海公共租界工部局警务处档案（1894–1949）全文检索库
+  ja: 上海共同租界工部局警務処アーカイブ（1894–1949）全文検索庫
+abbreviations:
+  - SMP
+  - M1750
+  - RG 263
+aliases:
+  - 上海公共租界工部局警务处档案
+  - 上海工部局警务处档案
+  - 公共租界巡捕房档案
+  - Shanghai Municipal Police
+  - NARA M1750
+  - NARA RG 263
+  - Virtual Shanghai
+  - Rui Yang
+  - 杨睿
+summary:
+  zh: 美国国家档案馆 RG 263（缩微号 M1750）上海公共租界工部局警务处档案（1894–1949）开源重制版，覆盖 3,878 卷宗、约 9 万页，以视觉大模型重新转录英文打字稿并配中文对照译文，逐页并列 Internet Archive 原件影像，支持中英全文布尔检索与目录浏览。
+  en: An open bilingual, full-text searchable digital edition of the Shanghai Municipal Police Files (1894–1949; U.S. National Archives RG 263, microfilm M1750), covering 3,878 files (~90,000 pages) re-transcribed with a vision language model alongside parallel Chinese translations and side-by-side Internet Archive scans.
+  de: Offene, zweisprachige Volltextausgabe der Akten der Shanghai Municipal Police (1894–1949; U.S. National Archives RG 263, Mikrofilm M1750) mit 3.878 Akten (~90.000 Seiten), neu transkribiert mit einem Vision-Sprachmodell, begleitet von chinesischen Parallelübersetzungen und verknüpften Internet-Archive-Faksimiles.
+  fr: Édition numérique ouverte, bilingue et interrogeable en plein texte des archives de la Shanghai Municipal Police (1894–1949 ; NARA RG 263, microfilm M1750), couvrant 3 878 dossiers (~90 000 pages) retranscrits par modèle vision-langage avec traduction chinoise en regard et fac-similés d’Internet Archive.
+  ja: 米国国立公文書館 RG 263（マイクロフィルム M1750）所蔵の上海共同租界工部局警務処アーカイブ（1894–1949、全3,878件・約9万頁）のオープン全文検索版。視覚言語モデルによる英文再翻刻と中国語対訳、Internet Archive の原件スキャン画像を頁ごとに並列表示し、英中全文検索・目録閲覧に対応する。
+notes:
+  zh: "由杨睿（Rui Yang）整理制作，原件扫描依托 Christian Henriot 主持的 Virtual Shanghai / bnAsie 项目发布在 Internet Archive 上的公有领域影像。英文转录与中文译文为大模型生成，引用前请对照每页左侧原件影像核验手写中文人名、数字、日期与门牌号。"
+  en: "Built by Rui Yang on public-domain scans hosted on Internet Archive (originally digitised by Christian Henriot’s Virtual Shanghai / bnAsie project). Transcriptions and Chinese translations are model-generated; always verify handwritten Chinese names, numerals, dates, and street numbers against the side-by-side original scan before citing."
+  de: "Erstellt von Rui Yang auf Grundlage gemeinfreier Scans auf Internet Archive (digitalisiert vom Projekt Virtual Shanghai / bnAsie unter Christian Henriot). Transkriptionen und Übersetzungen sind modellgeneriert; handschriftliche chinesische Namen, Zahlen, Daten und Adressen vor dem Zitieren am parallelen Faksimile prüfen."
+  fr: "Réalisé par Rui Yang à partir des numérisations du domaine public hébergées sur Internet Archive (projet Virtual Shanghai / bnAsie dirigé par Christian Henriot). Les transcriptions et traductions étant générées par modèle, vérifiez toujours les noms chinois manuscrits, chiffres, dates et adresses sur le fac-similé avant de citer."
+  ja: "楊睿（Rui Yang）氏制作。Internet Archive 公開のパブリックドメイン画像（Virtual Shanghai / bnAsie プロジェクト撮影）に基づく。翻刻および中国語訳はモデル生成のため、手書きの中国語人名・数値・日付・番地は引用前に必ず並列表示の原件画像で照合してください。"
+links:
+  - url: https://ray-bot-ai.github.io/smp-files/
+    label:
+      zh: 打开上海工部局警务处档案（SMP Files）
+      en: Open Shanghai Municipal Police Files
+      de: Shanghai Municipal Police Files öffnen
+      fr: Ouvrir Shanghai Municipal Police Files
+      ja: Shanghai Municipal Police Files を開く
+    primary: true
+  - url: https://ray-bot-ai.github.io/smp-files/search.html
+    label:
+      zh: 中英全文检索
+      en: Full-Text Search (EN / ZH)
+      de: Volltextsuche (EN / ZH)
+      fr: Recherche plein texte (EN / ZH)
+      ja: 英中全文検索
+    purpose:
+      zh: 同页布尔检索（AND / OR / NOT）与年份区间筛选
+      en: Same-page Boolean full-text search with year range filtering
+      de: Boolesche Volltextsuche auf Seitenebene mit Jahresfilter
+      fr: Recherche booléenne plein texte par page avec filtre d’années
+      ja: 同一頁ブール全文検索・年代範囲フィルタ
+  - url: https://ray-bot-ai.github.io/smp-files/browse.html
+    label:
+      zh: M1750 全库卷宗目录
+      en: Complete M1750 File Catalogue
+      de: Gesamtverzeichnis M1750
+      fr: Catalogue complet M1750
+      ja: M1750 全巻宗目録
+    purpose:
+      zh: 按题名、年份与转录进度浏览全部 3,878 件卷宗
+      en: Browse all 3,878 files by title, year, and transcription status
+      de: Alle 3.878 Akten nach Titel, Jahr und Transkriptionsstand durchsuchen
+      fr: Parcourir les 3 878 dossiers par titre, année et avancement
+      ja: 全3,878件の巻宗を題名・年代・翻刻状況別に閲覧
+access: open
+kind:
+  - digital-archive
+  - digital-edition
+capabilities:
+  - full-text
+  - facsimile
+  - metadata-index
+languages:
+  - en
+  - zh
+subjects:
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-18
+verifiedAt: 2026-12-18
+sourceBatch: user-addition-v3
