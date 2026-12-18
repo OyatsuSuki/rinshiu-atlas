@@ -542,6 +542,11 @@
     "src": "/previews/leibniz-edition.webp",
     "capturedAt": "2026-12-16"
   },
+  "leibniz-online-harvard": {
+    "status": "captured",
+    "src": "/previews/leibniz-online-harvard.webp",
+    "capturedAt": "2026-12-18"
+  },
   "les-classiques-des-sciences-sociales": {
     "status": "captured",
     "src": "/previews/les-classiques-des-sciences-sociales.webp",

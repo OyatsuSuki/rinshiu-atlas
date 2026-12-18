@@ -244,7 +244,7 @@ async function shelves() {
     const counts = (await page.locator('.shelf-count').allTextContents()).map(Number);
     assert.equal(
       counts.reduce((sum, n) => sum + n, 0),
-      199,
+      200,
     );
     assert(Math.min(...counts) >= 8);
     console.log(name, counts);
@@ -415,7 +415,7 @@ async function search() {
   assert.equal(live.kicks, 1);
   assert(live.spin - idle.spin > 0.1 && live.ra - idle.ra > 1);
   assert(live.charge > 0 && live.chargeLevel === 0);
-  assert.equal(live.focusRatio, Number(await page.locator('output b').innerText()) / 199);
+  assert.equal(live.focusRatio, Number(await page.locator('output b').innerText()) / 200);
   assert(live.focusRatio > 0 && live.focusRatio < 1);
   assert.equal(live.waves.length, 1);
   const [wave] = live.waves;
@@ -459,7 +459,7 @@ async function search() {
   await query.dispatchEvent('keydown', { key: 'Enter', isComposing: true });
   await page.waitForTimeout(480);
   assert.equal((await read(page)).kicks, 2);
-  assert.equal(await page.locator('output b').innerText(), '199');
+  assert.equal(await page.locator('output b').innerText(), '200');
   await query.fill('康德');
   await query.dispatchEvent('compositionend');
   const beforeEnter = await read(page);
@@ -669,9 +669,9 @@ async function allEntries(page, decode = false) {
     };
   }, decode);
   assert.deepEqual(inventory, {
-    count: 199,
-    unique: 199,
-    captured: 197,
+    count: 200,
+    unique: 200,
+    captured: 198,
     complete: true,
     specimens: ['heidelberg-university-publishing-heiup', 'heidok-heidelberger-dokumentenserver'],
   });
@@ -741,7 +741,7 @@ async function layouts() {
     console.log(w + '×' + h, 'passed in zh, de and fr, daylight and midnight');
   }
   console.log(
-    '24 layouts — 199 unique resources, 197 WebPs and 2 Heidelberg specimens, 44px controls, no clipping or overflow',
+    '24 layouts — 200 unique resources, 198 WebPs and 2 Heidelberg specimens, 44px controls, no clipping or overflow',
   );
 }
 

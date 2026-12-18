@@ -7,15 +7,15 @@ import {
 } from '../src/lib/exporters';
 
 describe('Open data exporters (/catalog.json, /llms.txt, /search-index.json)', () => {
-  it('builds a CC BY 4.0 versioned catalog.json snapshot with all 199 open items', () => {
+  it('builds a CC BY 4.0 versioned catalog.json snapshot with all 200 open items', () => {
     const dataset = loadCatalogFromDir(process.cwd(), false);
     const payload = buildCatalogJsonPayload(dataset);
 
     expect(payload.schemaVersion).toBe('1.0');
     expect(payload.license).toBe('CC-BY-4.0');
     expect(payload.source).toBe('https://atlas.rinshiu.com/');
-    expect(payload.totalOpenItems).toBe(199);
-    expect(payload.items.length).toBe(199);
+    expect(payload.totalOpenItems).toBe(200);
+    expect(payload.items.length).toBe(200);
     expect(payload.taxonomy.kind.length).toBeGreaterThanOrEqual(5);
   });
 
@@ -35,8 +35,8 @@ describe('Open data exporters (/catalog.json, /llms.txt, /search-index.json)', (
     const dataset = loadCatalogFromDir(process.cwd(), false);
     const index = buildSearchIndexPayload(dataset);
 
-    expect(index.totalOpenCount).toBe(199);
-    expect(index.entries.length).toBe(199);
+    expect(index.totalOpenCount).toBe(200);
+    expect(index.entries.length).toBe(200);
     expect(index.ruler.segments.length).toBeGreaterThanOrEqual(5);
     const kant = index.entries.find((e) => e.id === 'kant-atlas');
     expect(kant?.abbreviations).toContain('AA');

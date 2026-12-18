@@ -1,0 +1,92 @@
+id: leibniz-online-harvard
+catalogNo: 200
+title: "Leibniz Online: Philosophical Texts and Tools"
+titleLang: en
+localizedTitle:
+  zh: 哈佛莱布尼茨哲学著作与通信全文检索版（Leibniz Online）
+  ja: ハーバード版ライプニッツ哲学著作・書簡全文検索（Leibniz Online）
+abbreviations:
+  - A
+  - GP
+  - Gerhardt
+aliases:
+  - Leibniz Online
+  - Online Leibniz Project
+  - Harvard Leibniz
+  - 哈佛莱布尼茨
+  - 莱布尼茨在线
+  - 莱布尼茨全集检索
+  - Gottfried Wilhelm Leibniz
+  - Jeffrey McDonough
+  - DARTH
+  - Leibniz-Forschungsstelle Münster
+  - Die philosophischen Schriften
+  - Sämtliche Schriften und Briefe
+  - Akademie Series II
+  - Akademie Series VI
+summary:
+  zh: 哈佛大学 DARTH 与明斯特莱布尼茨研究中心合作建设的莱布尼茨哲学著作与通信全文检索版，完整收录科学院版（Akademie-Ausgabe）第二辑（哲学通信）、第六辑（哲学著作）及格哈特版（Gerhardt）七卷本正文，保留原书页码（科学院版另保留行号）与数学公式排版，支持原文检索、按卷浏览并链接配套原书 PDF。
+  en: A searchable digital edition of Leibniz’s philosophical correspondence and writings built by Harvard University’s DARTH in collaboration with the Leibniz-Forschungsstelle Münster, encompassing Akademie Series II and VI alongside Gerhardt’s seven-volume edition with original pagination (and Akademie line numbers), rendered mathematical notation, keyword search, and linked facsimile PDFs.
+  de: Eine durchsuchbare digitale Ausgabe der philosophischen Briefe und Schriften von Gottfried Wilhelm Leibniz, entwickelt von DARTH (Harvard University) in Zusammenarbeit mit der Leibniz-Forschungsstelle Münster. Umfasst die Akademiereihen II und VI sowie Gerhardts siebenbändige Ausgabe mit Originalpaginierung (und Zeilenzählung der Akademieausgabe), gesetzter Mathematik und verlinkten PDF-Faksimiles.
+  fr: Édition numérique interrogeable des écrits et de la correspondance philosophiques de Leibniz, développée par DARTH (Harvard University) avec la Leibniz-Forschungsstelle Münster. Réunit les séries II et VI de l’Akademie-Ausgabe ainsi que l’édition Gerhardt en sept volumes, avec pagination d’origine (et numérotation des lignes pour l’Akademie), formules mathématiques et liens vers les fac-similés PDF.
+  ja: ハーバード大学 DARTH とミュンスター・ライプニッツ研究センターが共同構築したライプニッツ哲学著作・書簡の全文検索版。アカデミー版第IIシリーズ（哲学書簡）・第VIシリーズ（哲学著作）およびゲルハルト版全7巻の本文を収録し、原頁番号（アカデミー版は行番号も）と数式組版を保持しつつ、原語検索・巻別閲覧・PDFファクシミリ連携に対応する。
+notes:
+  zh: "由 Jeffrey McDonough 主持，文本依据人工标注纯文本自动生成，科学院版第 II/VI 辑仅收录正文而不含校勘装置（校勘装置可经页面所附 PDF 核查）；格哈特版保留卷页码而不含行号。站内另提供 NotebookLM 语义检索入口与学术/教学用 AI 翻译提示词；严谨学术引用仍建议核对原版印本卷页。与 #007 莱布尼茨全集总目互补使用。"
+  en: "Led by Jeffrey McDonough. Texts are generated from hand-tagged transcriptions; Akademie Series II and VI reproduce main texts without the critical apparatus (available via the linked PDFs), and Gerhardt preserves pagination only. The site also offers a NotebookLM semantic search link and scholar/student AI translation prompts. Pair with Leibniz-Edition (#007) for the master portal and manuscript catalog."
+  de: "Unter Leitung von Jeffrey McDonough. Für die Akademiereihen II und VI werden die Haupttexte ohne kritischen Apparat wiedergegeben (dieser findet sich in den verlinkten PDFs); bei Gerhardt bleibt die Seitenzählung erhalten. Ergänzend stehen ein NotebookLM-Zugang sowie Übersetzungs-Prompts bereit. Sinnvoll in Ergänzung zum Hauptportal Leibniz-Edition (#007)."
+  fr: "Dirigé par Jeffrey McDonough. Pour les séries II et VI de l’Akademie, seuls les textes principaux sont reproduits sans l’apparat critique (consultable dans les PDF associés) ; l’édition Gerhardt conserve la pagination seule. Propose également un lien NotebookLM et des prompts de traduction. À combiner avec Leibniz-Edition (#007)."
+  ja: "Jeffrey McDonough 氏主宰。アカデミー版第II・第VIシリーズは校訂装置を除いた本文のみを掲載し（装置は付随PDFで確認可能）、ゲルハルト版は頁番号のみを保持。NotebookLM による意味検索リンクや翻訳用プロンプトも用意されている。総目録の Leibniz-Edition（#007）との併用が有効。"
+links:
+  - url: https://leibniz-search.digitalhumanities.fas.harvard.edu/
+    label:
+      zh: 打开 Leibniz Online
+      en: Open Leibniz Online
+      de: Leibniz Online öffnen
+      fr: Ouvrir Leibniz Online
+      ja: Leibniz Online を開く
+    primary: true
+  - url: https://leibniz-search.digitalhumanities.fas.harvard.edu/browse/
+    label:
+      zh: 按系列与卷册浏览
+      en: Browse Volumes by Series
+      de: Bände nach Reihen durchsuchen
+      fr: Parcourir les volumes par série
+      ja: シリーズ・巻別に閲覧
+    purpose:
+      zh: 浏览科学院版第 II/VI 辑与格哈特版各卷及配套 PDF
+      en: Browse Akademie Series II, VI, and Gerhardt volumes with linked PDFs
+      de: Akademiereihen II, VI und Gerhardt-Bände mit verlinkten PDFs
+      fr: Séries II et VI de l’Akademie et volumes de Gerhardt avec PDF liés
+      ja: アカデミー版第II・VIシリーズおよびゲルハルト版各巻と付随PDF
+  - url: https://leibniz-search.digitalhumanities.fas.harvard.edu/search/
+    label:
+      zh: 原文关键词检索
+      en: Keyword Search
+      de: Volltextsuche
+      fr: Recherche par mots-clés
+      ja: 原語キーワード検索
+    purpose:
+      zh: 按拉丁语、法语、德语原词、短语或人名精确检索
+      en: Exact word, phrase, and name search across the original languages
+      de: Exakte Wort-, Phrasen- und Namenssuche in den Originalsprachen
+      fr: Recherche exacte par mots, expressions et noms en langues originales
+      ja: ラテン語・フランス語・ドイツ語原文での語句・人名検索
+access: open
+kind:
+  - digital-edition
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - citation-locator
+  - metadata-index
+languages:
+  - de
+  - fr
+  - la
+subjects:
+  - philosophy
+  - early-modern
+  - leibniz
+addedAt: 2026-12-19
+verifiedAt: 2026-12-19
+sourceBatch: user-addition-v4
