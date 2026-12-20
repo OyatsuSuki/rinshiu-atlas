@@ -68,7 +68,19 @@ const reading = [
       {item.localizedTitle?.[locale] && item.localizedTitle[locale] !== item.title && (
         <p>{item.localizedTitle?.[locale]}</p>
       )}
-      <Localized value={item.summary} locale={locale} />
+      <p class="record-summary">
+        <Localized value={item.summary} locale={locale} />
+      </p>
+      <div class="record-cta">
+        <a
+          class="atlas-primary-action"
+          href={primary.url}
+          target="_blank"
+          rel="noopener"
+        >
+          {t.detailOpenLink} <Icon name="arrow-up-right" />
+        </a>
+      </div>
     </div>
     <figure class="exhibit">
       <a class="plate-link" href={primary.url} target="_blank" rel="noopener">
@@ -99,7 +111,7 @@ const reading = [
                     <a
                       href={link.url}
                       class={
-                        !n && links.length === 1 ? 'atlas-primary-action' : 'atlas-external-link'
+                        !n && links.length === 1 ? 'atlas-secondary-action' : 'atlas-external-link'
                       }
                     >
                       <Localized locale={locale} value={link.label} />{' '}
@@ -199,7 +211,13 @@ const reading = [
           {item.aliases.length > 0 && (
             <>
               <dt>{t.detailAliases}</dt>
-              <dd>{item.aliases.join(' · ')}</dd>
+              <dd class="atlas-aliases">
+                {item.aliases.map((alias) => (
+                  <>
+                    <span class:list={{ 'whitespace-nowrap': alias.length <= 24 }}>{alias}</span>{' '}
+                  </>
+                ))}
+              </dd>
             </>
           )}
           {dimensions.map((k) => {

@@ -1,5 +1,3 @@
-@import "@fontsource-variable/cormorant-garamond";
-@import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 @import "@fontsource-variable/space-grotesk";
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/inter/wght-italic.css";
@@ -213,7 +211,7 @@
     min-height: 3.75rem;
     padding-inline: clamp(0.75rem, 1.5vw, 1.5rem);
     border: 1px solid var(--rule-strong);
-    background: color-mix(in srgb, var(--surface-solid) 92%, transparent);
+    background: var(--surface-solid);
     box-shadow: var(--bevel);
   }
 
@@ -324,7 +322,7 @@
 
   .atlas-ledger-head {
     padding: 0.625rem 1rem;
-    background-color: var(--plate);
+    background-color: var(--surface-solid);
     border-block-end: 1px solid var(--rule-strong);
     color: var(--ink-3);
     font-size: 0.75rem;
@@ -335,13 +333,13 @@
 
   .atlas-ledger-row {
     padding: 1rem;
-    background-color: var(--plate);
+    background-color: var(--surface-solid);
     border-block-end: 1px solid var(--rule);
   }
 
   @media (hover: hover) {
     .atlas-ledger-row:hover {
-      background-color: var(--surface-solid);
+      background-color: var(--surface-elevated);
     }
   }
 
@@ -372,6 +370,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.75rem;
     padding-block-start: 1.25rem;
+    background-color: var(--bg-page);
   }
 
   .atlas-results[data-view="cards"] .atlas-ledger-row {
@@ -381,7 +380,7 @@
     gap: 0.875rem;
     padding: 1.5rem;
     position: relative;
-    background-color: var(--plate);
+    background-color: var(--surface-solid);
     border: 1px solid var(--card-rule, var(--rule-strong));
     box-shadow: var(--bevel);
     transition: transform 260ms var(--spring);
@@ -608,7 +607,7 @@
     padding: 1.25rem 1.5rem;
     border: 1px solid var(--rule-strong);
     border-block-start-color: var(--accent-warm);
-    background-color: var(--plate);
+    background-color: var(--surface-solid);
     box-shadow: var(--bevel);
   }
 
@@ -627,6 +626,8 @@
   }
 
   .atlas-record-meta dt {
+    overflow-wrap: break-word;
+    hyphens: auto;
     color: var(--ink-3);
     font-size: 0.8125rem;
     line-height: 1.375rem;
@@ -644,12 +645,12 @@
   /* Detail page asymmetric grid */
   .atlas-detail-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(18.75rem, 21rem);
-    gap: 3.5rem;
+    grid-template-columns: minmax(0, 1fr) minmax(17.5rem, 22rem);
+    gap: 3rem;
     align-items: start;
   }
 
-  @media (max-width: 1023px) {
+  @media (max-width: 1279px) {
     .atlas-detail-grid {
       grid-template-columns: minmax(0, 1fr);
       gap: 2.25rem;
@@ -757,21 +758,8 @@ footer > div,
   color: var(--ink);
   letter-spacing: 0.015em;
 }
-.brand .polaris-ring,
-.brand svg > path {
-  transform-box: view-box;
-  transform-origin: 0 0;
-  transition: transform 300ms var(--spring);
-}
-.brand svg > path {
-  /* The shared Polaris reaches ±16. Leave room for its 1.12× enlargement. */
-  scale: 0.875;
-}
-.brand:is(:hover, :focus-visible) .polaris-ring {
-  transform: rotate(45deg);
-}
-.brand:is(:hover, :focus-visible) svg > path {
-  transform: scale(1.12);
+.brand svg {
+  flex: none;
 }
 [data-icon="arrow-up-right"],
 [data-icon="arrow-left"] {
@@ -835,7 +823,7 @@ nav a:is(:hover, :focus-visible, [aria-current])::after,
 .tabs button:is(:hover, :focus-visible, [aria-pressed="true"])::after {
   transform: scaleX(1);
 }
-[aria-current],
+nav [aria-current],
 .reason,
 .reading a,
 .record dd a,
@@ -892,12 +880,22 @@ details.is-folded > :is(div, fieldset) {
 #languages a {
   gap: 1rem;
   padding: 0 1rem;
+  color: var(--ink-3);
+  font-weight: 400;
+  transition: color 160ms var(--spring);
 }
-:is(#languages a, #sky-menu label, #sort-menu label) {
+#languages a:is(:hover, :focus-visible) {
+  color: var(--ink);
+}
+#languages a[aria-current="true"] {
+  color: var(--ink);
+  font-weight: 700;
+}
+:is(#sky-menu label, #sort-menu label) {
   position: relative;
   isolation: isolate;
 }
-:is(#languages a, #sky-menu label, #sort-menu label)::before {
+:is(#sky-menu label, #sort-menu label)::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -908,7 +906,7 @@ details.is-folded > :is(div, fieldset) {
   transform: translateX(-4px);
   transition: opacity 180ms var(--spring), transform 220ms var(--spring);
 }
-:is(#languages a, #sky-menu label, #sort-menu label):is(:hover, :focus-within, [aria-current], :has(:checked))::before {
+:is(#sky-menu label, #sort-menu label):is(:hover, :focus-within, :has(:checked))::before {
   transform: translateX(0);
   opacity: 1;
 }
@@ -1026,6 +1024,16 @@ footer a,
   text-underline-offset: 4px;
   text-decoration-color: var(--rule-strong);
 }
+/* Explorer flex container allows mobile-first ordering of search & ruler */
+#explorer {
+  display: flex;
+  flex-direction: column;
+}
+@media (min-width: 640px) {
+  #explorer > .ruler {
+    order: -1;
+  }
+}
 /* Collection plate — Hermetic-Astronomical Celestial Spectrum Gauge */
 :is(.ruler, #shelves) {
   --cat-edition: #154a8a;
@@ -1049,7 +1057,7 @@ footer a,
     var(--brass-line) left bottom/1px 10px no-repeat,
     var(--brass-line) right bottom/10px 1px no-repeat,
     var(--brass-line) right bottom/1px 10px no-repeat,
-    var(--plate);
+    var(--surface-solid);
   box-shadow: var(--bevel);
   color: var(--ink-2);
   font-size: 0.8125rem;
@@ -1411,6 +1419,10 @@ kbd,
 #toggle-shelves:hover {
   color: var(--accent);
 }
+#shelves,
+#explorer > section[data-community] {
+  background-color: var(--bg-page);
+}
 #shelf-list [data-axis] {
   animation: ascend 240ms var(--spring);
 }
@@ -1428,7 +1440,7 @@ kbd,
   padding: 0.875rem clamp(1rem, 1.6vw, 1.5rem);
   text-align: left;
   border: 1px solid var(--rule-strong);
-  background: var(--plate);
+  background: var(--surface-solid);
   box-shadow: var(--bevel);
   transition: border-color 200ms, background-color 200ms;
 }
@@ -1530,7 +1542,7 @@ kbd,
   font-size: 0.875rem;
   font-weight: 550;
   color: var(--accent);
-  background: var(--plate);
+  background: var(--surface-solid);
   box-shadow: var(--bevel);
   border: 1px solid var(--rule-strong);
 }
@@ -1608,7 +1620,7 @@ kbd,
   margin-top: 0.5rem;
   padding-block: 1.125rem;
   border: 1px solid var(--rule-strong);
-  background: var(--plate);
+  background: var(--surface-solid);
   box-shadow: var(--bevel);
 }
 #dock #matrix::before {
@@ -1701,7 +1713,7 @@ kbd,
 #tokens:not(:empty) {
   padding: 0.75rem;
   border: 1px solid var(--rule);
-  background: var(--plate);
+  background: var(--surface-solid);
 }
 #tokens button {
   animation: pop 220ms var(--spring);
@@ -1934,9 +1946,12 @@ main :is(h1, h2) {
   display: block;
   margin-bottom: 0.75rem;
 }
-.record-title > span:last-child {
-  display: block;
+.record-summary {
   max-width: 68ch;
+  margin: 0;
+}
+.record-cta {
+  margin-top: 1.25rem;
 }
 .record section,
 .topic {
@@ -1970,6 +1985,18 @@ main :is(h1, h2) {
   gap: 0.3rem;
   margin-right: 0.65rem;
 }
+.record dd.atlas-aliases {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.record dd.atlas-aliases > span {
+  display: inline;
+  margin-right: 0;
+}
+.record dd.atlas-aliases > span:not(:last-child)::after {
+  content: " ·";
+  color: var(--ink-3);
+}
 .topic aside {
   margin-top: 1.5rem;
 }
@@ -1989,7 +2016,7 @@ main :is(h1, h2) {
   padding: clamp(1rem, 3vw, 2.25rem);
   border: 1px solid var(--rule-strong);
   border-block-start-color: var(--accent-warm);
-  background: var(--plate);
+  background: var(--surface-solid);
   box-shadow: var(--bevel);
 }
 .atlas-detail-grid > :is(aside, div) {
@@ -2002,7 +2029,7 @@ main :is(h1, h2) {
 .record > .atlas-external-link,
 .topic > .atlas-container > .atlas-external-link {
   padding-inline: 0.875rem;
-  background: var(--plate);
+  background: var(--surface-solid);
   border: 1px solid var(--rule-strong);
   box-shadow: var(--bevel);
 }
@@ -2084,7 +2111,7 @@ main :is(h1, h2) {
   }
   .tools {
     min-height: 60px;
-    background: var(--plate);
+    background: var(--surface-solid);
   }
   .atlas-search-input {
     font-size: 1rem;
@@ -2116,10 +2143,10 @@ main :is(h1, h2) {
 }
 @media (max-width: 480px) {
   nav {
-    justify-content: space-between;
-    gap: 0 0.375rem;
+    justify-content: flex-start;
+    gap: 0 0.875rem;
     font-size: 0.75rem;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     overflow-wrap: normal;
   }
   .brand {
@@ -2192,7 +2219,7 @@ body:has(main > .sky-band) body > header {
 .record-title,
 .topic-banner {
   border: 1px solid var(--rule-strong);
-  background-color: var(--plate);
+  background-color: var(--surface-solid);
   box-shadow: var(--bevel);
   --line: linear-gradient(var(--accent-warm) 0 0);
 }
@@ -2244,10 +2271,10 @@ body:has(main > .sky-band) body > header {
   display: flex;
   align-items: center;
   gap: 0.15em;
-  font: italic 500 clamp(6rem, 11.5vw, 11rem)/0.98 "Cormorant Garamond Variable", Georgia, serif;
-  letter-spacing: -0.055em;
+  font: 700 clamp(4rem, 8.5vw, 7.75rem)/0.98 "Space Grotesk Variable", "Inter Variable", system-ui, sans-serif;
+  letter-spacing: -0.04em;
   font-kerning: normal;
-  margin: 0 0 0.1em -0.025em;
+  margin: 0 0 0.16em -0.03em;
 }
 .atlas-wordmark-hero svg {
   width: 0.72em;
@@ -2298,7 +2325,7 @@ body:has(main > .sky-band) body > header {
 }
 .exhibit figcaption {
   color: var(--ink-2);
-  background: var(--plate);
+  background: var(--surface-solid);
   border: 1px solid var(--rule-strong);
   border-top: 0;
   padding: 0.75rem;
@@ -2588,7 +2615,7 @@ body:has(main > .sky-band) body > header {
     flex-direction: column;
     align-items: stretch;
     gap: 0.625rem;
-    padding: 1.125rem 1rem 1.75rem;
+    padding: 1rem 1rem 1.35rem;
     font-size: 0.8125rem;
   }
   .imprint {
@@ -2603,16 +2630,16 @@ body:has(main > .sky-band) body > header {
   }
   .atlas-wordmark-hero {
     min-height: 0;
-    margin-bottom: 0.25rem;
-    font-size: clamp(3.75rem, 16.5vw, 5.25rem);
-    line-height: 1.02;
+    margin-bottom: 0.18rem;
+    font-size: clamp(2.75rem, 12.5vw, 4rem);
+    line-height: 0.98;
   }
   .mast h1 {
     font-size: 1.125rem;
-    margin: 0.45rem 0;
+    margin: 0.35rem 0;
   }
   .census {
-    margin-top: 0.875rem;
+    margin-top: 0.75rem;
   }
   .strip {
     font-size: 0.59rem;
@@ -2623,6 +2650,25 @@ body:has(main > .sky-band) body > header {
   }
   .atlas-wordmark-hero svg {
     width: 0.55em;
+  }
+}
+@media (max-width: 639px) {
+  .sky-band .mast .astrolabe,
+  .topic-banner .astrolabe {
+    display: none;
+  }
+  .topic-banner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mast {
+    gap: 0.375rem;
+    padding: 0.875rem 0.875rem 1.25rem;
+  }
+  .catalog-controls {
+    margin-top: 0.75rem;
+  }
+  .ruler {
+    margin-block: 0.75rem 1rem;
   }
 }
 
@@ -2665,13 +2711,16 @@ footer a {
   animation: none;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .observatory-entrance :is(.stage-copy, .ruler, #explorer) {
+  .observatory-entrance :is(.stage-copy, .catalog-controls, .ruler, #shelves) {
     animation: observatory-arrive 480ms var(--spring) backwards;
   }
-  .observatory-entrance .ruler {
-    animation-delay: 50ms;
+  .observatory-entrance .catalog-controls {
+    animation-delay: 40ms;
   }
-  .observatory-entrance #explorer {
+  .observatory-entrance .ruler {
+    animation-delay: 70ms;
+  }
+  .observatory-entrance #shelves {
     animation-delay: 100ms;
   }
 }

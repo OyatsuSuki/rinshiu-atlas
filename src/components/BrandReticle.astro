@@ -1,21 +1,47 @@
 ---
-import { polaris } from '../scripts/celestial-geometry';
+interface Props {
+  size?: number;
+  class?: string;
+}
+
+const { size = 24, class: className = '' } = Astro.props;
 ---
 
 <svg
-  aria-hidden="true"
-  viewBox="-16 -16 32 32"
-  width="32"
-  height="32"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
   fill="none"
-  stroke="var(--accent)"
+  class={className}
+  aria-hidden="true"
 >
-  <!-- The circular rim is invariant under rotation. Only the indexed ring turns. -->
-  <circle r="13.5" stroke-width="1.5" />
-  <g class="polaris-ring">
-    <circle r="9" opacity=".65" />
-    <path d="M-11-11l4 4m14 14 4 4M11-11 7-7M-7 7l-4 4" />
-  </g>
-  <path d={polaris} fill="var(--accent-warm)" stroke="none" />
-  <circle r="1.65" fill="#fff9e6" stroke="none" />
+  <rect
+    x="1.5"
+    y="1.5"
+    width="21"
+    height="21"
+    stroke="var(--rule-strong)"
+    stroke-width="1"
+    vector-effect="non-scaling-stroke"
+  />
+  <circle
+    cx="12"
+    cy="12"
+    r="7.2"
+    stroke="var(--accent)"
+    stroke-opacity="0.55"
+    stroke-width="0.9"
+    vector-effect="non-scaling-stroke"
+  />
+  <path
+    d="M12 1.5V5.5 M12 18.5V22.5 M1.5 12H5.5 M18.5 12H22.5"
+    stroke="var(--rule-strong)"
+    stroke-width="1"
+    vector-effect="non-scaling-stroke"
+  />
+  <path
+    d="M 12 4.4 L 13.5 10.5 L 19.6 12 L 13.5 13.5 L 12 19.6 L 10.5 13.5 L 4.4 12 L 10.5 10.5 Z"
+    fill="var(--ink)"
+  />
+  <rect x="10.4" y="10.4" width="3.2" height="3.2" fill="var(--accent-warm)" />
 </svg>

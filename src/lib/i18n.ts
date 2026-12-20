@@ -100,6 +100,7 @@ export interface UiDictionary {
   onlineNowLabel: string;
   snapshot: string;
   specimen: string;
+  siteImprint: string;
   siteName: string;
   siteSubtitle: string;
   siteTagline: string;
@@ -253,6 +254,7 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     onlineNowLabel: '在线观测',
     snapshot: '实景首页预览',
     specimen: '档案标本',
+    siteImprint: 'RINSHIU · 天球书目',
     siteName: '开放学术文献图谱',
     siteSubtitle: '原典数字版、辞书、开放图书与数字馆藏路标',
     siteTagline: 'RINSHIU Atlas · 开放学术文献图谱',
@@ -404,6 +406,7 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     onlineNowLabel: 'online now',
     snapshot: 'Homepage preview',
     specimen: 'Archival plate',
+    siteImprint: 'RINSHIU · Celestial Bibliography',
     siteName: 'Open Academic Literature Atlas',
     siteSubtitle: 'Digital editions, lexica, open-access books & digital archives',
     siteTagline: 'RINSHIU Atlas · Open Academic Literature Directory',
@@ -555,6 +558,7 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     onlineNowLabel: 'gerade online',
     snapshot: 'Startseitenvorschau',
     specimen: 'Archivtafel',
+    siteImprint: 'RINSHIU · Himmelsbibliographie',
     siteName: 'Atlas offener Forschungsliteratur',
     siteSubtitle: 'Digitale Editionen, Wörterbücher, Open-Access-Bücher & digitale Sammlungen',
     siteTagline: 'RINSHIU Atlas · Verzeichnis offener Forschungsliteratur',
@@ -706,6 +710,7 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     onlineNowLabel: 'en ligne',
     snapshot: 'Aperçu de l’accueil',
     specimen: 'Planche d’archives',
+    siteImprint: 'RINSHIU · Bibliographie céleste',
     siteName: 'Atlas des ressources académiques ouvertes',
     siteSubtitle: 'Éditions numériques, dictionnaires, livres en accès libre & archives',
     siteTagline: 'RINSHIU Atlas · Répertoire des ressources académiques ouvertes',
@@ -857,6 +862,7 @@ export const UI_DICT: Record<Locale, UiDictionary> = {
     onlineNowLabel: 'オンライン閲覧中',
     snapshot: 'トップページのプレビュー',
     specimen: '資料図版',
+    siteImprint: 'RINSHIU · 天球書目',
     siteName: 'オープン学術文献図譜',
     siteSubtitle: '原典デジタル版・辞典・オープンアクセス書籍・デジタル館蔵の道標',
     siteTagline: 'RINSHIU Atlas · オープン学術文献図譜',

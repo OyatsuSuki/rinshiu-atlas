@@ -1,6 +1,5 @@
 ---
 import Icon from './Icon.astro';
-import CollectionRuler from './CollectionRuler.astro';
 import AtlasAstrolabe from './AtlasAstrolabe.astro';
 import AtlasLayout from '../layouts/AtlasLayout.astro';
 import AtlasMasthead from './AtlasMasthead.astro';
@@ -53,7 +52,6 @@ const topic = taxonomy.subjects.find((v) => v.id === slug);
     <AtlasMasthead locale={locale} />
   )}
   <div class="atlas-container">
-    {!topic && <CollectionRuler locale={locale} />}
     <CatalogExplorer locale={locale} topic={slug} />
   </div>
 </AtlasLayout>

@@ -135,6 +135,7 @@ describe('RINSHIU Atlas Swiss-optical tokens and 5-language typographic guardrai
 
     // Strict anti-slop guards
     expect(css).not.toContain('backdrop-filter');
+    expect(css.toLowerCase()).not.toContain('cormorant');
     expect(css.toUpperCase()).not.toContain('#00FFFF');
     expect(css.toUpperCase()).not.toContain('#00E5FF');
     expect(css.toUpperCase()).not.toContain('#22D3EE');

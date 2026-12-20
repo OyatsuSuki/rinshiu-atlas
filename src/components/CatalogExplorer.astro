@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import CollectionRuler from './CollectionRuler.astro';
 import CatalogShelves from './CatalogShelves.astro';
 import { getCatalog, getPrimaryLinks } from '../lib/catalog';
 import { toSearchableEntries } from '../lib/exporters';
@@ -91,6 +92,7 @@ function facetLabel(label: string) {
       </button>
     </div>
   </div>
+  {!topic && <CollectionRuler locale={locale} />}
   <div id="dock" inert>
     <div>
       <div id="matrix" hidden>
