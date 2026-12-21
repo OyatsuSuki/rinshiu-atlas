@@ -1,57 +1,71 @@
 ---
-import Icon from './Icon.astro';
-import AtlasAstrolabe from './AtlasAstrolabe.astro';
 import AtlasLayout from '../layouts/AtlasLayout.astro';
-import AtlasMasthead from './AtlasMasthead.astro';
-import CatalogExplorer from './CatalogExplorer.astro';
+import Catalog from './Catalog.astro';
 import Localized from './Localized.astro';
 import { getCatalog } from '../lib/catalog';
 import { UI_DICT, localizePath, resolveLocalizedText, type Locale } from '../lib/i18n';
-interface Props {
-  locale: Locale;
-  slug?: string;
-}
-const { locale, slug } = Astro.props,
-  t = UI_DICT[locale];
+import { starChart } from '../lib/star-chart';
+
+const { locale, slug } = Astro.props as { locale: Locale; slug?: string };
+const t = UI_DICT[locale];
 const { items, taxonomy } = getCatalog();
-const topic = taxonomy.subjects.find((v) => v.id === slug);
+const topic = taxonomy.subjects.find((term) => term.id === slug);
+const shown = items.filter((item) => item.access !== 'community-channel' && (!topic || item.subjects.includes(topic.id)));
+const home = localizePath('/', locale);
+const { languages, kinds, stars } = starChart(shown, taxonomy);
+const column = new Map(languages.map(({ term }, i) => [term.id, i + 1]));
+const row = new Map(kinds.map((term, i) => [term.id, i + 1]));
+const languageLabel = new Map(languages.map(({ term }) => [term.id, term.label[locale]]));
+const kindLabel = new Map(kinds.map((term) => [term.id, term.label[locale]]));
+const MAJOR = 8;
+const describe = (star: { language: string; kind: string; count: number }) =>
+  t.matrixCell.replace('{lang}', languageLabel.get(star.language)!).replace('{kind}', kindLabel.get(star.kind)!).replace('{n}', String(star.count));
+const columns = `--langs:${languages.length}`;
 ---
 
 <AtlasLayout locale={locale} title={topic?.label[locale]}>
-  {topic ? (
-    <div class="topic">
-      <div class="atlas-container">
-        <a class="atlas-external-link" href={localizePath('/', locale)}>
-          <Icon name="arrow-left" /> {t.topicBackToAll}
-        </a>
-      </div>
-      <div class="sky-band">
-        <div class="atlas-container atlas-plate-corners topic-banner">
-          <div class="stage-copy">
-            <h1>{topic.label[locale]}</h1>
-            <p>
-              {topic.nativeName && topic.nativeName + ' · '}
-              {
-                items.filter((i) => i.subjects.includes(topic.id) && i.access !== 'community-channel')
-                  .length
-              }{' '}
-              {t.topicItemsCountUnit}
-            </p>
-          </div>
-          <AtlasAstrolabe />
-        </div>
-      </div>
-      {resolveLocalizedText(topic.editorialNote, locale) && (
-        <aside class="atlas-container atlas-editorial-note">
-          <h2><Icon name="polaris" />{t.topicEditorialNoteTitle}</h2>
-          <Localized locale={locale} value={topic.editorialNote} />
-        </aside>
-      )}
-    </div>
-  ) : (
-    <AtlasMasthead locale={locale} />
+  <header class:list={['band', { 'has-chart': !topic }]}>
+    {topic && <a class="band-back" href={home}>{t.topicBackToAll}</a>}
+    <h1>{topic ? topic.label[locale] : t.siteName}</h1>
+    {topic?.nativeName && topic.nativeName !== topic.label[locale] && <p class="band-local">{topic.nativeName}</p>}
+    {!topic && <p class="band-lead">{t.homeLead.replace('{n}', String(shown.length))}</p>}
+    <form class="query" role="search" action={Astro.url.pathname}>
+      <input id="query" name="q" type="search" autocomplete="off" enterkeyhint="search" spellcheck="false"
+        aria-label={t.searchLabel} placeholder={topic ? t.searchInTopicPlaceholder : t.searchPlaceholder} />
+      <button type="button" id="erase" hidden aria-label={t.searchClear}>{t.clear}</button>
+    </form>
+    {!topic && (
+      <>
+        <p class="chart-note" id="chart-note" data-default={t.matrixHint}>{t.matrixHint}</p>
+        <nav class="chart" style={columns} aria-label={t.matrixLabel}>
+          {kinds.map((term) => (
+            <a class="chart-kind" style={`--k:${row.get(term.id)}`} href={`${home}?kind=${term.id}`} data-kind={term.id}>{term.label[locale]}</a>
+          ))}
+          {languages.map(({ term }, i) => (
+            <a class="chart-lang" style={`--l:${i + 1}`} href={`${home}?lang=${term.id}`} data-language={term.id} data-minor={i >= MAJOR ? '' : undefined}>{term.label[locale]}</a>
+          ))}
+          {stars.map((star) => (
+            <a class="star" style={`--l:${column.get(star.language)};--k:${row.get(star.kind)};--d:${star.size}px`}
+              href={`${home}?kind=${star.kind}&lang=${star.language}`} data-kind={star.kind} data-language={star.language}
+              data-minor={column.get(star.language)! > MAJOR ? '' : undefined} data-label={t.matrixCell.replace('{lang}', languageLabel.get(star.language)!).replace('{kind}', kindLabel.get(star.kind)!)} aria-label={describe(star)}><i></i></a>
+          ))}
+        </nav>
+      </>
+    )}
+  </header>
+  {!topic && (
+    <nav class="meridians" style={columns} aria-label={t.facetLanguage}>
+      {languages.map(({ term }, i) => <a style={`--l:${i + 1}`} href={`${home}?lang=${term.id}`} data-language={term.id}>{term.label[locale]}</a>)}
+      {kinds.map((term) => <a class="by-kind" style={`--k:${row.get(term.id)}`} href={`${home}?kind=${term.id}`} data-kind={term.id}>{term.label[locale]}</a>)}
+    </nav>
   )}
-  <div class="atlas-container">
-    <CatalogExplorer locale={locale} topic={slug} />
+  <div class="page">
+    {topic && resolveLocalizedText(topic.editorialNote, locale) && (
+      <section class="record-notes" style="margin-bottom:48px">
+        <h2>{t.topicEditorialNoteTitle}</h2>
+        <p><Localized value={topic.editorialNote} locale={locale} /></p>
+      </section>
+    )}
+    <Catalog locale={locale} items={shown} topic={topic?.id} />
   </div>
 </AtlasLayout>

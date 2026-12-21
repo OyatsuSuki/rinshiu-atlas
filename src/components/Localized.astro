@@ -1,24 +1,12 @@
 ---
-import { resolveLocalizedText, type LocalizedTextMap, type Locale, UI_DICT } from '../lib/i18n';
-interface Props {
-  value?: LocalizedTextMap;
-  locale: Locale;
-}
-const { value, locale } = Astro.props;
-const r = resolveLocalizedText(value, locale);
+import { UI_DICT, resolveLocalizedText, type Locale, type LocalizedTextMap } from '../lib/i18n';
+
+const { value, locale } = Astro.props as { value?: LocalizedTextMap; locale: Locale };
+const resolved = resolveLocalizedText(value, locale);
 ---
 
-{r && (
-  <span lang={r.resolvedLocale}>
-    {r.text}
-    {r.isFallback && (
-      <small
-        class="atlas-language-mark"
-        title={UI_DICT[locale].fallbackTextNotice.replace('{lang}', r.resolvedLocale)}
-      >
-        {' '}
-        [{r.resolvedLocale.toUpperCase()}]
-      </small>
-    )}
-  </span>
+{resolved && (
+  <span lang={resolved.resolvedLocale}>{resolved.text}{resolved.isFallback && (
+    <small class="lang-mark" title={UI_DICT[locale].fallbackTextNotice.replace('{lang}', resolved.resolvedLocale)}> [{resolved.resolvedLocale.toUpperCase()}]</small>
+  )}</span>
 )}

@@ -30,20 +30,17 @@
   ],
   "durable_objects": {
     "bindings": [
-      { "name": "ATLAS_PRESENCE", "class_name": "AtlasPresence" }
+      { "name": "ATLAS_PRESENCE", "class_name": "AtlasPresence" },
+      { "name": "SUBMIT_LIMITER", "class_name": "SubmitLimiter" }
     ]
   },
   "migrations": [
-    { "tag": "v1", "new_sqlite_classes": ["AtlasPresence"] }
-  ],
-  "kv_namespaces": [
-    {
-      "binding": "ATLAS_RATE_LIMIT",
-      "id": "023bfb4feeef4bd9a78c069f3542dc13"
-    }
+    { "tag": "v1", "new_sqlite_classes": ["AtlasPresence"] },
+    { "tag": "v2", "new_sqlite_classes": ["SubmitLimiter"] }
   ],
   // Provision production secrets via `wrangler secret put`:
   // TURNSTILE_SECRET_KEY, GITHUB_ISSUES_TOKEN, IP_HASH_SALT
+  // The form stays off until all three are set.
   "vars": {
     "GITHUB_REPO": "OyatsuSuki/rinshiu-atlas",
     "TURNSTILE_SITE_KEY": "0x4AAAAAAGzEhQ2OzZK_7ef4",

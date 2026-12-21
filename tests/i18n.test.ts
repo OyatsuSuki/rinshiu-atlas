@@ -19,7 +19,6 @@ describe('5-language i18n routing, catalog numbering, and fallback resolution', 
 
     for (const locale of LOCALES) {
       expect(Object.keys(UI_DICT[locale]).sort()).toEqual(baseKeys);
-      expect(UI_DICT[locale].colAccess).not.toBe(UI_DICT[locale].colActions);
       for (const key of baseKeys) {
         const value = UI_DICT[locale][key as keyof typeof UI_DICT.zh];
         expect(typeof value).toBe('string');

@@ -13,6 +13,7 @@ export function jsonResponse(body: unknown, status = 200): Response {
     headers: {
       'content-type': 'application/json; charset=utf-8',
       'cache-control': 'no-store',
+      'x-content-type-options': 'nosniff',
     },
   });
 }
@@ -169,25 +170,16 @@ async function sha256Hex(value: string): Promise<string> {
     .join('');
 }
 
-async function checkAndConsumeRateLimit(request: Request, env: Env): Promise<boolean> {
-  if (!env.ATLAS_RATE_LIMIT) return true;
-  const limit = Number.parseInt(env.SUBMIT_DAILY_IP_LIMIT ?? '10', 10);
-  if (!Number.isFinite(limit) || limit <= 0) return true;
-
-  const ip =
-    request.headers.get('cf-connecting-ip') ??
-    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
-    '127.0.0.1';
-  const salt = env.IP_HASH_SALT?.trim() || 'rinshiu-atlas-default-salt';
+/** The counter for this visitor and day. The address itself is never stored. */
+async function limiterFor(request: Request, env: Env) {
+  const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
   const day = new Date().toISOString().slice(0, 10);
-  const key = `submit:${day}:${await sha256Hex(`${salt}:${ip}`)}`;
+  return env.SUBMIT_LIMITER!.getByName(await sha256Hex(`${env.IP_HASH_SALT!.trim()}:${day}:${ip}`));
+}
 
-  const current = Number.parseInt((await env.ATLAS_RATE_LIMIT.get(key)) ?? '0', 10);
-  if (current >= limit) {
-    return false;
-  }
-  await env.ATLAS_RATE_LIMIT.put(key, String(current + 1), { expirationTtl: 86_400 });
-  return true;
+function dailyLimit(env: Env): number {
+  const limit = Number.parseInt(env.SUBMIT_DAILY_IP_LIMIT ?? '', 10);
+  return Number.isFinite(limit) && limit > 0 ? limit : 10;
 }
 
 async function verifyTurnstile(
@@ -212,36 +204,54 @@ async function verifyTurnstile(
       signal: AbortSignal.timeout(10_000),
     });
     if (!res.ok) return 'upstream_error';
-    const data = (await res.json()) as { success?: boolean };
-    return data.success === true ? 'ok' : 'failed';
+    const data = (await res.json()) as { success?: boolean; hostname?: string };
+    // A token solved on another site does not count here. Test keys report no real host.
+    const elsewhere = data.hostname && data.hostname !== new URL(request.url).hostname && data.hostname !== 'example.com';
+    return data.success === true && !elsewhere ? 'ok' : 'failed';
   } catch {
     return 'upstream_error';
   }
 }
 
+/**
+ * Visitors' words in a fenced block. GitHub then renders no links, images or mentions from them,
+ * although the issue is opened from the owner's account.
+ */
+function quoted(text: string): string {
+  const longest = Math.max(2, ...(text.match(/`+/g) ?? []).map((run) => run.length));
+  const fence = '`'.repeat(longest + 1);
+  return `${fence}text\n${text}\n${fence}`;
+}
+
+/** JSON strings are YAML strings. Backticks are escaped so that they cannot close the block. */
+const yamlString = (text: string) => JSON.stringify(text).replaceAll('`', '\\u0060');
+
+/** A title has no code blocks. A zero-width space stops @name and #1 from linking. */
+const plainTitle = (text: string) => text.replace(/([@#])(?=\w)/g, '$1\u200b');
+
 function buildGithubIssue(input: ValidatedSubmission): { title: string; body: string; labels: string[] } {
   if (input.mode === 'submission') {
-    const issueTitle = `[Submission] ${input.title}`;
+    const issueTitle = `[Submission] ${plainTitle(input.title!)}`;
     const body = [
       '### Resource Recommendation (via Web Form)',
       '',
-      `- **Title**: ${input.title}`,
-      `- **URL**: ${input.url}`,
+      '**Title and URL**',
+      quoted(`${input.title}\n${input.url}`),
       `- **Access**: \`${input.access}\``,
       `- **Summary Language**: \`${input.summaryLang}\``,
-      input.summary ? `- **Summary**: ${input.summary}` : null,
-      input.note ? `- **Notes**: ${input.note}` : null,
+      input.summary ? `\n**Summary**\n${quoted(input.summary)}` : null,
+      input.note ? `\n**Notes**\n${quoted(input.note)}` : null,
       '',
       '#### Draft YAML Snippet',
-      '```yaml',
-      `title: ${JSON.stringify(input.title)}`,
+      '````yaml',
+      `title: ${yamlString(input.title!)}`,
       `access: ${input.access}`,
       'summary:',
-      `  ${input.summaryLang}: ${JSON.stringify(input.summary ?? '')}`,
+      `  ${input.summaryLang}: ${yamlString(input.summary ?? '')}`,
       'links:',
-      `  - url: ${JSON.stringify(input.url)}`,
+      `  - url: ${yamlString(input.url!)}`,
       '    primary: true',
-      '```',
+      '````',
     ]
       .filter((line) => line !== null)
       .join('\n');
@@ -254,15 +264,15 @@ function buildGithubIssue(input: ValidatedSubmission): { title: string; body: st
   }
 
   const target = input.itemId ?? input.url ?? 'unknown';
-  const issueTitle = `[Link Report] ${target}`;
+  const issueTitle = `[Link Report] ${plainTitle(target)}`;
   const body = [
     '### Link / Record Issue Report (via Web Form)',
     '',
     input.itemId ? `- **Item ID**: \`${input.itemId}\`` : null,
     input.linkIndex != null ? `- **Link Index**: ${input.linkIndex}` : null,
-    input.url ? `- **URL**: ${input.url}` : null,
     `- **Reason**: \`${input.reason}\``,
-    input.note ? `- **Details**: ${input.note}` : null,
+    input.url ? `\n**URL**\n${quoted(input.url)}` : null,
+    input.note ? `\n**Details**\n${quoted(input.note)}` : null,
   ]
     .filter((line) => line !== null)
     .join('\n');
@@ -278,7 +288,9 @@ export function isSubmissionsConfigured(env: Env): boolean {
   return Boolean(
     env.GITHUB_REPO?.trim() &&
       env.GITHUB_ISSUES_TOKEN?.trim() &&
-      env.TURNSTILE_SECRET_KEY?.trim(),
+      env.TURNSTILE_SECRET_KEY?.trim() &&
+      env.IP_HASH_SALT?.trim() &&
+      env.SUBMIT_LIMITER,
   );
 }
 
@@ -305,8 +317,8 @@ export async function handleSubmitRequest(request: Request, env: Env): Promise<R
     return jsonResponse({ ok: false, code: 'TURNSTILE_FAILED' }, 403);
   }
 
-  const allowed = await checkAndConsumeRateLimit(request, env);
-  if (!allowed) {
+  const limiter = await limiterFor(request, env);
+  if (!(await limiter.take(dailyLimit(env)))) {
     return jsonResponse({ ok: false, code: 'RATE_LIMITED' }, 429);
   }
 
@@ -327,6 +339,8 @@ export async function handleSubmitRequest(request: Request, env: Env): Promise<R
     });
 
     if (!ghRes.ok) {
+      console.error('GitHub refused the issue', ghRes.status);
+      await limiter.giveBack();
       return jsonResponse({ ok: false, code: 'GITHUB_UPSTREAM_ERROR' }, 502);
     }
 
@@ -340,6 +354,7 @@ export async function handleSubmitRequest(request: Request, env: Env): Promise<R
       201,
     );
   } catch {
+    // A timeout may still have opened the issue, so the attempt counts.
     return jsonResponse({ ok: false, code: 'GITHUB_UPSTREAM_ERROR' }, 502);
   }
 }

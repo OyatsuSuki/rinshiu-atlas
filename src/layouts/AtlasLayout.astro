@@ -1,113 +1,106 @@
 ---
 import '../styles/atlas.css';
-import { ClientRouter } from 'astro:transitions';
-import AtlasHeader from '../components/AtlasHeader.astro';
-import AtlasFooter from '../components/AtlasFooter.astro';
-import AtlasSkyCanvas from '../components/AtlasSkyCanvas.astro';
-import AtlasConjurationSeal from '../components/AtlasConjurationSeal.astro';
-import { LOCALES, UI_DICT, stripLocalePrefix, localizePath, type Locale } from '../lib/i18n';
+import hanFonts from '../styles/han-sc.css?url';
+import kanaFonts from '../styles/han-jp.css?url';
+import Icon from '../components/Icon.astro';
+import { LOCALES, LOCALE_CODES, LOCALE_NATIVE_NAMES, UI_DICT, localizePath, stripLocalePrefix, type Locale } from '../lib/i18n';
+import { DEFAULT_LATITUDE, longitudeFromClock, skyPhaseAt } from '../lib/sky';
+
 interface Props {
   locale: Locale;
   title?: string;
   description?: string;
   notFound?: boolean;
 }
-const { locale, title, description, notFound } = Astro.props;
+
+const { locale, title, description, notFound = false } = Astro.props;
 const t = UI_DICT[locale];
-const { basePath } = stripLocalePrefix(Astro.url.pathname);
-const url = (l: Locale) => new URL(localizePath(basePath, l), Astro.site);
+const basePath = notFound ? '/' : stripLocalePrefix(Astro.url.pathname).basePath;
+const to = (path: string) => localizePath(path, locale);
+const absolute = (l: Locale) => new URL(localizePath(basePath, l), Astro.site);
+const fullTitle = title ? `${title} · RINSHIU Atlas` : t.siteTagline;
+const summary = description || t.siteMetaDescription;
+const skies = [['auto', t.skyAuto], ['dawn', t.skyDawn], ['daylight', t.skyDaylight], ['twilight', t.skyTwilight], ['midnight', t.skyMidnight]];
+const boot = `(function(){var r=document.documentElement,d=new Date,m="auto";try{m=localStorage.getItem("rinshiu:sky")||m}catch(e){}if(["dawn","daylight","twilight","midnight"].indexOf(m)<0)m="auto";r.dataset.skyMode=m;r.dataset.sky=m==="auto"?(${skyPhaseAt.toString()})(+d,${DEFAULT_LATITUDE},(${longitudeFromClock.toString()})(d.getFullYear())):m})()`;
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} data-sky="daylight" data-sky-mode="auto">
   <head>
     <meta charset="utf-8" />
-    <script is:inline>
-      (() => {
-        if (window.__atlasSkyBound) return;
-        window.__atlasSkyBound = true;
-        const key = 'rinshiu:sky';
-        const root = document.documentElement;
-        const phases = ['dawn', 'daylight', 'twilight', 'midnight'];
-        function apply(preference) {
-          const mode = phases.includes(preference) ? preference : 'auto';
-          const hour = new Date().getHours();
-          const phase = hour < 5 || hour >= 20 ? 'midnight'
-            : hour < 7 ? 'dawn' : hour < 17 ? 'daylight' : 'twilight';
-          const sky = mode === 'auto' ? phase : mode;
-          if (root.dataset.skyMode === mode && root.dataset.sky === sky) return;
-          root.dataset.skyMode = mode;
-          root.dataset.sky = sky;
-          root.dataset.theme = sky;
-          window.dispatchEvent(new CustomEvent('atlas:sky', { detail: { mode, sky } }));
-        }
-
-        let saved = 'auto';
-        try {
-          saved = localStorage.getItem(key) || 'auto';
-        } catch { /* Storage may be disabled. Keep the in-page setting usable. */ }
-        apply(saved);
-
-        document.addEventListener('astro:before-swap', (event) => {
-          const { skyMode, sky, theme } = root.dataset;
-          Object.assign(event.newDocument.documentElement.dataset, { skyMode, sky, theme });
-        });
-        window.addEventListener('storage', (event) => {
-          if (event.key === key || event.key === null) apply(event.newValue);
-        });
-        document.addEventListener('change', ({ target }) => {
-          if (!(target instanceof HTMLInputElement) || target.name !== 'sky-mode') return;
-          apply(target.value);
-          try {
-            localStorage.setItem(key, root.dataset.skyMode);
-          } catch { /* Continue with the in-page setting. */ }
-        });
-        function refresh() {
-          if (!document.hidden && root.dataset.skyMode === 'auto') apply('auto');
-        }
-        document.addEventListener('visibilitychange', refresh);
-        // Align updates to the local clock, including phase changes at the hour.
-        function nextMinute() {
-          setTimeout(() => {
-            refresh();
-            nextMinute();
-          }, 60000 - Date.now() % 60000);
-        }
-        nextMinute();
-      })();
-    </script>
-    <ClientRouter fallback="swap" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title?title+' · RINSHIU Atlas':t.siteTagline}</title>
-    <meta name="description" content={description || t.siteMetaDescription} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=polaris" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=polaris" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=polaris" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={summary} />
     {notFound ? (
       <meta name="robots" content="noindex" />
     ) : (
       <>
-        <link rel="canonical" href={url(locale)} />
-        {LOCALES.map((l) => (
-          <link rel="alternate" hreflang={l} href={url(l)} />
-        ))}
-        <link rel="alternate" hreflang="x-default" href={url('zh')} />
+        <link rel="canonical" href={absolute(locale)} />
+        {LOCALES.map((l) => <link rel="alternate" hreflang={l} href={absolute(l)} />)}
+        <link rel="alternate" hreflang="x-default" href={absolute('zh')} />
       </>
     )}
+    <script is:inline set:html={boot} />
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+    </style>
+    <link rel="stylesheet" href={hanFonts} />
+    {locale === 'ja' && <link rel="stylesheet" href={kanaFonts} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#1f5096" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1333" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RINSHIU Atlas" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={summary} />
+    <meta property="og:image" content={new URL('/og-card.png', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <AtlasSkyCanvas transition:persist="atlas-sky" />
-    <AtlasConjurationSeal transition:persist="atlas-conjure" />
-    <a class="sr-only focus:not-sr-only" href="#main">
-      {t.skipToContent}
-    </a>
-    <AtlasHeader locale={locale} basePath={notFound ? '/' : basePath} />
-    <main id="main">
+    <a class="skip" href="#main">{t.skipToContent}</a>
+    <header class="masthead">
+      <p class="wordmark" translate="no"><a href="https://rinshiu.com/">rinshiu</a><a href={to('/')}>atlas</a></p>
+      <nav class="masthead-nav">
+        {[['/', t.navCatalog], ['/submit/', t.navSubmit], ['/about/', t.navAbout]].map(([href, label]) => (
+          <a href={to(href)} aria-current={!notFound && basePath === href ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+      <div class="masthead-tools">
+        <button type="button" popovertarget="settings" aria-label={`${t.languageSwitchLabel}, ${t.skyLabel}`}>
+          {LOCALE_CODES[locale]}
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2a6 6 0 1 0 6 6A4.6 4.6 0 0 1 8 2Z" fill="currentColor" /></svg>
+        </button>
+        <div id="settings" class="settings" popover>
+          <nav aria-label={t.languageSwitchLabel}>
+            {LOCALES.map((l) => (
+              <a href={localizePath(basePath, l)} hreflang={l} lang={l} data-keep-query aria-current={l === locale ? 'true' : undefined}>{LOCALE_NATIVE_NAMES[l]}</a>
+            ))}
+          </nav>
+          <fieldset>
+            <legend>{t.skyLabel}</legend>
+            {skies.map(([mode, label]) => (
+              <label><input type="radio" name="sky" value={mode} /><span class="swatch" data-swatch={mode} aria-hidden="true"></span>{label}</label>
+            ))}
+          </fieldset>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
       <slot />
     </main>
-    <AtlasFooter locale={locale} />
+    <footer class="site-foot">
+      <p>{t.footerLicense}</p>
+      <ul>
+        <li hidden data-online={t.onlineNow}><p></p></li>
+        <li><a href="/catalog.json">catalog.json</a></li>
+        <li><a href="/llms.txt">llms.txt</a></li>
+        <li><a href="https://github.com/OyatsuSuki/rinshiu-atlas">GitHub <Icon name="out" /></a></li>
+      </ul>
+    </footer>
     <script>
-      import '../scripts/page-transitions';
+      import '../scripts/site';
       import '../scripts/presence';
     </script>
   </body>

@@ -1,20 +1,8 @@
-import type { Fetcher, KVNamespace } from '@cloudflare/workers-types';
+import type { Fetcher } from '@cloudflare/workers-types';
 import { describe, expect, it, vi } from 'vitest';
-import worker from '../worker/index';
+import worker, { SubmitLimiter } from '../worker/index';
 import type { Env } from '../worker/types';
-
-function createMemoryKv(): KVNamespace {
-  const store = new Map<string, string>();
-  return {
-    get: async (key: string) => store.get(key) ?? null,
-    put: async (key: string, value: string) => {
-      store.set(key, value);
-    },
-    delete: async (key: string) => {
-      store.delete(key);
-    },
-  } as unknown as KVNamespace;
-}
+import { memoryNamespace } from './worker-runtime';
 
 function createBaseEnv(overrides: Partial<Env> = {}): Env {
   return {
@@ -27,7 +15,7 @@ function createBaseEnv(overrides: Partial<Env> = {}): Env {
     GITHUB_ISSUES_TOKEN: 'test-github-token',
     IP_HASH_SALT: 'test-salt-value',
     SUBMIT_DAILY_IP_LIMIT: '2',
-    ATLAS_RATE_LIMIT: createMemoryKv(),
+    SUBMIT_LIMITER: memoryNamespace(SubmitLimiter) as unknown as Env['SUBMIT_LIMITER'],
     ...overrides,
   };
 }
@@ -307,6 +295,61 @@ describe('Cloudflare Worker /api/config and /api/submit (Turnstile -> GitHub Iss
       );
       expect(res502.status).toBe(502);
       expect((await res502.json()).ok).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  const submit = (env: Env, body: Record<string, unknown>) =>
+    worker.fetch(
+      new Request('https://atlas.rinshiu.com/api/submit', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'cf-connecting-ip': '203.0.113.5' },
+        body: JSON.stringify({ mode: 'submission', title: 'T', url: 'https://example.org/', turnstileToken: 'tok', ...body }),
+      }),
+      env,
+    );
+  const upstream = (github: () => Response, turnstile: object = { success: true }) =>
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => (String(input).includes('siteverify') ? Response.json(turnstile) : github())));
+
+  it("keeps visitors' text inert under the owner's account", async () => {
+    let issue = { title: '', body: '' };
+    vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
+      if (String(input).includes('siteverify')) return Response.json({ success: true });
+      issue = JSON.parse(String(init?.body));
+      return Response.json({ number: 1, html_url: 'https://github.com/x' }, { status: 201 });
+    }));
+    try {
+      const hostile = '```\n@someone ![x](https://tracker.example/a.png)';
+      await submit(createBaseEnv(), { title: 'Hi @someone fixes #12', summary: hostile, note: hostile });
+      expect(issue.title).not.toMatch(/[@#]\w/);
+      // Remove every fenced block. Nothing the visitor wrote may remain.
+      const outside = issue.body.replace(/^(`{3,})\w*\n[\s\S]*?\n\1$/gm, '');
+      expect(outside).not.toContain('@someone');
+      expect(outside).not.toContain('tracker');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('does not charge the visitor when GitHub refuses, and stays off without a salt', async () => {
+    const env = createBaseEnv({ SUBMIT_DAILY_IP_LIMIT: '1' });
+    try {
+      upstream(() => new Response('', { status: 503 }));
+      expect((await submit(env, {})).status).toBe(502);
+      upstream(() => Response.json({ number: 1, html_url: 'https://github.com/x' }, { status: 201 }));
+      expect((await submit(env, {})).status).toBe(201);
+      expect((await submit(env, {})).status).toBe(429);
+      expect((await submit(createBaseEnv({ IP_HASH_SALT: '' }), {})).status).toBe(503);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('refuses a Turnstile token that was solved on another site', async () => {
+    try {
+      upstream(() => new Response('', { status: 500 }), { success: true, hostname: 'evil.example' });
+      expect((await submit(createBaseEnv(), {})).status).toBe(403);
     } finally {
       vi.unstubAllGlobals();
     }

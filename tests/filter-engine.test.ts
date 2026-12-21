@@ -4,7 +4,6 @@ import {
   classifyEmptyState,
   computeFacetCounts,
   filterCatalogEntries,
-  findHighlightRange,
   normalizeForSearch,
   parseFilterStateFromSearch,
   serializeFilterStateToSearch,
@@ -146,29 +145,14 @@ describe('Search normalization, match-reason surfacing, and multi-facet filterin
       query: '谢林',
       kind: ['digital-edition'],
       languages: ['de'],
-      view: 'ledger' as const,
+      view: 'cards' as const,
       sort: 'alpha' as const,
     };
-    expect(parseFilterStateFromSearch('').view).toBe('cards');
+    expect(parseFilterStateFromSearch('').view).toBe('ledger');
     const serialized = serializeFilterStateToSearch(state);
     expect(parseFilterStateFromSearch(serialized)).toEqual(state);
 
     expect(classifyEmptyState(state, 0)).toBe('filters-too-narrow');
     expect(classifyEmptyState({ ...DEFAULT_FILTER_STATE, query: '不存在的库' }, 0)).toBe('no-match');
-  });
-
-  it('computes exact raw highlight ranges across multi-word strings, folded chars, and short sigils', () => {
-    const slice = (raw: string, words: string[]) => {
-      const range = findHighlightRange(raw, words);
-      return range ? raw.slice(range.start, range.end) : null;
-    };
-
-    expect(slice('Kant Atlas', ['atlas'])).toBe('Atlas');
-    expect(slice('Stanford Encyclopedia of Philosophy', ['philosophy'])).toBe('Philosophy');
-    expect(slice('Søren Kierkegaards Skrifter', ['kierkegaard'])).toBe('Kierkegaard');
-    expect(slice('Søren Kierkegaards Skrifter', ['soren'])).toBe('Søren');
-    expect(slice('Test ß', ['ss'])).toBe('ß');
-    expect(slice('Kant AA 4:421', ['aa'])).toBe('AA');
-    expect(slice('Søren Kierkegaards Skrifter', ['aa'])).toBeNull();
   });
 });

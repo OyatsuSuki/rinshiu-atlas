@@ -1,0 +1,112 @@
+---
+import Icon from './Icon.astro';
+import Localized from './Localized.astro';
+import { getCatalog, getPrimaryLinks } from '../lib/catalog';
+import { UI_DICT, formatCatalogNo, localizePath, type Locale } from '../lib/i18n';
+import { getItemPreview } from '../lib/previews';
+import type { CatalogItem, TaxonomyTerm } from '../lib/schema';
+
+const { locale, items, topic } = Astro.props as { locale: Locale; items: CatalogItem[]; topic?: string };
+const t = UI_DICT[locale];
+const { taxonomy } = getCatalog();
+
+const values = (item: CatalogItem) => ({
+  kind: item.kind, languages: item.languages, subjects: item.subjects, capabilities: item.capabilities, access: [item.access as string],
+});
+const count = (name: keyof ReturnType<typeof values>, id: string) => items.filter((item) => values(item)[name].includes(id)).length;
+const facet = (name: keyof ReturnType<typeof values>, label: string, terms: TaxonomyTerm[], byCount = true) => {
+  const options = terms.map((term) => ({ term, n: count(name, term.id) })).filter(({ n, term }) => n > 0 && term.id !== topic);
+  return { name, label, options: byCount ? options.sort((a, b) => b.n - a.n) : options };
+};
+const facets = [
+  facet('kind', t.facetKind, taxonomy.kind, false),
+  facet('languages', t.facetLanguage, taxonomy.languages),
+  facet('subjects', t.facetSubject, taxonomy.subjects),
+  facet('capabilities', t.facetCapability, taxonomy.capabilities, false),
+  facet('access', t.facetAccess, taxonomy.access, false),
+].filter(({ options }) => options.length > 1);
+const label = (terms: TaxonomyTerm[], id: string) => terms.find((term) => term.id === id)!.label[locale];
+const strings = {
+  itemsCount: t.itemsCount, apply: t.filterApplyCount, clearAll: t.filterClearAll, failed: t.searchFailed,
+  abbreviation: t.matchReasonAbbrev, alias: t.matchReasonAlias,
+};
+---
+
+<div class="catalog" id="catalog" data-topic={topic} data-strings={JSON.stringify(strings)}>
+  <form id="filters" class="filters" popover aria-label={t.filterButton}>
+    <div class="filters-head">
+      <h2>{t.filterButton}</h2>
+      <button type="button" popovertarget="filters" popovertargetaction="hide">{t.filterClose}</button>
+    </div>
+    {facets.map(({ name, label: legend, options }, i) => (
+      <details class="facet" open={i < 2}>
+        <summary>{legend}</summary>
+        <ul>
+          {options.map(({ term, n }) => (
+            <li>
+              <label><input type="checkbox" name={name} value={term.id} autocomplete="off" /><span>{term.label[locale]}</span><data value={n}>{n}</data></label>
+            </li>
+          ))}
+        </ul>
+      </details>
+    ))}
+    <div class="filters-foot">
+      <button type="button" class="button solid" id="apply" popovertarget="filters" popovertargetaction="hide">{t.filterApplyCount.replace('{n}', String(items.length))}</button>
+    </div>
+  </form>
+  <section id="results" aria-label={t.navCatalog}>
+    <div class="toolbar">
+      <p id="count" role="status">{t.itemsCount.replace('{n}', String(items.length))}</p>
+      <button type="button" class="button open-filters" popovertarget="filters">{t.filterButton}</button>
+      <label><input type="checkbox" id="previews" autocomplete="off" />{t.showPreviews}</label>
+      <label>{t.sortLabel}
+        <select id="sort" autocomplete="off">
+          <option value="catalogNo">{t.sortCatalogNo}</option>
+          <option value="alpha">{t.sortAlpha}</option>
+        </select>
+      </label>
+    </div>
+    <div class="chips" id="chips"></div>
+    <ol class="entries" id="entries">
+      {items.map((item) => {
+        const primary = getPrimaryLinks(item)[0];
+        const preview = getItemPreview(item.id);
+        const local = item.localizedTitle?.[locale];
+        const host = new URL(primary.url).hostname.replace(/^www\./, '');
+        const href = localizePath(`/item/${item.id}/`, locale);
+        return (
+          <li class="entry" data-id={item.id} data-no={item.catalogNo} data-kind={item.kind.join(' ')} data-languages={item.languages.join(' ')}
+            data-subjects={item.subjects.join(' ')} data-capabilities={item.capabilities.join(' ')} data-access={item.access}>
+            <span class="entry-no" title={t.catalogNoLabel}>{formatCatalogNo(item.catalogNo)}</span>
+            <div>
+              <h2 lang={item.titleLang}><a href={href}>{item.title}</a></h2>
+              {local && local !== item.title && <p class="entry-local">{local}</p>}
+              <p class="entry-text"><Localized value={item.summary} locale={locale} /></p>
+              <p class="entry-facts">
+                <span><i class="cloth" data-cloth={item.languages[0]} aria-hidden="true"></i>{item.languages.map((id) => label(taxonomy.languages, id)).join(locale === 'zh' || locale === 'ja' ? '、' : ', ')}</span>
+                {item.access !== 'open' && <span class="limited">{label(taxonomy.access, item.access)}</span>}
+              </p>
+            </div>
+            <div class="entry-shot">{preview.src && <img src={preview.src} loading="lazy" decoding="async" width="800" height="500" alt="" />}</div>
+            <a class="out" href={primary.url} target="_blank" rel="noopener" aria-label={t.opensAt.replace('{host}', host)}>{host}<Icon name="out" /></a>
+          </li>
+        );
+      })}
+    </ol>
+    <div class="empty" id="empty" hidden>
+      <div data-empty="filters-too-narrow">
+        <h2>{t.emptyTooNarrowTitle}</h2>
+        <p>{t.emptyTooNarrowHint}</p>
+        <button type="button" class="button" id="empty-clear">{t.filterClearAll}</button>
+      </div>
+      <div data-empty="no-match">
+        <h2>{t.emptyNoMatchTitle}</h2>
+        <p>{t.emptyNoMatchHint}</p>
+        <a class="button" id="recommend" href={localizePath('/submit/', locale)}>{t.emptyRecommendAction}</a>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+  import '../scripts/catalog';
+</script>

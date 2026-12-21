@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -16 32 32" fill="none" stroke="#154A8A">
-  <style>
-    path { fill: #9A5408 }
-    @media (prefers-color-scheme: dark) {
-      svg { stroke: #72CBE8 }
-      path { fill: #DFA24C }
-    }
-  </style>
-  <circle r="13.5" stroke-width="1.5"/>
-  <circle r="9" opacity=".65"/>
-  <path d="M0-16C1.6-3.8 3.8-1.6 16 0C3.8 1.6 1.6 3.8 0 16C-1.6 3.8-3.8 1.6-16 0C-3.8-1.6-1.6-3.8 0-16Z" stroke="none"/>
-  <circle r="1.65" fill="#fff9e6" stroke="none"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#1c2c66" d="M0 0h64v64H0z"/><g fill="#fff"><circle cx="18" cy="19" r="9"/><circle cx="39" cy="17" r="5"/><circle cx="54" cy="21" r="2.5"/><circle cx="19" cy="38" r="4.5"/><circle cx="38" cy="37" r="7"/><circle cx="54" cy="38" r="3"/></g><path fill="#f4f6f3" d="M0 50h64v14H0z"/></svg>

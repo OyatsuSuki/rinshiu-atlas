@@ -3,6 +3,7 @@ import type { Env } from './types';
 import { guardPresence } from './presence';
 
 export { AtlasPresence } from './presence';
+export { SubmitLimiter } from './limiter';
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {

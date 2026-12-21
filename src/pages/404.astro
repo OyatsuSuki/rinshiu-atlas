@@ -1,27 +1,19 @@
 ---
 import AtlasLayout from '../layouts/AtlasLayout.astro';
-import { UI_DICT, LOCALES, localizePath } from '../lib/i18n';
+import { LOCALES, UI_DICT, localizePath } from '../lib/i18n';
 ---
 
 <AtlasLayout locale="zh" title="404" notFound>
-  <div class="atlas-prose-container empty">
-    <h1 class="font-code">404</h1>
-    {LOCALES.map((l) => (
-      <section lang={l} data-error={l} hidden={l !== 'zh'}>
-        <h2>{UI_DICT[l].notFoundTitle}</h2>
-        <p>{UI_DICT[l].notFoundHint}</p>
-        <a class="atlas-primary-action" href={localizePath('/', l)}>
-          {UI_DICT[l].notFoundBack}
-        </a>
-      </section>
-    ))}
-  </div>
+  {LOCALES.map((l) => (
+    <div lang={l} data-error={l} hidden={l !== 'zh'}>
+      <header class="band"><h1>{UI_DICT[l].notFoundTitle}</h1><p class="band-lead">{UI_DICT[l].notFoundHint}</p></header>
+      <div class="page"><a class="button" href={localizePath('/', l)}>{UI_DICT[l].notFoundBack}</a></div>
+    </div>
+  ))}
 </AtlasLayout>
 <script>
   import { stripLocalePrefix } from '../lib/i18n';
-  document.addEventListener('astro:page-load', () => {
-    const { locale } = stripLocalePrefix(location.pathname);
-    for (const section of document.querySelectorAll<HTMLElement>('[data-error]'))
-      section.hidden = section.lang !== locale;
-  });
+  const { locale } = stripLocalePrefix(location.pathname);
+  document.documentElement.lang = locale;
+  for (const block of document.querySelectorAll<HTMLElement>('[data-error]')) block.hidden = block.lang !== locale;
 </script>

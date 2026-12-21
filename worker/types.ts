@@ -1,7 +1,7 @@
 export interface Env {
   ASSETS: Fetcher;
   ATLAS_PRESENCE?: DurableObjectNamespace;
-  ATLAS_RATE_LIMIT?: KVNamespace;
+  SUBMIT_LIMITER?: DurableObjectNamespace<import('./limiter').SubmitLimiter>;
   GITHUB_REPO?: string;
   TURNSTILE_SITE_KEY?: string;
   TURNSTILE_SECRET_KEY?: string;
