@@ -154,7 +154,8 @@ main:focus, [tabindex='-1']:focus { outline: none; }
   width: 100%; min-height: 54px; padding: 8px 84px 8px 18px; border: 1px solid #ffffff59; border-radius: 4px;
   background: var(--paper); color: var(--ink); font: 400 1.125rem var(--sans);
 }
-.query input::placeholder { color: var(--ink-2); opacity: 1; }
+.query input { text-overflow: ellipsis; }
+.query input::placeholder { text-overflow: ellipsis; color: var(--ink-2); opacity: 1; }
 .query input::-webkit-search-cancel-button { display: none; }
 .query input:focus-visible { outline: 3px solid var(--orpiment); outline-offset: 0; border-radius: 4px; }
 .query button { position: absolute; inset: 5px 8px 5px auto; min-height: 44px; padding: 0 10px; color: var(--ink-2); }
