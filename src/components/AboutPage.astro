@@ -15,7 +15,12 @@ const sections = [
 ---
 
 <AtlasLayout locale={locale} title={t.aboutPageTitle}>
-  <header class="band"><h1>{t.aboutPageTitle}</h1><p class="band-lead">{t.aboutLead}</p></header>
+  <header id="horizon" class="band">
+    <div class="band-text">
+      <h1>{t.aboutPageTitle}</h1>
+      <p class="band-lead">{t.aboutLead}</p>
+    </div>
+  </header>
   <div class="page prose">
     {sections.map(({ title, text, links = [] }) => (
       <section>

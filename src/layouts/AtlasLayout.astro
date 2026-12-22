@@ -3,6 +3,7 @@ import '../styles/atlas.css';
 import hanFonts from '../styles/han-sc.css?url';
 import kanaFonts from '../styles/han-jp.css?url';
 import Icon from '../components/Icon.astro';
+import { carrier, carry } from '../lib/carry';
 import { LOCALES, LOCALE_CODES, LOCALE_NATIVE_NAMES, UI_DICT, localizePath, stripLocalePrefix, type Locale } from '../lib/i18n';
 import { DEFAULT_LATITUDE, longitudeFromClock, skyPhaseAt } from '../lib/sky';
 
@@ -21,7 +22,49 @@ const absolute = (l: Locale) => new URL(localizePath(basePath, l), Astro.site);
 const fullTitle = title ? `${title} · RINSHIU Atlas` : t.siteTagline;
 const summary = description || t.siteMetaDescription;
 const skies = [['auto', t.skyAuto], ['dawn', t.skyDawn], ['daylight', t.skyDaylight], ['twilight', t.skyTwilight], ['midnight', t.skyMidnight]];
-const boot = `(function(){var r=document.documentElement,d=new Date,m="auto";try{m=localStorage.getItem("rinshiu:sky")||m}catch(e){}if(["dawn","daylight","twilight","midnight"].indexOf(m)<0)m="auto";r.dataset.skyMode=m;r.dataset.sky=m==="auto"?(${skyPhaseAt.toString()})(+d,${DEFAULT_LATITUDE},(${longitudeFromClock.toString()})(d.getFullYear())):m})()`;
+const rules = {
+  prerender: [
+    {
+      where: { and: [
+        { href_matches: '/*' },
+        { selector_matches: '.wordmark a, .masthead-nav a, .settings nav a, .entry h2 a, .band-back, .meta dd a, .link-list a, #recommend, .page > .button' },
+        { not: { selector_matches: '[aria-current], [data-returns], [target]' } },
+      ] },
+      eagerness: 'moderate',
+    },
+    { where: { href_matches: 'https://rinshiu.com/*' }, eagerness: 'moderate' },
+  ],
+};
+const boot = `(() => {
+  const root = document.documentElement.dataset;
+  const now = new Date();
+  let mode = location.hash.match(/^#sky=(auto|dawn|daylight|twilight|midnight)$/)?.[1];
+  try { mode ??= localStorage.getItem('rinshiu:sky'); } catch {}
+  if (!['dawn', 'daylight', 'twilight', 'midnight'].includes(mode)) mode = 'auto';
+  root.skyMode = mode;
+  root.sky = mode === 'auto'
+    ? (${skyPhaseAt.toString()})(+now, ${DEFAULT_LATITUDE}, (${longitudeFromClock.toString()})(now.getFullYear()))
+    : mode;
+
+  const activation = window.navigation?.activation;
+  const type = activation?.navigationType ?? performance.getEntriesByType('navigation')[0]?.type;
+  let first = !document.prerendering && !activation?.from;
+  try { first &&= !sessionStorage.getItem('rinshiu:arrived'); } catch {}
+  if (!['traverse', 'back_forward', 'reload'].includes(type) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (document.referrer.startsWith('https://rinshiu.com/')) root.arriving = 'crossing';
+    else if (first) root.arriving = 'first';
+  }
+  function arrive() {
+    delete root.prerendering;
+    try { sessionStorage.setItem('rinshiu:arrived', '1'); } catch {}
+    if (root.arriving) setTimeout(() => delete root.arriving, 1400);
+  }
+  if (document.prerendering) {
+    root.prerendering = '';
+    document.addEventListener('prerenderingchange', arrive, { once: true });
+  } else arrive();
+  addEventListener('pagehide', () => delete root.arriving);
+})()`;
 ---
 
 <!doctype html>
@@ -30,6 +73,10 @@ const boot = `(function(){var r=document.documentElement,d=new Date,m="auto";try
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{fullTitle}</title>
+    <link rel="expect" href="#horizon" blocking="render" />
+    <script is:inline set:html={boot} />
+    <script is:inline set:html={`(${carry.toString()})(${carrier.toString()})`} />
+    <script is:inline type="speculationrules" set:html={JSON.stringify(rules)} />
     <meta name="description" content={summary} />
     {notFound ? (
       <meta name="robots" content="noindex" />
@@ -40,7 +87,6 @@ const boot = `(function(){var r=document.documentElement,d=new Date,m="auto";try
         <link rel="alternate" hreflang="x-default" href={absolute('zh')} />
       </>
     )}
-    <script is:inline set:html={boot} />
     <style is:inline>
       @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
     </style>
@@ -61,7 +107,7 @@ const boot = `(function(){var r=document.documentElement,d=new Date,m="auto";try
   <body>
     <a class="skip" href="#main">{t.skipToContent}</a>
     <header class="masthead">
-      <p class="wordmark" translate="no"><a href="https://rinshiu.com/">rinshiu</a><a href={to('/')}>atlas</a></p>
+      <p class="wordmark" translate="no"><a href="https://rinshiu.com/">rinshiu</a><a href={to('/')} aria-current={!notFound && basePath === '/' ? 'page' : undefined}>atlas</a></p>
       <nav class="masthead-nav">
         {[['/', t.navCatalog], ['/submit/', t.navSubmit], ['/about/', t.navAbout]].map(([href, label]) => (
           <a href={to(href)} aria-current={!notFound && basePath === href ? 'page' : undefined}>{label}</a>

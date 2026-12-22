@@ -1,3 +1,4 @@
+import { validatePayload } from '../worker/submit';
 import type { Fetcher } from '@cloudflare/workers-types';
 import { describe, expect, it, vi } from 'vitest';
 import worker, { SubmitLimiter } from '../worker/index';
@@ -312,6 +313,33 @@ describe('Cloudflare Worker /api/config and /api/submit (Turnstile -> GitHub Iss
   const upstream = (github: () => Response, turnstile: object = { success: true }) =>
     vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL) => (String(input).includes('siteverify') ? Response.json(turnstile) : github())));
 
+  it('does not open an issue when a slow rate-limit check exceeds the submission deadline', async () => {
+    const checking = Promise.withResolvers<void>();
+    const limiter = {
+      take: async () => {
+        checking.resolve();
+        await new Promise((resolve) => setTimeout(resolve, 21_000));
+        return true;
+      },
+      giveBack: vi.fn(async () => {}),
+    };
+    const env = createBaseEnv({ SUBMIT_LIMITER: { getByName: () => limiter } as unknown as Env['SUBMIT_LIMITER'] });
+    const github = vi.fn(() => Response.json({ number: 1, html_url: 'https://github.com/x' }, { status: 201 }));
+    vi.useFakeTimers();
+    try {
+      upstream(github);
+      const response = submit(env, {});
+      await checking.promise;
+      await vi.advanceTimersByTimeAsync(21_000);
+      expect((await response).status).toBe(504);
+      expect(github).not.toHaveBeenCalled();
+      expect(limiter.giveBack).toHaveBeenCalledOnce();
+    } finally {
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+    }
+  });
+
   it("keeps visitors' text inert under the owner's account", async () => {
     let issue = { title: '', body: '' };
     vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
@@ -354,4 +382,17 @@ describe('Cloudflare Worker /api/config and /api/submit (Turnstile -> GitHub Iss
       vi.unstubAllGlobals();
     }
   });
+});
+
+it('rejects embedded C0 and DEL in titles and URLs but permits multiline notes', async () => {
+  const raw = { mode: 'submission', title: 'Études', url: 'https://example.org/', turnstileToken: 'test', note: 'a\nb' };
+  expect(validatePayload(raw).ok).toBe(true);
+  for (const code of [...Array(32).keys(), 127]) {
+    for (const field of ['title', 'url'] as const) {
+      const result = validatePayload({ ...raw, [field]: raw[field] + String.fromCharCode(code) + 'x' });
+      if (result.ok) throw Error(`Accepted character ${code} in ${field}`);
+      expect(result.response.status).toBe(400);
+      expect(await result.response.json()).toEqual({ ok: false, code: 'INVALID_' + field.toUpperCase() });
+    }
+  }
 });

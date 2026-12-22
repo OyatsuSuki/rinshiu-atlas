@@ -8,11 +8,29 @@ export interface Star {
   size: number;
 }
 
-const LARGEST = 34;
+export const LARGEST = 34;
 const SMALLEST = 4;
 
 /** Diameter for a count, when `most` entries make the largest star. */
 export const starSize = (count: number, most: number) => Math.max(SMALLEST, Math.round(LARGEST * Math.sqrt(count / most)));
+
+export function starCounts(entries: Pick<CatalogItem, 'kind' | 'languages'>[]) {
+  const counts = new Map<string, number>();
+  let most = 1;
+  for (const entry of entries) {
+    const languages = new Set(entry.languages);
+    for (const kind of new Set(entry.kind)) {
+      for (const language of languages) {
+        const key = `${kind}\0${language}`;
+        const count = (counts.get(key) ?? 0) + 1;
+        counts.set(key, count);
+        most = Math.max(most, count);
+      }
+    }
+  }
+  const count = (kind: string, language: string) => counts.get(`${kind}\0${language}`) ?? 0;
+  return { count, most };
+}
 
 /** Counts entries by language and form. Languages with more entries come first, mixed ones last. */
 export function starChart(items: CatalogItem[], taxonomy: Taxonomy) {

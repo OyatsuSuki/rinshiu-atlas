@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getCatalog } from '../src/lib/catalog';
-import { starChart } from '../src/lib/star-chart';
+import { starChart, starCounts } from '../src/lib/star-chart';
 
 const { items, taxonomy } = getCatalog();
 
@@ -15,9 +15,21 @@ describe('star chart', () => {
     expect(languages.at(-1)?.term.id).toBe('mul');
   });
 
+  it('counts a repeated kind and language only once per search result, just like the static chart', () => {
+    const entry = { ...items[0], access: 'open' as const, kind: ['digital-edition', 'digital-edition'], languages: ['de', 'de', 'en'] };
+    const results = [entry, { ...entry, id: 'second', languages: ['de'] }];
+    const { count, most } = starCounts(results);
+    expect(most).toBe(2);
+    expect(count('digital-edition', 'de')).toBe(2);
+    expect(count('digital-edition', 'en')).toBe(1);
+    for (const star of starChart(results, taxonomy).stars) {
+      expect(count(star.kind, star.language)).toBe(star.count);
+    }
+  });
+
   it('gives more entries a larger star, and leaves reserved entries out', () => {
     const sorted = stars.toSorted((a, b) => a.count - b.count);
-    sorted.slice(1).forEach((star, i) => expect(star.size).toBeGreaterThanOrEqual(sorted[i].size));
+    for (let i = 1; i < sorted.length; i++) expect(sorted[i].size).toBeGreaterThanOrEqual(sorted[i - 1].size);
     const reserved = { ...items[0], id: 'reserved', access: 'community-channel' as const };
     expect(starChart([...items, reserved], taxonomy)).toEqual(starChart(items, taxonomy));
   });

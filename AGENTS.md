@@ -19,7 +19,8 @@ pnpm test:browser   # 端到端测试，先 build
 - **文案**：`src/lib/i18n.ts` 每条五语同一行。条目的 `summary` / `notes` 可只写一种语言，按 `locale → en → zh → 首个可用值` 回退。
 - **数据**：`data/items/<id>.yaml` 一项一文件。已分配的 `catalogNo` 永久唯一、不回收，社区 PR 可以省略。预留的 `community-channel` 默认不出现在任何结果和计数里。
 - **投稿**：`/api/submit` 经 Turnstile 和 Durable Object 限流后，以站长账号在公开仓库开 Issue。访客写的内容一律放进代码块，避免借站长之名发链接、图片或 @ 他人。不收集邮箱。
-- 天色键 `rinshiu:sky` 与主站同名，不要改。
+- 天色键 `rinshiu:sky` 与主站同名，两站分别存储。跨站链接只携带读者选过的 `#sky=<mode>`，目标页激活后保存并清理片段。
+- 预渲染只面向站内和 `https://rinshiu.com/*`，在线人数与投稿验证等副作用须等待 `src/scripts/activated.ts`。每页保留一个 `#horizon`，标题与截图的跨文档配对由页头内联的 `src/lib/carry.ts` 负责。
 
 ## 高风险操作边界
 

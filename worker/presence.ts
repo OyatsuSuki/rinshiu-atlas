@@ -14,22 +14,24 @@ export function guardPresence(request: Request) {
 }
 
 export class AtlasPresence extends DurableObject<Env> {
+  private readonly closed = new WeakSet<WebSocket>();
+
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
     this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
   }
 
   // Hibernation preserves the sockets. No separate counter or visitor records.
-  private active(exclude?: WebSocket) {
-    return this.ctx.getWebSockets().filter((ws) => ws !== exclude && ws.readyState === WebSocket.OPEN);
+  private active() {
+    return this.ctx.getWebSockets().filter((ws) => !this.closed.has(ws) && ws.readyState === WebSocket.OPEN);
   }
 
   private onlineCount() {
     return this.active().length;
   }
 
-  private broadcast(exclude?: WebSocket) {
-    const peers = this.active(exclude);
+  private broadcast() {
+    const peers = this.active();
     const message = JSON.stringify({ ok: true, online: peers.length });
     for (const peer of peers) {
       try {
@@ -64,12 +66,14 @@ export class AtlasPresence extends DurableObject<Env> {
   }
 
   webSocketClose(ws: WebSocket) {
+    if (this.closed.has(ws)) return;
+    this.closed.add(ws);
     try {
       if (ws.readyState === WebSocket.OPEN) ws.close(1000);
     } catch {
       /* The runtime may already have completed the handshake. */
     }
-    this.broadcast(ws);
+    this.broadcast();
   }
 
   webSocketError(ws: WebSocket) {

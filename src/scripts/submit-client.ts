@@ -1,3 +1,7 @@
+import { activated } from './activated';
+
+import { SUBMIT_CLIENT_MS } from '../lib/submit-timeout';
+
 type Widget = {
   render: (selector: string, options: Record<string, unknown>) => string;
   reset: (id: string) => void;
@@ -84,8 +88,12 @@ function mountSubmit() {
     get<HTMLAnchorElement>('#fallback a').href =
       'https://github.com/' + repo + '/issues/new?' + new URLSearchParams({ title, body });
   }
-  get('#new').onclick = () => mode(false);
-  get('#report').onclick = () => mode(true);
+  for (const tab of ['#new', '#report']) {
+    get(tab).onclick = () => {
+      form.dataset.switched = '';
+      mode(tab === '#report');
+    };
+  }
   form.oninput = update;
   mode(['broken-link', 'correction'].includes(params.get('mode') ?? ''));
   function github() {
@@ -120,22 +128,25 @@ function mountSubmit() {
       'error-callback': github,
     });
   }
-  init().catch(github);
+  void activated.then(init).catch(github);
   form.onsubmit = async (e) => {
     e.preventDefault();
     if (busy || !token || send.hidden) return;
+    send.style.minInlineSize = `${send.getBoundingClientRect().width}px`;
+    form.setAttribute('aria-busy', 'true');
     busy = true;
     update();
     get('[role=alert]').hidden = true;
     try {
       const res = await fetch('/api/submit', {
         method: 'POST',
+        signal: AbortSignal.timeout(SUBMIT_CLIENT_MS),
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ ...payload(), turnstileToken: token }),
       });
       if (res.status === 503) return github();
-      const result = await res.json();
-      if (!res.ok || !result.ok) throw Error(result.code);
+      const result = await res.json().catch(() => null);
+      if (!res.ok || result?.ok !== true) throw Error(result?.code);
       const a = get<HTMLAnchorElement>('#success a');
       a.href = result.issueUrl;
       get('#success a span').textContent = t.issue.replace('{n}', result.issueNumber);
@@ -151,6 +162,8 @@ function mountSubmit() {
       if (id !== undefined) widget?.reset(id);
     } finally {
       busy = false;
+      form.removeAttribute('aria-busy');
+      send.style.minInlineSize = '';
       update();
     }
   };

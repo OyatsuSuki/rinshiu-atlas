@@ -16,7 +16,12 @@ const strings = {
 ---
 
 <AtlasLayout locale={locale} title={t.submitPageTitle}>
-  <header class="band"><h1>{t.submitPageTitle}</h1><p class="band-lead">{t.submitPageLead}</p></header>
+  <header id="horizon" class="band">
+    <div class="band-text">
+      <h1>{t.submitPageTitle}</h1>
+      <p class="band-lead">{t.submitPageLead}</p>
+    </div>
+  </header>
   <div class="page prose">
     <form id="submit-form" method="post" data-strings={JSON.stringify(strings)}>
       <div class="tabs">
@@ -73,7 +78,7 @@ const strings = {
           {t.submitFieldItem}
           <select name="itemId">
             <option value="">—</option>
-            {items.map((i) => (
+            {items.filter((i) => i.access !== 'community-channel').map((i) => (
               <option value={i.id} data-links={JSON.stringify(i.links.map((l) => l.url))}>
                 {formatCatalogNo(i.catalogNo)} {i.title}
               </option>

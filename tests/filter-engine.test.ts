@@ -3,6 +3,7 @@ import {
   DEFAULT_FILTER_STATE,
   classifyEmptyState,
   computeFacetCounts,
+  evaluateCatalog,
   filterCatalogEntries,
   normalizeForSearch,
   parseFilterStateFromSearch,
@@ -154,5 +155,36 @@ describe('Search normalization, match-reason surfacing, and multi-facet filterin
 
     expect(classifyEmptyState(state, 0)).toBe('filters-too-narrow');
     expect(classifyEmptyState({ ...DEFAULT_FILTER_STATE, query: '不存在的库' }, 0)).toBe('no-match');
+  });
+});
+
+describe('combined catalogue evaluation', () => {
+  it('counts before facet selection and keeps the chart independent of all facets', () => {
+    const state = { ...DEFAULT_FILTER_STATE, query: 'AA', languages: ['fr'] };
+    const result = evaluateCatalog(fixtures, state, 'en');
+    expect(result.openResults).toEqual([]);
+    expect(result.matchedOpenIds.size).toBe(0);
+    expect(result.communityResults).toEqual([]);
+    expect(result.queryMatchedOpen).toEqual([fixtures[0]]);
+    expect(result.facetCounts.languages).toEqual({ de: 1 });
+    expect(result.facetCounts.kind).toEqual({});
+    expect(result.facetCounts).toEqual(computeFacetCounts(fixtures, state, 'en'));
+  });
+
+  it('reuses prepared data across queries without caching locale-dependent reasons or scores', () => {
+    const entry = { ...fixtures[0], aliases: ['Kritik'], localizedTitle: { de: 'Kritik der Vernunft' } };
+    for (const [query, locale, score, reason] of [
+      ['krit', 'en', 60, { type: 'alias', value: 'Kritik' }],
+      ['krit', 'de', 80, null],
+      ['AA Kritik', 'en', 230, { type: 'abbreviation', value: 'AA' }],
+      ['AA Kritik', 'de', 230, null],
+      ['AA pagination', 'en', 148, { type: 'abbreviation', value: 'AA' }],
+    ] as const) {
+      const state = { ...DEFAULT_FILTER_STATE, query };
+      const cached = evaluateCatalog([entry], state, locale);
+      expect(cached.openResults).toEqual([{ entry, score, matchReason: reason }]);
+      expect(cached).toEqual(evaluateCatalog([structuredClone(entry)], state, locale));
+      expect(cached.openResults).toEqual(filterCatalogEntries([entry], state, locale).openResults);
+    }
   });
 });

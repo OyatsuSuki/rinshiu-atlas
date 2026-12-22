@@ -95,186 +95,120 @@ export function normalizeForSearch(input: string): string {
     .trim();
 }
 
-function tokenizeQuery(query: string): string[] {
-  const normalized = normalizeForSearch(query);
-  if (!normalized) return [];
-  return normalized.split(' ').filter(Boolean);
+const dimensions = ['kind', 'capabilities', 'languages', 'access', 'subjects'] as const;
+
+function normalizeNames(names: string[]) {
+  return names.map((raw) => ({ raw, norm: normalizeForSearch(raw) }));
 }
 
-function matchesMultiFacet(
-  entry: SearchableEntry,
-  state: FilterState,
-  omitDimension?: 'kind' | 'capabilities' | 'languages' | 'access' | 'subjects',
-): boolean {
-  if (omitDimension !== 'kind' && state.kind.length > 0) {
-    if (!state.kind.some((k) => entry.kind.includes(k))) return false;
-  }
-  if (omitDimension !== 'capabilities' && state.capabilities.length > 0) {
-    if (!state.capabilities.some((c) => entry.capabilities.includes(c))) return false;
-  }
-  if (omitDimension !== 'languages' && state.languages.length > 0) {
-    if (!state.languages.some((l) => entry.languages.includes(l))) return false;
-  }
-  if (omitDimension !== 'access' && state.access.length > 0) {
-    if (!state.access.includes(entry.access)) return false;
-  }
-  if (omitDimension !== 'subjects' && state.subjects.length > 0) {
-    if (!state.subjects.some((s) => entry.subjects.includes(s))) return false;
-  }
-  return true;
+function normalizeTexts(texts: LocalizedTextMap) {
+  return Object.values(texts).map((value) => normalizeForSearch(value ?? ''));
 }
 
-function escapeRegExp(str: string): string {
-  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function prepareEntry(entry: SearchableEntry) {
+  const localizedTitle = Object.fromEntries(
+    Object.entries(entry.localizedTitle).map(([key, title]) => [key, normalizeForSearch(title ?? '')]),
+  );
+  return {
+    id: normalizeForSearch(entry.id),
+    title: normalizeForSearch(entry.title),
+    localizedTitle,
+    allLocalizedTitles: Object.values(localizedTitle),
+    abbreviations: normalizeNames(entry.abbreviations),
+    aliases: normalizeNames(entry.aliases),
+    summaries: normalizeTexts(entry.summary),
+    notes: normalizeTexts(entry.notes),
+    domains: entry.domains.map(normalizeForSearch),
+    tagText: normalizeForSearch(entry.tagText),
+    facets: {
+      kind: new Set(entry.kind),
+      capabilities: new Set(entry.capabilities),
+      languages: new Set(entry.languages),
+      access: new Set<string>([entry.access]),
+      subjects: new Set(entry.subjects),
+    },
+  };
 }
 
-function textMatchesToken(normalizedText: string, token: string, isShortLatin: boolean): boolean {
-  if (!normalizedText) return false;
-  if (!isShortLatin) return normalizedText.includes(token);
-  return new RegExp(`(?:^|[^a-z0-9])${escapeRegExp(token)}(?:$|[^a-z0-9])`).test(normalizedText);
+type PreparedEntry = ReturnType<typeof prepareEntry>;
+// A loaded search index replaces the lightweight rows with new, immutable entry objects.
+const prepared = new WeakMap<SearchableEntry, PreparedEntry>();
+
+function getPrepared(entry: SearchableEntry) {
+  let cached = prepared.get(entry);
+  if (!cached) {
+    cached = prepareEntry(entry);
+    prepared.set(entry, cached);
+  }
+  return cached;
 }
 
-function scoreEntryForTokens(
-  entry: SearchableEntry,
-  tokens: string[],
-  locale: Locale,
-): { score: number; matchReason: MatchReason | null } | null {
-  if (tokens.length === 0) {
-    return { score: 0, matchReason: null };
+function prepareToken(value: string) {
+  const boundary = /^[a-z0-9]{1,2}$/.test(value)
+    ? new RegExp(`(?:^|[^a-z0-9])${value}(?:$|[^a-z0-9])`)
+    : null;
+  return {
+    value,
+    short: Boolean(boundary),
+    matches: (text: string) => boundary ? boundary.test(text) : text.includes(value),
+  };
+}
+
+type Token = ReturnType<typeof prepareToken>;
+
+function matchIdentifiers(entry: PreparedEntry, { value, matches, short }: Token) {
+  const exactAbbrev = entry.abbreviations.find((a) => a.norm === value);
+  const exactAlias = entry.aliases.find((a) => a.norm === value);
+  const abbreviation = exactAbbrev ?? (short ? undefined : entry.abbreviations.find((a) => a.norm.startsWith(value)));
+  const alias = exactAlias ?? entry.aliases.find((a) => matches(a.norm));
+  const score = Math.max(
+    exactAbbrev ? 120 : abbreviation ? 70 : 0,
+    exactAlias ? 110 : alias ? 55 : 0,
+    entry.id === value ? 110 : 0,
+  );
+  return { score, abbreviation: abbreviation?.raw, alias: alias?.raw };
+}
+
+function matchHeading(entry: PreparedEntry, { value, matches, short }: Token, locale: Locale) {
+  if (entry.title === value || entry.allLocalizedTitles.includes(value)) return 100;
+  const local = entry.localizedTitle[locale] ?? '';
+  if (matches(entry.title) || matches(local)) {
+    return short || entry.title.startsWith(value) || local.startsWith(value) ? 80 : 65;
   }
+  return entry.allLocalizedTitles.some(matches) ? 60 : 0;
+}
 
-  const normId = normalizeForSearch(entry.id);
-  const normTitle = normalizeForSearch(entry.title);
-  const visibleLocalTitle = entry.localizedTitle[locale]
-    ? normalizeForSearch(entry.localizedTitle[locale]!)
-    : '';
-  const allLocalizedTitles = Object.values(entry.localizedTitle)
-    .filter(Boolean)
-    .map((v) => normalizeForSearch(v!));
-  const normAbbrevs = entry.abbreviations.map((raw) => ({ raw, norm: normalizeForSearch(raw) }));
-  const normAliases = entry.aliases.map((raw) => ({ raw, norm: normalizeForSearch(raw) }));
-  const normSummaries = Object.values(entry.summary)
-    .filter(Boolean)
-    .map((v) => normalizeForSearch(v!));
-  const normNotes = Object.values(entry.notes)
-    .filter(Boolean)
-    .map((v) => normalizeForSearch(v!));
-  const normDomains = entry.domains.map(normalizeForSearch);
-  const normTags = normalizeForSearch(entry.tagText);
-
-  let totalScore = 0;
-  let hiddenAbbrevMatch: string | null = null;
-  let hiddenAliasMatch: string | null = null;
-  let matchedDirectlyInHeading = false;
-
-  for (const token of tokens) {
-    let tokenScore = 0;
-    const isShortLatin = /^[a-z0-9]{1,2}$/.test(token);
-
-    // 1. Exact standard abbreviation / alias / id
-    const exactAbbrev = normAbbrevs.find((a) => a.norm === token);
-    if (exactAbbrev) {
-      tokenScore = Math.max(tokenScore, 120);
-      if (
-        !textMatchesToken(normTitle, token, isShortLatin) &&
-        !textMatchesToken(visibleLocalTitle, token, isShortLatin)
-      ) {
-        hiddenAbbrevMatch ??= exactAbbrev.raw;
-      }
-    }
-
-    const exactAlias = normAliases.find((a) => a.norm === token);
-    if (exactAlias) {
-      tokenScore = Math.max(tokenScore, 110);
-      if (
-        !textMatchesToken(normTitle, token, isShortLatin) &&
-        !textMatchesToken(visibleLocalTitle, token, isShortLatin)
-      ) {
-        hiddenAliasMatch ??= exactAlias.raw;
-      }
-    }
-
-    if (normId === token) {
-      tokenScore = Math.max(tokenScore, 110);
-    }
-
-    // 2. Exact title / localized title
-    if (normTitle === token || allLocalizedTitles.includes(token)) {
-      tokenScore = Math.max(tokenScore, 100);
-      matchedDirectlyInHeading = true;
-    }
-
-    // 3. Prefix or word-bounded match on title / localized title / aliases / abbrevs
-    if (
-      (!isShortLatin && (normTitle.startsWith(token) || visibleLocalTitle.startsWith(token))) ||
-      (isShortLatin && (textMatchesToken(normTitle, token, true) || textMatchesToken(visibleLocalTitle, token, true)))
-    ) {
-      tokenScore = Math.max(tokenScore, 80);
-      matchedDirectlyInHeading = true;
-    } else if (
-      textMatchesToken(normTitle, token, isShortLatin) ||
-      textMatchesToken(visibleLocalTitle, token, isShortLatin)
-    ) {
-      tokenScore = Math.max(tokenScore, 65);
-      matchedDirectlyInHeading = true;
-    }
-
-    if (allLocalizedTitles.some((t) => textMatchesToken(t, token, isShortLatin))) {
-      tokenScore = Math.max(tokenScore, 60);
-    }
-
-    const partialAbbrev = normAbbrevs.find((a) => !isShortLatin && a.norm.startsWith(token));
-    if (partialAbbrev && !exactAbbrev) {
-      tokenScore = Math.max(tokenScore, 70);
-      if (
-        !textMatchesToken(normTitle, token, isShortLatin) &&
-        !textMatchesToken(visibleLocalTitle, token, isShortLatin)
-      ) {
-        hiddenAbbrevMatch ??= partialAbbrev.raw;
-      }
-    }
-
-    const partialAlias = normAliases.find((a) => textMatchesToken(a.norm, token, isShortLatin));
-    if (partialAlias && !exactAlias) {
-      tokenScore = Math.max(tokenScore, 55);
-      if (
-        !textMatchesToken(normTitle, token, isShortLatin) &&
-        !textMatchesToken(visibleLocalTitle, token, isShortLatin)
-      ) {
-        hiddenAliasMatch ??= partialAlias.raw;
-      }
-    }
-
-    // 4. Controlled tags & domains
-    if (textMatchesToken(normTags, token, isShortLatin)) {
-      tokenScore = Math.max(tokenScore, 40);
-    }
-    if (!isShortLatin && normDomains.some((d) => d.includes(token))) {
-      tokenScore = Math.max(tokenScore, 35);
-    }
-
-    // 5. Summary & notes
-    if (normSummaries.some((s) => textMatchesToken(s, token, isShortLatin))) {
-      tokenScore = Math.max(tokenScore, 28);
-    }
-    if (normNotes.some((n) => textMatchesToken(n, token, isShortLatin))) {
-      tokenScore = Math.max(tokenScore, 18);
-    }
-
-    if (tokenScore === 0) return null;
-    totalScore += tokenScore;
+function scoreTokenForEntry(entry: PreparedEntry, token: Token, locale: Locale) {
+  const identifiers = matchIdentifiers(entry, token);
+  const heading = matchHeading(entry, token, locale);
+  let score = Math.max(identifiers.score, heading);
+  if (!score) {
+    if (token.matches(entry.tagText)) score = 40;
+    else if (!token.short && entry.domains.some(token.matches)) score = 35;
+    else if (entry.summaries.some(token.matches)) score = 28;
+    else if (entry.notes.some(token.matches)) score = 18;
   }
+  // A partial match in another locale (60) still needs a reason in this locale.
+  return { score, direct: heading > 60, identifiers };
+}
 
+function scoreEntryForTokens(entry: PreparedEntry, tokens: Token[], locale: Locale) {
+  let score = 0;
+  let direct = false;
   let matchReason: MatchReason | null = null;
-  if (!matchedDirectlyInHeading) {
-    if (hiddenAbbrevMatch) {
-      matchReason = { type: 'abbreviation', value: hiddenAbbrevMatch };
-    } else if (hiddenAliasMatch) {
-      matchReason = { type: 'alias', value: hiddenAliasMatch };
+  for (const token of tokens) {
+    const match = scoreTokenForEntry(entry, token, locale);
+    if (!match.score) return null;
+    score += match.score;
+    direct ||= match.direct;
+    const { abbreviation, alias } = match.identifiers;
+    if (abbreviation && matchReason?.type !== 'abbreviation') {
+      matchReason = { type: 'abbreviation', value: abbreviation };
+    } else if (alias && !matchReason) {
+      matchReason = { type: 'alias', value: alias };
     }
   }
-
-  return { score: totalScore, matchReason };
+  return { score, matchReason: direct ? null : matchReason };
 }
 
 function sortScoredEntries(items: ScoredEntry[], sort: SortMode, hasQuery: boolean): ScoredEntry[] {
@@ -293,92 +227,54 @@ function sortScoredEntries(items: ScoredEntry[], sort: SortMode, hasQuery: boole
   });
 }
 
-export function filterCatalogEntries(
-  entries: SearchableEntry[],
-  state: FilterState,
-  locale: Locale,
-): FilterResult {
-  const tokens = tokenizeQuery(state.query);
-  const hasQuery = tokens.length > 0;
-  const openResults: ScoredEntry[] = [];
-  const communityResults: ScoredEntry[] = [];
-
+export function evaluateCatalog(entries: SearchableEntry[], state: FilterState, locale: Locale) {
+  const tokens = normalizeForSearch(state.query).split(' ').filter(Boolean).map(prepareToken);
+  const open: ScoredEntry[] = [];
+  const community: ScoredEntry[] = [];
+  const queryMatchedOpen: SearchableEntry[] = [];
+  const facetCounts: FacetCounts = {
+    kind: {}, capabilities: {}, languages: {}, access: {}, subjects: {}, communityCount: 0,
+  };
+  const active = dimensions.filter((key) => state[key].length);
   for (const entry of entries) {
-    const isCommunity = entry.access === 'community-channel';
-    if (isCommunity && !state.includeCommunity) continue;
-
-    if (!isCommunity && !matchesMultiFacet(entry, state)) continue;
-    if (isCommunity && !matchesMultiFacet(entry, state, 'access')) continue;
-
-    const scored = scoreEntryForTokens(entry, tokens, locale);
-    if (!scored) continue;
-
-    const record: ScoredEntry = {
-      entry,
-      score: scored.score,
-      matchReason: scored.matchReason,
-    };
-
-    if (isCommunity) {
-      communityResults.push(record);
-    } else {
-      openResults.push(record);
-    }
-  }
-
-  const sortedOpen = sortScoredEntries(openResults, state.sort, hasQuery);
-  const sortedCommunity = sortScoredEntries(communityResults, state.sort, hasQuery);
-
-  return {
-    openResults: sortedOpen,
-    communityResults: sortedCommunity,
-    matchedOpenIds: new Set(sortedOpen.map((r) => r.entry.id)),
-  };
-}
-
-export function computeFacetCounts(
-  entries: SearchableEntry[],
-  state: FilterState,
-  locale: Locale,
-): FacetCounts {
-  const tokens = tokenizeQuery(state.query);
-  const counts: FacetCounts = {
-    kind: {},
-    capabilities: {},
-    languages: {},
-    access: {},
-    subjects: {},
-    communityCount: 0,
-  };
-
-  const queryMatched = entries.filter((entry) => scoreEntryForTokens(entry, tokens, locale) !== null);
-
-  for (const entry of queryMatched) {
+    const data = getPrepared(entry);
+    const match = scoreEntryForTokens(data, tokens, locale);
+    if (!match) continue;
+    const missed = active.filter((key) => !state[key].some((id) => data.facets[key].has(id)));
     if (entry.access === 'community-channel') {
-      if (matchesMultiFacet(entry, state, 'access')) {
-        counts.communityCount += 1;
-      }
+      if (missed.some((key) => key !== 'access')) continue;
+      facetCounts.communityCount++;
+      if (state.includeCommunity) community.push({ entry, ...match });
       continue;
     }
 
-    if (matchesMultiFacet(entry, state, 'kind')) {
-      for (const k of entry.kind) counts.kind[k] = (counts.kind[k] ?? 0) + 1;
-    }
-    if (matchesMultiFacet(entry, state, 'capabilities')) {
-      for (const c of entry.capabilities) counts.capabilities[c] = (counts.capabilities[c] ?? 0) + 1;
-    }
-    if (matchesMultiFacet(entry, state, 'languages')) {
-      for (const l of entry.languages) counts.languages[l] = (counts.languages[l] ?? 0) + 1;
-    }
-    if (matchesMultiFacet(entry, state, 'access')) {
-      counts.access[entry.access] = (counts.access[entry.access] ?? 0) + 1;
-    }
-    if (matchesMultiFacet(entry, state, 'subjects')) {
-      for (const s of entry.subjects) counts.subjects[s] = (counts.subjects[s] ?? 0) + 1;
+    queryMatchedOpen.push(entry);
+    // An entry missing just one facet contributes only to that facet's alternatives.
+    if (missed.length > 1) continue;
+    if (!missed.length) open.push({ entry, ...match });
+    for (const key of missed.length ? missed : dimensions) {
+      const counts = facetCounts[key];
+      for (const id of data.facets[key]) counts[id] = (counts[id] ?? 0) + 1;
     }
   }
 
-  return counts;
+  const openResults = sortScoredEntries(open, state.sort, tokens.length > 0);
+  return {
+    openResults,
+    communityResults: sortScoredEntries(community, state.sort, tokens.length > 0),
+    matchedOpenIds: new Set(openResults.map(({ entry }) => entry.id)),
+    facetCounts,
+    queryMatchedOpen,
+  };
+}
+
+export function filterCatalogEntries(entries: SearchableEntry[], state: FilterState, locale: Locale): FilterResult {
+  const { openResults, communityResults, matchedOpenIds } = evaluateCatalog(entries, state, locale);
+  return { openResults, communityResults, matchedOpenIds };
+}
+
+export function computeFacetCounts(entries: SearchableEntry[], state: FilterState, locale: Locale): FacetCounts {
+  return evaluateCatalog(entries, state, locale).facetCounts;
 }
 
 function parseListParam(params: URLSearchParams, key: string): string[] {

@@ -38,10 +38,12 @@ const facts = [
 ---
 
 <AtlasLayout locale={locale} title={item.title} description={resolveLocalizedText(item.summary, locale)?.text}>
-  <header class="band">
-    <a class="band-back" href={to('/')}>{t.topicBackToAll}</a>
-    <h1 lang={item.titleLang}>{item.title}</h1>
-    {local && local !== item.title && <p class="band-local">{local}</p>}
+  <header id="horizon" class="band">
+    <div class="band-text">
+      <a class="band-back" href={to('/')}>{t.topicBackToAll}</a>
+      <h1 lang={item.titleLang}>{item.title}</h1>
+      {local && local !== item.title && <p class="band-local">{local}</p>}
+    </div>
   </header>
   <div class="page record">
     <div>
@@ -49,7 +51,7 @@ const facts = [
         <p class="record-summary"><Localized value={item.summary} locale={locale} /></p>
         <div class="button-row">
           <a class="button solid" href={primary.url} target="_blank" rel="noopener">{t.opensAt.replace('{host}', host(primary.url))}<Icon name="out" /></a>
-          <button type="button" class="button" id="copy" data-done={t.detailCopied}><span aria-live="polite">{t.detailCopyLink}</span></button>
+          <button type="button" class="button" id="copy" data-rest={t.detailCopyLink} data-done={t.detailCopied}><span aria-live="polite">{t.detailCopyLink}</span></button>
         </div>
       </section>
       {resolveLocalizedText(item.notes, locale) && (
@@ -102,7 +104,7 @@ const facts = [
     <aside>
       {preview.src && (
         <a class="shot" href={primary.url} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <img src={preview.src} width="800" height="500" decoding="async" alt="" />
+          <img src={preview.src} width="800" height="500" decoding="sync" alt="" />
         </a>
       )}
       <dl class="meta">
@@ -121,18 +123,24 @@ const facts = [
 <script>
   const button = document.getElementById('copy') as HTMLButtonElement;
   const label = button.firstElementChild!;
-  const original = label.textContent;
+  const original = button.dataset.rest!;
+  function feedback(copied: boolean) {
+    button.toggleAttribute('data-copied', copied);
+    const text = document.createElement('span');
+    text.textContent = copied ? button.dataset.done! : original;
+    label.replaceChildren(text);
+  }
   let timer = 0;
   button.addEventListener('click', async () => {
     const address = location.origin + location.pathname;
     try {
       await navigator.clipboard.writeText(address);
     } catch {
-      window.prompt(original ?? '', address);
+      window.prompt(original, address);
       return;
     }
-    label.textContent = button.dataset.done!;
+    feedback(true);
     clearTimeout(timer);
-    timer = window.setTimeout(() => { label.textContent = original; }, 2000);
+    timer = window.setTimeout(() => feedback(false), 2000);
   });
 </script>

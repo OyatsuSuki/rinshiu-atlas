@@ -1,3 +1,4 @@
+import { SUBMIT_WORKER_MS } from '../src/lib/submit-timeout';
 import type { Env, SubmitMode, ValidatedSubmission } from './types';
 
 const MAX_BODY_BYTES = 16 * 1024;
@@ -26,10 +27,16 @@ function cleanText(raw: unknown, maxLen: number): string | undefined {
 }
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-const CONTROL_CHAR_RE = /[\u0000-\u001f\u007f]/;
+function hasControlChar(value: string): boolean {
+  for (let i = 0; i < value.length; i++) {
+    const code = value.charCodeAt(i);
+    if (code < 32 || code === 127) return true;
+  }
+  return false;
+}
 
 function normalizeHttpUrl(raw: string): string | null {
-  if (CONTROL_CHAR_RE.test(raw)) return null;
+  if (hasControlChar(raw)) return null;
   try {
     const parsed = new URL(raw);
     if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
@@ -39,124 +46,87 @@ function normalizeHttpUrl(raw: string): string | null {
   }
 }
 
+function reject(code: string, status = 400) {
+  return { ok: false as const, response: jsonResponse({ ok: false, code }, status) };
+}
+
+async function readBody(body: ReadableStream<Uint8Array>) {
+  const reader = body.getReader();
+  const bytes = new Uint8Array(MAX_BODY_BYTES);
+  let offset = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) return bytes.subarray(0, offset);
+    if (offset + value.byteLength > MAX_BODY_BYTES) {
+      await reader.cancel();
+      return null;
+    }
+    bytes.set(value, offset);
+    offset += value.byteLength;
+  }
+}
+
 export async function readBoundedJson(
   request: Request,
 ): Promise<{ ok: true; data: Record<string, unknown> } | { ok: false; response: Response }> {
-  const cl = request.headers.get('content-length');
-  if (cl !== null && /^\d+$/.test(cl.trim()) && Number.parseInt(cl.trim(), 10) > MAX_BODY_BYTES) {
-    return { ok: false, response: jsonResponse({ ok: false, code: 'PAYLOAD_TOO_LARGE' }, 413) };
-  }
-
-  const reader = request.body?.getReader();
-  if (!reader) {
-    return { ok: false, response: jsonResponse({ ok: false, code: 'EMPTY_BODY' }, 400) };
-  }
-
-  const chunks: Uint8Array[] = [];
-  let total = 0;
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    if (!value) continue;
-    total += value.byteLength;
-    if (total > MAX_BODY_BYTES) {
-      await reader.cancel();
-      return { ok: false, response: jsonResponse({ ok: false, code: 'PAYLOAD_TOO_LARGE' }, 413) };
-    }
-    chunks.push(value);
-  }
-
-  const merged = new Uint8Array(total);
-  let offset = 0;
-  for (const chunk of chunks) {
-    merged.set(chunk, offset);
-    offset += chunk.byteLength;
-  }
-
+  const length = request.headers.get('content-length')?.trim();
+  if (length && /^\d+$/.test(length) && Number(length) > MAX_BODY_BYTES) return reject('PAYLOAD_TOO_LARGE', 413);
+  if (!request.body) return reject('EMPTY_BODY');
+  const bytes = await readBody(request.body);
+  if (!bytes) return reject('PAYLOAD_TOO_LARGE', 413);
   try {
-    const parsed = JSON.parse(textDecoder.decode(merged));
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-      return { ok: false, response: jsonResponse({ ok: false, code: 'INVALID_JSON' }, 400) };
-    }
-    return { ok: true, data: parsed as Record<string, unknown> };
+    const data = JSON.parse(textDecoder.decode(bytes));
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return reject('INVALID_JSON');
+    return { ok: true, data };
   } catch {
-    return { ok: false, response: jsonResponse({ ok: false, code: 'INVALID_JSON' }, 400) };
+    return reject('INVALID_JSON');
   }
+}
+
+function choice(raw: unknown, max: number, allowed: ReadonlySet<string>, fallback: string) {
+  const value = cleanText(raw, max);
+  return value && allowed.has(value) ? value : fallback;
+}
+
+function validateTarget(raw: Record<string, unknown>, mode: SubmitMode) {
+  const rawUrl = cleanText(raw.url, 500);
+  const url = rawUrl ? normalizeHttpUrl(rawUrl) : undefined;
+  if (url === null) return reject('INVALID_URL');
+
+  const title = cleanText(raw.title, 200);
+  if (title && hasControlChar(title)) return reject('INVALID_TITLE');
+  const itemId = cleanText(raw.itemId, 120);
+  if (itemId && !SLUG_RE.test(itemId)) return reject('INVALID_ITEM_ID');
+
+  if (mode === 'submission') {
+    if (!title || !url) return reject('MISSING_FIELDS');
+  } else if (!itemId && !url) return reject('MISSING_TARGET');
+  return { ok: true as const, value: { title, url, itemId } };
 }
 
 export function validatePayload(
   raw: Record<string, unknown>,
 ): { ok: true; value: ValidatedSubmission } | { ok: false; response: Response } {
-  // Honeypot check
-  if (typeof raw.website === 'string' && raw.website.trim().length > 0) {
-    return { ok: false, response: jsonResponse({ ok: false, code: 'INVALID_REQUEST' }, 400) };
-  }
-
-  const modeRaw = cleanText(raw.mode, 32);
-  if (!modeRaw || !ALLOWED_MODES.has(modeRaw)) {
-    return { ok: false, response: jsonResponse({ ok: false, code: 'INVALID_MODE' }, 400) };
-  }
-  const mode = modeRaw as SubmitMode;
-
+  if (typeof raw.website === 'string' && raw.website.trim()) return reject('INVALID_REQUEST');
+  const mode = choice(raw.mode, 32, ALLOWED_MODES, '') as SubmitMode | '';
+  if (!mode) return reject('INVALID_MODE');
   const turnstileToken = cleanText(raw.turnstileToken, 4096);
-  if (!turnstileToken) {
-    return { ok: false, response: jsonResponse({ ok: false, code: 'MISSING_TURNSTILE' }, 400) };
-  }
+  if (!turnstileToken) return reject('MISSING_TURNSTILE');
 
-  const rawUrl = cleanText(raw.url, 500);
-  let url: string | undefined;
-  if (rawUrl) {
-    const normalized = normalizeHttpUrl(rawUrl);
-    if (!normalized) {
-      return { ok: false, response: jsonResponse({ ok: false, code: 'INVALID_URL' }, 400) };
-    }
-    url = normalized;
-  }
-
-  const title = cleanText(raw.title, 200);
-  if (title && CONTROL_CHAR_RE.test(title)) {
-    return { ok: false, response: jsonResponse({ ok: false, code: 'INVALID_TITLE' }, 400) };
-  }
-  const summaryLangRaw = cleanText(raw.summaryLang, 10);
-  const summaryLang = summaryLangRaw && ALLOWED_LANGS.has(summaryLangRaw) ? summaryLangRaw : 'zh';
-  const summary = cleanText(raw.summary, 600);
-  const accessRaw = cleanText(raw.access, 32);
-  const access = accessRaw && ALLOWED_ACCESS.has(accessRaw) ? accessRaw : 'open';
-  const note = cleanText(raw.note, 2000);
-  const itemId = cleanText(raw.itemId, 120);
-  if (itemId && !SLUG_RE.test(itemId)) {
-    return { ok: false, response: jsonResponse({ ok: false, code: 'INVALID_ITEM_ID' }, 400) };
-  }
-  const reasonRaw = cleanText(raw.reason, 32);
-  const reason = reasonRaw && ALLOWED_REASONS.has(reasonRaw) ? reasonRaw : 'broken';
-  const linkIndex =
-    typeof raw.linkIndex === 'number' && Number.isInteger(raw.linkIndex) && raw.linkIndex >= 0
-      ? raw.linkIndex
-      : undefined;
-
-  if (mode === 'submission') {
-    if (!title || !url) {
-      return { ok: false, response: jsonResponse({ ok: false, code: 'MISSING_FIELDS' }, 400) };
-    }
-  } else {
-    if (!itemId && !url) {
-      return { ok: false, response: jsonResponse({ ok: false, code: 'MISSING_TARGET' }, 400) };
-    }
-  }
-
+  const target = validateTarget(raw, mode);
+  if (!target.ok) return target;
+  const index = raw.linkIndex;
   return {
     ok: true,
     value: {
       mode,
-      title,
-      url,
-      summaryLang,
-      summary,
-      access,
-      note,
-      itemId,
-      linkIndex,
-      reason,
+      ...target.value,
+      summaryLang: choice(raw.summaryLang, 10, ALLOWED_LANGS, 'zh'),
+      summary: cleanText(raw.summary, 600),
+      access: choice(raw.access, 32, ALLOWED_ACCESS, 'open'),
+      note: cleanText(raw.note, 2000),
+      linkIndex: typeof index === 'number' && Number.isInteger(index) && index >= 0 ? index : undefined,
+      reason: choice(raw.reason, 32, ALLOWED_REASONS, 'broken'),
       turnstileToken,
     },
   };
@@ -186,6 +156,7 @@ async function verifyTurnstile(
   token: string,
   request: Request,
   env: Env,
+  deadline: AbortSignal,
 ): Promise<'ok' | 'failed' | 'upstream_error'> {
   const secret = env.TURNSTILE_SECRET_KEY?.trim();
   if (!secret) return 'failed';
@@ -201,7 +172,7 @@ async function verifyTurnstile(
       method: 'POST',
       headers: { 'content-type': 'application/x-www-form-urlencoded' },
       body: form.toString(),
-      signal: AbortSignal.timeout(10_000),
+      signal: AbortSignal.any([deadline, AbortSignal.timeout(10_000)]),
     });
     if (!res.ok) return 'upstream_error';
     const data = (await res.json()) as { success?: boolean; hostname?: string };
@@ -303,13 +274,25 @@ export async function handleSubmitRequest(request: Request, env: Env): Promise<R
     return jsonResponse({ ok: false, code: 'SUBMISSIONS_NOT_CONFIGURED' }, 503);
   }
 
+  const controller = new AbortController();
+  let timer: ReturnType<typeof setTimeout>;
+  const expired = new Promise<Response>((resolve) => {
+    timer = setTimeout(() => {
+      resolve(jsonResponse({ ok: false, code: 'SUBMISSION_TIMEOUT' }, 504));
+      controller.abort();
+    }, SUBMIT_WORKER_MS);
+  });
+  return Promise.race([submit(request, env, controller.signal), expired]).finally(() => clearTimeout(timer));
+}
+
+async function submit(request: Request, env: Env, deadline: AbortSignal): Promise<Response> {
   const parsed = await readBoundedJson(request);
   if (!parsed.ok) return parsed.response;
 
   const validated = validatePayload(parsed.data);
   if (!validated.ok) return validated.response;
 
-  const turnstileStatus = await verifyTurnstile(validated.value.turnstileToken, request, env);
+  const turnstileStatus = await verifyTurnstile(validated.value.turnstileToken, request, env, deadline);
   if (turnstileStatus === 'upstream_error') {
     return jsonResponse({ ok: false, code: 'TURNSTILE_UPSTREAM_ERROR' }, 502);
   }
@@ -318,8 +301,15 @@ export async function handleSubmitRequest(request: Request, env: Env): Promise<R
   }
 
   const limiter = await limiterFor(request, env);
+  deadline.throwIfAborted();
   if (!(await limiter.take(dailyLimit(env)))) {
     return jsonResponse({ ok: false, code: 'RATE_LIMITED' }, 429);
+  }
+
+  // Durable Object calls cannot be aborted. Never start an issue after the deadline.
+  if (deadline.aborted) {
+    await limiter.giveBack();
+    deadline.throwIfAborted();
   }
 
   const issue = buildGithubIssue(validated.value);
@@ -335,7 +325,7 @@ export async function handleSubmitRequest(request: Request, env: Env): Promise<R
         'x-github-api-version': '2022-11-28',
       },
       body: JSON.stringify(issue),
-      signal: AbortSignal.timeout(10_000),
+      signal: AbortSignal.any([deadline, AbortSignal.timeout(10_000)]),
     });
 
     if (!ghRes.ok) {

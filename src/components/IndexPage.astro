@@ -4,7 +4,7 @@ import Catalog from './Catalog.astro';
 import Localized from './Localized.astro';
 import { getCatalog } from '../lib/catalog';
 import { UI_DICT, localizePath, resolveLocalizedText, type Locale } from '../lib/i18n';
-import { starChart } from '../lib/star-chart';
+import { LARGEST, starChart } from '../lib/star-chart';
 
 const { locale, slug } = Astro.props as { locale: Locale; slug?: string };
 const t = UI_DICT[locale];
@@ -24,20 +24,22 @@ const columns = `--langs:${languages.length}`;
 ---
 
 <AtlasLayout locale={locale} title={topic?.label[locale]}>
-  <header class:list={['band', { 'has-chart': !topic }]}>
-    {topic && <a class="band-back" href={home}>{t.topicBackToAll}</a>}
-    <h1>{topic ? topic.label[locale] : t.siteName}</h1>
-    {topic?.nativeName && topic.nativeName !== topic.label[locale] && <p class="band-local">{topic.nativeName}</p>}
-    {!topic && <p class="band-lead">{t.homeLead.replace('{n}', String(shown.length))}</p>}
+  <header id="horizon" class:list={['band', { 'has-chart': !topic }]}>
+    <div class="band-text">
+      {topic && <a class="band-back" href={home}>{t.topicBackToAll}</a>}
+      <h1>{topic ? topic.label[locale] : t.siteName}</h1>
+      {topic?.nativeName && topic.nativeName !== topic.label[locale] && <p class="band-local">{topic.nativeName}</p>}
+      {!topic && <p class="band-lead">{t.homeLead.replace('{n}', String(shown.length))}</p>}
+    </div>
     <form class="query" role="search" action={Astro.url.pathname}>
       <input id="query" name="q" type="search" autocomplete="off" enterkeyhint="search" spellcheck="false"
         aria-label={t.searchLabel} placeholder={topic ? t.searchInTopicPlaceholder : t.searchPlaceholder} />
       <button type="button" id="erase" hidden aria-label={t.searchClear}>{t.clear}</button>
     </form>
     {!topic && (
-      <>
-        <p class="chart-note" id="chart-note" data-default={t.matrixHint}>{t.matrixHint}</p>
-        <nav class="chart" style={columns} aria-label={t.matrixLabel}>
+      <div class="chart-sky">
+        <p class="chart-note" id="chart-note"><span>{t.matrixHint}</span><span></span></p>
+        <nav class="chart" style={`${columns};--major:${Math.min(MAJOR, languages.length)}`} aria-label={t.matrixLabel}>
           {kinds.map((term) => (
             <a class="chart-kind" style={`--k:${row.get(term.id)}`} href={`${home}?kind=${term.id}`} data-kind={term.id}>{term.label[locale]}</a>
           ))}
@@ -45,12 +47,12 @@ const columns = `--langs:${languages.length}`;
             <a class="chart-lang" style={`--l:${i + 1}`} href={`${home}?lang=${term.id}`} data-language={term.id} data-minor={i >= MAJOR ? '' : undefined}>{term.label[locale]}</a>
           ))}
           {stars.map((star) => (
-            <a class="star" style={`--l:${column.get(star.language)};--k:${row.get(star.kind)};--d:${star.size}px`}
+            <a class="star" style={`--l:${column.get(star.language)};--k:${row.get(star.kind)};--s:${(star.size / LARGEST).toFixed(3)}`}
               href={`${home}?kind=${star.kind}&lang=${star.language}`} data-kind={star.kind} data-language={star.language}
               data-minor={column.get(star.language)! > MAJOR ? '' : undefined} data-label={t.matrixCell.replace('{lang}', languageLabel.get(star.language)!).replace('{kind}', kindLabel.get(star.kind)!)} aria-label={describe(star)}><i></i></a>
           ))}
         </nav>
-      </>
+      </div>
     )}
   </header>
   {!topic && (

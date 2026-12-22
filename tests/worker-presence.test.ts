@@ -159,3 +159,13 @@ describe('AtlasPresence hibernating connections', () => {
     expect(state.acceptWebSocket).not.toHaveBeenCalled();
   });
 });
+
+it('broadcasts a departure once when an error is followed by close', () => {
+  const live = new Socket();
+  const socket = new Socket();
+  const { object } = room([live, socket]);
+  const peer = socket as unknown as WebSocket;
+  object.webSocketError(peer);
+  object.webSocketClose(peer);
+  expect(live.send).toHaveBeenCalledExactlyOnceWith(JSON.stringify(count(1)));
+});

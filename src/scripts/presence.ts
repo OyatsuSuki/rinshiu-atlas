@@ -1,37 +1,65 @@
-/**
- * How many people are here, from open connections only. Shown when somebody else is here too.
- * A static preview answers `ok: false`, and then nothing connects.
- */
+import { activated } from './activated';
+
+/** A static preview answers ok: false. Only a live presence endpoint enables sockets. */
 const slot = document.querySelector<HTMLElement>('[data-online]');
 const DELAYS = [2000, 5000, 15_000, 30_000];
 let socket: WebSocket | undefined;
+let connId = 0;
 let attempt = 0;
-let timer = 0;
+let retry = 0;
+let heartbeat = 0;
+let enabled = false;
+let pageHidden = false;
 
 function show(online: number) {
   if (!slot) return;
   slot.hidden = online < 2;
-  slot.firstElementChild!.textContent = slot.dataset.online!.replace('{n}', String(online));
+  if (online >= 2) slot.firstElementChild!.textContent = slot.dataset.online!.replace('{n}', String(online));
+}
+
+function pause() {
+  ++connId;
+  clearTimeout(retry);
+  clearInterval(heartbeat);
+  socket?.close(1000);
+  socket = undefined;
+  show(0);
 }
 
 function connect() {
-  clearTimeout(timer);
-  if (socket || document.hidden) return;
+  if (!enabled || socket || document.hidden || pageHidden) return;
+  clearTimeout(retry);
+  const id = ++connId;
   const peer = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/api/presence`);
   socket = peer;
-  const heartbeat = window.setInterval(() => { if (peer.readyState === WebSocket.OPEN) peer.send('ping'); }, 30_000);
+  heartbeat = window.setInterval(() => {
+    if (id === connId && peer.readyState === WebSocket.OPEN) peer.send('ping');
+  }, 30_000);
   peer.onmessage = ({ data }) => {
-    if (data === 'pong') return;
-    attempt = 0;
-    const { ok, online } = JSON.parse(data);
-    if (ok && Number.isSafeInteger(online)) show(online);
+    if (id !== connId || data === 'pong') return;
+    try {
+      const message = JSON.parse(data);
+      if (message?.ok && Number.isSafeInteger(message.online)) {
+        attempt = 0;
+        show(message.online);
+      }
+    } catch {
+      // Ignore malformed frames without resetting the retry budget.
+    }
   };
   peer.onclose = () => {
+    if (id !== connId) return;
+    ++connId;
     clearInterval(heartbeat);
     socket = undefined;
     show(0);
-    if (attempt < DELAYS.length) timer = window.setTimeout(connect, DELAYS[attempt++]);
+    if (attempt < DELAYS.length) retry = window.setTimeout(connect, DELAYS[attempt++]);
   };
+}
+
+function resume() {
+  attempt = 0;
+  connect();
 }
 
 async function start() {
@@ -41,9 +69,12 @@ async function start() {
   } catch {
     return;
   }
+  enabled = true;
   connect();
-  document.addEventListener('visibilitychange', connect);
-  addEventListener('pageshow', connect);
-  addEventListener('pagehide', () => socket?.close());
 }
-void start();
+
+document.addEventListener('visibilitychange', () => document.hidden ? pause() : resume());
+addEventListener('pagehide', () => { pageHidden = true; pause(); });
+addEventListener('pageshow', () => { pageHidden = false; resume(); });
+addEventListener('online', resume);
+void activated.then(start);

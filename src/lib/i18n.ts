@@ -194,6 +194,7 @@ const TEXT = {
     'Filtres',
     '絞り込み',
   ],
+  chipRemove: ['移除筛选：{label}', 'Remove filter: {label}', 'Filter entfernen: {label}', 'Retirer le filtre : {label}', '絞り込みを解除：{label}'],
   filterClearAll: [
     '清除全部',
     'Clear all',

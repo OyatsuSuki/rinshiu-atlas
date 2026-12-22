@@ -6,7 +6,12 @@ import { LOCALES, UI_DICT, localizePath } from '../lib/i18n';
 <AtlasLayout locale="zh" title="404" notFound>
   {LOCALES.map((l) => (
     <div lang={l} data-error={l} hidden={l !== 'zh'}>
-      <header class="band"><h1>{UI_DICT[l].notFoundTitle}</h1><p class="band-lead">{UI_DICT[l].notFoundHint}</p></header>
+      <header id={l === 'zh' ? 'horizon' : undefined} class="band">
+        <div class="band-text">
+          <h1>{UI_DICT[l].notFoundTitle}</h1>
+          <p class="band-lead">{UI_DICT[l].notFoundHint}</p>
+        </div>
+      </header>
       <div class="page"><a class="button" href={localizePath('/', l)}>{UI_DICT[l].notFoundBack}</a></div>
     </div>
   ))}

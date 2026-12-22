@@ -28,7 +28,7 @@ const facets = [
 const label = (terms: TaxonomyTerm[], id: string) => terms.find((term) => term.id === id)!.label[locale];
 const strings = {
   itemsCount: t.itemsCount, apply: t.filterApplyCount, clearAll: t.filterClearAll, failed: t.searchFailed,
-  abbreviation: t.matchReasonAbbrev, alias: t.matchReasonAlias,
+  abbreviation: t.matchReasonAbbrev, alias: t.matchReasonAlias, chipRemove: t.chipRemove,
 };
 ---
 
@@ -54,7 +54,7 @@ const strings = {
       <button type="button" class="button solid" id="apply" popovertarget="filters" popovertargetaction="hide">{t.filterApplyCount.replace('{n}', String(items.length))}</button>
     </div>
   </form>
-  <section id="results" aria-label={t.navCatalog}>
+  <section id="results" tabindex="-1" aria-label={t.navCatalog}>
     <div class="toolbar">
       <p id="count" role="status">{t.itemsCount.replace('{n}', String(items.length))}</p>
       <button type="button" class="button open-filters" popovertarget="filters">{t.filterButton}</button>
