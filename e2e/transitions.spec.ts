@@ -89,20 +89,40 @@ test('each page type has one horizon and exact CSP coverage for the two allowed 
 });
 
 test('only first visits and main-site crossings animate the chart', async ({ page }) => {
-  const html = page.locator('html');
+  // The page can finish its entrance before load. Observe each document from the start.
+  await page.addInitScript(() => {
+    const arrival = { marked: false, starts: [] as string[] };
+    Reflect.set(window, 'chartArrival', arrival);
+    new MutationObserver((changes) => {
+      arrival.marked ||= changes.some(({ target }) => target === document.documentElement);
+    }).observe(document, { subtree: true, attributeFilter: ['data-arriving'] });
+    document.addEventListener('animationstart', ({ animationName, target, pseudoElement }) => {
+      if (pseudoElement || (animationName !== 'kindle' && animationName !== 'arc')) return;
+      const selector = animationName === 'kindle' ? '.star i' : '.star';
+      if (target === document.querySelector(selector)) {
+        arrival.starts.push(`${document.documentElement.dataset.arriving}:${animationName}`);
+      }
+    });
+  });
+  const expectArrival = async (...expected: string[]) => {
+    await expect(page.locator('html')).not.toHaveAttribute('data-arriving');
+    const { marked, starts } = await page.evaluate(() => Reflect.get(window, 'chartArrival'));
+    expect(marked).toBe(expected.length > 0);
+    expect(starts.sort()).toEqual(expected.sort());
+  };
+
   await page.goto('/');
-  await expect(html).toHaveAttribute('data-arriving', 'first');
-  await expect(page.locator('.star i').first()).toHaveCSS('animation-name', 'kindle');
+  await expectArrival('first:kindle');
   await page.reload();
-  await expect(html).not.toHaveAttribute('data-arriving');
+  await expectArrival();
   await page.locator('.masthead-nav a[href="/about/"]').click();
-  await expect(html).not.toHaveAttribute('data-arriving');
+  await expect(page).toHaveURL('/about/');
+  await expectArrival();
   await page.goBack();
-  await expect(html).not.toHaveAttribute('data-arriving');
+  await expect(page).toHaveURL('/');
+  await expectArrival();
   await page.goto('/en/', { referer: 'https://rinshiu.com/' });
-  await expect(html).toHaveAttribute('data-arriving', 'crossing');
-  await expect(page.locator('.star').first()).toHaveCSS('animation-name', 'arc');
-  await expect(html).not.toHaveAttribute('data-arriving');
+  await expectArrival('crossing:arc', 'crossing:kindle');
 });
 
 test('releasing the wordmark elsewhere cancels departure and history restoration resyncs sky', async ({ page }) => {
