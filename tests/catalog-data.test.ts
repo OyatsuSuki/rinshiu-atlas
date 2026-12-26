@@ -6,7 +6,7 @@ import { DEFAULT_FILTER_STATE, filterCatalogEntries, type SearchableEntry } from
 import { LOCALES } from '../src/lib/i18n';
 import { getPreviewManifest } from '../src/lib/previews';
 
-const EXPECTED_OPEN_COUNT = 245;
+const EXPECTED_OPEN_COUNT = 246;
 // A recovered site can gain a preview, but an unrelated site must not silently lose one.
 const REVIEWED_PREVIEW_FALLBACKS = new Set([
   'bnf-catalogue-general',
@@ -177,6 +177,7 @@ describe('V1 seed catalog data integrity and 60-URL completeness', () => {
     checkHit('斯宾诺莎书信', 'spinoza-et-nous');
     checkHit('L&S', 'gadsden-classics');
     checkHit('Paul Shorey', 'scriptura');
+    checkHit('SUMMA UPSA', 'summa-upsa');
   });
 
   it('tracks a valid preview record for every catalog item and verifies every captured WebP exists on disk', () => {

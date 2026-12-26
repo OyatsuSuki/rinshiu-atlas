@@ -1,0 +1,69 @@
+id: summa-upsa
+catalogNo: 246
+title: "SUMMA. Repositorio Institucional de la UPSA"
+titleLang: es
+localizedTitle:
+  zh: "萨拉曼卡宗座大学机构知识库"
+  ja: "サラマンカ教皇庁立大学機関リポジトリ"
+abbreviations:
+  - "SUMMA"
+  - "UPSA"
+aliases:
+  - "Universidad Pontificia de Salamanca"
+  - "Pontifical University of Salamanca"
+  - "Cuadernos Salmantinos de Filosofía"
+  - "Salmanticensis"
+  - "Helmántica"
+summary:
+  zh: "收录萨拉曼卡宗座大学的学术期刊、学位论文和校史档案。部分论文可下载全文 PDF，另有资料需等到指定日期才开放。"
+  en: "Search journals, theses and historical records from the Pontifical University of Salamanca. Some papers are available as full-text PDFs. Other materials are under embargo."
+  de: "Das Repositorium der Päpstlichen Universität Salamanca erschließt Zeitschriften, Hochschulschriften und Quellen zur Universitätsgeschichte. Ein Teil der Beiträge steht als PDF zum Download bereit. Für manche Dokumente gelten Sperrfristen."
+  fr: "Le dépôt de l’Université pontificale de Salamanque réunit revues, thèses, mémoires et archives historiques. Des articles sont téléchargeables en PDF. Certains documents restent sous embargo."
+  ja: "サラマンカ教皇庁立大学の学術誌、学位論文、大学史資料を検索できる。全文を PDF でダウンロードできる論文のほか、公開猶予期間中の資料もある。"
+notes:
+  zh: "在高级检索中选择「Revistas UPSA」，可按作者或篇名查找《Cuadernos Salmantinos de Filosofía》等校刊的文章。"
+  en: "In advanced search, select “Revistas UPSA” to find articles by author or title in university journals such as Cuadernos Salmantinos de Filosofía."
+  de: "In der erweiterten Suche grenzt „Revistas UPSA“ die Suche nach Autor oder Titel auf die Zeitschriften der Universität ein, etwa die Cuadernos Salmantinos de Filosofía."
+  fr: "Dans la recherche avancée, choisir « Revistas UPSA » pour retrouver par auteur ou par titre un article paru dans une revue de l’université, notamment les Cuadernos Salmantinos de Filosofía."
+  ja: "詳細検索で「Revistas UPSA」を選ぶと、『Cuadernos Salmantinos de Filosofía』など同大学が刊行する雑誌の論文を著者名や論題から探せる。"
+links:
+  - url: https://summa.upsa.es/
+    label:
+      zh: "检索 SUMMA"
+      en: "Search SUMMA"
+      de: "SUMMA durchsuchen"
+      fr: "Interroger SUMMA"
+      ja: "SUMMA を検索"
+    primary: true
+  - url: https://summa.upsa.es/advanced.vm
+    label:
+      zh: "高级检索"
+      en: "Advanced search"
+      de: "Erweiterte Suche"
+      fr: "Recherche avancée"
+      ja: "詳細検索"
+  - url: https://biblioteca.upsa.es/archivo/colecciones/
+    label:
+      zh: "校图书馆馆藏与期刊目录"
+      en: "Library collections and journals"
+      de: "Sammlungen und Zeitschriften der Bibliothek"
+      fr: "Collections et revues de la bibliothèque"
+      ja: "大学図書館のコレクションと雑誌一覧"
+access: partial-oa
+kind:
+  - digital-archive
+  - encyclopedia-papers
+capabilities:
+  - metadata-index
+  - full-text
+  - download
+languages:
+  - es
+  - en
+  - mul
+subjects:
+  - humanities
+  - philosophy
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12
