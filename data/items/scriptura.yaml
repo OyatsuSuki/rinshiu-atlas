@@ -1,0 +1,68 @@
+id: scriptura
+catalogNo: 242
+title: "Scriptura"
+titleLang: en
+localizedTitle:
+  zh: "Scriptura 多语原典对读库"
+  ja: "Scriptura 多言語原典対訳文庫"
+aliases:
+  - "Laurentium Cultural Industries"
+  - "Texts across time"
+  - "Paul Shorey"
+  - "The Republic"
+  - "柏拉图"
+  - "理想国"
+  - "多语圣经"
+summary:
+  zh: "按作者或书名查找哲学、文学与宗教典籍。部分作品可逐段对读原文和英译，如柏拉图《理想国》希腊文与肖里译本。经文则可逐节切换语种。"
+  en: "Search philosophy, literature and religious texts by author or title. Selected works align original texts with English by paragraph, including Plato’s Republic in Greek with Paul Shorey’s translation. Biblical texts can be compared verse by verse."
+  de: "Suche nach Autor oder Titel in Philosophie, Literatur und religiösen Schriften. Ausgewählte Werke lassen sich absatzweise im Original und auf Englisch lesen, etwa Platons Politeia mit Paul Shoreys Übersetzung. Bibeltexte sind versweise vergleichbar."
+  fr: "Recherche par auteur ou titre en philosophie, littérature et religion. Certaines œuvres se lisent paragraphe par paragraphe dans l’original et en anglais, dont la République de Platon traduite par Paul Shorey. La Bible se compare verset par verset."
+  ja: "哲学、文学、宗教の文献を著者や書名から検索できる。プラトン『国家』のギリシア語本文とショーリー英訳などを段落単位で対照でき、聖書は節ごとに比較できる。"
+notes:
+  zh: "项目处于公开测试阶段。引证请核对作品页所列版本、译者和原段，生成式工具的答复仅供查找线索。"
+  en: "Public beta. Check the edition, translator and passage on the work page. Treat AI-generated answers as search leads only."
+  de: "Öffentliche Betaversion. Vor dem Zitieren Ausgabe, Übersetzer und Textstelle auf der Werkseite prüfen. KI-Antworten dienen nur als Suchhinweise."
+  fr: "Bêta publique. Vérifier l’édition, la traduction et le passage sur la page de l’œuvre. Les réponses générées par IA servent uniquement de pistes de recherche."
+  ja: "公開ベータ版。引用の際は作品ページで版、訳者、本文を確かめる。生成 AI の回答は検索の手掛かりに限る。"
+links:
+  - url: https://scriptura.si/
+    label:
+      zh: "浏览书库"
+      en: "Explore Scriptura"
+      de: "Bibliothek öffnen"
+      fr: "Parcourir Scriptura"
+      ja: "文庫を開く"
+    primary: true
+  - url: https://scriptura.si/library/
+    label:
+      zh: "按作品或作者查找"
+      en: "Find a work or author"
+      de: "Werk oder Autor suchen"
+      fr: "Chercher une œuvre ou un auteur"
+      ja: "著者・作品を検索"
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - citation-locator
+  - variant-compare
+  - download
+languages:
+  - grc
+  - la
+  - he
+  - en
+  - de
+  - fr
+  - ru
+  - pi
+  - mul
+subjects:
+  - philosophy
+  - ancient-medieval
+  - humanities
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

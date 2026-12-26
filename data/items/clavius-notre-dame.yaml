@@ -1,0 +1,52 @@
+id: clavius-notre-dame
+catalogNo: 237
+title: "Opera Mathematica of Christoph Clavius"
+titleLang: en
+localizedTitle:
+  zh: "圣母大学克拉维乌斯《数学著作集》数字版"
+  ja: "ノートルダム大学 クラヴィウス『数学著作集』電子版"
+aliases:
+  - "Christophorus Clavius"
+  - "Christopher Clavius"
+  - "University of Notre Dame"
+  - "Euclid"
+  - "Gregorian calendar"
+  - "克拉维乌斯"
+  - "几何原本评注"
+summary:
+  zh: "美国圣母大学提供克拉维乌斯 1611–1612 年《数学著作集》的拉丁文书影，可查欧几里得评注和格里高利历法论述。序言等少数页面另附英译。"
+  en: "Notre Dame provides page images of Clavius’s Latin Opera Mathematica of 1611–1612, including his commentary on Euclid and work on the Gregorian calendar. Selected pages, including the preface, have English translations."
+  de: "Die University of Notre Dame zeigt die lateinischen Opera Mathematica von Clavius (1611–1612) mit Euklidkommentar und Abhandlung zum gregorianischen Kalender. Einzelne Seiten, darunter die Vorrede, sind ins Englische übersetzt."
+  fr: "L’université Notre-Dame présente les fac-similés des Opera Mathematica de Clavius (1611–1612), dont le commentaire d’Euclide et les écrits sur le calendrier grégorien. Quelques pages, dont la préface, sont traduites en anglais."
+  ja: "米国ノートルダム大学がクラヴィウス『数学著作集』（1611〜1612年）のラテン語版書影を公開。ユークリッド注解やグレゴリオ暦の論考を収め、序文など一部に英訳がある。"
+links:
+  - url: https://clavius.library.nd.edu/
+    label:
+      zh: "浏览书影"
+      en: "Browse page images"
+      de: "Digitalisat ansehen"
+      fr: "Consulter les fac-similés"
+      ja: "原本画像を見る"
+    primary: true
+  - url: https://clavius.library.nd.edu/about_page.html
+    label:
+      zh: "版本与阅览说明"
+      en: "Edition and reading guide"
+      de: "Ausgabe und Benutzung"
+      fr: "Édition et consultation"
+      ja: "版と閲覧方法"
+access: open
+kind:
+  - digital-archive
+  - digital-edition
+capabilities:
+  - facsimile
+languages:
+  - la
+  - en
+subjects:
+  - history-of-science
+  - early-modern
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

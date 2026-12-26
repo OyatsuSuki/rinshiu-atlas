@@ -1,0 +1,51 @@
+id: e-rara
+catalogNo: 217
+title: "e-rara"
+titleLang: de
+localizedTitle:
+  zh: "瑞士图书馆珍本数字馆藏"
+  ja: "スイス図書館稀覯書デジタルコレクション"
+aliases:
+  - "e-rara.ch"
+  - "ETH-Bibliothek Zürich"
+  - "Swiss rare books"
+  - "Schweizer Drucke"
+  - "瑞士古籍"
+  - "苏黎世联邦理工学院图书馆"
+summary:
+  zh: "汇集瑞士各图书馆所藏十五至二十世纪印本、地图和图像资料。可限定出版年代查目录，再打开书影或下载 PDF。部分印本可检索全文。"
+  en: "Search books, maps and illustrated material from Swiss libraries, from the fifteenth to the twentieth century. Filter by date, inspect scans or download PDFs. Full-text search covers part of the collection."
+  de: "Drucke, Karten und Bildmaterial aus Schweizer Bibliotheken vom 15. bis zum 20. Jahrhundert. Die Suche lässt sich zeitlich eingrenzen. Digitalisate und PDFs stehen bereit, ein Teil der Bestände ist im Volltext durchsuchbar."
+  fr: "Livres, cartes et documents illustrés des bibliothèques suisses du XVᵉ au XXᵉ siècle. La recherche par date donne accès aux images et aux PDF. Une partie des fonds est interrogeable en plein texte."
+  ja: "スイス各地の図書館が所蔵する15〜20世紀の印刷本、地図、図像資料を収録。刊年で絞り込んで書影を確認し、PDF を取得できる。一部は全文検索にも対応。"
+links:
+  - url: https://www.e-rara.ch/
+    label:
+      zh: "检索瑞士馆藏"
+      en: "Search the collections"
+      de: "Bestände durchsuchen"
+      fr: "Rechercher dans les collections"
+      ja: "所蔵資料を検索"
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - metadata-index
+  - download
+  - full-text
+languages:
+  - de
+  - fr
+  - it
+  - la
+  - mul
+subjects:
+  - manuscripts-philology
+  - early-modern
+  - history-of-science
+  - humanities
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

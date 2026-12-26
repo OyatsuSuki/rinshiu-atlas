@@ -1,0 +1,55 @@
+id: internet-sacred-text-archive
+catalogNo: 236
+title: "Internet Sacred Text Archive"
+titleLang: en
+localizedTitle:
+  zh: "互联网宗教典籍档案库"
+  ja: "宗教古典電子アーカイブ"
+abbreviations:
+  - "ISTA"
+aliases:
+  - "Sacred Texts"
+  - "Judaism"
+  - "Moses Maimonides"
+  - "The Guide for the Perplexed"
+  - "Michael Friedländer"
+  - "迈蒙尼德"
+  - "迷途指津"
+summary:
+  zh: "按宗教传统和主题整理典籍、神话与哲学著作，多为旧版英译。犹太教书目中可按卷章查阅弗里德兰德译迈蒙尼德《迷途指津》。"
+  en: "Browse religious texts, mythology and philosophy by tradition or subject, often in older English translations. The Judaism collection includes Friedländer’s translation of Maimonides’ Guide for the Perplexed, arranged by part and chapter."
+  de: "Nach Tradition und Thema geordnete Sammlung religiöser, mythologischer und philosophischer Texte, oft in älteren englischen Übersetzungen. Unter Judentum findet sich Friedländers Übertragung von Maimonides’ Führer der Unschlüssigen nach Teilen und Kapiteln."
+  fr: "Textes religieux, mythologiques et philosophiques classés par tradition et par thème, souvent en traduction anglaise ancienne. La section judaïsme présente le Guide des égarés de Maïmonide traduit par Friedländer, par partie et chapitre."
+  ja: "宗教、神話、哲学の文献を伝統・主題別に整理し、旧来の英訳を多数収録する。ユダヤ教の部ではマイモニデス『迷える者の手引き』のフリートレンダー英訳を部・章別に読める。"
+links:
+  - url: https://sacred-texts.com/
+    label:
+      zh: "浏览典籍"
+      en: "Browse the archive"
+      de: "Archiv durchsuchen"
+      fr: "Parcourir les textes"
+      ja: "文献を探す"
+    primary: true
+  - url: https://sacred-texts.com/categories/judaism
+    label:
+      zh: "犹太教文献"
+      en: "Judaism collection"
+      de: "Jüdische Schriften"
+      fr: "Textes du judaïsme"
+      ja: "ユダヤ教文献"
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - metadata-index
+languages:
+  - en
+  - mul
+subjects:
+  - islamic-judaic
+  - ancient-medieval
+  - humanities
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

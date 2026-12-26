@@ -6,6 +6,21 @@ import { DEFAULT_FILTER_STATE, filterCatalogEntries, type SearchableEntry } from
 import { LOCALES } from '../src/lib/i18n';
 import { getPreviewManifest } from '../src/lib/previews';
 
+const EXPECTED_OPEN_COUNT = 245;
+// A recovered site can gain a preview, but an unrelated site must not silently lose one.
+const REVIEWED_PREVIEW_FALLBACKS = new Set([
+  'bnf-catalogue-general',
+  'clavius-notre-dame',
+  'e-rara',
+  'erasmus-research-portal',
+  'gwlb-digitale-sammlungen',
+  'heidelberg-university-publishing-heiup',
+  'heidok-heidelberger-dokumentenserver',
+  'internet-sacred-text-archive',
+  'phi-classical-latin-texts',
+  'sedici-unlp',
+]);
+
 const ORIGINAL_60_URLS = [
   // Section 1 (2)
   'https://www.idealismedition.com/',
@@ -75,13 +90,13 @@ const ORIGINAL_60_URLS = [
 ];
 
 describe('V1 seed catalog data integrity and 60-URL completeness', () => {
-  it('loads all 200 validated projects with contiguous catalogNo 1..200 and full 5-language summaries', () => {
+  it('loads the full public catalog with contiguous numbers and five-language summaries', () => {
     const dataset = loadCatalogFromDir(process.cwd(), false);
-    expect(dataset.items.length).toBe(200);
-    expect(dataset.ruler.totalOpenCount).toBe(200);
+    expect(dataset.items.length).toBe(EXPECTED_OPEN_COUNT);
+    expect(dataset.ruler.totalOpenCount).toBe(EXPECTED_OPEN_COUNT);
 
     const nos = dataset.items.map((item) => item.catalogNo);
-    expect(nos).toEqual(Array.from({ length: 200 }, (_, i) => i + 1));
+    expect(nos).toEqual(Array.from({ length: EXPECTED_OPEN_COUNT }, (_, i) => i + 1));
 
     for (const item of dataset.items) {
       for (const locale of LOCALES) {
@@ -155,6 +170,13 @@ describe('V1 seed catalog data integrity and 60-URL completeness', () => {
     checkHit('GP', 'leibniz-online-harvard');
     checkHit('Gerhardt', 'leibniz-online-harvard');
     checkHit('莱布尼茨', 'leibniz-online-harvard');
+    checkHit('ATSS', 'iliesi-atss');
+    checkHit('Ge II', 'iliesi-atss');
+    checkHit('Nagelate schriften', 'dbnl');
+    checkHit('Hyper-Ethique', 'hyper-spinoza');
+    checkHit('斯宾诺莎书信', 'spinoza-et-nous');
+    checkHit('L&S', 'gadsden-classics');
+    checkHit('Paul Shorey', 'scriptura');
   });
 
   it('tracks a valid preview record for every catalog item and verifies every captured WebP exists on disk', () => {
@@ -176,10 +198,11 @@ describe('V1 seed catalog data integrity and 60-URL completeness', () => {
         expect(fs.statSync(filePath).size, `Empty preview asset ${filePath}`).toBeGreaterThan(1024);
       } else {
         expect(entry.status).toBe('fallback');
+        expect(REVIEWED_PREVIEW_FALLBACKS.has(item.id), `Unexpected fallback for ${item.id}`).toBe(true);
         expect(entry.reason, `Missing fallback reason for ${item.id}`).toBeTruthy();
       }
     }
 
-    expect(capturedCount).toBeGreaterThanOrEqual(198);
+    expect(capturedCount).toBeGreaterThanOrEqual(EXPECTED_OPEN_COUNT - REVIEWED_PREVIEW_FALLBACKS.size);
   });
 });

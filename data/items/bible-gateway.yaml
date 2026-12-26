@@ -1,0 +1,58 @@
+id: bible-gateway
+catalogNo: 243
+title: "Bible Gateway"
+titleLang: en
+localizedTitle:
+  zh: "Bible Gateway 多语圣经检索与对读"
+  ja: "Bible Gateway 多言語聖書検索・対照"
+aliases:
+  - "BibleGateway"
+  - "Biblia Sacra Vulgata"
+  - "VULGATE"
+  - "Bible Gateway Plus"
+  - "武加大译本"
+  - "拉丁通行本"
+  - "圣经对照"
+summary:
+  zh: "按章节或词句检索多语经文，可并排显示不同译本，包括拉丁文《通行本》。经文可免费阅读，Plus 的部分注释、研读本和辞书须付费订阅。"
+  en: "Search by reference or phrase and compare translations side by side, including the Latin Vulgate. Bible texts are free to read. Some commentaries, study Bibles and dictionaries require a paid Plus subscription."
+  de: "Bibelstellen nach Kapitel, Vers oder Wortlaut suchen und Übersetzungen einschließlich der lateinischen Vulgata nebeneinander lesen. Die Bibeltexte sind frei zugänglich. Für einige Kommentare, Studienbibeln und Wörterbücher ist ein kostenpflichtiges Plus-Abo nötig."
+  fr: "Recherche par référence ou expression et affichage parallèle des traductions, dont la Vulgate latine. La lecture de la Bible est gratuite. Certains commentaires, bibles d’étude et dictionnaires nécessitent un abonnement payant à Plus."
+  ja: "章節や語句から検索し、ラテン語ウルガタを含む複数の訳を並べて読める。聖書本文は無料で、一部の注解書、研究用聖書、辞典には有料の Plus 登録が必要。"
+links:
+  - url: https://www.biblegateway.com/
+    label:
+      zh: "检索经文"
+      en: "Search the Bible"
+      de: "Bibelstellen suchen"
+      fr: "Rechercher un passage"
+      ja: "聖書を検索"
+    primary: true
+  - url: https://www.biblegateway.com/versions/
+    label:
+      zh: "按语种查找译本"
+      en: "Versions by language"
+      de: "Ausgaben nach Sprache"
+      fr: "Versions par langue"
+      ja: "言語別の翻訳一覧"
+access: partial-oa
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - citation-locator
+  - variant-compare
+languages:
+  - mul
+  - la
+  - en
+  - de
+  - fr
+  - es
+  - zh
+subjects:
+  - ancient-medieval
+  - humanities
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

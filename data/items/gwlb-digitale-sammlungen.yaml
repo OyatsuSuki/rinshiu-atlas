@@ -1,0 +1,47 @@
+id: gwlb-digitale-sammlungen
+catalogNo: 238
+title: "Digitale Sammlungen der Gottfried Wilhelm Leibniz Bibliothek"
+titleLang: de
+localizedTitle:
+  zh: "汉诺威莱布尼茨图书馆数字馆藏"
+  ja: "ハノーファー・ライプニッツ図書館デジタルコレクション"
+abbreviations:
+  - "GWLB"
+aliases:
+  - "Niedersächsische Landesbibliothek"
+  - "Gottfried Wilhelm Leibniz Bibliothek Hannover"
+  - "Leibniz-Bibliothek"
+  - "下萨克森州立图书馆"
+  - "汉诺威"
+summary:
+  zh: "汉诺威莱布尼茨图书馆将数字馆藏分为印本和手稿两大类，另列古地图、历史目录和人物遗稿。可按馆藏记录追查具体版本。"
+  en: "The Hanover library separates digitised printed works from manuscripts and offers special collections of maps, historical catalogues and personal papers. Catalogue records identify individual editions."
+  de: "Die GWLB in Hannover gliedert den digitalen Bestand in Drucke und Handschriften. Eigene Sammlungen erschließen Altkarten, historische Kataloge und Nachlässe. Titelaufnahmen helfen bei der Bestimmung einzelner Ausgaben."
+  fr: "La bibliothèque de Hanovre distingue imprimés et manuscrits numérisés. Des collections particulières regroupent cartes anciennes, catalogues historiques et fonds personnels. Les notices permettent d’identifier les éditions."
+  ja: "ハノーファーのライプニッツ図書館が公開する印刷本と写本のデジタル資料。古地図、旧蔵書目録、個人文書のコレクションもあり、書誌で個々の版を特定できる。"
+links:
+  - url: https://digitale-sammlungen.gwlb.de/sammlungen/
+    label:
+      zh: "浏览数字馆藏"
+      en: "Browse the collections"
+      de: "Sammlungen öffnen"
+      fr: "Parcourir les collections"
+      ja: "デジタル資料を見る"
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - metadata-index
+languages:
+  - de
+  - la
+  - mul
+subjects:
+  - manuscripts-philology
+  - humanities
+  - early-modern
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

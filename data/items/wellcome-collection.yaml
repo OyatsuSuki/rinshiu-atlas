@@ -1,0 +1,47 @@
+id: wellcome-collection
+catalogNo: 239
+title: "Wellcome Collection"
+titleLang: en
+localizedTitle:
+  zh: "惠康馆藏目录与数字档案"
+  ja: "ウェルカム・コレクション"
+aliases:
+  - "Wellcome Library"
+  - "Wellcome Trust"
+  - "History of Medicine"
+  - "医学史"
+  - "惠康图书馆"
+summary:
+  zh: "查找医学史、艺术与文化领域的图书、手稿和图像。可筛选在线资料，部分数字件可直接下载，个别外部数据库仍要求图书馆会员资格。"
+  en: "Search books, manuscripts and images on health, art and culture. Filter for online material and download openly available scans. Some external resources require library membership."
+  de: "Bücher, Handschriften und Bilder zu Medizin, Kunst und Kultur. Ein Filter zeigt Online-Bestände an. Freie Digitalisate sind herunterladbar, einzelne externe Angebote setzen eine Bibliotheksmitgliedschaft voraus."
+  fr: "Livres, manuscrits et images sur la santé, l’art et la culture. Un filtre isole les documents en ligne. Certains sont téléchargeables librement, d’autres nécessitent une carte de bibliothèque pour accéder à une plateforme externe."
+  ja: "医学史、美術、文化に関する図書、写本、画像を検索できる。オンライン資料で絞り込み、公開画像を取得できる。外部サービスの利用に図書館の会員資格が必要な資料もある。"
+links:
+  - url: https://wellcomecollection.org/collections
+    label:
+      zh: "检索惠康馆藏"
+      en: "Search the collections"
+      de: "Sammlungen durchsuchen"
+      fr: "Rechercher dans les collections"
+      ja: "所蔵資料を検索"
+    primary: true
+access: partial-oa
+kind:
+  - digital-archive
+  - index-bibliography
+capabilities:
+  - metadata-index
+  - download
+  - facsimile
+languages:
+  - en
+  - la
+  - mul
+subjects:
+  - history-of-science
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

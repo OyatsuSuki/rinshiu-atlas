@@ -1,0 +1,65 @@
+id: wikisource
+catalogNo: 219
+title: "Wikisource"
+titleLang: en
+localizedTitle:
+  zh: "维基文库"
+  ja: "ウィキソース"
+aliases:
+  - "Wikimedia"
+  - "Bibliothèque libre"
+  - "Vicifons"
+  - "Wikisource francophone"
+  - "Wikisource latina"
+  - "法语维基文库"
+  - "拉丁语维基文库"
+summary:
+  zh: "各语种分站协作转录原典。法语站不少作品可逐页对照书影和转录，拉丁语站可按作者或年代查找原文。各书的底本和校对进度须分别核实。"
+  en: "Wikisource communities transcribe texts by language. Many French editions pair each transcription with a scan. The Latin library indexes authors and periods. Check the source edition and proofreading status for each work."
+  de: "Sprachgemeinschaften erfassen Quellentexte. Viele französische Ausgaben zeigen Scan und Transkription nebeneinander. Die lateinische Sammlung ist nach Autoren und Epochen erschlossen. Vorlage und Korrekturstand variieren."
+  fr: "Les communautés linguistiques transcrivent les textes. De nombreuses éditions françaises permettent de comparer transcription et fac-similé page à page. Le site latin classe les textes par auteur et par époque. L’édition et l’état de relecture varient."
+  ja: "言語別に原典を共同で翻刻する。フランス語版では多くの資料で原本画像と翻刻を頁ごとに照合できる。ラテン語版は著者や年代から探せる。底本と校正状況は作品ごとに異なる。"
+links:
+  - url: https://wikisource.org/
+    label:
+      zh: "选择语种分站"
+      en: "Choose a language library"
+      de: "Sprachversion wählen"
+      fr: "Choisir la langue"
+      ja: "言語別の文庫を選ぶ"
+    primary: true
+  - url: https://fr.wikisource.org/
+    label:
+      zh: "法语维基文库"
+      en: "French Wikisource"
+      de: "Französische Wikisource"
+      fr: "Wikisource en français"
+      ja: "フランス語版"
+  - url: https://la.wikisource.org/
+    label:
+      zh: "拉丁语维基文库"
+      en: "Latin Wikisource"
+      de: "Lateinische Wikisource"
+      fr: "Wikisource en latin"
+      ja: "ラテン語版"
+access: open
+kind:
+  - digital-edition
+  - digital-archive
+capabilities:
+  - full-text
+  - facsimile
+languages:
+  - mul
+  - fr
+  - la
+  - en
+  - de
+  - zh
+  - ja
+subjects:
+  - humanities
+  - manuscripts-philology
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

@@ -1,0 +1,56 @@
+id: deutsche-bibelgesellschaft
+catalogNo: 222
+title: "Deutsche Bibelgesellschaft – Wissenschaftliche Bibelausgaben"
+titleLang: de
+localizedTitle:
+  zh: "德国圣经公会学术版经文"
+  ja: "ドイツ聖書協会 学術版聖書"
+abbreviations:
+  - "DBG"
+  - "BHS"
+  - "LXX"
+  - "NA28"
+  - "VUL"
+aliases:
+  - "German Bible Society"
+  - "Biblia Hebraica Stuttgartensia"
+  - "Septuaginta"
+  - "Nestle-Aland"
+  - "Biblia Sacra Vulgata"
+  - "Weber-Gryson"
+  - "七十士译本"
+  - "通行本"
+summary:
+  zh: "在线查阅斯图加特版希伯来文《圣经》、希腊文《七十士译本》、奈斯勒–阿兰第 28 版《新约》和拉丁文《通行本》。核引文时可分别查各版的章、节划分。"
+  en: "Consult the Hebrew BHS, Greek Septuagint, Nestle–Aland 28th edition of the New Testament and Latin Vulgate. Check the chapter and verse divisions in each edition when tracing a quotation."
+  de: "Online zugänglich sind die Biblia Hebraica Stuttgartensia, die Septuaginta, das Novum Testamentum Graece in der 28. Auflage und die Vulgata. Bei Zitaten lässt sich die Kapitel- und Verszählung der einzelnen Ausgaben prüfen."
+  fr: "Accès aux textes de la Biblia Hebraica Stuttgartensia, de la Septante, du Nouveau Testament grec Nestle-Aland (28ᵉ édition) et de la Vulgate. La consultation par chapitre permet de vérifier la division des versets selon les éditions."
+  ja: "シュトゥットガルト版ヘブライ語聖書、ギリシア語七十人訳、ネストレ・アーラント第28版新約聖書、ラテン語ウルガタを閲覧できる。引用を調べる際に各版の章節の区切りを確認できる。"
+links:
+  - url: https://www.die-bibel.de/en/
+    label:
+      zh: "选择学术版"
+      en: "Choose a scholarly edition"
+      de: "Wissenschaftliche Ausgabe wählen"
+      fr: "Choisir une édition savante"
+      ja: "学術版を選ぶ"
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - citation-locator
+languages:
+  - he
+  - grc
+  - la
+  - de
+  - en
+subjects:
+  - ancient-medieval
+  - manuscripts-philology
+  - islamic-judaic
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

@@ -1,0 +1,43 @@
+id: aelf-bible
+catalogNo: 225
+title: "La Bible – Traduction officielle liturgique"
+titleLang: fr
+localizedTitle:
+  zh: "法语礼仪用《圣经》（AELF）"
+  ja: "フランス語典礼用聖書（AELF）"
+abbreviations:
+  - "AELF"
+aliases:
+  - "Association épiscopale liturgique pour les pays francophones"
+  - "Bible de la liturgie"
+  - "French liturgical Bible"
+  - "法语圣经"
+summary:
+  zh: "法语地区主教礼仪协会提供礼仪用《圣经》法译全文。可检索词句，或按经卷和章节阅读，核对引文中的人名、代词和上下文。"
+  en: "The AELF publishes the French liturgical translation of the Bible. Search for wording or browse by book, chapter and verse to check names and pronouns in context."
+  de: "Die AELF veröffentlicht die französische liturgische Bibelübersetzung. Wortsuche und Navigation nach Buch, Kapitel und Vers helfen, Namen und Pronomen im Zusammenhang zu prüfen."
+  fr: "L’AELF donne accès à la traduction officielle liturgique de la Bible. La recherche par mots et la lecture par livre, chapitre et verset permettent de vérifier noms et pronoms dans leur contexte."
+  ja: "AELF が公開するフランス語典礼用聖書。語句を検索したり、書名・章・節から本文を開いたりして、人名や代名詞の指す相手を文脈で確認できる。"
+links:
+  - url: https://www.aelf.org/bible
+    label:
+      zh: "检索法译经文"
+      en: "Search the French Bible"
+      de: "Französische Bibel durchsuchen"
+      fr: "Rechercher dans la Bible"
+      ja: "フランス語訳を検索"
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - citation-locator
+languages:
+  - fr
+subjects:
+  - ancient-medieval
+  - humanities
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

@@ -1,0 +1,47 @@
+id: memoria-academica-fahce
+catalogNo: 231
+title: "Memoria Académica"
+titleLang: es
+localizedTitle:
+  zh: "拉普拉塔国立大学人文与教育学院文献库"
+  ja: "ラプラタ国立大学人文・教育科学部リポジトリ"
+abbreviations:
+  - "FaHCE"
+  - "UNLP"
+aliases:
+  - "Facultad de Humanidades y Ciencias de la Educación"
+  - "Universidad Nacional de La Plata"
+  - "Memoria Academica"
+  - "拉普拉塔人文学院"
+summary:
+  zh: "按哲学、历史、文学等学科浏览学院的期刊单篇、学位论文、会议论文与书章。勾选「Sólo texto completo」可只看附全文的记录。"
+  en: "Browse individual articles, theses, conference papers and chapters by discipline at La Plata’s Faculty of Humanities and Education. Select “Sólo texto completo” for records with full text."
+  de: "Die Fakultät für Geistes- und Erziehungswissenschaften in La Plata erschließt Aufsätze, Hochschulschriften, Tagungsbeiträge und Buchkapitel nach Fach. „Sólo texto completo“ beschränkt die Suche auf Volltexte."
+  fr: "La faculté des sciences humaines et de l’éducation de La Plata classe articles, mémoires, thèses, communications et chapitres par discipline. Cocher « Sólo texto completo » pour ne retenir que les textes intégraux."
+  ja: "ラプラタ国立大学人文・教育科学部の雑誌論文、学位論文、学会発表、書籍の章を分野別に探せる。「Sólo texto completo」で本文のある資料に絞り込める。"
+links:
+  - url: https://www.memoria.fahce.unlp.edu.ar/
+    label:
+      zh: "检索学院文献"
+      en: "Search the faculty repository"
+      de: "Fakultätsbestand durchsuchen"
+      fr: "Interroger le dépôt de la faculté"
+      ja: "学部の資料を検索"
+    primary: true
+access: partial-oa
+kind:
+  - encyclopedia-papers
+  - index-bibliography
+capabilities:
+  - metadata-index
+  - full-text
+  - download
+languages:
+  - es
+  - mul
+subjects:
+  - humanities
+  - philosophy
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

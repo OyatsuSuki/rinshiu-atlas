@@ -1,0 +1,45 @@
+id: septuagint-bible
+catalogNo: 224
+title: "Septuagint.Bible"
+titleLang: en
+localizedTitle:
+  zh: "东正教礼仪用希腊文《七十士译本》"
+  ja: "正教会の七十人訳聖書"
+abbreviations:
+  - "LXX"
+aliases:
+  - "Hellenic Bible Society"
+  - "Greek Orthodox Archdiocese of America"
+  - "Septuaginta"
+  - "Greek Old Testament"
+  - "希腊圣经公会"
+  - "七十子译本"
+summary:
+  zh: "美国希腊正教总教区与希腊圣经公会共同发布东正教礼仪和诵读所用的希腊文《七十士译本》，可按经卷和章节核查措辞。"
+  en: "The Greek Orthodox Archdiocese of America and the Hellenic Bible Society present the Greek Septuagint as used in Orthodox worship. Browse by book and chapter to check readings."
+  de: "Die griechisch-orthodoxe Erzdiözese von Amerika und die Griechische Bibelgesellschaft erschließen den griechischen Septuaginta-Text des orthodoxen Gottesdienstes nach Buch und Kapitel."
+  fr: "L’archidiocèse grec orthodoxe d’Amérique et la Société biblique hellénique publient le texte grec de la Septante en usage dans la liturgie orthodoxe. Consultation par livre et par chapitre."
+  ja: "アメリカのギリシア正教大主教区とギリシア聖書協会の共同事業。正教会の奉神礼で用いる七十人訳聖書のギリシア語本文を書名と章から調べられる。"
+links:
+  - url: https://septuagint.bible/
+    label:
+      zh: "查阅七十士译本"
+      en: "Read the Septuagint"
+      de: "Septuaginta lesen"
+      fr: "Lire la Septante"
+      ja: "七十人訳を読む"
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - citation-locator
+languages:
+  - grc
+subjects:
+  - ancient-medieval
+  - manuscripts-philology
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

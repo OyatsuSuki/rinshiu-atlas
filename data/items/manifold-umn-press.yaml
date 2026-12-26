@@ -1,0 +1,43 @@
+id: manifold-umn-press
+catalogNo: 234
+title: "Manifold@UMinnPress"
+titleLang: en
+localizedTitle:
+  zh: "明尼苏达大学出版社开放图书馆"
+  ja: "ミネソタ大学出版局 オープンアクセス図書館"
+aliases:
+  - "Manifold"
+  - "University of Minnesota Press"
+  - "UMinnPress"
+  - "Minnesota Studies in the Philosophy of Science"
+  - "明尼苏达大学出版社"
+summary:
+  zh: "明尼苏达大学出版社的开放图书平台，涵盖人文社科与科学哲学。可从全书目录直达单章，阅读文中引注和补充材料。"
+  en: "The University of Minnesota Press offers open books in the humanities, social sciences and philosophy of science. Use a book’s contents to open individual chapters, notes and related resources."
+  de: "Die University of Minnesota Press bietet frei zugängliche Bücher zu Geistes- und Sozialwissenschaften sowie Wissenschaftsphilosophie. Über das Inhaltsverzeichnis gelangt man zu Kapiteln, Anmerkungen und Begleitmaterialien."
+  fr: "La bibliothèque ouverte des presses de l’université du Minnesota couvre les sciences humaines et sociales et la philosophie des sciences. Le sommaire donne accès aux chapitres, aux notes et aux compléments."
+  ja: "ミネソタ大学出版局による人文・社会科学、科学哲学の公開図書館。目次から章を開き、注や関連資料を読み進められる。"
+links:
+  - url: https://manifold.umn.edu/
+    label:
+      zh: "浏览开放图书"
+      en: "Browse open books"
+      de: "Frei zugängliche Bücher"
+      fr: "Parcourir les livres en libre accès"
+      ja: "公開図書を探す"
+    primary: true
+access: open
+kind:
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - metadata-index
+languages:
+  - en
+subjects:
+  - humanities
+  - philosophy
+  - history-of-science
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

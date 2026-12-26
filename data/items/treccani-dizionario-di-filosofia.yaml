@@ -1,0 +1,42 @@
+id: treccani-dizionario-di-filosofia
+catalogNo: 221
+title: "Dizionario di filosofia – Treccani"
+titleLang: it
+localizedTitle:
+  zh: "特雷卡尼《哲学辞典》"
+  ja: "トレッカーニ『哲学辞典』"
+aliases:
+  - "Istituto della Enciclopedia Italiana"
+  - "Treccani 2009"
+  - "Italian dictionary of philosophy"
+  - "意大利哲学辞典"
+  - "特雷卡尼"
+summary:
+  zh: "特雷卡尼 2009 年《哲学辞典》的意大利文条目按字母排列。可从人物传记查生卒年、任教经历和著作，再沿相关词条追索学派与概念。"
+  en: "Browse the 2009 Treccani dictionary of philosophy in Italian. Biographies give dates, appointments and works, with links to related concepts and schools."
+  de: "Das italienische Philosophiewörterbuch von Treccani aus dem Jahr 2009 erschließt Personen und Begriffe alphabetisch. Biographien nennen Lebensdaten, Lehrtätigkeit und Werke und verweisen auf verwandte Begriffe und Schulen."
+  fr: "Le dictionnaire italien de philosophie de Treccani de 2009 est classé par ordre alphabétique. Les notices biographiques donnent dates, parcours universitaire et œuvres, avec des renvois aux notions et aux écoles."
+  ja: "トレッカーニの2009年版イタリア語哲学辞典。アルファベット順に項目を引き、人物の生没年、教歴、著作を確認して、関連する学派や概念をたどれる。"
+links:
+  - url: https://www.treccani.it/enciclopedia/elenco-opere/Dizionario_di_filosofia/
+    label:
+      zh: "按字母查词"
+      en: "Browse the alphabetic index"
+      de: "Zum alphabetischen Register"
+      fr: "Consulter l’index alphabétique"
+      ja: "アルファベット順に引く"
+    primary: true
+access: open
+kind:
+  - encyclopedia-papers
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - lexicon-search
+languages:
+  - it
+subjects:
+  - philosophy
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

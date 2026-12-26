@@ -1,0 +1,45 @@
+id: philo-labo-rapports
+catalogNo: 235
+title: "Philo-Labo – Rapports de jury de philosophie"
+titleLang: fr
+localizedTitle:
+  zh: "法国哲学教师资格考试历年评审报告库"
+  ja: "フランス哲学教員資格試験 審査報告書アーカイブ"
+abbreviations:
+  - "CAPES"
+aliases:
+  - "Agrégation de philosophie"
+  - "CAPES de philosophie"
+  - "Philo Labo"
+  - "Rapports de jury"
+  - "法国哲学教师会考"
+summary:
+  zh: "按年度和内外部考试分类汇集法国哲学 CAPES 与 agrégation 评审报告。原报告 PDF 可核对试题、指定文本出处及评委评语。"
+  en: "Browse French philosophy CAPES and agrégation jury reports by year and internal or external competition. The original PDFs include examination questions, text references and examiners’ comments."
+  de: "Juryberichte zum französischen CAPES und zur Agrégation in Philosophie, nach Jahr und internem oder externem Wettbewerb geordnet. Die PDFs dokumentieren Aufgaben, Textnachweise und Beurteilungen."
+  fr: "Les rapports des jurys du CAPES et de l’agrégation de philosophie sont classés par session et par concours interne ou externe. Les PDF permettent de retrouver les sujets, les références des extraits et les observations des jurys."
+  ja: "フランスの哲学教員資格試験 CAPES とアグレガシオンの審査報告書を年度、内部・外部試験別に収録。PDF で出題、抜粋の出典、審査員の講評を確認できる。"
+links:
+  - url: https://philo-labo.fr/rapports/
+    label:
+      zh: "按年份查报告"
+      en: "Find reports by year"
+      de: "Berichte nach Jahr"
+      fr: "Consulter les rapports par année"
+      ja: "年度別に報告書を探す"
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - download
+  - full-text
+  - metadata-index
+languages:
+  - fr
+subjects:
+  - philosophy
+  - humanities
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

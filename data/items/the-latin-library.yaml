@@ -1,0 +1,50 @@
+id: the-latin-library
+catalogNo: 209
+title: "The Latin Library"
+titleLang: en
+localizedTitle:
+  zh: "拉丁文图书馆"
+  ja: "ラテン語図書館"
+aliases:
+  - "William L. Carey"
+  - "Ius Romanum"
+  - "Neo-Latin"
+  - "Terence"
+  - "Cicero"
+  - "罗马法"
+  - "中世纪拉丁文"
+summary:
+  zh: "按作者查阅古典拉丁文，另设罗马法、基督教、中世纪和新拉丁文专区。各篇来源不一，可在 Credits 页核对编本和提供者。"
+  en: "Browse Latin texts by author, with separate sections for Roman law, Christian writings, medieval and Neo-Latin works. Check Credits for each text’s contributor and source edition where known."
+  de: "Neben dem Autorenverzeichnis gibt es Abteilungen für römisches Recht, christliche Texte, mittelalterliches und neulateinisches Schrifttum. Die Credits nennen Beiträge und Textvorlagen, soweit bekannt."
+  fr: "Classement par auteur, avec des sections consacrées au droit romain, aux auteurs chrétiens, au latin médiéval et néolatin. La rubrique Credits signale les contributeurs et les éditions connues."
+  ja: "著者別にラテン語本文を閲覧でき、ローマ法、キリスト教、中世、新ラテン語の各部門もある。Credits 欄に判明している底本と提供者を記す。"
+links:
+  - url: https://www.thelatinlibrary.com/
+    label:
+      zh: "按作者浏览"
+      en: "Browse authors"
+      de: "Nach Autoren stöbern"
+      fr: "Parcourir les auteurs"
+      ja: "著者別に探す"
+    primary: true
+  - url: https://www.thelatinlibrary.com/cred.html
+    label:
+      zh: "文本来源"
+      en: "Text sources"
+      de: "Textgrundlagen"
+      fr: "Sources des textes"
+      ja: "本文の出典"
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+languages:
+  - la
+subjects:
+  - ancient-medieval
+  - manuscripts-philology
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

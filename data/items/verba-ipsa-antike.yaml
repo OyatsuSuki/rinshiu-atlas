@@ -1,0 +1,50 @@
+id: verba-ipsa-antike
+catalogNo: 214
+title: "Verba Ipsa – Antike"
+titleLang: de
+localizedTitle:
+  zh: "Verba Ipsa 古典文献分段对读"
+  ja: "Verba Ipsa 古典対訳集"
+aliases:
+  - "Platon"
+  - "Πολιτεία"
+  - "Politeia"
+  - "Stephanus"
+  - "Schleiermacher"
+  - "Perseus"
+  - "柏拉图"
+  - "理想国"
+  - "斯特凡努斯页码"
+summary:
+  zh: "按通行引证编号给古典作品分段，每段有独立网址和来源说明。柏拉图《理想国》按斯特凡努斯页码及字母分段，可对读希腊文、德译和英译。"
+  en: "Individual passages have stable links and source notes. For Plato’s Republic, use Stephanus page numbers and letters to compare the Greek with German and English translations."
+  de: "Jede Textstelle hat eine eigene Adresse und einen Herkunftsnachweis. In Platons Politeia führt die Stephanus-Zählung zu griechischem Text, deutscher und englischer Übersetzung."
+  fr: "Chaque passage possède une adresse stable et une notice de provenance. Dans la République de Platon, la pagination d’Estienne et ses subdivisions donnent accès au grec et aux traductions allemande et anglaise."
+  ja: "各節に個別の URL と出典情報がある。プラトン『国家』ではステファヌス版の頁と区分記号からギリシア語本文、ドイツ語訳、英訳を対照できる。"
+links:
+  - url: https://verbaipsa.org/antike/
+    label:
+      zh: "浏览古典作品"
+      en: "Browse the classics"
+      de: "Zur Sammlung Antike"
+      fr: "Parcourir les textes antiques"
+      ja: "古典作品を探す"
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - citation-locator
+  - variant-compare
+languages:
+  - grc
+  - de
+  - en
+subjects:
+  - ancient-medieval
+  - philosophy
+  - manuscripts-philology
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

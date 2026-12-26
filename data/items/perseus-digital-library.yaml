@@ -14,6 +14,10 @@ aliases:
   - 柏拉图
   - 亚里士多德
   - Lewis & Short
+  - Alatius
+  - Lewis and Short
+  - A Latin Dictionary
+  - 刘易斯与肖特拉英词典
   - Liddell-Scott-Jones
   - 词形分析
 summary:
@@ -31,6 +35,19 @@ links:
       fr: Ouvrir Perseus
       ja: Perseus を開く
     primary: true
+  - url: https://alatius.com/ls/
+    label:
+      zh: Alatius 拉英词典（Lewis & Short）
+      en: Lewis & Short on Alatius
+      de: Lewis & Short bei Alatius
+      fr: Lewis & Short sur Alatius
+      ja: Alatius 版 Lewis & Short 羅英辞典
+    purpose:
+      zh: Alatius 提供的独立检索界面，沿用 Perseus 录文，按印本层次重排释义。
+      en: Alatius offers an independent search interface to the Perseus transcription, with definitions arranged to follow the print layout.
+      de: Die eigenständige Suchoberfläche von Alatius gliedert die Bedeutungen der Perseus-Transkription nach dem Vorbild der Druckausgabe.
+      fr: L’interface indépendante d’Alatius reprend la transcription de Perseus et restitue la hiérarchie des sens de l’édition imprimée.
+      ja: Alatius 独自の検索画面で Perseus の翻刻を利用し、印刷版の構成に沿って語義を表示する。
 access: open
 kind:
   - digital-edition

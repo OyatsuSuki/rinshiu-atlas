@@ -1,0 +1,44 @@
+id: bnf-catalogue-general
+catalogNo: 220
+title: "Catalogue général de la Bibliothèque nationale de France"
+titleLang: fr
+localizedTitle:
+  zh: "法国国家图书馆总目"
+  ja: "フランス国立図書館総合目録"
+abbreviations:
+  - "BnF"
+aliases:
+  - "BnF Catalogue général"
+  - "Bibliothèque nationale de France"
+  - "French National Library"
+  - "法国国家图书馆目录"
+  - "法图总目"
+summary:
+  zh: "检索法国国家图书馆的馆藏书目，核对卷名、译校者、版次、出版年和 ISBN。可将结果限定为 Gallica 上能阅览的资料。"
+  en: "Search the French national library catalogue to verify volume titles, translators, editors, editions, dates and ISBNs. A filter limits results to material available in Gallica."
+  de: "Der Katalog der französischen Nationalbibliothek verzeichnet Bandtitel, Übersetzer, Herausgeber, Ausgaben, Erscheinungsjahre und ISBN. Ein Filter grenzt die Treffer auf in Gallica zugängliche Werke ein."
+  fr: "Les notices de la BnF permettent de vérifier titres de tomes, traducteurs, éditeurs scientifiques, éditions, dates et ISBN. Un filtre limite les résultats aux documents consultables dans Gallica."
+  ja: "フランス国立図書館の書誌から各巻の表題、訳者、校訂者、版、刊年、ISBN を確認できる。Gallica で閲覧できる資料だけに絞り込める。"
+links:
+  - url: https://catalogue.bnf.fr/
+    label:
+      zh: "检索总目"
+      en: "Search the catalogue"
+      de: "Katalog durchsuchen"
+      fr: "Interroger le catalogue"
+      ja: "総合目録を検索"
+    primary: true
+access: index-only
+kind:
+  - index-bibliography
+capabilities:
+  - metadata-index
+languages:
+  - fr
+  - mul
+subjects:
+  - humanities
+  - manuscripts-philology
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

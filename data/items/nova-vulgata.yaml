@@ -1,0 +1,43 @@
+id: nova-vulgata
+catalogNo: 223
+title: "Nova Vulgata Bibliorum Sacrorum Editio"
+titleLang: la
+localizedTitle:
+  zh: "梵蒂冈《圣经》新拉丁通行本"
+  ja: "バチカン 新ウルガタ聖書"
+aliases:
+  - "Editio typica altera"
+  - "Neovulgata"
+  - "New Vulgate"
+  - "Vatican"
+  - "拉丁新通行本"
+  - "新武加大译本"
+summary:
+  zh: "梵蒂冈发布的《新拉丁通行本》第二标准版，按经卷、章、节查阅新旧约。卷首另列颁行文书、读者序和编订说明。"
+  en: "The Vatican’s second typical edition of the Nova Vulgata gives the Latin Old and New Testaments by book, chapter and verse, with the promulgation document, preface and editorial introduction."
+  de: "Der Vatikan bietet die zweite Editio typica der Nova Vulgata nach Buch, Kapitel und Vers an. Vorangestellt sind die Apostolische Konstitution, ein Vorwort und Hinweise zur Bearbeitung."
+  fr: "Le Vatican publie la deuxième édition typique de la Néo-Vulgate, classée par livre, chapitre et verset. La constitution apostolique, la préface et les principes de révision précèdent le texte."
+  ja: "バチカンが公開する新ウルガタ聖書の規範版第2版。旧新約のラテン語本文を書名、章、節から引ける。公布文、読者への序、編集方針も読める。"
+links:
+  - url: https://www.vatican.va/archive/bible/nova_vulgata/documents/nova-vulgata_index_lt.html
+    label:
+      zh: "查阅拉丁经文"
+      en: "Read the Latin text"
+      de: "Lateinischen Text lesen"
+      fr: "Lire le texte latin"
+      ja: "ラテン語本文を読む"
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - citation-locator
+languages:
+  - la
+subjects:
+  - ancient-medieval
+  - manuscripts-philology
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

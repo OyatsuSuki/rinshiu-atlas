@@ -1,0 +1,48 @@
+id: plato-hodie
+catalogNo: 213
+title: "Plato Hodie — Тексты платоников"
+titleLang: ru
+localizedTitle:
+  zh: "今日柏拉图·柏拉图学派文献"
+  ja: "プラトンとプラトン主義の文献集"
+aliases:
+  - "Платон сегодня"
+  - "Платоновское философское общество"
+  - "Platonis Opera"
+  - "John Burnet"
+  - "Plato Today"
+  - "柏拉图全集"
+  - "伯内特本"
+summary:
+  zh: "柏拉图哲学学会汇集古希腊哲学原典和俄译本。柏拉图部分列出伯内特编《柏拉图全集》书影及多套俄译，便于核对希腊原文与译本出处。"
+  en: "The Platonic Philosophical Society’s collection pairs ancient Greek philosophy with Russian translations. The Plato section lists scans of Burnet’s Platonis Opera alongside several Russian editions."
+  de: "Die Sammlung der Platonischen Philosophischen Gesellschaft erschließt griechische Texte und russische Übersetzungen. Zu Platon finden sich Scans von Burnets Platonis Opera und mehrere russische Ausgaben."
+  fr: "La Société philosophique platonicienne réunit des textes philosophiques grecs et leurs traductions russes. La section Platon donne accès aux fac-similés de l’édition Burnet et à plusieurs éditions russes."
+  ja: "プラトン哲学協会が古代ギリシア哲学の原典とロシア語訳を集める。プラトンの部にはバーネット校訂版の書影と複数のロシア語訳が並ぶ。"
+links:
+  - url: https://plato.today/TEXTS/index7.htm
+    label:
+      zh: "查阅原典和俄译"
+      en: "Browse texts and translations"
+      de: "Texte und Übersetzungen"
+      fr: "Consulter textes et traductions"
+      ja: "原典・ロシア語訳を読む"
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - download
+  - metadata-index
+languages:
+  - grc
+  - ru
+  - de
+subjects:
+  - philosophy
+  - ancient-medieval
+  - manuscripts-philology
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

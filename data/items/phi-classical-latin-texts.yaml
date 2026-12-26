@@ -1,0 +1,62 @@
+id: phi-classical-latin-texts
+catalogNo: 208
+title: "PHI Classical Latin Texts"
+titleLang: en
+localizedTitle:
+  zh: "帕卡德人文研究所古典拉丁文库"
+  ja: "パッカード人文科学研究所 古典ラテン語文献集"
+abbreviations:
+  - "PHI"
+aliases:
+  - "Packard Humanities Institute"
+  - "PHI Latin"
+  - "PHI 5.3"
+  - "Canon of Latin Authors"
+  - "Latin concordance"
+  - "古典拉丁语语料库"
+  - "拉丁文汇编"
+summary:
+  zh: "收录公元 200 年前绝大部分拉丁文学作品及部分晚期古典文献。可检索词句及上下文，按作者和作品编号查明所据校本。"
+  en: "Search Latin literature written before AD 200 and selected later works. The concordance shows phrases in context, and the canon identifies source editions by author and work number."
+  de: "Die Sammlung umfasst fast die gesamte lateinische Literatur vor 200 n. Chr. und ausgewählte spätere Werke. Die Konkordanz zeigt den Kontext, das Verzeichnis nennt die Ausgaben zu den Autoren- und Werknummern."
+  fr: "Le corpus couvre presque toute la littérature latine antérieure à 200 apr. J.-C. et une sélection de textes plus tardifs. La concordance restitue le contexte et le répertoire identifie les éditions par numéro d’auteur et d’œuvre."
+  ja: "紀元200年以前のラテン文学をほぼ網羅し、後代の作品も一部収める。用例索引で前後の文脈を確認し、著者番号と作品番号から底本を調べられる。"
+notes:
+  zh: "入口要求同意限个人研读的使用条款。"
+  en: "The site requires acceptance of its terms for personal study."
+  de: "Der Zugang setzt die Zustimmung zu den Bedingungen für den persönlichen Studiengebrauch voraus."
+  fr: "L’accès suppose l’acceptation des conditions réservant l’usage à l’étude personnelle."
+  ja: "閲覧には個人の学習目的に限る利用条件への同意が必要。"
+links:
+  - url: https://latin.packhum.org/
+    label:
+      zh: "查看使用条款并进入"
+      en: "Review terms and enter"
+      de: "Nutzungsbedingungen und Zugang"
+      fr: "Consulter les conditions d’accès"
+      ja: "利用条件を確認して開く"
+    primary: true
+  - url: https://latin.packhum.org/canon
+    label:
+      zh: "作者、作品及版本目录"
+      en: "Authors, works and editions"
+      de: "Autoren, Werke und Ausgaben"
+      fr: "Auteurs, œuvres et éditions"
+      ja: "著者・作品・版の一覧"
+access: open
+kind:
+  - digital-edition
+  - index-bibliography
+capabilities:
+  - full-text
+  - citation-locator
+  - lexicon-search
+  - metadata-index
+languages:
+  - la
+subjects:
+  - ancient-medieval
+  - manuscripts-philology
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

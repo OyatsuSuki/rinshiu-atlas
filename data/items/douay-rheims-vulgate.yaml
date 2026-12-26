@@ -1,0 +1,67 @@
+id: douay-rheims-vulgate
+catalogNo: 245
+title: "Douay-Rheims Bible Online – Douay-Rheims and Latin Vulgate"
+titleLang: en
+localizedTitle:
+  zh: "杜埃–兰斯英译本与克莱孟拉丁本对读"
+  ja: "ドゥエー・ランス英訳聖書とクレメンス版ウルガタ対照"
+abbreviations:
+  - "DRBO"
+  - "DR"
+  - "LV"
+aliases:
+  - "Douay Rheims"
+  - "Clementine Vulgate"
+  - "Vulgata Clementina"
+  - "Richard Challoner"
+  - "Biblia Sacra"
+  - "DouayRheims.org"
+  - "杜埃兰斯译本"
+  - "杜埃兰斯圣经"
+  - "克莱孟本"
+summary:
+  zh: "按经卷和章节并读杜埃–兰斯英译本与拉丁文《通行本》克莱孟版，查阅查洛纳主教对英译的修订和脚注。另附独立站点 DouayRheims.org 的英拉对读入口。"
+  en: "Read the Douay-Rheims Bible in Bishop Challoner’s revision with his notes alongside the Clementine Vulgate, by book and chapter. A separate link leads to the independent bilingual site DouayRheims.org."
+  de: "Buch für Buch und Kapitel für Kapitel lassen sich die von Bischof Challoner revidierte und kommentierte Douay-Rheims-Bibel und die lateinische Clementina parallel lesen. DouayRheims.org ist ein unabhängiges zweisprachiges Angebot."
+  fr: "Lecture parallèle, par livre et chapitre, de la Bible anglaise de Douai-Reims revue et annotée par l’évêque Challoner et de la Vulgate clémentine. Un autre lien mène au site bilingue indépendant DouayRheims.org."
+  ja: "チャロナー司教が改訂し注を付けたドゥエー・ランス英訳聖書と、ラテン語のクレメンス版ウルガタを書名・章別に対照できる。別の独立した対訳サイト DouayRheims.org も併記。"
+links:
+  - url: https://www.drbo.org/
+    label:
+      zh: "打开 DRBO"
+      en: "Open DRBO"
+      de: "DRBO öffnen"
+      fr: "Ouvrir DRBO"
+      ja: "DRBO を開く"
+    primary: true
+  - url: https://www.drbo.org/drl/index.htm
+    label:
+      zh: "DRBO 英拉对读"
+      en: "DRBO parallel texts"
+      de: "DRBO Parallelansicht"
+      fr: "Textes en regard sur DRBO"
+      ja: "DRBO 英羅対照"
+  - url: https://douayrheims.org/
+    label:
+      zh: "另一独立站点 DouayRheims.org"
+      en: "Independent alternative at DouayRheims.org"
+      de: "Weiteres unabhängiges Angebot auf DouayRheims.org"
+      fr: "Autre site indépendant, DouayRheims.org"
+      ja: "別の独立サイト DouayRheims.org"
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - citation-locator
+  - variant-compare
+languages:
+  - en
+  - la
+subjects:
+  - ancient-medieval
+  - early-modern
+  - manuscripts-philology
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

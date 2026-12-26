@@ -1,0 +1,66 @@
+id: iliesi-testi-filosofici
+catalogNo: 205
+title: "Banca dati di testi filosofici dell’età moderna"
+titleLang: it
+localizedTitle:
+  zh: "ILIESI 近代哲学文本数据库"
+  ja: "ILIESI 近代哲学テキストデータベース"
+abbreviations:
+  - "ILIESI"
+aliases:
+  - "CNR-ILIESI"
+  - "Testi filosofici dell’età moderna"
+  - "Lessico Intellettuale Europeo"
+  - "Spinoza Opera"
+  - "Francis Bacon"
+  - "Baumgarten"
+  - "近代哲学语料库"
+summary:
+  zh: "在十七、十八世纪哲学与科学著作中查词句，可限定作者、作品和词距。作品表逐项列明所据版本、收录范围和省略部分。"
+  en: "Search seventeenth- and eighteenth-century philosophy and science by author, work or proximity of words. The catalogue identifies source editions, coverage and omissions."
+  de: "Philosophische und wissenschaftliche Texte des 17. und 18. Jahrhunderts lassen sich nach Autor, Werk und Wortabstand durchsuchen. Das Werkverzeichnis nennt Textgrundlagen, Umfang und Auslassungen."
+  fr: "Recherche par auteur, œuvre et proximité de mots dans les textes philosophiques et scientifiques des XVIIᵉ et XVIIIᵉ siècles. Les notices précisent l’édition utilisée, les passages retenus et les omissions."
+  ja: "17・18世紀の哲学書と科学書を著者、作品、語間距離で絞り込んで検索できる。作品目録に底本と収録範囲、省略箇所を記す。"
+links:
+  - url: https://www.iliesi.cnr.it/BD/
+    label:
+      zh: "查阅数据库"
+      en: "Explore the database"
+      de: "Zur Datenbank"
+      fr: "Consulter la base"
+      ja: "データベースを開く"
+    primary: true
+  - url: https://www.iliesi.cnr.it/BD/simple_search.php
+    label:
+      zh: "检索文本和词目"
+      en: "Search texts and lemmas"
+      de: "Texte und Lemmata durchsuchen"
+      fr: "Chercher dans les textes et les lemmes"
+      ja: "本文・見出し語を検索"
+  - url: https://www.iliesi.cnr.it/BD/testi.php?lan=ita
+    label:
+      zh: "作品及所据版本"
+      en: "Works and source editions"
+      de: "Werke und Textgrundlagen"
+      fr: "Œuvres et éditions utilisées"
+      ja: "作品と底本"
+access: open
+kind:
+  - digital-edition
+  - index-bibliography
+capabilities:
+  - lexicon-search
+  - metadata-index
+languages:
+  - la
+  - it
+  - en
+  - fr
+subjects:
+  - philosophy
+  - early-modern
+  - history-of-science
+  - manuscripts-philology
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

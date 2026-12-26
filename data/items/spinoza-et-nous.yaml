@@ -1,0 +1,69 @@
+id: spinoza-et-nous
+catalogNo: 204
+title: "Spinoza et Nous"
+titleLang: fr
+localizedTitle:
+  zh: "斯宾诺莎与我们·原典及通信"
+  ja: "スピノザと私たち・原典と書簡"
+aliases:
+  - "Spinoza et nous"
+  - "Blyenbergh"
+  - "Blyenberg"
+  - "Correspondance"
+  - "Epistolae"
+  - "斯宾诺莎书信"
+summary:
+  zh: "协作整理的斯宾诺莎文献站，分列原文和法译。查布莱恩贝赫通信，可在荷兰文、拉丁文与法译之间切换，比较同一封信的措辞。"
+  en: "A collaborative library of Spinoza’s writings and French translations. The Blyenbergh correspondence links Dutch, Latin and French versions of the letters for comparison."
+  de: "Gemeinschaftlich erschlossene Texte Spinozas und französische Übersetzungen. Im Briefwechsel mit Blyenbergh führen Verweise zu den niederländischen, lateinischen und französischen Fassungen."
+  fr: "Bibliothèque collaborative des textes de Spinoza et de leurs traductions françaises. Pour la correspondance avec Blyenbergh, des liens permettent de confronter les versions néerlandaise, latine et française."
+  ja: "スピノザの著作と仏訳を共同で整理する資料サイト。ブレイエンベルフとの往復書簡では、リンクをたどってオランダ語、ラテン語、フランス語の表現を比較できる。"
+notes:
+  zh: 站内资料页偶有数据库故障。另附赛塞 1842 年法译书信 PDF，目录对列不同版本的书信编号。
+  en: The wiki is intermittently unavailable. A separate PDF of Saisset’s 1842 French translation lists corresponding letter numbers across editions.
+  de: Das Wiki ist gelegentlich nicht erreichbar. Die separate PDF der französischen Übersetzung von Saisset (1842) stellt im Inhaltsverzeichnis verschiedene Briefzählungen gegenüber.
+  fr: Le wiki est parfois indisponible. Le PDF de la traduction de Saisset (1842) donne dans sa table les concordances entre plusieurs numérotations des lettres.
+  ja: ウィキは一時的に閲覧できない場合がある。別掲のセッセによる1842年仏訳の PDF では、目次で各版の書簡番号を対照できる。
+links:
+  - url: https://www.spinozaetnous.org/wiki/Accueil
+    label:
+      zh: "查阅文献"
+      en: "Explore the library"
+      de: "Zur Textsammlung"
+      fr: "Consulter les textes"
+      ja: "文献を探す"
+    primary: true
+  - url: https://www.spinozaetnous.org/wiki/Correspondance_avec_Blyenbergh
+    label:
+      zh: 布莱恩贝赫通信（荷兰文）
+      en: Blyenbergh correspondence in Dutch
+      de: Briefwechsel mit Blyenbergh auf Niederländisch
+      fr: Correspondance avec Blyenbergh en néerlandais
+      ja: ブレイエンベルフ往復書簡（オランダ語）
+  - url: https://www.spinozaetnous.org/telechargements/Oeuvres/lettres/Lettres.pdf
+    label:
+      zh: 书信法译（Saisset，1842 年版，PDF）
+      en: Letters in French (Saisset, 1842, PDF)
+      de: Briefe auf Französisch (Saisset, 1842, PDF)
+      fr: Lettres, traduction Saisset (1842, PDF)
+      ja: 書簡仏訳（Saisset、1842年版、PDF）
+access: open
+kind:
+  - digital-edition
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - citation-locator
+  - variant-compare
+  - download
+languages:
+  - fr
+  - la
+  - nl
+subjects:
+  - spinoza
+  - early-modern
+  - philosophy
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

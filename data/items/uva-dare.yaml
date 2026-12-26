@@ -1,0 +1,47 @@
+id: uva-dare
+catalogNo: 229
+title: "University of Amsterdam Digital Academic Repository"
+titleLang: en
+localizedTitle:
+  zh: "阿姆斯特丹大学学术文献库"
+  ja: "アムステルダム大学学術リポジトリ"
+abbreviations:
+  - "UvA-DARE"
+  - "UvA"
+aliases:
+  - "Universiteit van Amsterdam"
+  - "UvA DARE"
+  - "Digital Academic Repository"
+  - "阿姆斯特丹大学论文库"
+summary:
+  zh: "查找阿姆斯特丹大学研究者发表的论文、书章、学位论文和报告。可核对出版日期、卷期和 DOI，部分记录附全文，数据集只列元数据。"
+  en: "Find articles, chapters, doctoral theses and reports from the University of Amsterdam. Check publication dates, journal issues and DOIs. Some records include files, while datasets have metadata only."
+  de: "Aufsätze, Buchkapitel, Dissertationen und Berichte der Universität Amsterdam mit Publikationsdaten, Heftangaben und DOI. Ein Teil der Einträge enthält Volltexte, bei Datensätzen gibt es nur Metadaten."
+  fr: "Articles, chapitres, thèses et rapports de l’université d’Amsterdam. Les notices indiquent date, numéro de revue et DOI, parfois avec le texte intégral. Les jeux de données sont décrits uniquement par leurs métadonnées."
+  ja: "アムステルダム大学の論文、分担執筆、博士論文、報告書を収録。刊行日、巻号、DOI を確認でき、一部には本文が付く。データセットはメタデータのみ。"
+links:
+  - url: https://dare.uva.nl/
+    label:
+      zh: "检索 UvA-DARE"
+      en: "Search UvA-DARE"
+      de: "UvA-DARE durchsuchen"
+      fr: "Interroger UvA-DARE"
+      ja: "UvA-DARE を検索"
+    primary: true
+access: partial-oa
+kind:
+  - index-bibliography
+  - encyclopedia-papers
+capabilities:
+  - metadata-index
+  - full-text
+  - download
+languages:
+  - nl
+  - en
+  - mul
+subjects:
+  - humanities
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

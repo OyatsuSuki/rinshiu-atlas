@@ -1,0 +1,47 @@
+id: erasmus-research-portal
+catalogNo: 228
+title: "Erasmus University Rotterdam & Erasmus MC Research Information Portal"
+titleLang: en
+localizedTitle:
+  zh: "鹿特丹伊拉斯谟大学及医学中心研究门户"
+  ja: "ロッテルダム・エラスムス大学・医療センター研究ポータル"
+abbreviations:
+  - "EUR"
+  - "Erasmus MC"
+aliases:
+  - "Erasmus Universiteit Rotterdam"
+  - "Pure EUR"
+  - "pure.eur.nl"
+  - "鹿特丹伊拉斯谟大学研究库"
+summary:
+  zh: "汇集鹿特丹伊拉斯谟大学及医学中心的研究成果。可沿论文记录查作者及所属机构，开放出版物附可下载的全文。"
+  en: "The portal links publications at Erasmus University Rotterdam and Erasmus MC to authors and research units. Open-access records include the full text for download."
+  de: "Das Portal verknüpft Publikationen der Erasmus-Universität Rotterdam und des Erasmus MC mit Personen und Forschungseinheiten. Frei zugängliche Arbeiten stehen zum Download bereit."
+  fr: "Le portail relie les publications de l’université Érasme de Rotterdam et de l’Erasmus MC à leurs auteurs et unités de recherche. Les textes en accès libre sont téléchargeables."
+  ja: "ロッテルダム・エラスムス大学と医療センターの研究業績から著者や所属機関をたどれる。オープンアクセスの文献は全文をダウンロードできる。"
+links:
+  - url: https://pure.eur.nl/
+    label:
+      zh: "查找研究成果"
+      en: "Find publications"
+      de: "Publikationen finden"
+      fr: "Chercher des publications"
+      ja: "研究業績を探す"
+    primary: true
+access: partial-oa
+kind:
+  - index-bibliography
+  - encyclopedia-papers
+capabilities:
+  - metadata-index
+  - full-text
+  - download
+languages:
+  - nl
+  - en
+  - mul
+subjects:
+  - humanities
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

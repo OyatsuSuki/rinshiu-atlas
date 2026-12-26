@@ -1,0 +1,42 @@
+id: e-logos
+catalogNo: 233
+title: "E-LOGOS – Electronic Journal for Philosophy"
+titleLang: en
+localizedTitle:
+  zh: "布拉格经济大学《电子哲学期刊》"
+  ja: "プラハ経済大学 哲学電子誌 E-LOGOS"
+aliases:
+  - "ELOGOS"
+  - "Prague University of Economics and Business"
+  - "Vysoká škola ekonomická v Praze"
+  - "E-Logos 哲学"
+summary:
+  zh: "布拉格经济大学哲学系主办的同行评议开放期刊。可查历年哲学论文，下载保留页码的 PDF，核对注释和所引原文。"
+  en: "An open, peer-reviewed philosophy journal from the Prague University of Economics and Business. Browse earlier articles and consult paginated PDFs for notes and quoted texts."
+  de: "Die philosophische Fachzeitschrift der Wirtschaftsuniversität Prag erscheint im Open Access mit Peer-Review. Im Archiv lassen sich Zitate und Anmerkungen anhand der paginierten PDFs prüfen."
+  fr: "Revue de philosophie en libre accès évaluée par les pairs, publiée par l’Université d’économie de Prague. Les PDF paginés des archives permettent de vérifier notes et citations."
+  ja: "プラハ経済大学哲学科の査読付きオープンアクセス誌。過去の論文を探し、頁番号の付いた PDF で注や引用原文を確認できる。"
+links:
+  - url: https://e-logos.vse.cz/
+    label:
+      zh: "浏览哲学论文"
+      en: "Browse articles"
+      de: "Aufsätze lesen"
+      fr: "Parcourir les articles"
+      ja: "論文を探す"
+    primary: true
+access: open
+kind:
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - metadata-index
+  - download
+languages:
+  - en
+  - mul
+subjects:
+  - philosophy
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

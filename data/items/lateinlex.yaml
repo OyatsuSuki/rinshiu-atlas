@@ -1,0 +1,44 @@
+id: lateinlex
+catalogNo: 216
+title: "LateinLex"
+titleLang: de
+localizedTitle:
+  zh: "LateinLex 拉德词典与拉丁文库"
+  ja: "LateinLex ラテン語・ドイツ語辞典と原典集"
+aliases:
+  - "Karl Ernst Georges"
+  - "Ausführliches lateinisch-deutsches Handwörterbuch"
+  - "Lateinwörterbuch"
+  - "乔治斯拉德词典"
+  - "拉丁德语词典"
+summary:
+  zh: "以乔治斯拉德词典为基础，兼收拉丁文学作品。可输入变格、变位后的形式查词，也可在文库里点选原词，查看语法分析和德语释义。"
+  en: "A Latin library with a dictionary based on Karl Ernst Georges. Enter an inflected form or select a word in a text to see its grammatical analysis and German meanings."
+  de: "Lateinische Textbibliothek mit einem Wörterbuch auf Grundlage des Georges. Eine flektierte Form lässt sich direkt eingeben oder im Text anklicken, um Formenbestimmung und deutsche Bedeutungen zu sehen."
+  fr: "Bibliothèque latine avec un dictionnaire fondé sur celui de Karl Ernst Georges. Saisir une forme fléchie ou sélectionner un mot du texte pour consulter son analyse grammaticale et ses sens en allemand."
+  ja: "ゲオルゲスの羅独辞典に基づく辞書とラテン語文献集。変化形を入力するか本文中の語を選ぶと、語形分析とドイツ語の訳語を確認できる。"
+links:
+  - url: https://www.lateinlex.de/
+    label:
+      zh: "查词或选读作品"
+      en: "Look up a word or read a text"
+      de: "Zum Wörterbuch und zur Bibliothek"
+      fr: "Consulter le dictionnaire et les textes"
+      ja: "辞書・文献集を開く"
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+  - digital-edition
+capabilities:
+  - full-text
+  - lexicon-search
+languages:
+  - la
+  - de
+subjects:
+  - ancient-medieval
+  - manuscripts-philology
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

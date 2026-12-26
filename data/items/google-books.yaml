@@ -1,0 +1,53 @@
+id: google-books
+catalogNo: 218
+title: "Google Books"
+titleLang: en
+localizedTitle:
+  zh: "Google 图书"
+  ja: "Google ブックス"
+aliases:
+  - "Google Book Search"
+  - "Google Livres"
+  - "Google Bücher"
+  - "Google Ricerca Libri"
+  - "谷歌图书"
+  - "谷歌图书搜索"
+summary:
+  zh: "按书名、作者、年代或书中原句搜索。高级检索可限定为全文可读的图书，用书影核对卷次、版次和印刷页码。其余记录可能只显示预览或书目。"
+  en: "Search by title, author, date or exact phrase. Limit advanced searches to full-view books to check volumes, editions and printed pages against scans. Other records may offer only a preview or bibliographic details."
+  de: "Suche nach Titel, Autor, Jahr oder genauem Wortlaut. Die erweiterte Suche lässt sich auf vollständig einsehbare Bücher beschränken, um Band, Ausgabe und Druckseiten zu prüfen. Sonst sind oft nur Vorschau oder Titeldaten verfügbar."
+  fr: "Recherche par titre, auteur, date ou expression exacte. La recherche avancée permet de limiter les résultats aux livres consultables intégralement pour vérifier tome, édition et pagination. D’autres notices offrent un aperçu ou les seules références."
+  ja: "書名、著者、刊年、語句から検索できる。詳細検索で全文公開資料に絞ると、書影で巻次や版、印刷頁を確かめられる。プレビューや書誌情報だけの資料もある。"
+links:
+  - url: https://books.google.com/
+    label:
+      zh: "检索图书"
+      en: "Search books"
+      de: "Bücher suchen"
+      fr: "Rechercher des livres"
+      ja: "書籍を検索"
+    primary: true
+  - url: https://books.google.com/advanced_book_search
+    label:
+      zh: "高级检索与全文筛选"
+      en: "Advanced search and full-view filter"
+      de: "Erweiterte Suche mit Vollansicht"
+      fr: "Recherche avancée et filtre d’affichage intégral"
+      ja: "詳細検索・全文表示で絞り込み"
+access: partial-oa
+kind:
+  - digital-archive
+  - index-bibliography
+capabilities:
+  - facsimile
+  - full-text
+  - metadata-index
+languages:
+  - mul
+subjects:
+  - humanities
+  - manuscripts-philology
+  - history-of-science
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

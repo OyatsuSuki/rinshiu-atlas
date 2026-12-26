@@ -1,0 +1,45 @@
+id: alpheios-reading-center
+catalogNo: 215
+title: "Alpheios Reading Center"
+titleLang: en
+localizedTitle:
+  zh: "Alpheios 古希腊语与拉丁语阅读中心"
+  ja: "Alpheios 古典ギリシア語・ラテン語読解室"
+aliases:
+  - "Alpheios Texts"
+  - "Alpheios Reader"
+  - "Perseus"
+  - "Greek and Latin"
+  - "拉丁语词形"
+  - "希腊语词形"
+summary:
+  zh: "阅读希腊语和拉丁语作品时，可就地查词形和词义。多数文本来自 Perseus，阅读无需登录，保存个人词表须登录。"
+  en: "Look up forms and meanings while reading Greek and Latin. Most texts come from Perseus. Reading is open, and signing in lets you save a personal word list."
+  de: "Beim Lesen griechischer und lateinischer Texte lassen sich Formen und Bedeutungen nachschlagen. Die meisten Texte stammen aus Perseus. Eine Anmeldung ist nur zum Speichern eigener Wortlisten nötig."
+  fr: "Le lecteur permet de consulter les formes et les sens des mots grecs et latins en contexte. Les textes proviennent surtout de Perseus. La lecture est libre, la sauvegarde du vocabulaire personnel demande une connexion."
+  ja: "ギリシア語とラテン語の本文を読みながら語形と語義を調べられる。多くの本文は Perseus に由来し、閲覧は自由。個人用の単語帳を保存するにはログインが必要。"
+links:
+  - url: https://texts.alpheios.net/
+    label:
+      zh: "选择希腊语或拉丁语"
+      en: "Choose Greek or Latin"
+      de: "Griechisch oder Latein wählen"
+      fr: "Choisir le grec ou le latin"
+      ja: "ギリシア語・ラテン語を選ぶ"
+    primary: true
+access: open
+kind:
+  - digital-edition
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - lexicon-search
+languages:
+  - grc
+  - la
+subjects:
+  - ancient-medieval
+  - manuscripts-philology
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

@@ -1,0 +1,59 @@
+id: bibl-net
+catalogNo: 244
+title: "Bibl.net"
+titleLang: en
+localizedTitle:
+  zh: "Bibl.net 多语圣经版本库"
+  ja: "Bibl.net 多言語聖書ライブラリー"
+abbreviations:
+  - "CLV"
+aliases:
+  - "Biblia Sacra Vulgata Clementina"
+  - "Vulgata Sistina"
+  - "Sixtine Vulgate"
+  - "Clementine Vulgate"
+  - "克莱孟本"
+  - "西克斯图斯本"
+  - "拉丁通行本"
+summary:
+  zh: "按语言和版次选择经文。拉丁文库分列 1590 年西克斯图斯本和 1598 年克莱孟本，可按同一卷章切换，核查词句与分节。"
+  en: "Choose a language and edition, then browse by book and chapter. Latin options include the 1590 Sixtine and 1598 Clementine Vulgates for checking wording and verse divisions."
+  de: "Die Bibelausgaben sind nach Sprache und Ausgabe geordnet. Für den lateinischen Text lassen sich die Sixtina von 1590 und die Clementina von 1598 kapitelweise auf Wortlaut und Verseinteilung prüfen."
+  fr: "Choix de la langue et de l’édition, puis du livre et du chapitre. Pour le latin, la Sixtine de 1590 et la Clémentine de 1598 permettent de vérifier le texte et le découpage des versets."
+  ja: "言語と版を選び、書名と章から本文を開ける。ラテン語では1590年のシクストゥス版と1598年のクレメンス版を切り替え、語句や節の区切りを確認できる。"
+links:
+  - url: https://bibl.net/
+    label:
+      zh: "选择语种和译本"
+      en: "Choose a language and version"
+      de: "Sprache und Ausgabe wählen"
+      fr: "Choisir la langue et la version"
+      ja: "言語と版を選ぶ"
+    primary: true
+  - url: https://bibl.net/la/CLV/
+    label:
+      zh: "拉丁文克莱孟本（1598）"
+      en: "Clementine Vulgate (1598)"
+      de: "Lateinische Clementina (1598)"
+      fr: "Vulgate clémentine (1598)"
+      ja: "ラテン語クレメンス版（1598年）"
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - citation-locator
+  - variant-compare
+languages:
+  - mul
+  - la
+  - en
+  - fr
+  - de
+  - es
+subjects:
+  - ancient-medieval
+  - manuscripts-philology
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

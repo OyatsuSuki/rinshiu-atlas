@@ -7,15 +7,15 @@ import {
 } from '../src/lib/exporters';
 
 describe('Open data exporters (/catalog.json, /llms.txt, /search-index.json)', () => {
-  it('builds a CC BY 4.0 versioned catalog.json snapshot with all 200 open items', () => {
+  it('builds a CC BY 4.0 versioned catalog.json snapshot with all open items', () => {
     const dataset = loadCatalogFromDir(process.cwd(), false);
     const payload = buildCatalogJsonPayload(dataset);
 
     expect(payload.schemaVersion).toBe('1.0');
     expect(payload.license).toBe('CC-BY-4.0');
     expect(payload.source).toBe('https://atlas.rinshiu.com/');
-    expect(payload.totalOpenItems).toBe(200);
-    expect(payload.items.length).toBe(200);
+    expect(payload.totalOpenItems).toBe(dataset.items.length);
+    expect(payload.items.length).toBe(dataset.ruler.totalOpenCount);
     expect(payload.taxonomy.kind.length).toBeGreaterThanOrEqual(5);
   });
 
@@ -29,14 +29,15 @@ describe('Open data exporters (/catalog.json, /llms.txt, /search-index.json)', (
     expect(llms).toContain('Edition Deutscher Idealismus');
     expect(llms).toContain('Kant Atlas');
     expect(llms).toContain('Stanford Encyclopedia of Philosophy');
+    expect(llms).toContain('https://atlas.rinshiu.com/item/iliesi-atss/');
   });
 
   it('builds a compact client search-index.json matching SearchableEntry shape', () => {
     const dataset = loadCatalogFromDir(process.cwd(), false);
     const index = buildSearchIndexPayload(dataset);
 
-    expect(index.totalOpenCount).toBe(200);
-    expect(index.entries.length).toBe(200);
+    expect(index.totalOpenCount).toBe(dataset.items.length);
+    expect(index.entries.map((entry) => entry.id)).toEqual(dataset.items.map((item) => item.id));
     expect(index.ruler.segments.length).toBeGreaterThanOrEqual(5);
     const kant = index.entries.find((e) => e.id === 'kant-atlas');
     expect(kant?.abbreviations).toContain('AA');

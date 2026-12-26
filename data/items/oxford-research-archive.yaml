@@ -1,0 +1,45 @@
+id: oxford-research-archive
+catalogNo: 226
+title: "Oxford University Research Archive"
+titleLang: en
+localizedTitle:
+  zh: "牛津大学研究档案库"
+  ja: "オックスフォード大学研究成果リポジトリ"
+abbreviations:
+  - "ORA"
+aliases:
+  - "Bodleian Libraries"
+  - "University of Oxford"
+  - "Oxford theses"
+  - "牛津大学博士论文"
+summary:
+  zh: "可查牛津大学学位论文、期刊文章、会议论文和研究数据。公开条目可下载全文，部分记录只列摘要或限制开放日期。"
+  en: "Find Oxford theses, journal articles, conference papers and research data. Open records offer downloads. Others may provide only an abstract or specify an embargo."
+  de: "Das Repositorium erschließt Oxford-Abschlussarbeiten, Aufsätze, Tagungsbeiträge und Forschungsdaten. Je nach Freigabe sind Dateien, nur ein Abstract oder Angaben zur Sperrfrist verfügbar."
+  fr: "Thèses, articles, communications et données de recherche de l’université d’Oxford. Certaines notices proposent le téléchargement, d’autres un résumé ou une date de levée d’embargo."
+  ja: "オックスフォード大学の学位論文、論文、学会発表、研究データを検索できる。全文を取得できる資料のほか、要旨や公開予定日のみを示す記録もある。"
+links:
+  - url: https://ora.ox.ac.uk/
+    label:
+      zh: "检索牛津研究成果"
+      en: "Search ORA"
+      de: "ORA durchsuchen"
+      fr: "Interroger ORA"
+      ja: "ORA を検索"
+    primary: true
+access: partial-oa
+kind:
+  - encyclopedia-papers
+  - index-bibliography
+capabilities:
+  - metadata-index
+  - full-text
+  - download
+languages:
+  - en
+  - mul
+subjects:
+  - humanities
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

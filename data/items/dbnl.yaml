@@ -1,0 +1,64 @@
+id: dbnl
+catalogNo: 202
+title: "Digitale Bibliotheek voor de Nederlandse Letteren"
+titleLang: nl
+localizedTitle:
+  zh: "荷兰语文学数字图书馆"
+  ja: "オランダ語文学電子図書館"
+abbreviations:
+  - "DBNL"
+aliases:
+  - "Dutch Literature"
+  - "Nederlandse letterkunde"
+  - "Nagelate schriften"
+  - "Zedekunst"
+  - "Benedictus de Spinoza"
+  - "斯宾诺莎荷兰文遗著"
+summary:
+  zh: "按作者、时期或词句查找荷兰语文学、语言学和文化史著作。查阅斯宾诺莎 1677 年荷文《遗著》时，可按原页码定位，再读编校说明核对所据藏本和改字。"
+  en: "Search Dutch literature, linguistics and cultural history by author, period or phrase. The 1677 Dutch edition of Spinoza’s posthumous works gives page breaks and an editorial account of the copy used and corrections made."
+  de: "Die Bibliothek erschließt niederländische Literatur, Sprach- und Kulturgeschichte nach Autor, Epoche und Wortlaut. Bei Spinozas Nagelate schriften von 1677 lassen sich die Druckseiten, das verwendete Exemplar und redaktionelle Eingriffe nachprüfen."
+  fr: "La bibliothèque donne accès à la littérature, à la linguistique et à l’histoire culturelle de langue néerlandaise. Pour les œuvres posthumes de Spinoza de 1677, on retrouve la pagination, l’exemplaire transcrit et les corrections apportées."
+  ja: "オランダ語の文学、言語学、文化史の資料を著者、時代、語句から検索できる。スピノザの1677年刊『遺稿集』では原本の頁をたどり、底本の所蔵先と校訂箇所を確認できる。"
+links:
+  - url: https://www.dbnl.org/
+    label:
+      zh: "检索 DBNL"
+      en: "Search DBNL"
+      de: "DBNL durchsuchen"
+      fr: "Chercher dans la DBNL"
+      ja: "DBNL を検索"
+    primary: true
+  - url: https://www.dbnl.org/tekst/spin003nage01_01/
+    label:
+      zh: "斯宾诺莎《遗著》（1677）"
+      en: "Spinoza’s Nagelate schriften (1677)"
+      de: "Spinozas Nagelate schriften (1677)"
+      fr: "Œuvres posthumes de Spinoza (1677)"
+      ja: "スピノザ『遺稿集』（1677年）"
+  - url: https://www.dbnl.org/tekst/spin003nage01_01/colofon.php
+    label:
+      zh: "底本、校订和下载"
+      en: "Source copy, corrections and downloads"
+      de: "Vorlage, Korrekturen und Downloads"
+      fr: "Exemplaire, corrections et fichiers"
+      ja: "底本・校訂・ダウンロード"
+access: open
+kind:
+  - digital-edition
+  - digital-archive
+capabilities:
+  - full-text
+  - citation-locator
+  - download
+  - metadata-index
+languages:
+  - nl
+subjects:
+  - humanities
+  - manuscripts-philology
+  - early-modern
+  - spinoza
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

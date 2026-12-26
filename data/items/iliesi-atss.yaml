@@ -1,0 +1,71 @@
+id: iliesi-atss
+catalogNo: 201
+title: "Archivio di Testi per la Storia dello Spinozismo"
+titleLang: it
+localizedTitle:
+  zh: "斯宾诺莎主义史文献档案"
+  ja: "スピノザ主義史文献アーカイブ"
+abbreviations:
+  - "ATSS"
+  - "ILIESI"
+aliases:
+  - "CNR-ILIESI"
+  - "Baruch Spinoza"
+  - "Ethica"
+  - "Tractatus de intellectus emendatione"
+  - "Carl Gebhardt"
+  - "Ge II"
+  - "斯宾诺莎全集"
+  - "伦理学"
+  - "知性改进论"
+summary:
+  zh: "意大利国家研究委员会 ILIESI 提供斯宾诺莎著作、藏书目录和早期论争文献。《伦理学》和《知性改进论》拉丁录文保留格布哈特版页码。"
+  en: "This CNR-ILIESI archive brings together Spinoza’s works, the inventory of his library and early responses to his philosophy. The Latin Ethics and Treatise on the Emendation of the Intellect retain Gebhardt’s pagination."
+  de: "Das Archiv des CNR-ILIESI erschließt Spinozas Werke, sein Bücherverzeichnis und frühe Streitschriften. Die lateinischen Texte der Ethica und des Tractatus de intellectus emendatione folgen der Seitenzählung der Ausgabe von Gebhardt."
+  fr: "Les archives du CNR-ILIESI réunissent les œuvres de Spinoza, l’inventaire de sa bibliothèque et les premières controverses. Les transcriptions latines de l’Éthique et du Traité de la réforme de l’entendement conservent la pagination de Gebhardt."
+  ja: "イタリア学術会議の ILIESI がスピノザの著作、蔵書目録、初期の論争文献を公開する。『エチカ』と『知性改善論』のラテン語本文にはゲプハルト版の頁番号が付く。"
+links:
+  - url: https://www.iliesi.cnr.it/spinoza/pagina_xhtml.php?scelta=11
+    label:
+      zh: "查阅档案"
+      en: "Explore ATSS"
+      de: "Zum Archiv"
+      fr: "Consulter les archives"
+      ja: "資料を探す"
+    primary: true
+  - url: https://www.iliesi.cnr.it/spinoza/ethica/ethica_xhtml.html
+    label:
+      zh: "《伦理学》拉丁文"
+      en: "Ethics in Latin"
+      de: "Ethica auf Latein"
+      fr: "Éthique en latin"
+      ja: "『エチカ』ラテン語本文"
+  - url: https://www.iliesi.cnr.it/spinoza/tie/tie_xhtml.html
+    label:
+      zh: "《知性改进论》拉丁文"
+      en: "Treatise on the Emendation of the Intellect in Latin"
+      de: "Tractatus de intellectus emendatione auf Latein"
+      fr: "Traité de la réforme de l’entendement en latin"
+      ja: "『知性改善論』ラテン語本文"
+access: open
+kind:
+  - digital-archive
+  - digital-edition
+capabilities:
+  - full-text
+  - citation-locator
+  - metadata-index
+  - facsimile
+languages:
+  - la
+  - it
+  - fr
+  - de
+subjects:
+  - spinoza
+  - early-modern
+  - philosophy
+  - manuscripts-philology
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

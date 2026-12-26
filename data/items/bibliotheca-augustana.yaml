@@ -1,0 +1,52 @@
+id: bibliotheca-augustana
+catalogNo: 211
+title: "Bibliotheca Augustana"
+titleLang: la
+localizedTitle:
+  zh: "奥格斯堡多语文学文库"
+  ja: "アウクスブルク多言語文学文庫"
+aliases:
+  - "Ulrich Harsch"
+  - "Hochschule Augsburg"
+  - "Bibliotheca Graeca"
+  - "Bibliotheca Latina"
+  - "Aisopos"
+  - "伊索寓言"
+summary:
+  zh: "按语种分设原文书库，各有年代和字母索引。希腊文库的《伊索寓言》还在部分篇目下标出其他版本的对应编号。"
+  en: "Browse literary texts by language, date or alphabetical index. The Greek collection gives cross-references to other numbering systems for selected fables of Aesop."
+  de: "Die einzelnen Sprachabteilungen erschließen literarische Texte über Zeit- und Namensregister. Bei einigen Fabeln Äsops verweist die griechische Sammlung auf Nummern anderer Ausgaben."
+  fr: "Les textes sont répartis par langue et accessibles par index chronologique ou alphabétique. Pour certaines fables d’Ésope, la section grecque signale les numéros correspondants dans d’autres éditions."
+  ja: "言語ごとの原典集に年代順とアルファベット順の索引を備える。ギリシア語部門の『イソップ寓話』には他版の通し番号を併記した作品もある。"
+links:
+  - url: https://www.tha.de/~harsch/augustana.html
+    label:
+      zh: "选择语种和索引"
+      en: "Choose a language and index"
+      de: "Sprache und Register wählen"
+      fr: "Choisir la langue et l’index"
+      ja: "言語と索引を選ぶ"
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - metadata-index
+languages:
+  - grc
+  - la
+  - de
+  - en
+  - fr
+  - it
+  - es
+  - ru
+  - mul
+subjects:
+  - humanities
+  - ancient-medieval
+  - manuscripts-philology
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

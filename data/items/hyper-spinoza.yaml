@@ -1,0 +1,54 @@
+id: hyper-spinoza
+catalogNo: 203
+title: "Hyper-Spinoza"
+titleLang: fr
+localizedTitle:
+  zh: "斯宾诺莎法语超文本资料库"
+  ja: "スピノザ仏語ハイパーテキスト集"
+aliases:
+  - "Hyperspinoza"
+  - "Hyper-Éthique"
+  - "Correspondance de Spinoza"
+  - "Caute"
+  - "Charles Appuhn"
+  - "斯宾诺莎书信"
+  - "斯宾诺莎通信"
+summary:
+  zh: "按作品和通信对象阅读斯宾诺莎著作及书信法译。书信页标明编号、收发人和日期，可沿链接追查前后往还。"
+  en: "Read Spinoza’s works and correspondence in French. Letter numbers, correspondents, dates and links between letters help reconstruct an exchange."
+  de: "Französische Übersetzungen der Werke und Briefe Spinozas. Nummern, Absender, Adressaten, Daten und Querverweise helfen, einzelne Briefwechsel nachzuvollziehen."
+  fr: "Œuvres de Spinoza et correspondance en français. Les numéros, les noms des correspondants, les dates et les renvois permettent de suivre le fil des échanges."
+  ja: "スピノザの著作と書簡をフランス語で読める。書簡番号、差出人、宛先、日付、関連する書簡へのリンクを手掛かりに、やり取りをたどれる。"
+links:
+  - url: https://hyperspinoza.caute.lautre.net/
+    label:
+      zh: "浏览著作与书信"
+      en: "Browse works and letters"
+      de: "Werke und Briefe lesen"
+      fr: "Parcourir les œuvres et les lettres"
+      ja: "著作・書簡を読む"
+    primary: true
+  - url: https://hyperspinoza.caute.lautre.net/-Lettres-
+    label:
+      zh: 按通信对象查书信
+      en: Browse letters by correspondent
+      de: Briefe nach Korrespondenzpartner
+      fr: Lettres par correspondant
+      ja: 相手別に書簡を読む
+access: open
+kind:
+  - digital-edition
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - citation-locator
+languages:
+  - fr
+  - la
+subjects:
+  - spinoza
+  - early-modern
+  - philosophy
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

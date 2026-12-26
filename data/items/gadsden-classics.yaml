@@ -1,0 +1,59 @@
+id: gadsden-classics
+catalogNo: 241
+title: "Gadsden Classics"
+titleLang: en
+localizedTitle:
+  zh: "Gadsden 希腊拉丁文库与辞典"
+  ja: "Gadsden 古典ギリシア語・ラテン語文庫と辞典"
+abbreviations:
+  - "LSJ"
+  - "L&S"
+aliases:
+  - "Andrew Gadsden"
+  - "Classical Library"
+  - "Lewis & Short"
+  - "Liddell Scott Jones"
+  - "Cicero"
+  - "西塞罗"
+  - "古希腊语词典"
+  - "拉英词典"
+summary:
+  zh: "安德鲁·加兹登个人维护的希腊拉丁文库，可按作者、作品和卷次阅读，联查 LSJ 希英词典与 Lewis & Short 拉英词典。正式引证宜另核所据刊本。"
+  en: "Andrew Gadsden’s independent library links Greek and Latin works to the LSJ and Lewis & Short dictionaries. Browse by author, work and book, then check the source edition before citing."
+  de: "Andrew Gadsdens private Initiative verbindet griechische und lateinische Texte mit dem LSJ und dem Wörterbuch von Lewis & Short. Nach Autor, Werk und Buch suchen und vor dem Zitieren die Textausgabe prüfen."
+  fr: "Cette bibliothèque personnelle d’Andrew Gadsden relie les textes grecs et latins aux dictionnaires LSJ et Lewis & Short. On y navigue par auteur, œuvre et livre. Pour citer, vérifier l’édition de référence."
+  ja: "アンドリュー・ガズデンが個人で運営する古典文庫。著者、作品、巻から原文を開き、LSJ 希英辞典や Lewis & Short 羅英辞典を参照できる。引用時には底本も確認したい。"
+links:
+  - url: https://classics.andrewgadsden.com/
+    label:
+      zh: "查阅辞典与文库"
+      en: "Explore dictionaries and texts"
+      de: "Wörterbücher und Texte"
+      fr: "Consulter dictionnaires et textes"
+      ja: "辞書・文庫を開く"
+    primary: true
+  - url: https://classics.andrewgadsden.com/library
+    label:
+      zh: "按作者找原典"
+      en: "Find texts by author"
+      de: "Texte nach Autor"
+      fr: "Chercher par auteur"
+      ja: "著者から原典を探す"
+access: open
+kind:
+  - digital-edition
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - citation-locator
+  - lexicon-search
+languages:
+  - grc
+  - la
+  - en
+subjects:
+  - ancient-medieval
+  - manuscripts-philology
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

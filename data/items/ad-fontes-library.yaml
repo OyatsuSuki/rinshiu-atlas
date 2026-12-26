@@ -1,0 +1,69 @@
+id: ad-fontes-library
+catalogNo: 240
+title: "Ad Fontes Library"
+titleLang: en
+localizedTitle:
+  zh: "Ad Fontes 古典文献与辞书库"
+  ja: "Ad Fontes 古典文献・辞書ライブラリー"
+aliases:
+  - "Ad Fontes"
+  - "Guide to Reliable Editions"
+  - "Source Bibliography"
+  - "Plato"
+  - "Greek Literature"
+  - "Latin Literature"
+  - "希腊拉丁原典"
+  - "柏拉图"
+summary:
+  zh: "可连读古希腊、拉丁原典与译文，查词形和用例，再从版本指南核对底本。古典作品多取自 Perseus，部分旧译只收选段。"
+  en: "Read Greek and Latin works with translations, look up forms and occurrences, and check the editions guide for sources. Many classical texts come from Perseus, and some older translations cover only selections."
+  de: "Griechische und lateinische Texte mit Übersetzungen, Formen- und Belegsuche sowie einem Leitfaden zu den Ausgaben. Viele klassische Texte stammen aus Perseus. Einige ältere Übersetzungen bieten nur Auszüge."
+  fr: "Lecture suivie des textes grecs et latins et de leurs traductions, avec recherche des formes et des occurrences. Le guide des éditions précise les sources, souvent Perseus pour les classiques, et signale les traductions partielles."
+  ja: "ギリシア語・ラテン語原典を訳文とともに通読し、語形や用例を調べられる。版の手引きで底本を確認できる。古典作品の多くは Perseus に由来し、旧訳の一部は抄訳。"
+links:
+  - url: https://adfonteslibrary.org/
+    label:
+      zh: "浏览原典"
+      en: "Browse the library"
+      de: "Texte durchsuchen"
+      fr: "Parcourir la bibliothèque"
+      ja: "原典を探す"
+    primary: true
+  - url: https://adfonteslibrary.org/lexicon
+    label:
+      zh: "查阅辞书"
+      en: "Look up a word"
+      de: "Wörter nachschlagen"
+      fr: "Consulter le lexique"
+      ja: "辞書を引く"
+  - url: https://adfonteslibrary.org/editions
+    label:
+      zh: "版本与选译说明"
+      en: "Guide to editions and selections"
+      de: "Ausgaben und Auszüge"
+      fr: "Guide des éditions et des extraits"
+      ja: "底本と抄訳の案内"
+access: open
+kind:
+  - digital-edition
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - lexicon-search
+  - citation-locator
+  - variant-compare
+languages:
+  - grc
+  - la
+  - he
+  - ar
+  - en
+  - mul
+subjects:
+  - ancient-medieval
+  - philosophy
+  - islamic-judaic
+  - manuscripts-philology
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

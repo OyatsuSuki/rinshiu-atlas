@@ -1,0 +1,46 @@
+id: dramaturg-furman
+catalogNo: 212
+title: "Dramaturg: Greek Texts for Readers"
+titleLang: en
+localizedTitle:
+  zh: "弗尔曼大学古希腊语诗歌与戏剧读本"
+  ja: "ファーマン大学 古代ギリシア詩・演劇読本"
+aliases:
+  - "Dramaturg Editions"
+  - "Furman Classics"
+  - "Christopher Blackwell"
+  - "Homer"
+  - "Euripides"
+  - "Medea"
+  - "荷马"
+  - "欧里庇得斯"
+  - "美狄亚"
+summary:
+  zh: "弗尔曼大学古典学项目将荷马史诗、颂歌、悲剧和喜剧分段排出希腊原文。各页标明起讫行号，可逐行核定引文范围。"
+  en: "Furman Classics presents Homeric epic, hymns, tragedy and comedy in short Greek passages. Each page identifies its verse range and numbers the lines for checking quotations."
+  de: "Furman Classics bietet homerische Epen, Hymnen, Tragödien und Komödien in kurzen griechischen Textabschnitten. Versbereiche und Einzelversnummern erleichtern die Prüfung von Zitaten."
+  fr: "Furman Classics répartit épopées homériques, hymnes, tragédies et comédies en courts passages grecs. Les numéros de vers et les bornes de chaque page permettent de vérifier l’étendue d’une citation."
+  ja: "ファーマン大学古典学部門によるホメロス叙事詩、讃歌、悲劇、喜劇のギリシア語読本。各頁に収録範囲と詩行番号があり、引用の始まりと終わりを確かめられる。"
+links:
+  - url: https://folio.furman.edu/dramaturg/
+    label:
+      zh: "选择作者和作品"
+      en: "Choose an author and work"
+      de: "Autor und Werk wählen"
+      fr: "Choisir l’auteur et l’œuvre"
+      ja: "著者と作品を選ぶ"
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - citation-locator
+languages:
+  - grc
+subjects:
+  - ancient-medieval
+  - manuscripts-philology
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

@@ -1,0 +1,53 @@
+id: auster
+catalogNo: 232
+title: "Auster"
+titleLang: es
+localizedTitle:
+  zh: "《南风》古典语文学年刊"
+  ja: "古典文献学年報 Auster"
+abbreviations:
+  - "UNLP"
+aliases:
+  - "Auster Revista de Filología Clásica"
+  - "Universidad Nacional de La Plata"
+  - "ISSN 2346-8890"
+  - "ISSN 1514-0121"
+  - "拉普拉塔古典学年刊"
+summary:
+  zh: "拉普拉塔国立大学古典语文学年刊，偏重拉丁文学、中世纪拉丁传统和古典作品的接受史。可逐期查目录，近年论文提供网页、PDF 和 EPUB。"
+  en: "La Plata’s annual journal of classical philology focuses on Latin literature, medieval Latinity and classical reception. Browse by issue and read recent articles in HTML, PDF or EPUB."
+  de: "Das Jahrbuch für klassische Philologie aus La Plata behandelt lateinische Literatur, die Latinität des Mittelalters und Antikenrezeption. Neuere Beiträge sind über das Heftarchiv als HTML, PDF und EPUB zugänglich."
+  fr: "Revue annuelle de philologie classique de La Plata, consacrée notamment à la littérature latine, à la latinité médiévale et à la réception des classiques. Les articles récents sont disponibles en HTML, PDF et EPUB."
+  ja: "ラプラタ国立大学の古典文献学年報。ラテン文学、中世ラテン文化、古典の受容史を中心とする。号別の目次があり、近年の論文は HTML、PDF、EPUB で読める。"
+links:
+  - url: https://www.auster.fahce.unlp.edu.ar/
+    label:
+      zh: "查阅年刊"
+      en: "Read the journal"
+      de: "Zum Jahrbuch"
+      fr: "Lire la revue"
+      ja: "年報を読む"
+    primary: true
+  - url: https://www.auster.fahce.unlp.edu.ar/issue/archive
+    label:
+      zh: "历期目录"
+      en: "Issue archive"
+      de: "Heftarchiv"
+      fr: "Numéros parus"
+      ja: "バックナンバー"
+access: open
+kind:
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - metadata-index
+  - download
+languages:
+  - es
+  - la
+subjects:
+  - ancient-medieval
+  - manuscripts-philology
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

@@ -1,4 +1,7 @@
 import { expect, test as base, type Page } from '@playwright/test';
+import { getCatalog } from '../src/lib/catalog';
+
+const openCount = getCatalog().ruler.totalOpenCount;
 
 const test = base.extend({
   page: async ({ page }, use) => {
@@ -15,9 +18,9 @@ const test = base.extend({
 
 test('searching narrows the list and the chart, and the address can be shared', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.entry')).toHaveCount(200);
+  await expect(page.locator('.entry')).toHaveCount(openCount);
   await page.locator('#query').fill('MEGA');
-  await expect(page.locator('#count')).not.toHaveText('200 项');
+  await expect(page.locator('#count')).not.toHaveText(`${openCount} 项`);
   await expect(page.locator('.entry:visible').first()).toContainText(/Marx|MEGA/);
   await expect(page.locator('.star[data-none]').first()).toBeAttached();
   await expect(page).toHaveURL(/\?q=MEGA$/);
@@ -25,7 +28,7 @@ test('searching narrows the list and the chart, and the address can be shared', 
   await page.reload();
   await expect(page.locator('#count')).toHaveText(count!);
   await page.locator('#erase').click();
-  await expect(page.locator('#count')).toHaveText('200 项');
+  await expect(page.locator('#count')).toHaveText(`${openCount} 项`);
 });
 
 test('a star filters by language and form, and a second click clears it', async ({ page }) => {
@@ -37,7 +40,7 @@ test('a star filters by language and form, and a second click clears it', async 
   await expect(page).toHaveURL('/en/?kind=digital-edition&lang=de');
   await expect(star).toHaveAttribute('aria-current', 'true');
   await star.click();
-  await expect(page.locator('#count')).toHaveText('200 entries');
+  await expect(page.locator('#count')).toHaveText(`${openCount} entries`);
 });
 
 test('the filter sheet works on a phone', async ({ page }) => {
@@ -88,7 +91,7 @@ test('preview toggles keep painting while the search index is pending', async ({
     pending.resolve();
   }
   await expect(page.locator('#catalog')).toHaveAttribute('data-view', 'cards');
-  await expect(page.locator('#count')).not.toHaveText('200 entries');
+  await expect(page.locator('#count')).not.toHaveText(`${openCount} entries`);
 });
 
 test('the search failing to load is said and can be tried again', async ({ page }) => {
@@ -185,7 +188,7 @@ test('a debounced search keeps the hovered coordinates until the cell empties', 
     input.dispatchEvent(new Event('input', { bubbles: true }));
   }, value);
   await search('Kant');
-  await expect(page.locator('#count')).not.toHaveText('200 entries');
+  await expect(page.locator('#count')).not.toHaveText(`${openCount} entries`);
   await expect(star).not.toHaveAttribute('data-none');
   await expect(page.locator('[data-lit]:visible')).toHaveCount(2);
   await expect(page.locator('#chart-note span').last()).toHaveText((await star.getAttribute('aria-label'))!);
@@ -269,7 +272,7 @@ test('a stale index failure cannot replace the count after clearing a query', as
   pending.resolve();
   await failed;
   await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
-  await expect(page.locator('#count')).toHaveText('200 entries');
+  await expect(page.locator('#count')).toHaveText(`${openCount} entries`);
 });
 
 test('card pictures open their records without a third-party request', async ({ page, baseURL }) => {

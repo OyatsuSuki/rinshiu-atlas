@@ -1,0 +1,56 @@
+id: groningen-research-portal
+catalogNo: 227
+title: "University of Groningen Research Portal"
+titleLang: en
+localizedTitle:
+  zh: "格罗宁根大学研究门户"
+  ja: "フローニンゲン大学研究ポータル"
+abbreviations:
+  - "RUG"
+  - "UG"
+aliases:
+  - "Rijksuniversiteit Groningen"
+  - "Pure Groningen"
+  - "research.rug.nl"
+  - "pure.rug.nl"
+  - "Fokke Akkerman"
+  - "格罗宁根大学学位论文"
+summary:
+  zh: "可从研究者、院系或成果目录查找格罗宁根大学的论文与专著。学位论文记录列学位、年份和版本信息，部分附整本 PDF。"
+  en: "Browse Groningen research by author, unit or publication. Thesis records identify the degree, year and edition and may include a complete PDF."
+  de: "Die Forschung der Universität Groningen ist über Personen, Einrichtungen und Publikationen erschlossen. Dissertationseinträge nennen Abschluss, Jahr und Ausgabe und enthalten teilweise eine vollständige PDF."
+  fr: "Accès aux recherches de Groningue par auteur, unité ou publication. Les notices de thèses précisent le diplôme, l’année et la version, parfois avec le PDF intégral."
+  ja: "フローニンゲン大学の研究者、所属、業績から論文や著書を探せる。学位論文の書誌には学位、年、版の情報があり、全文の PDF を公開するものもある。"
+links:
+  - url: https://www.rug.nl/research/research-portal?lang=en
+    label:
+      zh: "选择研究目录"
+      en: "Choose a research index"
+      de: "Forschungsverzeichnis wählen"
+      fr: "Choisir un répertoire"
+      ja: "検索対象を選ぶ"
+    primary: true
+  - url: https://research.rug.nl/en/
+    label:
+      zh: "直接检索研究门户"
+      en: "Search the portal"
+      de: "Forschungsportal durchsuchen"
+      fr: "Rechercher dans le portail"
+      ja: "研究ポータルを検索"
+access: partial-oa
+kind:
+  - index-bibliography
+  - encyclopedia-papers
+capabilities:
+  - metadata-index
+  - full-text
+  - download
+languages:
+  - nl
+  - en
+  - mul
+subjects:
+  - humanities
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

@@ -1,0 +1,59 @@
+id: iliesi-lessico-passioni
+catalogNo: 206
+title: "Lessico delle passioni in età moderna"
+titleLang: it
+localizedTitle:
+  zh: "ILIESI 近代激情词汇库"
+  ja: "ILIESI 近世情念語彙集"
+abbreviations:
+  - "ILIESI"
+aliases:
+  - "CNR-ILIESI"
+  - "René Descartes"
+  - "Les Passions de l’âme"
+  - "Passiones animae"
+  - "Marin Cureau de la Chambre"
+  - "Le Système de l’âme"
+  - "笛卡尔"
+  - "心灵的激情"
+summary:
+  zh: "笛卡尔《心灵的激情》法文和拉丁译本分别编有词目，可从定义、其他用例和同义词查回条款与页码。另收屈罗·德·拉尚布尔的《心灵体系》。"
+  en: "Separate indexes to Descartes’s Passions of the Soul in French and Latin link definitions, other occurrences and synonyms to articles and pages. The collection also includes Cureau de la Chambre’s Le Système de l’âme."
+  de: "Eigene Register für Descartes’ Passions de l’âme und die lateinische Übersetzung erschließen Definitionen, Belege und Synonyme nach Artikel und Seite. Hinzu kommt Cureau de la Chambres Le Système de l’âme."
+  fr: "Deux index des Passions de l’âme de Descartes, en français et en latin, renvoient aux définitions, aux autres occurrences et aux synonymes par article et par page. Le corpus comprend aussi Le Système de l’âme de Cureau de la Chambre."
+  ja: "デカルト『情念論』のフランス語原文とラテン語訳に個別の索引があり、定義、用例、同義語から条番号や頁をたどれる。キュロー・ド・ラ・シャンブルの『魂の体系』も収録。"
+links:
+  - url: https://www.iliesi.cnr.it/LessicoPassioni/index-passioni.php?pagina=home
+    label:
+      zh: "浏览词汇库"
+      en: "Browse the lexicon"
+      de: "Zum Wortregister"
+      fr: "Parcourir le lexique"
+      ja: "語彙集を見る"
+    primary: true
+  - url: https://www.iliesi.cnr.it/LessicoPassioni/descartes-passiones.php?pagina=passiones
+    label:
+      zh: "笛卡尔拉丁译本词目"
+      en: "Index to the Latin Descartes"
+      de: "Register zur lateinischen Übersetzung"
+      fr: "Index de la traduction latine"
+      ja: "ラテン語訳の索引"
+access: open
+kind:
+  - lexicon-correspondence
+  - digital-edition
+capabilities:
+  - full-text
+  - lexicon-search
+  - citation-locator
+languages:
+  - fr
+  - la
+  - it
+subjects:
+  - philosophy
+  - early-modern
+  - manuscripts-philology
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

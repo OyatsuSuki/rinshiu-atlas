@@ -1,0 +1,43 @@
+id: euclid-elements-joyce
+catalogNo: 207
+title: "Euclid’s Elements, edited by David E. Joyce"
+titleLang: en
+localizedTitle:
+  zh: "欧几里得《几何原本》乔伊斯注解版"
+  ja: "ユークリッド『原論』ジョイス注解版"
+aliases:
+  - "Euclid's Elements"
+  - "David Joyce"
+  - "Clark University"
+  - "Euklid"
+  - "Éléments d’Euclide"
+  - "几何原本十三卷"
+summary:
+  zh: "克拉克大学乔伊斯编注的《几何原本》十三卷英文版。证明旁的链接指向所用定义和先前命题，部分命题另附导读。"
+  en: "David Joyce’s English edition at Clark University covers all thirteen books. Links beside the proofs point to earlier propositions and definitions, with reading guides for selected results."
+  de: "David Joyce bietet an der Clark University alle dreizehn Bücher in englischer Sprache an. Verweise neben den Beweisen führen zu Definitionen und früheren Sätzen. Einzelne Sätze sind kommentiert."
+  fr: "Les treize livres des Éléments en anglais, édités par David Joyce à l’université Clark. Des liens en marge des démonstrations renvoient aux définitions et aux propositions antérieures. Certaines propositions sont commentées."
+  ja: "クラーク大学のデイヴィッド・ジョイスによる全13巻の英語版。証明の脇のリンクから、使われた定義や先行命題に戻れる。解説付きの命題もある。"
+links:
+  - url: https://mathcs.clarku.edu/~djoyce/java/elements/elements.html
+    label:
+      zh: "浏览十三卷"
+      en: "Browse all thirteen books"
+      de: "Alle dreizehn Bücher"
+      fr: "Parcourir les treize livres"
+      ja: "全13巻を見る"
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - citation-locator
+languages:
+  - en
+subjects:
+  - history-of-science
+  - ancient-medieval
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

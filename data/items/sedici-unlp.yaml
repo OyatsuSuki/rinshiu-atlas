@@ -1,0 +1,53 @@
+id: sedici-unlp
+catalogNo: 230
+title: "Servicio de Difusión de la Creación Intelectual"
+titleLang: es
+localizedTitle:
+  zh: "拉普拉塔国立大学机构知识库"
+  ja: "ラプラタ国立大学機関リポジトリ"
+abbreviations:
+  - "SEDICI"
+  - "UNLP"
+aliases:
+  - "Universidad Nacional de La Plata"
+  - "SeDiCI"
+  - "Repositorio Institucional de la UNLP"
+  - "阿根廷拉普拉塔国立大学"
+summary:
+  zh: "拉普拉塔国立大学按院系和研究单位组织的机构库，收录学位论文、论文集和期刊。部分刊物提供整期 PDF，便于核对印刷页码和脚注编号。"
+  en: "Browse National University of La Plata theses, proceedings and journals by faculty or research unit. Some journals supply complete issues as PDFs, preserving printed pagination and footnote numbering."
+  de: "Nach Fakultäten und Einrichtungen erschlossenes Repositorium der Nationaluniversität La Plata mit Hochschulschriften, Tagungsbänden und Zeitschriften. Ganze Hefte als PDF erlauben die Kontrolle gedruckter Seiten- und Fußnotennummern."
+  fr: "Thèses, actes et revues de l’Université nationale de La Plata, par faculté et unité de recherche. Certains numéros sont disponibles en PDF intégral pour vérifier la pagination et les appels de note de l’imprimé."
+  ja: "ラプラタ国立大学の学位論文、会議録、雑誌を部局別に探せる。号全体の PDF を収める雑誌では、冊子の頁や脚注番号を確かめられる。"
+links:
+  - url: https://sedici.unlp.edu.ar/
+    label:
+      zh: "检索 SEDICI"
+      en: "Search SEDICI"
+      de: "SEDICI durchsuchen"
+      fr: "Interroger SEDICI"
+      ja: "SEDICI を検索"
+    primary: true
+  - url: https://sedici.unlp.edu.ar/community-list
+    label:
+      zh: "按院系和馆藏浏览"
+      en: "Browse units and collections"
+      de: "Nach Einrichtungen und Sammlungen suchen"
+      fr: "Parcourir les unités et collections"
+      ja: "部局・コレクション別に探す"
+access: partial-oa
+kind:
+  - digital-archive
+  - encyclopedia-papers
+capabilities:
+  - metadata-index
+  - full-text
+  - download
+languages:
+  - es
+  - mul
+subjects:
+  - humanities
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12

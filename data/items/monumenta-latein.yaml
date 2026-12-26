@@ -1,0 +1,46 @@
+id: monumenta-latein
+catalogNo: 210
+title: "monumenta.ch"
+titleLang: la
+localizedTitle:
+  zh: "Monumenta 拉丁文献与写本对读库"
+  ja: "Monumenta ラテン語文献・写本対照データベース"
+aliases:
+  - "Monumenta Informatik"
+  - "Latein"
+  - "Latin concordances"
+  - "e-codices"
+  - "Macrobius"
+  - "拉丁语用例索引"
+summary:
+  zh: "可在拉丁文本中按作者生成词表和用例索引。部分作品可将写本图像与整理本并排阅读，查辨某个词在不同时期的缩写。"
+  en: "Generate word lists and concordances for individual Latin authors. Selected works pair manuscripts with edited texts, making it possible to trace abbreviations across periods."
+  de: "Für einzelne lateinische Autoren lassen sich Wortlisten und Konkordanzen erstellen. Bei ausgewählten Werken stehen Handschriftenbilder und Editionen nebeneinander, sodass sich zeittypische Kürzungen vergleichen lassen."
+  fr: "La base produit des listes de mots et des concordances par auteur latin. Pour certains textes, la mise en regard du manuscrit et de l’édition permet d’étudier les abréviations selon les époques."
+  ja: "ラテン語著者別の語彙表と用例索引を作成できる。一部の作品では写本画像と校訂本文を並べて、時代による略記の違いを調べられる。"
+links:
+  - url: https://www.monumenta.ch/latein/
+    label:
+      zh: "浏览拉丁文库"
+      en: "Browse Latin texts"
+      de: "Lateinische Texte lesen"
+      fr: "Parcourir les textes latins"
+      ja: "ラテン語文献を見る"
+    primary: true
+access: open
+kind:
+  - digital-edition
+  - digital-archive
+capabilities:
+  - full-text
+  - lexicon-search
+  - facsimile
+  - variant-compare
+languages:
+  - la
+subjects:
+  - ancient-medieval
+  - manuscripts-philology
+addedAt: 2026-12-26
+verifiedAt: 2026-12-26
+sourceBatch: philosophy-philology-2026-12
