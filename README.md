@@ -18,13 +18,19 @@
 pnpm install
 pnpm dev           # 本地开发服务器
 pnpm build         # 类型检查与静态构建（输出至 dist/）
-pnpm test          # 单元测试
+pnpm test          # 单元测试与构建产物校验，先 build
 pnpm test:browser  # 在本地 Wrangler 上跑 Chromium 端到端测试，先 build
 pnpm preview       # 用本地 Wrangler 预览构建结果
 pnpm check:links   # 巡检目录外链
 ```
 
 图标和链接预览图由 `node scripts/build-brand-assets.mjs` 从构建结果生成。
+
+## 手动向百度推送网址
+
+构建后运行 `node scripts/push-baidu.mjs --dry-run --limit 10`，可以预览站点地图中前 10 个中文网址。默认选择中文，`--locale` 可指定 `zh`、`en`、`de`、`fr`、`ja` 或 `all`。省略 `--limit` 会选中相应语言的全部网址。
+
+正式提交时，从本地环境变量 `BAIDU_PUSH_TOKEN` 读取令牌，去掉 `--dry-run` 即可提交。百度推送接口使用 HTTP，令牌会以明文传输。请在可信网络中操作，并按当日剩余额度设置数量。构建和部署不会自动推送。
 
 ## 参与维护
 

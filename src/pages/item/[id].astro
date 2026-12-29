@@ -2,7 +2,9 @@
 import Page from '../../components/DetailPage.astro';
 import { getCatalog } from '../../lib/catalog';
 export function getStaticPaths() {
-  return getCatalog().items.map(({ id }) => ({ params: { id }, props: { locale: 'zh' as const } }));
+  return getCatalog().items
+    .filter((item) => item.access !== 'community-channel')
+    .map(({ id }) => ({ params: { id }, props: { locale: 'zh' as const } }));
 }
 ---
 

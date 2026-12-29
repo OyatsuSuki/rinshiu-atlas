@@ -3,6 +3,7 @@ import AtlasLayout from '../layouts/AtlasLayout.astro';
 import Icon from './Icon.astro';
 import Localized from './Localized.astro';
 import { getCatalog, getPrimaryLinks, getSecondaryLinks } from '../lib/catalog';
+import { breadcrumb } from '../lib/seo';
 import { UI_DICT, formatCatalogNo, localizePath, resolveLocalizedText, type Locale } from '../lib/i18n';
 import { getItemPreview } from '../lib/previews';
 import type { TaxonomyTerm } from '../lib/schema';
@@ -19,6 +20,31 @@ const to = (path: string) => localizePath(path, locale);
 const name = (terms: TaxonomyTerm[], termId: string) => terms.find((term) => term.id === termId)!.label[locale];
 const report = `${to('/submit/')}?mode=broken-link&item=${id}`;
 const local = item.localizedTitle?.[locale];
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const description = resolveLocalizedText(item.summary, locale)?.text;
+const alternateName = [...new Set([...(local ? [local] : []), ...item.aliases])].filter((value) => value !== item.title);
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: item.title,
+    url,
+    description,
+    inLanguage: locale,
+    dateModified: item.verifiedAt,
+    mainEntity: {
+      '@type': 'CreativeWork',
+      name: item.title,
+      alternateName: alternateName.length ? alternateName : undefined,
+      description,
+      url,
+      sameAs: primary.url,
+      inLanguage: item.languages,
+      dateModified: item.verifiedAt,
+    },
+  },
+  breadcrumb(locale, url, item.title),
+];
 const shared = (subjects: string[]) => subjects.filter((subject) => item.subjects.includes(subject)).length;
 const related = items
   .filter((entry) => entry.id !== id && entry.access !== 'community-channel' && shared(entry.subjects) > 0)
@@ -37,7 +63,7 @@ const facts = [
 ];
 ---
 
-<AtlasLayout locale={locale} title={item.title} description={resolveLocalizedText(item.summary, locale)?.text}>
+<AtlasLayout locale={locale} title={item.title} description={description} jsonLd={jsonLd}>
   <header id="horizon" class="band">
     <div class="band-text">
       <a class="band-back" href={to('/')}>{t.topicBackToAll}</a>

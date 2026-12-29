@@ -3,6 +3,7 @@ import AtlasLayout from '../layouts/AtlasLayout.astro';
 import Catalog from './Catalog.astro';
 import Localized from './Localized.astro';
 import { getCatalog } from '../lib/catalog';
+import { breadcrumb } from '../lib/seo';
 import { UI_DICT, localizePath, resolveLocalizedText, type Locale } from '../lib/i18n';
 import { LARGEST, starChart } from '../lib/star-chart';
 
@@ -12,6 +13,23 @@ const { items, taxonomy } = getCatalog();
 const topic = taxonomy.subjects.find((term) => term.id === slug);
 const shown = items.filter((item) => item.access !== 'community-channel' && (!topic || item.subjects.includes(topic.id)));
 const home = localizePath('/', locale);
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const description = resolveLocalizedText(topic?.editorialNote, locale)?.text ?? t.siteMetaDescription;
+const collection = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: topic?.label[locale] ?? t.siteName,
+  url,
+  inLanguage: locale,
+  description,
+  mainEntity: { '@type': 'ItemList', numberOfItems: shown.length },
+};
+const jsonLd = topic
+  ? [collection, breadcrumb(locale, url, topic.label[locale])]
+  : [
+      { '@context': 'https://schema.org', '@type': 'WebSite', name: 'RINSHIU Atlas', url, inLanguage: locale, description },
+      collection,
+    ];
 const { languages, kinds, stars } = starChart(shown, taxonomy);
 const column = new Map(languages.map(({ term }, i) => [term.id, i + 1]));
 const row = new Map(kinds.map((term, i) => [term.id, i + 1]));
@@ -23,7 +41,7 @@ const describe = (star: { language: string; kind: string; count: number }) =>
 const columns = `--langs:${languages.length}`;
 ---
 
-<AtlasLayout locale={locale} title={topic?.label[locale]}>
+<AtlasLayout locale={locale} title={topic?.label[locale]} description={description} jsonLd={jsonLd}>
   <header id="horizon" class:list={['band', { 'has-chart': !topic }]}>
     <div class="band-text">
       {topic && <a class="band-back" href={home}>{t.topicBackToAll}</a>}

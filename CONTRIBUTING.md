@@ -15,9 +15,8 @@
 5. 提交前在本地运行验证：
 
 ```bash
-pnpm check
-pnpm test
 pnpm build
+pnpm test
 ```
 
 ## 卡片字段最小示例

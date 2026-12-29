@@ -533,7 +533,8 @@ main { flex: 1; min-width: 0; }
 @keyframes arc { from { translate: calc((var(--k) - 3.5) * 5px) calc((9 - var(--l)) * 5px); } }
 @keyframes rise { from { translate: 0 var(--shift); } }
 @keyframes drop { from { scale: 1 0; } }
-@keyframes inscribe { from { opacity: 0; translate: -6px 0; } }
+@keyframes inscribe { from { opacity: 0.8; } }
+@keyframes recede { from { opacity: 1; } }
 
 @media (prefers-reduced-motion: no-preference) {
   [data-arriving] .star i { animation: kindle 480ms calc((1 - var(--s)) * 420ms) var(--ease) backwards; }
@@ -543,13 +544,15 @@ main { flex: 1; min-width: 0; }
   [data-arriving] :is(.chart-kind, .chart-lang) { animation: arrive 260ms 180ms linear backwards; }
   [data-arriving] .meridians a { animation: arrive 240ms calc(var(--l, var(--k)) * 16ms + 220ms) linear backwards; }
   [data-arriving] .meridians a::before { animation: drop 240ms calc(var(--l, var(--k)) * 16ms + 220ms) var(--ease) backwards; }
-  [data-arriving='crossing'] .wordmark a:last-child { animation: inscribe 420ms 120ms var(--ease) backwards; }
+  [data-arriving='crossing'] .wordmark a:first-child { animation: recede 240ms var(--ease) backwards; }
+  [data-arriving='crossing'] .wordmark a:last-child { animation: inscribe 240ms var(--ease) backwards; }
 
   [data-leaving] .star i { animation: none; scale: 0; transition: scale 300ms calc(var(--s) * 120ms) var(--ease); }
-  [data-leaving] :is(.band-text, .chart-note, .chart-lang, .chart-kind, .meridians, .wordmark a:last-child) {
+  [data-leaving] :is(.band-text, .chart-note, .chart-lang, .chart-kind, .meridians) {
     animation: none; opacity: 0; transition: opacity 120ms linear;
   }
-  [data-leaving] .wordmark a:first-child { opacity: 1; transition: opacity 120ms linear; }
+  [data-leaving] .wordmark a:first-child { animation: none; opacity: 1; transition: opacity 120ms linear; }
+  [data-leaving] .wordmark a:last-child { animation: none; opacity: 0.8; transition: opacity 120ms linear; }
 
   [data-switching]::view-transition-group(entries) { animation: none; }
   [data-switching]::view-transition-old(entries) { animation: leave 110ms linear both; }

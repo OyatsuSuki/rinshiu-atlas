@@ -5,6 +5,7 @@ import kanaFonts from '../styles/han-jp.css?url';
 import Icon from '../components/Icon.astro';
 import { carrier, carry } from '../lib/carry';
 import { LOCALES, LOCALE_CODES, LOCALE_NATIVE_NAMES, UI_DICT, localizePath, stripLocalePrefix, type Locale } from '../lib/i18n';
+import { serializeJsonLd } from '../lib/seo';
 import { DEFAULT_LATITUDE, longitudeFromClock, skyPhaseAt } from '../lib/sky';
 
 interface Props {
@@ -12,9 +13,11 @@ interface Props {
   title?: string;
   description?: string;
   notFound?: boolean;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const { locale, title, description, notFound = false } = Astro.props;
+const { locale, title, description, notFound = false, noindex = false, jsonLd } = Astro.props;
 const t = UI_DICT[locale];
 const basePath = notFound ? '/' : stripLocalePrefix(Astro.url.pathname).basePath;
 const to = (path: string) => localizePath(path, locale);
@@ -78,15 +81,18 @@ const boot = `(() => {
     <script is:inline set:html={`(${carry.toString()})(${carrier.toString()})`} />
     <script is:inline type="speculationrules" set:html={JSON.stringify(rules)} />
     <meta name="description" content={summary} />
-    {notFound ? (
+    <meta name="applicable-device" content="pc,mobile" />
+    {notFound || noindex ? (
       <meta name="robots" content="noindex" />
     ) : (
       <>
+        <meta property="og:url" content={absolute(locale).href} />
         <link rel="canonical" href={absolute(locale)} />
         {LOCALES.map((l) => <link rel="alternate" hreflang={l} href={absolute(l)} />)}
         <link rel="alternate" hreflang="x-default" href={absolute('zh')} />
       </>
     )}
+    {jsonLd && <script is:inline type="application/ld+json" set:html={serializeJsonLd(jsonLd)} />}
     <style is:inline>
       @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
     </style>

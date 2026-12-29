@@ -3,8 +3,9 @@ import Page from '../../../components/DetailPage.astro';
 import { NON_DEFAULT_LOCALES } from '../../../lib/i18n';
 import { getCatalog } from '../../../lib/catalog';
 export function getStaticPaths() {
+  const items = getCatalog().items.filter((item) => item.access !== 'community-channel');
   return NON_DEFAULT_LOCALES.flatMap((lang) =>
-    getCatalog().items.map(({ id }) => ({ params: { lang, id }, props: { locale: lang } })),
+    items.map(({ id }) => ({ params: { lang, id }, props: { locale: lang } })),
   );
 }
 ---

@@ -81,7 +81,7 @@ test('each page type has one horizon and exact CSP coverage for the two allowed 
         { where: { href_matches: 'https://rinshiu.com/*' }, eagerness: 'moderate' },
       ],
     });
-    const inline = await page.locator('script:not([src])').allTextContents();
+    const inline = await page.locator('script:not([src]):not([type="application/json"]):not([type="application/ld+json"])').allTextContents();
     const hashes = inline.map((code) => `'sha256-${createHash('sha256').update(code).digest('base64')}'`);
     const policy = headers['content-security-policy'].split(';').find((rule) => rule.trim().startsWith('script-src '));
     expect(policy?.match(/'sha256-[^']+'/g)?.sort(), path).toEqual(hashes.sort());
@@ -132,9 +132,12 @@ test('releasing the wordmark elsewhere cancels departure and history restoration
   await home.hover();
   await page.mouse.down();
   await expect(html).toHaveAttribute('data-leaving', '');
+  await expect(home).toHaveCSS('opacity', '1');
+  await expect(page.locator('.wordmark a:last-child')).toHaveCSS('opacity', '0.8');
   await page.mouse.move(400, 300, { steps: 4 });
   await page.mouse.up();
   await expect(html).not.toHaveAttribute('data-leaving');
+  await expect(page.locator('.wordmark a:last-child')).toHaveCSS('opacity', '1');
   await page.evaluate(() => {
     localStorage.setItem('rinshiu:sky', 'dawn');
     dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
