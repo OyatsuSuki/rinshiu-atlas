@@ -1,0 +1,52 @@
+id: openalex
+catalogNo: 265
+title: "OpenAlex"
+titleLang: en
+localizedTitle:
+  zh: "OpenAlex 开放全球学术文献目录"
+  de: "OpenAlex – Offener globaler Forschungskatalog"
+  fr: "OpenAlex – Catalogue ouvert de la recherche mondiale"
+  ja: "OpenAlex（オープン学術文献カタログ）"
+aliases:
+  - "OurResearch"
+  - "Microsoft Academic Graph"
+  - "开放学术图谱"
+  - "学术引文索引"
+  - "OpenAlex API"
+summary:
+  zh: "OurResearch 维护的开放学术目录，将数亿条文献记录与作者、机构、期刊和引文关联起来。可沿引文查找相关研究，筛选有开放全文的文献。书目数据采用 CC0，可通过 API 查询。"
+  en: "OurResearch links hundreds of millions of works to authors, institutions, journals and citations. Follow references and citing works or filter for open full text. The catalogue data are released under CC0 and can be queried via an API."
+  de: "OurResearch verknüpft mehrere hundert Millionen Publikationen mit Autoren, Einrichtungen, Zeitschriften und Zitationen. Die Suche lässt sich auf frei zugängliche Volltexte begrenzen. Die Katalogdaten stehen unter CC0 und sind über eine API abfragbar."
+  fr: "OurResearch relie des centaines de millions de publications à leurs auteurs, établissements, revues et références. On peut suivre les citations et filtrer les résultats pour ne retenir que les textes en libre accès. Les données sous CC0 sont interrogeables par API."
+  ja: "OurResearch が数億件の文献を著者、所属機関、雑誌、引用関係と結び付けた学術目録。引用をたどり、全文が公開された文献に絞り込める。書誌データは CC0 で公開され、API からも検索できる。"
+links:
+  - url: https://openalex.org/
+    label:
+      zh: "检索文献与引文"
+      en: "Search works and citations"
+      de: "Publikationen und Zitationen suchen"
+      fr: "Rechercher des publications et des citations"
+      ja: "文献・引用関係を検索"
+    primary: true
+access: partial-oa
+kind:
+  - index-bibliography
+  - encyclopedia-papers
+capabilities:
+  - metadata-index
+  - citation-locator
+  - full-text
+languages:
+  - mul
+  - en
+  - de
+  - fr
+  - zh
+  - ja
+subjects:
+  - humanities
+  - philosophy
+  - history-of-science
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

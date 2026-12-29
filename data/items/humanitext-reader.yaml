@@ -1,0 +1,82 @@
+id: humanitext-reader
+catalogNo: 247
+title: "Humanitext Reader"
+titleLang: en
+localizedTitle:
+  zh: "Humanitext Reader 古典希腊拉丁文四语对读库"
+  ja: "Humanitext Reader（ギリシア語・ラテン語古典対訳リーダー）"
+aliases:
+  - "Humanitext"
+  - "Humanitext Project"
+  - "CAG"
+  - "Commentaria in Aristotelem Graeca"
+  - "古典ギリシア語"
+  - "ラテン語"
+  - "亚里士多德希腊文评注"
+  - "四语对读"
+  - "Naoya Iwata"
+summary:
+  zh: "收录 202 位作者的 1,417 部古希腊文和拉丁文著作，包括《亚里士多德希腊文评注》（CAG）中的 59 部。可逐句对读日语、英语、简体中文和韩语译文，检索原文和译文，点词查看释义与语法注。"
+  en: "Read 1,417 Greek and Latin works by 202 authors, including 59 from the Commentaria in Aristotelem Graeca (CAG). Japanese, English, Simplified Chinese and Korean translations align sentence by sentence. Search originals and translations or select a word for definitions and grammatical notes."
+  de: "1.417 griechische und lateinische Werke von 202 Autoren, darunter 59 aus den Commentaria in Aristotelem Graeca (CAG). Dem Original stehen satzweise Übersetzungen ins Japanische, Englische, Chinesische (Kurzzeichen) und Koreanische gegenüber. Originale und Übersetzungen sind durchsuchbar. Ein Klick auf ein Wort zeigt Bedeutungen und grammatische Erläuterungen."
+  fr: "Les 1 417 œuvres grecques et latines de 202 auteurs, dont 59 des Commentaria in Aristotelem Graeca (CAG), se lisent phrase par phrase en regard des traductions en japonais, anglais, chinois simplifié et coréen. La recherche porte sur les originaux et les traductions. Un clic sur un mot donne accès au dictionnaire et aux notes grammaticales."
+  ja: "202人の著者による古典ギリシア語・ラテン語の著作1,417点を収録。このうち59点は『アリストテレスギリシア語注解集』（CAG）に属する。日本語・英語・中国語（簡体字）・韓国語の訳と原文を一文ずつ対照できる。原文と訳文の全文検索に加え、単語を選んで語義や文法注を確認できる。"
+notes:
+  zh: "译文和语法注采用 CC BY 4.0 许可，初稿由 AI 生成，编者根据读者反馈持续修订。引用关键段落时，宜对照希腊文或拉丁文的通行校订本，可用 CTS URN 标明出处。"
+  en: "Editors revise AI drafts of translations and grammatical notes (CC BY 4.0) with help from readers. Check key passages against a scholarly edition of the Greek or Latin and use the CTS URN to identify the passage."
+  de: "Die Redaktion überarbeitet die KI-Entwürfe der Übersetzungen und Grammatikhinweise (CC BY 4.0) anhand von Leserkommentaren. Zentrale Stellen lassen sich per CTS-URN angeben und sollten anhand einer wissenschaftlichen Ausgabe des griechischen oder lateinischen Textes geprüft werden."
+  fr: "L’équipe révise les traductions et les notes grammaticales produites par IA (CC BY 4.0) en tenant compte des remarques des lecteurs. Pour les passages décisifs, vérifier le grec ou le latin dans une édition savante et relever l’URN CTS du passage."
+  ja: "訳文と文法注（CC BY 4.0）は AI による初稿をもとに、読者の指摘を受けて編者が随時改訂する。重要な箇所はギリシア語・ラテン語の定評ある校訂版と照合したい。参照箇所は CTS URN で示せる。"
+links:
+  - url: https://reader.humanitext.ai/
+    label:
+      zh: "逐句对读原典"
+      en: "Read parallel texts"
+      de: "Original und Übersetzung lesen"
+      fr: "Lire les textes en regard"
+      ja: "原文と対訳を読む"
+    primary: true
+  - url: https://reader.humanitext.ai/library
+    label:
+      zh: "作者与作品目录（含 CAG）"
+      en: "Authors and works, including CAG"
+      de: "Autoren und Werke einschließlich CAG"
+      fr: "Auteurs et œuvres, dont les CAG"
+      ja: "著者・作品一覧（CAG を含む）"
+  - url: https://reader.humanitext.ai/search/
+    label:
+      zh: "检索原文与译文"
+      en: "Search originals and translations"
+      de: "Originale und Übersetzungen durchsuchen"
+      fr: "Rechercher dans les originaux et les traductions"
+      ja: "原文・訳文を検索"
+  - url: https://humanitext.ai/
+    label:
+      zh: "Humanitext 项目主页"
+      en: "Humanitext Project"
+      de: "Zum Humanitext-Projekt"
+      fr: "Présentation du projet Humanitext"
+      ja: "Humanitext プロジェクト"
+access: open
+kind:
+  - digital-edition
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - lexicon-search
+  - citation-locator
+languages:
+  - grc
+  - la
+  - ja
+  - en
+  - zh
+  - mul
+subjects:
+  - ancient-medieval
+  - philosophy
+  - humanities
+  - manuscripts-philology
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

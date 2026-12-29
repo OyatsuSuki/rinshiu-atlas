@@ -1,0 +1,50 @@
+id: theatre-classique
+catalogNo: 254
+title: "Théâtre classique"
+titleLang: fr
+localizedTitle:
+  zh: "法国古典戏剧电子文本库 (Théâtre classique)"
+  en: "Théâtre classique – French Classical Drama Corpus"
+  ja: "フランス古典演劇電子テクスト庫 (Théâtre classique)"
+aliases:
+  - "Paul Fièvre"
+  - "Molière"
+  - "Corneille"
+  - "Racine"
+  - "Voltaire"
+  - "Marivaux"
+  - "莫里哀"
+  - "高乃依"
+  - "拉辛"
+  - "法国古典戏剧"
+summary:
+  zh: "Paul Fièvre 编录了十六至二十世纪约 2,180 部法国戏剧，包括高乃依、莫里哀和拉辛的作品。可检索台词，按人物和诗行查找用例，比较剧作的用词和押韵，并下载 TEI XML、PDF 或 EPUB。"
+  en: "Paul Fièvre’s corpus covers some 2,180 French plays from the sixteenth to the twentieth century, including works by Corneille, Molière and Racine. Search dialogue, trace words by character or line, compare vocabulary and rhyme, or download TEI XML, PDF and EPUB files."
+  de: "Paul Fièvres Sammlung umfasst rund 2.180 französische Theaterstücke vom 16. bis zum 20. Jahrhundert, darunter Werke von Corneille, Molière und Racine. Wortbelege lassen sich nach Figur und Vers ermitteln, Wortschatz und Reime vergleichen. Downloads gibt es in TEI-XML, PDF und EPUB."
+  fr: "Paul Fièvre rassemble quelque 2 180 pièces françaises du XVIᵉ au XXᵉ siècle, notamment de Corneille, Molière et Racine. On peut rechercher une réplique, relever les occurrences par personnage ou par vers, comparer le vocabulaire et les rimes et télécharger les textes en XML-TEI, PDF ou EPUB."
+  ja: "ポール・フィエーヴルが編む16〜20世紀のフランス戯曲約2,180点のコーパス。コルネイユ、モリエール、ラシーヌらの台詞を検索し、登場人物や詩行ごとに用例を調べ、語彙や脚韻を比較できる。TEI XML、PDF、EPUB での取得も可能。"
+links:
+  - url: https://www.theatre-classique.fr/
+    label:
+      zh: "检索剧本与用词"
+      en: "Search plays and vocabulary"
+      de: "In Theatertexten suchen"
+      fr: "Rechercher dans les pièces et le lexique"
+      ja: "戯曲と語彙を検索"
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - download
+  - lexicon-search
+languages:
+  - fr
+subjects:
+  - humanities
+  - early-modern
+  - manuscripts-philology
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

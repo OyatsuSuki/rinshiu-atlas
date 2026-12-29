@@ -1,0 +1,63 @@
+id: library-of-congress-digital-collections
+catalogNo: 263
+title: "Library of Congress Digital Collections"
+titleLang: en
+localizedTitle:
+  zh: "美国国会图书馆数字馆藏"
+  de: "Digitale Sammlungen der Library of Congress"
+  fr: "Collections numériques de la Library of Congress"
+  ja: "米国議会図書館デジタルコレクション"
+abbreviations:
+  - "LoC"
+  - "LC"
+aliases:
+  - "Library of Congress"
+  - "loc.gov"
+  - "tile.loc.gov"
+  - "美国国会图书馆"
+  - "Selected Digitized Books"
+summary:
+  zh: "美国国会图书馆的数字馆藏涵盖图书、手稿、私人档案、历史报纸、地图与版画。可对照馆藏记录查看原件影像，下载开放资料的 PDF 或图像文件。"
+  en: "Browse digitized books, manuscripts, personal papers, historical newspapers, maps and prints from the Library of Congress. Compare scans with catalogue records and download publicly available material as PDFs or images."
+  de: "Die Library of Congress zeigt digitalisierte Bücher, Handschriften, Nachlässe, historische Zeitungen, Karten und Druckgrafiken. Die Scans lassen sich mit den Katalogaufnahmen abgleichen und je nach Verfügbarkeit als PDF oder Bilddatei herunterladen."
+  fr: "La Bibliothèque du Congrès donne accès à des livres numérisés, manuscrits, fonds privés, journaux anciens, cartes et estampes. On peut confronter les images aux notices et télécharger les documents en libre accès au format PDF ou sous forme de fichiers image."
+  ja: "米国議会図書館が図書、手稿、個人文書、古新聞、地図、版画をデジタル化して公開。原資料の画像と目録の記載を照合し、公開資料を PDF や画像ファイルで取得できる。"
+links:
+  - url: https://www.loc.gov/collections/
+    label:
+      zh: "浏览数字馆藏"
+      en: "Browse digital collections"
+      de: "Digitale Sammlungen durchstöbern"
+      fr: "Parcourir les collections numériques"
+      ja: "デジタルコレクションを閲覧"
+    primary: true
+  - url: https://www.loc.gov/books/
+    label:
+      zh: "检索数字化图书"
+      en: "Search digitized books"
+      de: "Digitalisierte Bücher suchen"
+      fr: "Rechercher des livres numérisés"
+      ja: "デジタル化された図書を検索"
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - download
+  - full-text
+  - metadata-index
+languages:
+  - en
+  - mul
+  - de
+  - fr
+  - la
+  - es
+subjects:
+  - humanities
+  - manuscripts-philology
+  - history-of-science
+  - philosophy
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

@@ -1,0 +1,50 @@
+id: wikimedia-commons
+catalogNo: 262
+title: "Wikimedia Commons"
+titleLang: en
+localizedTitle:
+  zh: "维基共享资源 (Wikimedia Commons)"
+  ja: "ウィキメディア・コモンズ"
+aliases:
+  - "Commons"
+  - "维基共享资源"
+  - "Public domain scans"
+  - "DjVu"
+  - "Wikimedia"
+summary:
+  zh: "维基共享资源收有维基文库校对所用的 PDF 与 DjVu 书影，包括十九世纪出版的康德、谢林和费希特著作集。还可查找手稿、历史图表和肖像，各文件页列有来源与使用许可。"
+  en: "Find the PDF and DjVu scans used to proofread Wikisource texts, including nineteenth-century editions of Kant, Schelling and Fichte. Commons also holds manuscript images, historical diagrams and portraits. Each file page gives the source and terms of use."
+  de: "Wikimedia Commons bietet die PDF- und DjVu-Scans für die Korrektur von Wikisource-Texten, darunter Werkausgaben von Kant, Schelling und Fichte aus dem 19. Jahrhundert. Auch Handschriften, historische Schaubilder und Porträts sind mit Quellen- und Lizenzangaben verzeichnet."
+  fr: "Wikimedia Commons conserve les fac-similés PDF et DjVu utilisés pour la relecture sur Wikisource, dont des éditions de Kant, Schelling et Fichte du XIXᵉ siècle. On y trouve aussi des manuscrits, des schémas anciens et des portraits. La notice de chaque fichier précise la source et les conditions de réutilisation."
+  ja: "ウィキソースの校正に使われる PDF・DjVu 形式の書影を収録し、19世紀刊行のカント、シェリング、フィヒテの著作集も探せる。手稿、歴史的な図表や肖像もあり、各ファイルのページで出典と利用条件を確認できる。"
+links:
+  - url: https://commons.wikimedia.org/
+    label:
+      zh: "查找书影与图像"
+      en: "Find scans and images"
+      de: "Digitalisate und Bilder suchen"
+      fr: "Rechercher des fac-similés et des images"
+      ja: "書影・画像を検索"
+    primary: true
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - download
+  - metadata-index
+languages:
+  - mul
+  - en
+  - de
+  - fr
+  - zh
+  - ja
+  - la
+subjects:
+  - humanities
+  - manuscripts-philology
+  - history-of-science
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

@@ -1,0 +1,56 @@
+id: hal
+catalogNo: 264
+title: "HAL – Archive ouverte pluridisciplinaire"
+titleLang: fr
+localizedTitle:
+  zh: "HAL 法国国家开放学术档案库"
+  en: "HAL – French National Open Archive"
+  de: "HAL – Französisches Open-Access-Repositorium"
+  ja: "HAL（フランス国立オープンアーカイブ）"
+abbreviations:
+  - "HAL"
+  - "HAL-SHS"
+aliases:
+  - "Hyper Articles en Ligne"
+  - "hal.science"
+  - "archives-ouvertes.fr"
+  - "CCSD"
+  - "CNRS"
+  - "法国开放档案库"
+summary:
+  zh: "法国 CCSD 维护的跨学科开放档案库，收录期刊论文、预印本、书中章节、会议论文和博士论文。可在 HAL-SHS 查找哲学与人文社科研究，按 HAL 编号定位记录，下载已存入的全文。"
+  en: "France’s CCSD runs this multidisciplinary archive of journal articles, preprints, book chapters, conference papers and doctoral theses. Search HAL-SHS for philosophy, the humanities and the social sciences, locate records by persistent HAL identifier and download deposited texts."
+  de: "Das französische CCSD betreibt dieses fachübergreifende Archiv für Zeitschriftenaufsätze, Preprints, Buchbeiträge, Tagungsbeiträge und Dissertationen. HAL-SHS erschließt Philosophie sowie Geistes- und Sozialwissenschaften. Die HAL-Kennung führt zum Datensatz und, soweit hinterlegt, zum Volltext."
+  fr: "L’archive pluridisciplinaire du CCSD accueille articles, prépublications, chapitres, communications et thèses. HAL-SHS permet de repérer les travaux en philosophie et en sciences humaines et sociales. L’identifiant HAL renvoie à la notice et, le cas échéant, au texte déposé."
+  ja: "フランスの CCSD が運営する分野横断型の公開リポジトリ。雑誌論文、プレプリント、書籍の各章、学会発表論文、博士論文を収録。HAL-SHS で哲学・人文社会科学の研究を探し、HAL 識別子から書誌を開いて、登録済みの本文を取得できる。"
+links:
+  - url: https://hal.science/
+    label:
+      zh: "检索 HAL 开放档案"
+      en: "Search the HAL archive"
+      de: "HAL durchsuchen"
+      fr: "Interroger l’archive HAL"
+      ja: "HAL の文献を検索"
+    primary: true
+access: open
+kind:
+  - encyclopedia-papers
+  - digital-archive
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+  - citation-locator
+languages:
+  - fr
+  - en
+  - de
+  - mul
+subjects:
+  - philosophy
+  - humanities
+  - contemporary-philosophy
+  - history-of-science
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

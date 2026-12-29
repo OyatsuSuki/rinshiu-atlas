@@ -1,0 +1,71 @@
+id: cld-bbaw
+catalogNo: 248
+title: "Classical Language Dictionary (CLD)"
+titleLang: en
+localizedTitle:
+  zh: "柏林—勃兰登堡科学院古典语辞书整合平台 (CLD)"
+  de: "Classical Language Dictionary (BBAW)"
+  ja: "ベルリン・ブランデンブルク科学アカデミー古典語辞典統合基盤 (CLD)"
+abbreviations:
+  - "CLD"
+  - "BBAW"
+aliases:
+  - "LSJ"
+  - "Bailly"
+  - "Pape"
+  - "Lewis & Short"
+  - "TLL"
+  - "TELOTA"
+  - "Classical Language Dictionary"
+  - "柏林勃兰登堡科学院"
+  - "古希腊语词典"
+  - "拉丁语词典"
+summary:
+  zh: "柏林—勃兰登堡科学院的 TELOTA 团队汇集多种古希腊语和拉丁语辞书。可按词头并查 LSJ、Bailly、Pape 和 Lewis & Short，参看 TLL 及古代人名资料。各辞书的使用许可见文档。"
+  en: "The BBAW’s TELOTA team brings together Greek and Latin dictionaries for parallel headword searches. Compare LSJ, Bailly, Pape and Lewis & Short, then follow links to the TLL and prosopographical resources. The documentation lists each dictionary’s licence."
+  de: "Das TELOTA-Team der BBAW ermöglicht die parallele Lemmasuche in griechischen und lateinischen Wörterbüchern wie LSJ, Bailly, Pape und Lewis & Short. Verweise führen zum TLL und zu prosopographischen Datenbanken. Die Dokumentation nennt die Lizenzen der einzelnen Werke."
+  fr: "L’équipe TELOTA de la BBAW propose une recherche par lemme dans plusieurs dictionnaires grecs et latins, dont le LSJ, le Bailly, le Pape et le Lewis & Short. Des liens renvoient au TLL et à des répertoires prosopographiques. La documentation précise la licence de chaque ouvrage."
+  ja: "ベルリン・ブランデンブルク科学アカデミーの TELOTA が提供。古典ギリシア語・ラテン語の見出し語を LSJ、Bailly、Pape、Lewis & Short などで横断検索し、TLL や古代人名資料も参照できる。各辞書の利用条件は解説に記載されている。"
+links:
+  - url: https://cld.bbaw.de/
+    label:
+      zh: "古典语辞书与文本分析"
+      en: "Classical dictionaries and text analysis"
+      de: "Wörterbücher und Textanalyse"
+      fr: "Dictionnaires et analyse de textes"
+      ja: "古典語辞典とテキスト分析"
+    primary: true
+  - url: https://cld.bbaw.de/search
+    label:
+      zh: "按词头检索"
+      en: "Look up a lemma"
+      de: "Lemma suchen"
+      fr: "Rechercher un lemme"
+      ja: "見出し語を検索"
+  - url: https://cld.bbaw.de/documentation/dictionaries
+    label:
+      zh: "所收辞书与使用许可"
+      en: "Dictionaries and licences"
+      de: "Wörterbücher und Lizenzen"
+      fr: "Dictionnaires et licences"
+      ja: "収録辞書とライセンス"
+access: open
+kind:
+  - lexicon-correspondence
+capabilities:
+  - lexicon-search
+  - full-text
+languages:
+  - grc
+  - la
+  - en
+  - de
+  - fr
+subjects:
+  - ancient-medieval
+  - manuscripts-philology
+  - philosophy
+  - humanities
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

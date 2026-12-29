@@ -1,0 +1,50 @@
+id: datacite-commons
+catalogNo: 269
+title: "DataCite Commons"
+titleLang: en
+localizedTitle:
+  zh: "DataCite Commons 科研数据与数字馆藏 DOI 检索"
+  de: "DataCite Commons"
+  fr: "DataCite Commons"
+  ja: "DataCite Commons（研究データ・DOI 検索）"
+abbreviations:
+  - "DOI"
+aliases:
+  - "DataCite"
+  - "api.datacite.org"
+  - "e-rara DOI"
+  - "E-Periodica DOI"
+  - "科研数据 DOI"
+summary:
+  zh: "检索在 DataCite 注册 DOI 的研究数据、预印本与数字馆藏，包括 e-rara 和 E-Periodica 的书刊。可从记录追溯资料所在的存储库，通过 ORCID 和 ROR 核对作者与机构。"
+  en: "Look up DataCite DOIs for datasets, preprints and digitized library materials, including books and journals from e-rara and E-Periodica. Follow links to repositories, ORCID records for researchers and ROR records for institutions."
+  de: "DataCite Commons erschließt DOIs für Forschungsdaten, Preprints und digitalisierte Bibliotheksbestände, darunter Bücher und Zeitschriften aus e-rara und E-Periodica. Verknüpfungen führen zu Repositorien, zu Personen über ORCID und zu Einrichtungen über ROR."
+  fr: "Rechercher les DOI enregistrés auprès de DataCite pour des jeux de données, des prépublications et des documents numérisés, notamment sur e-rara et E-Periodica. Les notices renvoient aux entrepôts, aux profils ORCID des chercheurs et aux fiches ROR des établissements."
+  ja: "研究データ、プレプリント、e-rara や E-Periodica のデジタル化資料など、DataCite に登録された DOI を検索できる。各記録からリポジトリをたどり、ORCID で研究者、ROR で機関を確認できる。"
+links:
+  - url: https://commons.datacite.org/
+    label:
+      zh: "检索 DataCite DOI"
+      en: "Search DataCite DOIs"
+      de: "DataCite-DOIs suchen"
+      fr: "Rechercher des DOI DataCite"
+      ja: "DataCite の DOI を検索"
+    primary: true
+access: index-only
+kind:
+  - index-bibliography
+capabilities:
+  - metadata-index
+  - citation-locator
+languages:
+  - mul
+  - en
+  - de
+  - fr
+subjects:
+  - humanities
+  - history-of-science
+  - manuscripts-philology
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

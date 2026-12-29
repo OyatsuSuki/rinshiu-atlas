@@ -9,6 +9,10 @@
     "src": "/previews/a-catalog-of-digital-scholarly-editions-sahle.webp",
     "capturedAt": "2026-12-17"
   },
+  "aau-klagenfurt-netlibrary": {
+    "status": "fallback",
+    "reason": "browser-verification-failed"
+  },
   "ad-fontes-library": {
     "status": "captured",
     "src": "/previews/ad-fontes-library.webp",
@@ -54,20 +58,39 @@
     "src": "/previews/artfl-encyclopedie.webp",
     "capturedAt": "2026-12-17"
   },
+  "augustinus-it": {
+    "status": "captured",
+    "src": "/previews/augustinus-it.webp",
+    "capturedAt": "2026-12-28"
+  },
   "auster": {
     "capturedAt": "2026-12-26",
     "src": "/previews/auster.webp",
     "status": "captured"
+  },
+  "badw-publikationen": {
+    "status": "captured",
+    "src": "/previews/badw-publikationen.webp",
+    "capturedAt": "2026-12-28"
   },
   "bibl-net": {
     "status": "captured",
     "src": "/previews/bibl-net.webp",
     "capturedAt": "2026-12-26"
   },
+  "bible-com": {
+    "status": "fallback",
+    "reason": "gated-or-empty"
+  },
   "bible-gateway": {
     "status": "captured",
     "src": "/previews/bible-gateway.webp",
     "capturedAt": "2026-12-26"
+  },
+  "biblija-net": {
+    "status": "captured",
+    "src": "/previews/biblija-net.webp",
+    "capturedAt": "2026-12-28"
   },
   "biblioteca-italiana": {
     "status": "captured",
@@ -103,6 +126,11 @@
     "src": "/previews/bracers-bertrand-russell-archives-catalogue-entr.webp",
     "capturedAt": "2026-12-17"
   },
+  "briefe-der-romantik": {
+    "status": "captured",
+    "src": "/previews/briefe-der-romantik.webp",
+    "capturedAt": "2026-12-29"
+  },
   "bryn-mawr-classical-review-bmcr": {
     "status": "captured",
     "src": "/previews/bryn-mawr-classical-review-bmcr.webp",
@@ -117,6 +145,10 @@
     "status": "captured",
     "src": "/previews/buddhist-digital-resource-center-bdrc-buda.webp",
     "capturedAt": "2026-12-17"
+  },
+  "cairn-info": {
+    "status": "fallback",
+    "reason": "http-403"
   },
   "calames": {
     "status": "captured",
@@ -157,6 +189,11 @@
     "reason": "http-403",
     "status": "fallback"
   },
+  "cld-bbaw": {
+    "status": "captured",
+    "src": "/previews/cld-bbaw.webp",
+    "capturedAt": "2026-12-29"
+  },
   "cnrtl-tlfi": {
     "status": "captured",
     "src": "/previews/cnrtl-tlfi.webp",
@@ -182,6 +219,11 @@
     "src": "/previews/correspsearch.webp",
     "capturedAt": "2026-12-16"
   },
+  "crossref": {
+    "status": "captured",
+    "src": "/previews/crossref.webp",
+    "capturedAt": "2026-12-29"
+  },
   "cuneiform-digital-library-initiative-cdli": {
     "status": "captured",
     "src": "/previews/cuneiform-digital-library-initiative-cdli.webp",
@@ -201,6 +243,10 @@
     "status": "captured",
     "src": "/previews/darwin-online.webp",
     "capturedAt": "2026-12-17"
+  },
+  "datacite-commons": {
+    "status": "fallback",
+    "reason": "http-429"
   },
   "dbnl": {
     "capturedAt": "2026-12-26",
@@ -247,6 +293,11 @@
     "src": "/previews/deutsches-textarchiv.webp",
     "capturedAt": "2026-12-16"
   },
+  "dictionnaire-academie-francaise": {
+    "status": "captured",
+    "src": "/previews/dictionnaire-academie-francaise.webp",
+    "capturedAt": "2026-12-29"
+  },
   "digital-bodleian": {
     "status": "captured",
     "src": "/previews/digital-bodleian.webp",
@@ -291,6 +342,10 @@
     "status": "captured",
     "src": "/previews/dmgh-digitale-monumenta-germaniae-historica.webp",
     "capturedAt": "2026-12-17"
+  },
+  "dnb-katalog": {
+    "status": "fallback",
+    "reason": "gated-or-empty"
   },
   "doab": {
     "status": "captured",
@@ -339,7 +394,7 @@
   "edition-deutscher-idealismus": {
     "status": "captured",
     "src": "/previews/edition-deutscher-idealismus.webp",
-    "capturedAt": "2026-12-16"
+    "capturedAt": "2026-12-29"
   },
   "edition-humboldt-digital": {
     "status": "captured",
@@ -489,6 +544,10 @@
     "reason": "connection-closed",
     "status": "fallback"
   },
+  "hal": {
+    "status": "fallback",
+    "reason": "gated-or-empty"
+  },
   "handschriftenportal-hsp": {
     "status": "captured",
     "src": "/previews/handschriftenportal-hsp.webp",
@@ -536,6 +595,11 @@
     "status": "captured",
     "src": "/previews/holderlin-archiv-digitale-sammlungen.webp",
     "capturedAt": "2026-12-17"
+  },
+  "humanitext-reader": {
+    "status": "captured",
+    "src": "/previews/humanitext-reader.webp",
+    "capturedAt": "2026-12-29"
   },
   "hume-texts-online": {
     "status": "captured",
@@ -696,6 +760,10 @@
     "src": "/previews/lexicon-philosophicum.webp",
     "capturedAt": "2026-12-17"
   },
+  "library-of-congress-digital-collections": {
+    "status": "fallback",
+    "reason": "http-403"
+  },
   "logeion": {
     "status": "captured",
     "src": "/previews/logeion.webp",
@@ -705,6 +773,11 @@
     "status": "captured",
     "src": "/previews/luminos-ucp.webp",
     "capturedAt": "2026-12-17"
+  },
+  "luther-weimarer-ausgabe-maartenluther": {
+    "status": "captured",
+    "src": "/previews/luther-weimarer-ausgabe-maartenluther.webp",
+    "capturedAt": "2026-12-29"
   },
   "manifold-umn-press": {
     "capturedAt": "2026-12-26",
@@ -801,6 +874,11 @@
     "src": "/previews/nssd.webp",
     "capturedAt": "2026-12-17"
   },
+  "numdam": {
+    "status": "captured",
+    "src": "/previews/numdam.webp",
+    "capturedAt": "2026-12-29"
+  },
   "oapen-library": {
     "status": "captured",
     "src": "/previews/oapen-library.webp",
@@ -821,10 +899,19 @@
     "src": "/previews/open-book-publishers.webp",
     "capturedAt": "2026-12-16"
   },
+  "open-library": {
+    "status": "captured",
+    "src": "/previews/open-library.webp",
+    "capturedAt": "2026-12-29"
+  },
   "openaire-explore": {
     "status": "captured",
     "src": "/previews/openaire-explore.webp",
     "capturedAt": "2026-12-17"
+  },
+  "openalex": {
+    "status": "fallback",
+    "reason": "http-403"
   },
   "openedition": {
     "status": "captured",
@@ -1064,6 +1151,11 @@
     "src": "/previews/textgrid-repository.webp",
     "capturedAt": "2026-12-16"
   },
+  "textlog": {
+    "status": "captured",
+    "src": "/previews/textlog.webp",
+    "capturedAt": "2026-12-29"
+  },
   "the-euler-archive": {
     "status": "captured",
     "src": "/previews/the-euler-archive.webp",
@@ -1094,6 +1186,11 @@
     "src": "/previews/the-turing-digital-archive.webp",
     "capturedAt": "2026-12-17"
   },
+  "theatre-classique": {
+    "status": "captured",
+    "src": "/previews/theatre-classique.webp",
+    "capturedAt": "2026-12-29"
+  },
   "thesaurus-linguae-latinae-tll-open-access": {
     "status": "captured",
     "src": "/previews/thesaurus-linguae-latinae-tll-open-access.webp",
@@ -1123,6 +1220,10 @@
     "capturedAt": "2026-12-26",
     "src": "/previews/treccani-dizionario-di-filosofia.webp",
     "status": "captured"
+  },
+  "ub-frankfurt-digitale-sammlungen": {
+    "status": "fallback",
+    "reason": "browser-verification-failed"
   },
   "universitatsverlag-gottingen": {
     "status": "captured",
@@ -1184,6 +1285,11 @@
     "src": "/previews/wellcome-collection.webp",
     "status": "captured"
   },
+  "wikimedia-commons": {
+    "status": "captured",
+    "src": "/previews/wikimedia-commons.webp",
+    "capturedAt": "2026-12-29"
+  },
   "wikisource": {
     "capturedAt": "2026-12-26",
     "src": "/previews/wikisource.webp",
@@ -1218,5 +1324,9 @@
     "status": "captured",
     "src": "/previews/zenodo.webp",
     "capturedAt": "2026-12-17"
+  },
+  "zobodat": {
+    "status": "fallback",
+    "reason": "http-403"
   }
 }

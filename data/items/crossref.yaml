@@ -1,0 +1,57 @@
+id: crossref
+catalogNo: 268
+title: "Crossref Metadata Search"
+titleLang: en
+localizedTitle:
+  zh: "Crossref DOI 学术书目元数据检索"
+  de: "Crossref Metadatensuche"
+  fr: "Crossref – Recherche de métadonnées DOI"
+  ja: "Crossref メタデータ検索"
+abbreviations:
+  - "DOI"
+aliases:
+  - "Crossref"
+  - "api.crossref.org"
+  - "search.crossref.org"
+  - "DOI 元数据"
+  - "书目核验"
+summary:
+  zh: "可凭篇名、作者或参考文献查找论文、图书和章节的 DOI，核对出版社登记的出版日期、卷期、编者和 ISBN。Crossref 也提供 REST API，供批量查询书目数据。"
+  en: "Find DOIs for articles, books and chapters by title, author or citation. Check publication dates, volume and issue numbers, editors and ISBNs against publisher deposits. Crossref also provides a REST API for batch lookups."
+  de: "Über Titel, Autor oder Literaturangabe lässt sich die DOI eines Artikels, Buchs oder Kapitels ermitteln. Die Verlagsdaten geben Auskunft über Erscheinungsdatum, Band, Heft, Herausgeber und ISBN. Für Sammelabfragen bietet Crossref eine REST-API."
+  fr: "Retrouver le DOI d’un article, d’un livre ou d’un chapitre à partir du titre, de l’auteur ou d’une référence. Les données déposées par les éditeurs permettent de vérifier la date, le volume, le numéro, la direction de l’ouvrage et l’ISBN. Une API REST permet les recherches par lots."
+  ja: "論題・書名、著者名、参考文献の記載から論文、図書、各章の DOI を検索できる。出版社が登録した刊行日、巻号、編者、ISBN を確認でき、REST API で書誌データをまとめて照会することもできる。"
+links:
+  - url: https://search.crossref.org/
+    label:
+      zh: "按书目查找 DOI"
+      en: "Find a DOI from a citation"
+      de: "DOI über Literaturangaben finden"
+      fr: "Retrouver un DOI à partir d’une référence"
+      ja: "書誌情報から DOI を検索"
+    primary: true
+  - url: https://www.crossref.org/
+    label:
+      zh: "Crossref 主页与 API 说明"
+      en: "Crossref and API documentation"
+      de: "Crossref und API-Dokumentation"
+      fr: "Crossref et documentation de l’API"
+      ja: "Crossref と API の案内"
+access: index-only
+kind:
+  - index-bibliography
+capabilities:
+  - metadata-index
+  - citation-locator
+languages:
+  - mul
+  - en
+  - de
+  - fr
+subjects:
+  - humanities
+  - philosophy
+  - history-of-science
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

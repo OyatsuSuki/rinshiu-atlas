@@ -12,6 +12,8 @@ aliases:
   - NII
   - 博士论文
   - 大学纪要
+  - CiNii Books
+  - NCID
 summary:
   zh: 日本国立信息学研究所（NII）学术文献综合检索入口，一站查日本各大学纪要论文、博士论文与高校机构知识库全文。
   en: Japan’s National Institute of Informatics (NII) discovery platform indexing university bulletins, doctoral dissertations, and institutional repositories.
@@ -27,6 +29,19 @@ links:
       fr: Chercher sur CiNii
       ja: CiNii Research を開く
     primary: true
+  - url: https://ci.nii.ac.jp/books/
+    label:
+      zh: CiNii Books 日本大学图书馆联合目录
+      en: CiNii Books union catalogue of Japanese university libraries
+      de: CiNii Books – Verbundkatalog japanischer Universitätsbibliotheken
+      fr: CiNii Books – Catalogue collectif des bibliothèques universitaires japonaises
+      ja: CiNii Books で大学図書館の所蔵を検索
+    purpose:
+      zh: 按 NCID 或 ISBN 查找收藏某种图书或期刊的大学图书馆。
+      en: Search by NCID or ISBN to find university libraries holding a book or serial.
+      de: Über NCID oder ISBN ermitteln, welche Hochschulbibliotheken ein Buch oder eine Zeitschrift führen.
+      fr: Rechercher par NCID ou ISBN les bibliothèques qui possèdent un livre ou un périodique.
+      ja: NCID や ISBN を使って図書・雑誌の所蔵館を調べられる。
 access: partial-oa
 kind:
   - encyclopedia-papers
@@ -42,5 +57,5 @@ subjects:
   - philosophy
   - humanities
 addedAt: 2026-12-17
-verifiedAt: 2026-12-17
+verifiedAt: 2026-12-29
 sourceBatch: open-philosophy-v1

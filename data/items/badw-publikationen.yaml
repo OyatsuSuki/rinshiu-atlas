@@ -1,0 +1,62 @@
+id: badw-publikationen
+catalogNo: 251
+title: "Publikationen der Bayerischen Akademie der Wissenschaften"
+titleLang: de
+localizedTitle:
+  zh: "巴伐利亚科学院开放出版物索引"
+  en: "Bavarian Academy of Sciences and Humanities Online Publications"
+  fr: "Publications en ligne de l’Académie bavaroise des sciences"
+  ja: "バイエルン科学アカデミー公開出版物アーカイブ"
+abbreviations:
+  - "BAdW"
+aliases:
+  - "BAdW Publikationen im Netz"
+  - "Abhandlungen der Bayerischen Akademie der Wissenschaften"
+  - "Sitzungsberichte"
+  - "Bayerische Akademie der Wissenschaften"
+  - "巴伐利亚科学院论文集"
+summary:
+  zh: "可检索巴伐利亚科学院自 1763 年以来的论文集、会议报告、年鉴和学术丛书，涵盖哲学、历史与语文学，包括谢林和费希特研究。提供全文 PDF 和 OAI-PMH 书目数据。"
+  en: "Search the Bavarian Academy’s Abhandlungen, Sitzungsberichte, yearbooks and series dating back to 1763. Holdings span philosophy, history and philology, including studies of Schelling and Fichte. Full texts are available as PDFs and metadata via OAI-PMH."
+  de: "Das Portal erschließt Abhandlungen, Sitzungsberichte, Jahrbücher und Schriftenreihen der Bayerischen Akademie seit 1763. Zu den Beständen aus Philosophie, Geschichte und Philologie zählen Arbeiten über Schelling und Fichte. Volltexte stehen als PDF, Metadaten über OAI-PMH bereit."
+  fr: "Le portail réunit les mémoires, comptes rendus de séances, annuaires et collections de l’Académie bavaroise depuis 1763. Les publications de philosophie, d’histoire et de philologie comprennent des études sur Schelling et Fichte. Les textes sont disponibles en PDF et les métadonnées via OAI-PMH."
+  ja: "1763年以降のバイエルン科学アカデミーの論文集、会議報告、年報、叢書を検索できる。哲学・歴史学・文献学にわたり、シェリングやフィヒテの研究も収録。全文は PDF で、書誌データは OAI-PMH 経由で取得できる。"
+links:
+  - url: https://publikationen.badw.de/en/-/index
+    label:
+      zh: "检索科学院出版物（英文）"
+      en: "Search Academy publications in English"
+      de: "Publikationssuche auf Englisch"
+      fr: "Recherche en anglais dans les publications"
+      ja: "刊行物を検索（英語版）"
+    primary: true
+  - url: https://publikationen.badw.de/de/-/index
+    label:
+      zh: "德文目录"
+      en: "German catalogue"
+      de: "Deutschsprachiger Katalog"
+      fr: "Catalogue en allemand"
+      ja: "ドイツ語版目録"
+access: open
+kind:
+  - oa-books-publisher
+  - digital-archive
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+  - facsimile
+languages:
+  - de
+  - en
+  - la
+  - mul
+subjects:
+  - philosophy
+  - german-idealism
+  - humanities
+  - history-of-science
+  - manuscripts-philology
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

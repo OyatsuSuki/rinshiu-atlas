@@ -1,0 +1,52 @@
+id: numdam
+catalogNo: 257
+title: "Numdam"
+titleLang: fr
+localizedTitle:
+  zh: "Numdam 法国数学与科学文献数字图书馆"
+  en: "Numdam – French Digital Mathematics Library"
+  de: "Numdam – Französische Digitale Mathematik-Bibliothek"
+  ja: "Numdam（フランス数学デジタル図書館）"
+abbreviations:
+  - "NUMDAM"
+aliases:
+  - "Mathdoc"
+  - "Cellule Mathdoc"
+  - "Cahiers GUTenberg"
+  - "CNRS"
+  - "法国数学数字图书馆"
+summary:
+  zh: "法国 Mathdoc 团队整理的数学文献库，兼收逻辑学、科学史和排印研究。可在期刊、讲习班记录、会议录、专著和法国国家博士论文中检索经 OCR 识别的全文，下载影印 PDF。部分期刊延后开放新刊。"
+  en: "France’s Mathdoc team provides searchable scans of journals, seminar papers, proceedings, books and French state doctoral theses in mathematics, logic, the history of science and typography. Search the OCR text and download PDFs. Some journals release recent issues after an embargo."
+  de: "Die französische Arbeitsstelle Mathdoc erschließt Zeitschriften, Seminarberichte, Tagungsbände, Bücher und französische Staatsdissertationen zur Mathematik, Logik, Wissenschaftsgeschichte und Typografie. Die per OCR erfassten Texte sind durchsuchbar, die Scans als PDF abrufbar. Für neuere Hefte einiger Zeitschriften gelten Sperrfristen."
+  fr: "La cellule Mathdoc réunit revues, séminaires, actes de colloques, livres et thèses d’État en mathématiques, logique, histoire des sciences et typographie. La recherche porte sur le texte reconnu par OCR et les fac-similés sont téléchargeables en PDF. Certaines revues appliquent une barrière mobile."
+  ja: "フランスの Mathdoc が数学・論理学・科学史・組版に関する雑誌、セミナー記録、会議録、単行本、国家博士論文を収録。OCR テキストを検索し、画像 PDF を取得できる。一部の雑誌には刊行から公開まで猶予期間がある。"
+links:
+  - url: https://www.numdam.org/
+    label:
+      zh: "检索 Numdam 文献"
+      en: "Search Numdam"
+      de: "Numdam durchsuchen"
+      fr: "Interroger Numdam"
+      ja: "Numdam の文献を検索"
+    primary: true
+access: partial-oa
+kind:
+  - digital-archive
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - facsimile
+  - download
+  - metadata-index
+languages:
+  - fr
+  - en
+  - de
+  - mul
+subjects:
+  - history-of-science
+  - humanities
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

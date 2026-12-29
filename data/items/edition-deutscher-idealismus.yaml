@@ -15,39 +15,76 @@ aliases:
   - 谢林
   - 费希特
   - 雅可比
-  - 笛卡尔
+  - 莱因霍尔德
+  - 迈蒙
+  - 舒尔策
+  - 赫尔德
+  - 歌德
+  - 席勒
   - Hegel
   - Schelling
   - Fichte
   - Jacobi
-  - Descartes
+  - Reinhold
+  - Maimon
+  - Schulze
+  - Aenesidemus
+  - Herder
+  - Goethe
+  - Schiller
+  - Edition Weimar
+  - Weimarer Ausgabe
   - 世界时代
   - Die Weltalter
   - TEI
+  - Giuliano Infantino
 summary:
-  zh: 整合笛卡尔、雅可比、费希特、谢林与黑格尔共 62 卷数字文本，支持跨作者拼写兼容检索、词频统计与 TEI 下载。
-  en: Unified 62-volume digital corpus of Descartes, Jacobi, Fichte, Schelling, and Hegel with spelling-tolerant search, frequency charts, and TEI downloads.
-  de: Integriertes 62-bändiges Digitalkorpus zu Descartes, Jacobi, Fichte, Schelling und Hegel mit Schreibvarianten-Suche, Wortfrequenzanalyse und TEI-Download.
-  fr: Corpus numérique unifié de 62 volumes (Descartes, Jacobi, Fichte, Schelling, Hegel) avec recherche tolérante à l’orthographe, statistiques et téléchargement TEI.
-  ja: デカルト・ヤコービ・フィヒテ・シェリング・ヘーゲル計62巻を統合収録。表記ゆれ対応検索、語頻度分析、TEIダウンロードに対応。
+  zh: Giuliano Infantino 整理的数字版，收录费希特、谢林、黑格尔、雅可比、莱因霍尔德、迈蒙、舒尔策、赫尔德、歌德和席勒的著作，共 305 卷、126,206 页，约三千万词。可合并检索 Seyn 与 Sein 等新旧拼法，按卷、页、行定位引文。
+  en: Giuliano Infantino’s edition brings together Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe and Schiller in 305 volumes (126,206 pages, about 30 million words). Search spelling variants such as Seyn and Sein together and cite passages by volume, page and line.
+  de: Giuliano Infantinos Edition umfasst 305 Bände mit Texten von Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe und Schiller (126.206 Seiten, rund 30 Millionen Wörter). Die Suche erfasst Schreibvarianten wie Seyn und Sein und weist Fundstellen nach Band, Seite und Zeile aus.
+  fr: L’édition de Giuliano Infantino réunit Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe et Schiller en 305 volumes (126 206 pages, environ 30 millions de mots). La recherche regroupe les graphies anciennes et modernes comme Seyn et Sein et indique le volume, la page et la ligne.
+  ja: ジュリアーノ・インファンティーノが編む電子版。フィヒテ、シェリング、ヘーゲル、ヤコービ、ラインホルト、マイモン、シュルツェ、ヘルダー、ゲーテ、シラーの著作を全305巻、126,206頁（約3千万語）に収める。Seyn と Sein などの異綴りをまとめて検索し、巻・頁・行まで特定できる。
 notes:
-  zh: 支持 daß/dass、Seyn/Sein 等历史拼写兼容检索，正文可定位至卷、页、行，并提供 TEI 文件下载扩充本地书库。遗憾之处在于未一并收录原版校勘记；谢林遗稿栏取自 BAdW 同源转录。
-  en: Handles historical spelling variants (daß/dass, Seyn/Sein) down to volume, page, and line, with downloadable TEI XML. Critical apparatus from print editions is not included; Schelling Nachlass texts derive from BAdW.
-  de: Berücksichtigt historische Schreibungen (daß/dass, Seyn/Sein) bis auf Band, Seite und Zeile inkl. TEI-Download. Kritische Apparate fehlen; der Schelling-Nachlass basiert auf BAdW-Daten.
-  fr: Gère les variantes orthographiques (daß/dass, Seyn/Sein) jusqu’à la ligne et fournit les fichiers TEI. Les apparats critiques ne sont pas repris.
-  ja: daß/dass や Seyn/Sein などの表記ゆれを一括検索でき、巻・頁・行まで特定可能。TEIファイルのダウンロード可。ただし原版の校訂注（校勘記）は未収録。
+  zh: 各卷均可下载 DTA 格式的 TEI XML（CC BY 4.0）。谢林遗稿取自巴伐利亚科学院（BAdW）的转录本。纸本校勘记未收录。项目计划收录百位作者，正在整理耶拿派的著作，随后将编入理性主义者和青年黑格尔派的作品。
+  en: Each volume is available as TEI XML in the DTA base format (CC BY 4.0). Schelling’s papers follow the BAdW transcriptions. The print editions’ critical apparatus is omitted. The project aims to cover 100 authors, with the Jena circle now in progress and the Rationalists and Young Hegelians to follow.
+  de: Alle Bände stehen als TEI-XML im DTA-Basisformat bereit (CC BY 4.0). Schellings Nachlass folgt den Transkriptionen der BAdW. Die kritischen Apparate der Druckausgaben fehlen. Geplant sind 100 Autoren. Der Jenaer Kreis ist in Arbeit, Rationalisten und Junghegelianer sollen folgen.
+  fr: Chaque volume est téléchargeable en XML-TEI au format de base du DTA (CC BY 4.0). Les manuscrits de Schelling reprennent les transcriptions de la BAdW. Les apparats critiques des éditions imprimées sont omis. Le projet vise cent auteurs. Le cercle d’Iéna est en cours d’édition, les rationalistes et les jeunes hégéliens suivront.
+  ja: 各巻を DTA 基本形式の TEI XML（CC BY 4.0）でダウンロードできる。シェリングの遺稿はバイエルン科学アカデミー（BAdW）の翻刻に基づく。刊本の校異注は未収録。全体で100人の著作を収める計画で、現在はイェーナの作家・思想家を編集中。合理論者とヘーゲル左派がこれに続く予定。
 links:
   - url: https://www.idealismedition.com/
     label:
-      zh: 主站检索与阅读
-      en: Main Corpus Portal
-      de: Hauptportal & Suche
-      fr: Portail principal
-      ja: メイン検索・閲覧
+      zh: 按作者浏览与下载原典
+      en: Browse and download texts by author
+      de: Texte nach Autor lesen und herunterladen
+      fr: Consulter et télécharger les textes par auteur
+      ja: 著者別に原典を閲覧・ダウンロード
     purpose:
-      zh: 跨作者检索 62 卷原典并下载 TEI 文本
-      en: Cross-author search across 62 volumes and TEI downloads
+      zh: 阅读和检索原典无需注册。语义问答需登录，可试问三次，继续使用需加入会员。
+      en: Reading and full-text search are open to everyone. Semantic Q&A requires an account for three trial questions and membership for continued use.
+      de: Lesen und Volltextsuche sind ohne Anmeldung möglich. Für drei Testfragen zur semantischen Suche genügt ein Konto, für die weitere Nutzung ist eine Mitgliedschaft erforderlich.
+      fr: La lecture et la recherche en plein texte sont libres. Le service de questions-réponses sémantiques propose trois essais avec un compte, puis demande une adhésion.
+      ja: 閲覧と全文検索に登録は不要。意味検索を使った質疑応答はアカウント登録後に3回試せる。継続利用には会員登録が必要。
     primary: true
+  - url: https://www.idealismedition.com/search
+    label:
+      zh: 全部 305 卷的全文检索与用例索引
+      en: Full-text search and concordances across 305 volumes
+      de: Volltextsuche und Konkordanzen für alle 305 Bände
+      fr: Recherche en plein texte et concordances dans les 305 volumes
+      ja: 全305巻の全文検索と用例索引
+    purpose:
+      zh: 检索 daß 和 dass 等拼写变体，比较不同作者的用例，按年代查看词频分布。
+      en: Find variants such as daß and dass, compare usage across authors and chart word frequencies over time.
+      de: Varianten wie daß und dass suchen, den Sprachgebrauch verschiedener Autoren vergleichen und Worthäufigkeiten im Zeitverlauf verfolgen.
+      fr: Regrouper les variantes comme daß et dass, comparer les usages selon les auteurs et suivre les fréquences au fil du temps.
+      ja: daß と dass などの異綴りをまとめて検索し、著者ごとの用例や語の出現頻度の推移を調べられる。
+  - url: https://www.idealismedition.com/tools
+    label:
+      zh: 文本分析与年表等 11 种工具
+      en: 11 tools for text analysis and chronology
+      de: 11 Werkzeuge zur Textanalyse und Chronologie
+      fr: 11 outils d’analyse textuelle et de chronologie
+      ja: テキスト分析・年表など11種のツール
 access: open
 kind:
   - digital-edition
@@ -67,6 +104,7 @@ subjects:
   - schelling
   - fichte
   - jacobi
+  - humanities
 addedAt: 2026-12-17
-verifiedAt: 2026-12-17
+verifiedAt: 2026-12-29
 sourceBatch: open-philosophy-v1

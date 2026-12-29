@@ -1,0 +1,47 @@
+id: textlog
+catalogNo: 256
+title: "textlog.de – Historische Texte & Wörterbücher"
+titleLang: de
+localizedTitle:
+  zh: "textlog.de 德语历史文本与哲学辞典库"
+  en: "textlog.de – Historical Texts & Philosophical Dictionaries"
+  ja: "textlog.de（ドイツ語歴史テクスト・哲学辞典庫）"
+aliases:
+  - "Rudolf Eisler"
+  - "Friedrich Kirchner"
+  - "Wörterbuch der philosophischen Begriffe"
+  - "埃斯勒哲学概念词典"
+  - "德语哲学辞典"
+  - "Nietzsche"
+  - "Husserl"
+summary:
+  zh: "收录德语哲学、心理学和文学著作，可参照埃斯勒《哲学概念词典》（1904 年）和基希纳《哲学基本概念词典》查考术语沿革。引文页码宜再核对纸本校订版。"
+  en: "Read German works of philosophy, psychology and literature alongside Rudolf Eisler’s Wörterbuch der philosophischen Begriffe (1904) and Friedrich Kirchner’s Wörterbuch der philosophischen Grundbegriffe. Use the dictionaries to trace changes in terminology and check page references against a critical print edition."
+  de: "Neben Texten zur Philosophie, Psychologie und Literatur bietet textlog.de Rudolf Eislers Wörterbuch der philosophischen Begriffe (1904) und Friedrich Kirchners Wörterbuch der philosophischen Grundbegriffe für begriffsgeschichtliche Recherchen. Für Seitenangaben empfiehlt sich ein Abgleich mit einer kritischen Druckausgabe."
+  fr: "Les textes allemands de philosophie, de psychologie et de littérature côtoient les dictionnaires philosophiques de Rudolf Eisler (1904) et de Friedrich Kirchner. Ces ouvrages permettent de retracer l’histoire des concepts. Pour la pagination, se reporter à une édition critique imprimée."
+  ja: "ドイツ語の哲学・心理学・文学の著作を収録。アイスラー『哲学概念辞典』（1904年）やキルヒナー『哲学基本概念辞典』を参照しながら概念の変遷をたどれる。引用頁は紙の校訂版で確認したい。"
+links:
+  - url: https://www.textlog.de/
+    label:
+      zh: "查阅德语原典与辞书"
+      en: "Browse German texts and dictionaries"
+      de: "Texte und Wörterbücher lesen"
+      fr: "Consulter les textes et dictionnaires allemands"
+      ja: "ドイツ語の原典と辞典を読む"
+    primary: true
+access: open
+kind:
+  - digital-edition
+  - lexicon-correspondence
+capabilities:
+  - full-text
+  - lexicon-search
+languages:
+  - de
+subjects:
+  - philosophy
+  - humanities
+  - nietzsche
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

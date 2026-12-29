@@ -1,0 +1,53 @@
+id: bible-com
+catalogNo: 259
+title: "Bible.com (YouVersion)"
+titleLang: en
+localizedTitle:
+  zh: "Bible.com 多语圣经对读平台"
+  ja: "Bible.com（YouVersion 多言語聖書プラットフォーム）"
+aliases:
+  - "YouVersion"
+  - "NEG79"
+  - "Nouvelle Édition de Genève"
+  - "Louis Segond"
+  - "和合本"
+  - "圣经对读"
+summary:
+  zh: "YouVersion 收录两千多种语言的三千多个《圣经》版本。可按章、节并读中文和合本、德语路德译本、法语日内瓦新版（NEG79）等，核对哲学著作中的引文和典故。"
+  en: "YouVersion offers over 3,000 Bible versions in more than 2,000 languages. Direct links to chapters and verses let readers compare the Chinese Union Version, Luther’s German Bible and the French Nouvelle Édition de Genève (NEG79) when tracing biblical allusions in philosophy."
+  de: "YouVersion bietet über 3.000 Bibelausgaben in mehr als 2.000 Sprachen. Über Kapitel- und Verslinks lassen sich biblische Anspielungen in philosophischen Texten etwa mit der Lutherbibel, der chinesischen Union Version und der französischen Nouvelle Édition de Genève (NEG79) abgleichen."
+  fr: "YouVersion propose plus de 3 000 versions de la Bible en plus de 2 000 langues. Les liens par chapitre et par verset permettent de vérifier les allusions bibliques des textes philosophiques en comparant notamment la Nouvelle Édition de Genève (NEG79), la Bible de Luther et la version chinoise de l’Union."
+  ja: "YouVersion は2,000以上の言語で3,000以上の聖書の版を公開。章や節へのリンクから中国語の和合本、ドイツ語のルター訳、フランス語の新ジュネーヴ版（NEG79）などを読み比べ、哲学書に引かれた聖句や典拠を確かめられる。"
+links:
+  - url: https://www.bible.com/
+    label:
+      zh: "按章、节对读圣经"
+      en: "Compare versions by chapter and verse"
+      de: "Bibelausgaben nach Kapitel und Vers vergleichen"
+      fr: "Comparer les versions par chapitre et verset"
+      ja: "章・節ごとに聖書を読み比べる"
+    primary: true
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - variant-compare
+  - citation-locator
+languages:
+  - mul
+  - fr
+  - de
+  - en
+  - zh
+  - ja
+  - la
+  - grc
+  - he
+subjects:
+  - ancient-medieval
+  - islamic-judaic
+  - humanities
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

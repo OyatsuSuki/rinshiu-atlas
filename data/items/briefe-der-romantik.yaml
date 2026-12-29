@@ -1,0 +1,64 @@
+id: briefe-der-romantik
+catalogNo: 249
+title: "Korrespondenzen der Frühromantik"
+titleLang: de
+localizedTitle:
+  zh: "德国早期浪漫派书信数字版"
+  en: "Early German Romanticism Correspondence"
+  fr: "Correspondances du premier romantisme allemand"
+  ja: "ドイツ初期ロマン主義書簡デジタル版"
+aliases:
+  - "Briefe der Romantik"
+  - "Frühromantik"
+  - "Jenaer Frühromantik"
+  - "Schlegel"
+  - "Novalis"
+  - "Tieck"
+  - "Schleiermacher"
+  - "Jacobi an Fichte"
+  - "早期浪漫派书信"
+  - "TCDH"
+summary:
+  zh: "项目整理耶拿与柏林早期浪漫派在 1790 至 1802 年间往来的约 6,500 封书信。可检索信件全文，循人名和地名索引追踪施莱格尔兄弟、诺瓦利斯、施莱尔马赫、费希特、谢林和雅可比等人的交往。"
+  en: "The project is editing some 6,500 letters exchanged in the early Romantic circles of Jena and Berlin from 1790 to 1802. Search the texts and use the indexes of people and places to trace connections among the Schlegel brothers, Novalis, Schleiermacher, Fichte, Schelling and Jacobi."
+  de: "Das Projekt erschließt rund 6.500 Briefe der Jenaer und Berliner Frühromantik aus den Jahren 1790 bis 1802. Über Volltextsuche, Personen- und Ortsregister lassen sich die Verbindungen zwischen den Brüdern Schlegel, Novalis, Schleiermacher, Fichte, Schelling und Jacobi verfolgen."
+  fr: "Le projet édite quelque 6 500 lettres échangées entre 1790 et 1802 dans les cercles du premier romantisme à Iéna et à Berlin. La recherche en plein texte et les index des personnes et des lieux permettent de suivre les échanges entre les frères Schlegel, Novalis, Schleiermacher, Fichte, Schelling et Jacobi."
+  ja: "1790〜1802年にイェーナとベルリンの初期ロマン派の間で交わされた書簡約6,500通を整理・刊行するプロジェクト。全文検索と人名・地名索引から、シュレーゲル兄弟、ノヴァーリス、シュライアーマッハー、フィヒテ、シェリング、ヤコービらの交流をたどれる。"
+links:
+  - url: https://briefe-der-romantik.de/
+    label:
+      zh: "早期浪漫派书信与索引"
+      en: "Early Romantic letters and indexes"
+      de: "Briefe und Register der Frühromantik"
+      fr: "Correspondances et index du premier romantisme"
+      ja: "初期ロマン派の書簡と索引"
+    primary: true
+  - url: https://briefe-der-romantik.de/letters
+    label:
+      zh: "检索书信"
+      en: "Search letters"
+      de: "Briefe durchsuchen"
+      fr: "Rechercher dans les lettres"
+      ja: "書簡を検索"
+access: open
+kind:
+  - lexicon-correspondence
+  - digital-edition
+capabilities:
+  - full-text
+  - metadata-index
+  - citation-locator
+languages:
+  - de
+  - en
+subjects:
+  - german-idealism
+  - fichte
+  - schelling
+  - jacobi
+  - schleiermacher
+  - philosophy
+  - humanities
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

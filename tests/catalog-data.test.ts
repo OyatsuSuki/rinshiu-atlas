@@ -6,19 +6,29 @@ import { DEFAULT_FILTER_STATE, filterCatalogEntries, type SearchableEntry } from
 import { LOCALES } from '../src/lib/i18n';
 import { getPreviewManifest } from '../src/lib/previews';
 
-const EXPECTED_OPEN_COUNT = 246;
+const EXPECTED_OPEN_COUNT = 270;
 // A recovered site can gain a preview, but an unrelated site must not silently lose one.
 const REVIEWED_PREVIEW_FALLBACKS = new Set([
+  'aau-klagenfurt-netlibrary',
+  'bible-com',
   'bnf-catalogue-general',
+  'cairn-info',
   'clavius-notre-dame',
+  'datacite-commons',
+  'dnb-katalog',
   'e-rara',
   'erasmus-research-portal',
   'gwlb-digitale-sammlungen',
+  'hal',
   'heidelberg-university-publishing-heiup',
   'heidok-heidelberger-dokumentenserver',
   'internet-sacred-text-archive',
+  'library-of-congress-digital-collections',
+  'openalex',
   'phi-classical-latin-texts',
   'sedici-unlp',
+  'ub-frankfurt-digitale-sammlungen',
+  'zobodat',
 ]);
 
 const ORIGINAL_60_URLS = [
@@ -178,6 +188,37 @@ describe('V1 seed catalog data integrity and 60-URL completeness', () => {
     checkHit('L&S', 'gadsden-classics');
     checkHit('Paul Shorey', 'scriptura');
     checkHit('SUMMA UPSA', 'summa-upsa');
+    checkHit('Reinhold', 'edition-deutscher-idealismus');
+    checkHit('Maimon', 'edition-deutscher-idealismus');
+    checkHit('Goethe', 'edition-deutscher-idealismus');
+    checkHit('Scaife ATLAS', 'perseus-digital-library');
+    checkHit('NCID', 'cinii-research');
+    checkHit('Humanitext', 'humanitext-reader');
+    checkHit('CAG', 'humanitext-reader');
+    checkHit('CLD', 'cld-bbaw');
+    checkHit('Frühromantik', 'briefe-der-romantik');
+    checkHit('Schopenhauer', 'ub-frankfurt-digitale-sammlungen');
+    checkHit('UB Frankfurt', 'ub-frankfurt-digitale-sammlungen');
+    checkHit('BAdW', 'badw-publikationen');
+    checkHit('Augustinus', 'augustinus-it');
+    checkHit('Weimarer Ausgabe', 'luther-weimarer-ausgabe-maartenluther');
+    checkHit('Théâtre classique', 'theatre-classique');
+    checkHit('Académie française', 'dictionnaire-academie-francaise');
+    checkHit('textlog', 'textlog');
+    checkHit('Numdam', 'numdam');
+    checkHit('Biblija', 'biblija-net');
+    checkHit('YouVersion', 'bible-com');
+    checkHit('ZOBODAT', 'zobodat');
+    checkHit('UB Klagenfurt', 'aau-klagenfurt-netlibrary');
+    checkHit('Wikimedia Commons', 'wikimedia-commons');
+    checkHit('Library of Congress', 'library-of-congress-digital-collections');
+    checkHit('HAL', 'hal');
+    checkHit('OpenAlex', 'openalex');
+    checkHit('Open Library', 'open-library');
+    checkHit('DNB', 'dnb-katalog');
+    checkHit('Crossref', 'crossref');
+    checkHit('DataCite', 'datacite-commons');
+    checkHit('Cairn', 'cairn-info');
   });
 
   it('tracks a valid preview record for every catalog item and verifies every captured WebP exists on disk', () => {

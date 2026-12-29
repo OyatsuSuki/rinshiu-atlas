@@ -1,0 +1,60 @@
+id: biblija-net
+catalogNo: 258
+title: "BIBLIJA.net"
+titleLang: en
+localizedTitle:
+  zh: "BIBLIJA.net 多语圣经与 LSJ 希腊语词典"
+  ja: "BIBLIJA.net（多言語聖書・LSJ ギリシア語辞典）"
+abbreviations:
+  - "LSJ"
+aliases:
+  - "Biblija"
+  - "Liddell-Scott-Jones"
+  - "Greek-English Lexicon"
+  - "Slovenian Bible Society"
+  - "古希腊语词典"
+summary:
+  zh: "斯洛文尼亚圣经公会与合作机构提供多种《圣经》译本，可与希伯来文、希腊文原文对读。另可检索利德尔、斯科特和琼斯编的《希英大词典》（LSJ），每个词头都有独立链接。"
+  en: "The Bible Society of Slovenia and its partners present Bible translations in parallel with Hebrew and Greek texts. The searchable Liddell–Scott–Jones Greek–English Lexicon (LSJ) provides a direct link to each headword."
+  de: "Die slowenische Bibelgesellschaft und ihre Partner stellen Bibelübersetzungen zum Vergleich mit den hebräischen und griechischen Texten bereit. Im griechisch-englischen Lexikon von Liddell, Scott und Jones (LSJ) hat jedes Stichwort einen eigenen Link."
+  fr: "La Société biblique de Slovénie et ses partenaires proposent de lire plusieurs traductions de la Bible en regard des textes hébreu et grec. Le dictionnaire grec-anglais de Liddell, Scott et Jones (LSJ) permet la recherche par entrée et fournit un lien pour chaque mot."
+  ja: "スロベニア聖書協会と提携機関が各国語の聖書を公開し、ヘブライ語・ギリシア語の本文と対照できる。リデル、スコット、ジョーンズ編『希英辞典』（LSJ）を検索でき、見出し語ごとに個別のリンクがある。"
+links:
+  - url: https://biblija.net/
+    label:
+      zh: "对读圣经各译本"
+      en: "Compare Bible translations"
+      de: "Bibelübersetzungen vergleichen"
+      fr: "Comparer les traductions de la Bible"
+      ja: "聖書の諸訳を比較"
+    primary: true
+  - url: https://biblija.net/greek-english-lexicon
+    label:
+      zh: "LSJ 希英大词典"
+      en: "LSJ Greek–English Lexicon"
+      de: "Griechisch-englisches Wörterbuch (LSJ)"
+      fr: "Dictionnaire grec-anglais (LSJ)"
+      ja: "LSJ 希英辞典"
+access: open
+kind:
+  - lexicon-correspondence
+  - digital-edition
+capabilities:
+  - lexicon-search
+  - full-text
+  - variant-compare
+  - citation-locator
+languages:
+  - grc
+  - he
+  - en
+  - de
+  - fr
+  - mul
+subjects:
+  - ancient-medieval
+  - islamic-judaic
+  - humanities
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

@@ -1,0 +1,51 @@
+id: zobodat
+catalogNo: 260
+title: "ZOBODAT – Zoologisch-Botanische Datenbank"
+titleLang: de
+localizedTitle:
+  zh: "ZOBODAT 奥地利自然史与科学院期刊开放档案"
+  en: "ZOBODAT – Zoological-Botanical Database & Literature Archive"
+  ja: "ZOBODAT（オーストリア自然史・アカデミー文献アーカイブ）"
+abbreviations:
+  - "ZOBODAT"
+aliases:
+  - "Biologiezentrum Linz"
+  - "OÖ Landes-Kultur"
+  - "Oberösterreichische Landesmuseen"
+  - "自然史文献库"
+  - "Abhandlungen"
+summary:
+  zh: "奥地利林茨生物中心提供逾 15 万份自然史、地球科学及中欧学术团体出版物的 PDF。可查巴伐利亚和奥地利科学院早年的论文集与会议报告，追溯自然哲学与科学史文献。"
+  en: "The Biology Centre in Linz offers over 150,000 PDFs on natural history and earth sciences, including publications of Central European academies. Early volumes of the Bavarian and Austrian academies’ Abhandlungen and Sitzungsberichte are useful sources for the history of science and Naturphilosophie."
+  de: "Das Biologiezentrum Linz stellt über 150.000 PDF-Dateien zur Naturkunde und zu den Erdwissenschaften bereit. Für die Geschichte der Naturphilosophie und der Wissenschaften finden sich hier auch ältere Abhandlungen und Sitzungsberichte der Bayerischen und der Österreichischen Akademie."
+  fr: "Le Centre de biologie de Linz propose plus de 150 000 PDF sur l’histoire naturelle et les sciences de la Terre. Les anciens mémoires et comptes rendus de séances des académies de Bavière et d’Autriche documentent notamment l’histoire des sciences et de la philosophie de la nature."
+  ja: "オーストリアのリンツ生物学センターが博物学・地球科学関係の文献を15万点以上の PDF で公開。バイエルンとオーストリアの科学アカデミーが刊行した古い論文集や会議報告から、自然哲学や科学史の資料を探せる。"
+links:
+  - url: https://www.zobodat.at/
+    label:
+      zh: "检索 ZOBODAT 文献"
+      en: "Search the ZOBODAT literature archive"
+      de: "Literatur in ZOBODAT suchen"
+      fr: "Rechercher des publications dans ZOBODAT"
+      ja: "ZOBODAT で文献を検索"
+    primary: true
+access: open
+kind:
+  - digital-archive
+  - encyclopedia-papers
+capabilities:
+  - full-text
+  - download
+  - facsimile
+  - metadata-index
+languages:
+  - de
+  - en
+  - fr
+  - mul
+subjects:
+  - history-of-science
+  - humanities
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

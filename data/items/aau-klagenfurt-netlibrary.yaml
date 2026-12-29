@@ -1,0 +1,54 @@
+id: aau-klagenfurt-netlibrary
+catalogNo: 261
+title: "NetLibrary der Universitätsbibliothek Klagenfurt"
+titleLang: de
+localizedTitle:
+  zh: "克拉根福大学图书馆开放典藏与机构库"
+  en: "University of Klagenfurt Digital Library & Repository (NetLibrary)"
+  fr: "Bibliothèque numérique et dépôt de l’Université de Klagenfurt"
+  ja: "クラーゲンフルト大学図書館デジタル・リポジトリ"
+abbreviations:
+  - "UB Klagenfurt"
+  - "AAU"
+aliases:
+  - "ubdocs.aau.at"
+  - "netlibrary.aau.at"
+  - "Alpen-Adria-Universität Klagenfurt"
+  - "克拉根福大学图书馆"
+  - "Altbestand Klagenfurt"
+summary:
+  zh: "克拉根福大学图书馆汇集历史馆藏、学位论文和校内研究成果。在旧藏（Altbestand）中可查早期哲学专著与写本，部分资料提供全文 PDF。"
+  en: "Klagenfurt University Library brings together historical collections, theses and university research. Browse the Altbestand for early philosophical monographs and manuscripts. Some records include a downloadable PDF."
+  de: "Die UB Klagenfurt erschließt historische Sammlungen, Hochschulschriften und Forschungspublikationen der Universität. Im Altbestand finden sich ältere philosophische Monografien und Handschriften. Ein Teil der Dokumente ist als PDF verfügbar."
+  fr: "La bibliothèque universitaire de Klagenfurt réunit collections patrimoniales, travaux universitaires et publications de recherche. Le fonds ancien (Altbestand) comprend des monographies de philosophie et des manuscrits. Certains documents sont téléchargeables en PDF."
+  ja: "クラーゲンフルト大学図書館が歴史的な蔵書と学位論文、学内の研究成果を収録。旧蔵書コレクション（Altbestand）から哲学の古い単行本や写本を探せる。一部の資料は全文 PDF を取得できる。"
+links:
+  - url: https://netlibrary.aau.at/
+    label:
+      zh: "检索馆藏与研究成果"
+      en: "Search collections and research publications"
+      de: "Bestände und Forschungsliteratur durchsuchen"
+      fr: "Rechercher dans les fonds et les publications"
+      ja: "蔵書と研究成果を検索"
+    primary: true
+access: partial-oa
+kind:
+  - digital-archive
+  - encyclopedia-papers
+capabilities:
+  - facsimile
+  - full-text
+  - download
+  - metadata-index
+languages:
+  - de
+  - en
+  - la
+  - mul
+subjects:
+  - humanities
+  - philosophy
+  - manuscripts-philology
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

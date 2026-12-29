@@ -1,0 +1,53 @@
+id: cairn-info
+catalogNo: 270
+title: "Cairn.info"
+titleLang: fr
+localizedTitle:
+  zh: "Cairn.info 法语人文社科期刊与图书平台"
+  en: "Cairn.info – Francophone Humanities & Social Sciences"
+  de: "Cairn.info – Französischsprachige Geistes- und Sozialwissenschaften"
+  ja: "Cairn.info（フランス語圏人文社会科学プラットフォーム）"
+aliases:
+  - "Cairn"
+  - "shs.cairn.info"
+  - "Revue de métaphysique et de morale"
+  - "Les Études philosophiques"
+  - "Le Philosophoire"
+  - "Archives de philosophie"
+  - "法语哲学期刊"
+summary:
+  zh: "收录法语人文社科期刊与图书，可查《形而上学与道德评论》《哲学研究》《哲学档案》等期刊。部分新刊需订阅或按篇付费，开放文章和过了限阅期的旧刊可免费阅读或下载 PDF。"
+  en: "Search French-language books and journals in the humanities and social sciences, including Revue de métaphysique et de morale, Les Études philosophiques and Archives de philosophie. Some recent articles require a subscription or individual purchase. Open-access articles and back issues released after an embargo can be read free of charge or downloaded as PDFs."
+  de: "Cairn erschließt französischsprachige Bücher und Zeitschriften der Geistes- und Sozialwissenschaften, darunter die Revue de métaphysique et de morale, Les Études philosophiques und Archives de philosophie. Neuere Beiträge sind teils nur im Abonnement oder Einzelkauf erhältlich. Open-Access-Beiträge und ältere Hefte nach Ablauf der Sperrfrist sind frei lesbar und als PDF verfügbar."
+  fr: "Cairn réunit des livres et des revues francophones de sciences humaines et sociales, dont la Revue de métaphysique et de morale, Les Études philosophiques et les Archives de philosophie. Certains articles récents sont accessibles sur abonnement ou à l’unité. Les articles en accès libre et les numéros parus au-delà de la barrière mobile se lisent en ligne ou se téléchargent en PDF."
+  ja: "フランス語圏の人文社会科学の書籍と雑誌を収録。『Revue de métaphysique et de morale』『Les Études philosophiques』『Archives de philosophie』などを検索できる。新しい論文の一部は購読または個別購入が必要。公開論文や公開猶予期間を過ぎたバックナンバーは無料で閲覧でき、PDF も取得できる。"
+links:
+  - url: https://shs.cairn.info/
+    label:
+      zh: "检索期刊、论文与图书"
+      en: "Search journals, articles and books"
+      de: "Zeitschriften, Aufsätze und Bücher suchen"
+      fr: "Rechercher des revues, des articles et des livres"
+      ja: "雑誌・論文・図書を検索"
+    primary: true
+access: partial-oa
+kind:
+  - encyclopedia-papers
+  - oa-books-publisher
+capabilities:
+  - full-text
+  - download
+  - metadata-index
+  - citation-locator
+languages:
+  - fr
+  - en
+subjects:
+  - philosophy
+  - humanities
+  - contemporary-philosophy
+  - german-idealism
+  - phenomenology
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

@@ -1,0 +1,54 @@
+id: open-library
+catalogNo: 266
+title: "Open Library"
+titleLang: en
+localizedTitle:
+  zh: "Open Library 开放图书目录与借阅库"
+  de: "Open Library – Offener Buchkatalog"
+  fr: "Open Library – Catalogue ouvert de livres"
+  ja: "Open Library（オープン・ライブラリ）"
+aliases:
+  - "Internet Archive Open Library"
+  - "openlibrary.org"
+  - "OLID"
+  - "ISBN 查询"
+  - "开放图书馆"
+summary:
+  zh: "互联网档案馆运营的协作书目，可在同一著作下比对各版的封面、出版年和 ISBN。公版图书可直接在线阅读，部分近现代图书可用免费账号借阅。"
+  en: "The Internet Archive’s editable catalogue groups editions by work for comparison of covers, publication years and ISBNs. Read public-domain books online or borrow eligible digitized titles with a free account."
+  de: "Im gemeinschaftlich gepflegten Katalog des Internet Archive lassen sich Einbände, Erscheinungsjahre und ISBN verschiedener Ausgaben eines Werks vergleichen. Gemeinfreie Bücher sind direkt lesbar. Ausgewählte Digitalisate kann man mit einem kostenlosen Konto ausleihen."
+  fr: "Le catalogue collaboratif d’Internet Archive regroupe les éditions d’une œuvre pour en comparer les couvertures, les dates et les ISBN. Les ouvrages du domaine public se lisent en ligne. Un compte gratuit permet d’emprunter certains livres numérisés."
+  ja: "Internet Archive が運営する共同編集型の図書目録。同じ著作の各版について表紙、刊年、ISBN を比較できる。著作権の保護期間が満了した図書はそのまま閲覧でき、一部の電子化資料は無料アカウントで借りられる。"
+links:
+  - url: https://openlibrary.org/
+    label:
+      zh: "查找图书与各版书目"
+      en: "Find books and editions"
+      de: "Bücher und Ausgaben suchen"
+      fr: "Rechercher des livres et leurs éditions"
+      ja: "図書と各版の書誌を検索"
+    primary: true
+access: partial-oa
+kind:
+  - index-bibliography
+  - digital-archive
+capabilities:
+  - metadata-index
+  - facsimile
+  - full-text
+languages:
+  - mul
+  - en
+  - de
+  - fr
+  - es
+  - it
+  - zh
+  - ja
+subjects:
+  - humanities
+  - philosophy
+  - history-of-science
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

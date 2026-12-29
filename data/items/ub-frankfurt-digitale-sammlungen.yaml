@@ -1,0 +1,68 @@
+id: ub-frankfurt-digitale-sammlungen
+catalogNo: 250
+title: "Digitale Sammlungen der Universitätsbibliothek Johann Christian Senckenberg"
+titleLang: de
+localizedTitle:
+  zh: "法兰克福大学图书馆数字馆藏"
+  en: "Digital Collections of Frankfurt University Library (UB JCS)"
+  fr: "Collections numériques de la bibliothèque universitaire de Francfort"
+  ja: "フランクフルト大学図書館デジタルコレクション"
+abbreviations:
+  - "UB Frankfurt"
+  - "UB JCS"
+aliases:
+  - "Schopenhauer-Archiv"
+  - "Nachlass Schopenhauer"
+  - "Max Horkheimer Archiv"
+  - "Herbert Marcuse Archiv"
+  - "叔本华档案馆"
+  - "霍克海默档案"
+  - "马尔库塞档案"
+  - "法兰克福学派"
+  - "Frankfurt Digital Collections"
+summary:
+  zh: "法兰克福大学图书馆开放叔本华手稿和早期印本，包括 1819 年版《作为意志和表象的世界》。另有霍克海默与马尔库塞档案、犹太文献和中世纪写本，可在线翻阅书影或下载 PDF。"
+  en: "Frankfurt University Library offers Schopenhauer manuscripts and early editions, including the 1819 edition of Die Welt als Wille und Vorstellung. Browse the Horkheimer and Marcuse archives, Judaica and medieval manuscripts online or download PDFs."
+  de: "Die UB Frankfurt zeigt Schopenhauers Handschriften und frühe Drucke, darunter die Erstausgabe von Die Welt als Wille und Vorstellung von 1819. Auch Bestände der Archive von Horkheimer und Marcuse, Judaica und mittelalterliche Handschriften lassen sich online durchblättern oder als PDF herunterladen."
+  fr: "La bibliothèque universitaire de Francfort présente des manuscrits et des éditions anciennes de Schopenhauer, dont l’édition de 1819 du Monde comme volonté et comme représentation. On peut aussi consulter en ligne ou télécharger en PDF des documents des fonds Horkheimer et Marcuse, des judaïca et des manuscrits médiévaux."
+  ja: "フランクフルト大学図書館がショーペンハウアーの自筆稿や『意志と表象としての世界』初版（1819年）などを公開。ホルクハイマーとマルクーゼの資料、ユダヤ関係文献、中世写本も画像で閲覧でき、PDF をダウンロードできる。"
+links:
+  - url: https://sammlungen.ub.uni-frankfurt.de/
+    label:
+      zh: "浏览法兰克福大学馆藏"
+      en: "Browse the Frankfurt collections"
+      de: "Frankfurter Sammlungen durchsehen"
+      fr: "Parcourir les collections de Francfort"
+      ja: "フランクフルト大学の所蔵資料を閲覧"
+    primary: true
+  - url: https://sammlungen.ub.uni-frankfurt.de/schopenhauer/
+    label:
+      zh: "叔本华遗稿"
+      en: "Schopenhauer’s papers"
+      de: "Nachlass Schopenhauer"
+      fr: "Fonds Schopenhauer"
+      ja: "ショーペンハウアー遺稿"
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - download
+  - metadata-index
+  - full-text
+languages:
+  - de
+  - la
+  - he
+  - en
+  - mul
+subjects:
+  - philosophy
+  - german-idealism
+  - contemporary-philosophy
+  - islamic-judaic
+  - manuscripts-philology
+  - humanities
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

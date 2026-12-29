@@ -1,0 +1,65 @@
+id: luther-weimarer-ausgabe-maartenluther
+catalogNo: 253
+title: "Weimarer Ausgabe – D. Martin Luthers Werke (maartenluther.com)"
+titleLang: de
+localizedTitle:
+  zh: "路德《魏玛版全集》PDF 镜像 (maartenluther.com)"
+  en: "Martin Luther’s Weimarer Ausgabe PDFs (maartenluther.com)"
+  ja: "ルター『ヴァイマル版全集』PDF 索引 (maartenluther.com)"
+abbreviations:
+  - "WA"
+aliases:
+  - "Weimarer Ausgabe"
+  - "Martin Luther"
+  - "Maarten Luther"
+  - "De servo arbitrio"
+  - "路德全集"
+  - "魏玛版"
+  - "D. Martin Luthers Werke"
+summary:
+  zh: "按卷列出路德《魏玛版全集》（WA）81 卷的影印 PDF，可据卷页核对引文，如第 18 卷的《论意志的束缚》和第 42 卷的《创世记》讲义。"
+  en: "This index links to scans of 81 volumes of the Weimar edition of Luther’s works (WA). Check citations by volume and page, for example De servo arbitrio in WA 18 or the Genesis lectures in WA 42."
+  de: "Das Verzeichnis führt zu PDF-Digitalisaten von 81 Bänden der Weimarer Ausgabe (WA) von Luthers Werken. Zitate lassen sich nach Band und Seite prüfen, etwa in De servo arbitrio (WA 18) oder in der Genesisvorlesung (WA 42)."
+  fr: "L’index donne accès aux fac-similés PDF de 81 volumes de l’édition de Weimar des œuvres de Luther (WA). On peut vérifier une référence au tome et à la page, par exemple dans le De servo arbitrio (WA 18) ou les cours sur la Genèse (WA 42)."
+  ja: "ルター『ヴァイマル版全集』（WA）81冊分の画像 PDF を巻別に掲載。第18巻の『奴隷意志論』や第42巻の『創世記』講義など、巻と頁を手がかりに引用箇所を確認できる。"
+notes:
+  zh: "志愿者在此转载多伦多大学与互联网档案馆等机构的公版书影。各卷的出版信息请以 PDF 内的扉页为准。"
+  en: "Volunteers mirror public-domain scans from the University of Toronto and the Internet Archive. Check publication details on the title page of each PDF."
+  de: "Ehrenamtliche stellen hier gemeinfreie Digitalisate der University of Toronto und des Internet Archive bereit. Für die bibliografischen Angaben ist das Titelblatt des jeweiligen Bandes im PDF maßgeblich."
+  fr: "Des bénévoles reprennent ici des numérisations du domaine public provenant de l’Université de Toronto et d’Internet Archive. Vérifier les données bibliographiques sur la page de titre de chaque volume en PDF."
+  ja: "トロント大学や Internet Archive のパブリックドメインの画像を有志が転載している。書誌事項は各巻の PDF の標題紙で確認したい。"
+links:
+  - url: https://maartenluther.com/weimarausgabe.html
+    label:
+      zh: "魏玛版分卷 PDF"
+      en: "Weimar edition PDFs by volume"
+      de: "Weimarer Ausgabe nach Bänden (PDF)"
+      fr: "Édition de Weimar par volume (PDF)"
+      ja: "ヴァイマル版の巻別 PDF"
+    primary: true
+  - url: https://maartenluther.com/
+    label:
+      zh: "路德资料站首页"
+      en: "Maarten Luther homepage"
+      de: "Startseite von Maarten Luther"
+      fr: "Accueil du site Maarten Luther"
+      ja: "Maarten Luther トップページ"
+access: open
+kind:
+  - digital-archive
+capabilities:
+  - facsimile
+  - download
+  - citation-locator
+languages:
+  - de
+  - la
+  - nl
+  - en
+subjects:
+  - early-modern
+  - philosophy
+  - humanities
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

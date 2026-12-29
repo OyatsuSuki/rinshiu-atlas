@@ -1,0 +1,49 @@
+id: dictionnaire-academie-francaise
+catalogNo: 255
+title: "Dictionnaire de l’Académie française"
+titleLang: fr
+localizedTitle:
+  zh: "法兰西学术院词典历代合编在线版"
+  en: "Dictionary of the Académie française (All Editions)"
+  de: "Dictionnaire de l’Académie française (alle Auflagen)"
+  ja: "アカデミー・フランセーズ辞典公式ポータル"
+abbreviations:
+  - "DAF"
+aliases:
+  - "Académie française"
+  - "法兰西学院词典"
+  - "法兰西学术院词典"
+  - "9e édition"
+  - "10e édition"
+  - "French Academy Dictionary"
+summary:
+  zh: "法兰西学术院公布的官方历代词典合编，涵盖 1694 年初版至已完成的第九版以及持续发布的第十版首批词条。可并排查看同一词条在各版中的释义、拼写和例句，追溯哲学与文学用语三百多年来的变化。"
+  en: "Official portal of the Académie française’s dictionary covering all nine completed editions since 1694 plus the first entries of the ongoing tenth edition. Side-by-side definitions, spellings and examples trace changes in philosophical and literary usage over three centuries."
+  de: "Das offizielle Portal der Académie française macht alle neun abgeschlossenen Auflagen ihres Wörterbuchs seit 1694 sowie erste Artikel der laufenden zehnten Auflage zugänglich. Der Vergleich von Definitionen, Schreibweisen und Beispielen zeigt den Wandel des philosophischen und literarischen Sprachgebrauchs über drei Jahrhunderte."
+  fr: "Le portail officiel de l’Académie française réunit les neuf éditions achevées de son Dictionnaire depuis 1694 ainsi que les premiers articles de la dixième édition en cours. L’affichage en regard des définitions, des graphies et des exemples permet de suivre l’évolution des usages philosophiques et littéraires sur plus de trois siècles."
+  ja: "アカデミー・フランセーズ公式ポータル。1694年の初版から完結した第9版までと、刊行中の第10版の初期項目を公開する。同じ見出し語の定義・綴り・用例を各版で並べて読み、哲学や文学での語法の変遷を3世紀以上にわたってたどれる。"
+links:
+  - url: https://www.dictionnaire-academie.fr/
+    label:
+      zh: "查词与对照历版"
+      en: "Look up words and compare editions"
+      de: "Wörter nachschlagen und Auflagen vergleichen"
+      fr: "Consulter les articles et comparer les éditions"
+      ja: "語を引いて各版を比較"
+    primary: true
+access: open
+kind:
+  - lexicon-correspondence
+capabilities:
+  - lexicon-search
+  - full-text
+  - variant-compare
+languages:
+  - fr
+subjects:
+  - humanities
+  - manuscripts-philology
+  - early-modern
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

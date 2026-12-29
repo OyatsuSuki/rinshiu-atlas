@@ -1,0 +1,63 @@
+id: augustinus-it
+catalogNo: 252
+title: "Augustinus.it – Opera Omnia di Sant’Agostino"
+titleLang: it
+localizedTitle:
+  zh: "奥古斯丁全集在线库 (Augustinus.it)"
+  en: "Augustinus.it – Complete Works of St. Augustine"
+  de: "Augustinus.it – Gesamtwerk des Augustinus"
+  fr: "Augustinus.it – Œuvres complètes de saint Augustin"
+  ja: "Augustinus.it（聖アウグスティヌス全集）"
+abbreviations:
+  - "NBA"
+  - "PL"
+aliases:
+  - "Sant'Agostino"
+  - "Confessiones"
+  - "De Civitate Dei"
+  - "奥古斯丁"
+  - "忏悔录"
+  - "Patrologia Latina"
+  - "Nuova Biblioteca Agostiniana"
+summary:
+  zh: "收录奥古斯丁著作的拉丁文原文和意大利语译文，部分作品另有英、法、西、德等译本。可按《拉丁教父集》（PL）卷次查找原文，另附索引和图像资料。"
+  en: "Read Augustine’s Latin works alongside Italian translations, with selected texts also in English, French, Spanish and German. The Latin index follows the volumes of the Patrologia Latina (PL). The site also offers indexes and an image collection."
+  de: "Augustins lateinische Schriften stehen mit italienischen Übersetzungen bereit, einzelne Werke auch auf Englisch, Französisch, Spanisch und Deutsch. Das Verzeichnis der lateinischen Texte folgt der Bandzählung der Patrologia Latina (PL). Hinzu kommen Register und Bildmaterial."
+  fr: "Les œuvres latines d’Augustin sont accompagnées de traductions italiennes et, pour certains textes, anglaises, françaises, espagnoles et allemandes. Le répertoire latin suit la tomaison de la Patrologia Latina (PL). Des index et des documents iconographiques complètent l’ensemble."
+  ja: "アウグスティヌスの著作をラテン語原文とイタリア語訳で読める。一部には英訳・仏訳・西訳・独訳もある。『ラテン教父全集』（PL）の巻次から原文を探せるほか、索引や図像資料も利用できる。"
+links:
+  - url: https://www.augustinus.it/
+    label:
+      zh: "奥古斯丁著作与译本"
+      en: "Augustine’s works and translations"
+      de: "Augustins Werke und Übersetzungen"
+      fr: "Œuvres d’Augustin et traductions"
+      ja: "アウグスティヌスの著作と翻訳"
+    primary: true
+  - url: https://www.augustinus.it/latino/index.htm
+    label:
+      zh: "拉丁文全集目录（PL 卷次）"
+      en: "Latin works by PL volume"
+      de: "Lateinische Werke nach PL-Bänden"
+      fr: "Œuvres latines par volume de la PL"
+      ja: "ラテン語全集目録（PL 巻順）"
+access: open
+kind:
+  - digital-edition
+capabilities:
+  - full-text
+  - citation-locator
+languages:
+  - la
+  - it
+  - en
+  - fr
+  - de
+  - es
+subjects:
+  - ancient-medieval
+  - philosophy
+  - humanities
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12

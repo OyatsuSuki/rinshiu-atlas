@@ -20,6 +20,9 @@ aliases:
   - 刘易斯与肖特拉英词典
   - Liddell-Scott-Jones
   - 词形分析
+  - Scaife
+  - Perseus Atlas
+  - Scaife ATLAS
 summary:
   zh: 塔夫茨大学古典文献数字库，阅读古希腊与拉丁哲学原典的同时，可一键点词查词形分析与 LSJ、Lewis & Short 权威辞书。
   en: Tufts University digital library of Ancient Greek and Latin classics with click-to-parse morphological analysis and built-in LSJ and Lewis & Short lexica.
@@ -48,6 +51,19 @@ links:
       de: Die eigenständige Suchoberfläche von Alatius gliedert die Bedeutungen der Perseus-Transkription nach dem Vorbild der Druckausgabe.
       fr: L’interface indépendante d’Alatius reprend la transcription de Perseus et restitue la hiérarchie des sens de l’édition imprimée.
       ja: Alatius 独自の検索画面で Perseus の翻刻を利用し、印刷版の構成に沿って語義を表示する。
+  - url: https://atlas.perseus.tufts.edu/
+    label:
+      zh: Scaife ATLAS v2 古希腊文与拉丁文选段阅读
+      en: Greek and Latin passages in Scaife ATLAS v2
+      de: Griechische und lateinische Textstellen in Scaife ATLAS v2
+      fr: Passages grecs et latins dans Scaife ATLAS v2
+      ja: Scaife ATLAS v2 でギリシア語・ラテン語の原文を読む
+    purpose:
+      zh: 可用 CTS URN 定位段落，核对柏拉图的斯特凡努斯页码和亚里士多德的贝克尔页码。
+      en: Locate passages by CTS URN and check Stephanus references for Plato or Bekker references for Aristotle.
+      de: Textstellen per CTS-URN aufrufen und bei Platon die Stephanus-Paginierung, bei Aristoteles die Bekker-Zählung prüfen.
+      fr: Retrouver un passage par son URN CTS et vérifier la pagination de Stephanus pour Platon ou de Bekker pour Aristote.
+      ja: CTS URN で該当箇所を開き、プラトンのステファヌス頁やアリストテレスのベッカー頁を確認できる。
 access: open
 kind:
   - digital-edition
@@ -65,5 +81,5 @@ subjects:
   - ancient-medieval
   - humanities
 addedAt: 2026-12-17
-verifiedAt: 2026-12-17
+verifiedAt: 2026-12-29
 sourceBatch: open-philosophy-v1

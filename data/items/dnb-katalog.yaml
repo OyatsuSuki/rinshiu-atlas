@@ -1,0 +1,53 @@
+id: dnb-katalog
+catalogNo: 267
+title: "Katalog der Deutschen Nationalbibliothek (DNB)"
+titleLang: de
+localizedTitle:
+  zh: "德国国家图书馆总目与规范档 (DNB / GND)"
+  en: "German National Library Catalogue (DNB)"
+  fr: "Catalogue de la Bibliothèque nationale allemande (DNB)"
+  ja: "ドイツ国立図書館蔵書目録 (DNB)"
+abbreviations:
+  - "DNB"
+  - "GND"
+aliases:
+  - "Deutsche Nationalbibliothek"
+  - "Gemeinsame Normdatei"
+  - "portal.dnb.de"
+  - "d-nb.info"
+  - "德国国家图书馆"
+  - "德国国图目录"
+summary:
+  zh: "德国国家图书馆总目可查 1913 年以来的德语出版物，核对专著、校勘版丛书的卷名、编者与 ISBN，并通过联合规范档（GND）辨认同名作者。部分电子博士论文和网络出版物可下载全文。"
+  en: "Use the German National Library catalogue to check German-language publications since 1913, including volume titles, editors and ISBNs of critical editions. GND authority records distinguish authors with similar names. Some electronic dissertations and online publications are freely downloadable."
+  de: "Der Katalog der Deutschen Nationalbibliothek verzeichnet deutschsprachige Publikationen seit 1913. Bandtitel, Herausgeber und ISBN kritischer Ausgaben lassen sich prüfen, gleichnamige Personen über die GND unterscheiden. Ein Teil der Online-Dissertationen und anderer Netzpublikationen ist frei zugänglich."
+  fr: "Le catalogue de la Bibliothèque nationale allemande recense les publications de langue allemande depuis 1913. On peut vérifier les titres de volumes, les responsables d’éditions critiques et les ISBN, puis distinguer les homonymes grâce aux notices d’autorité de la GND. Certaines thèses et publications numériques sont téléchargeables librement."
+  ja: "ドイツ国立図書館の目録で1913年以降のドイツ語出版物を検索し、単行本や校訂版叢書の巻名、編者、ISBN を確認できる。統合典拠ファイル（GND）で同名の著者を識別でき、一部の博士論文やオンライン出版物は全文を取得できる。"
+links:
+  - url: https://portal.dnb.de/
+    label:
+      zh: "检索德国国家图书馆总目与 GND"
+      en: "Search the DNB catalogue and GND"
+      de: "DNB-Katalog und GND durchsuchen"
+      fr: "Interroger le catalogue de la DNB et la GND"
+      ja: "ドイツ国立図書館目録と GND を検索"
+    primary: true
+access: partial-oa
+kind:
+  - index-bibliography
+capabilities:
+  - metadata-index
+  - full-text
+  - download
+languages:
+  - de
+  - en
+  - mul
+subjects:
+  - humanities
+  - philosophy
+  - german-idealism
+  - manuscripts-philology
+addedAt: 2026-12-29
+verifiedAt: 2026-12-29
+sourceBatch: idealism-philology-2026-12
