@@ -97,8 +97,8 @@ test('only first visits and main-site crossings animate the chart', async ({ pag
       arrival.marked ||= changes.some(({ target }) => target === document.documentElement);
     }).observe(document, { subtree: true, attributeFilter: ['data-arriving'] });
     document.addEventListener('animationstart', ({ animationName, target, pseudoElement }) => {
-      if (pseudoElement || (animationName !== 'kindle' && animationName !== 'arc')) return;
-      const selector = animationName === 'kindle' ? '.star i' : '.star';
+      if (pseudoElement || (animationName !== 'kindle' && animationName !== 'gather' && animationName !== 'point')) return;
+      const selector = animationName === 'gather' ? '.star' : '.star i';
       if (target === document.querySelector(selector)) {
         arrival.starts.push(`${document.documentElement.dataset.arriving}:${animationName}`);
       }
@@ -122,7 +122,7 @@ test('only first visits and main-site crossings animate the chart', async ({ pag
   await expect(page).toHaveURL('/');
   await expectArrival();
   await page.goto('/en/', { referer: 'https://rinshiu.com/' });
-  await expectArrival('crossing:arc', 'crossing:kindle');
+  await expectArrival('crossing:gather', 'crossing:point');
 });
 
 test('releasing the wordmark elsewhere cancels departure and history restoration resyncs sky', async ({ page }) => {
@@ -132,12 +132,12 @@ test('releasing the wordmark elsewhere cancels departure and history restoration
   await home.hover();
   await page.mouse.down();
   await expect(html).toHaveAttribute('data-leaving', '');
-  await expect(home).toHaveCSS('opacity', '1');
-  await expect(page.locator('.wordmark a:last-child')).toHaveCSS('opacity', '0.8');
+  await expect(page.locator('.masthead')).toHaveCSS('opacity', '0');
   await page.mouse.move(400, 300, { steps: 4 });
   await page.mouse.up();
   await expect(html).not.toHaveAttribute('data-leaving');
-  await expect(page.locator('.wordmark a:last-child')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.masthead')).toHaveCSS('opacity', '1');
+  await expect(page).toHaveURL('/en/');
   await page.evaluate(() => {
     localStorage.setItem('rinshiu:sky', 'dawn');
     dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }));
@@ -363,3 +363,42 @@ test('reduced motion skips arrival, departure and cross-document transitions', a
   await expect(page).toHaveURL('/en/about/');
   expect(await captures(page)).toEqual([]);
 });
+
+// The two sites cannot share a view transition. One ends, and the other begins, with the same stars in the same places.
+for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+  test(`a crossing begins and ends in the deep sky at ${viewport.width}px`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.route('https://rinshiu.com/**', (route) => route.fulfill({ contentType: 'text/html', body: '<title>rinshiu</title>' }));
+    /** How far each star is from its place in the deep sky, and where the sky ends. */
+    const measure = () => {
+      const stars = [...document.querySelectorAll('.star i')].map((star) => star.getBoundingClientRect()).filter((box) => box.width);
+      const off = stars.map((box, i) => Math.hypot(
+        box.x + box.width / 2 - (0.5 + (i + 1) * 0.7548776662) % 1 * innerWidth,
+        box.y + box.height / 2 - (0.5 + (i + 1) * 0.569840291) % 1 * innerHeight,
+      ));
+      const band = document.querySelector('.band')!;
+      const ground = band.getBoundingClientRect().top + band.clientHeight * Number(getComputedStyle(band, '::before').scale.split(' ')[1] ?? 1);
+      return { stars: stars.length, off: Math.max(...off), sky: Math.abs(ground - innerHeight) };
+    };
+    // Hold the animations at their first picture.
+    await page.addInitScript(() => document.addEventListener('DOMContentLoaded', () => {
+      if (document.documentElement.dataset.arriving) for (const a of document.getAnimations()) { a.pause(); a.currentTime = 0; }
+    }));
+    await page.goto('/', { referer: 'https://rinshiu.com/' });
+    const first = await page.evaluate(measure);
+    expect(first.stars).toBeGreaterThan(30);
+    expect(first.off).toBeLessThan(2);
+    expect(first.sky).toBeLessThan(2);
+    for (const words of ['.band-text', '.query', '.masthead']) await expect(page.locator(words)).toHaveCSS('opacity', '0');
+    await expect(page.locator('html')).not.toHaveAttribute('data-arriving');
+    await expect(page.locator('.masthead')).toHaveCSS('opacity', '1');
+
+    // The stars leave while the button is held, so the last picture can be measured.
+    await page.locator('.wordmark a:first-child').hover();
+    await page.mouse.down();
+    await expect.poll(async () => (await page.evaluate(measure)).off).toBeLessThan(2);
+    expect((await page.evaluate(measure)).sky).toBeLessThan(2);
+    await page.mouse.up();
+    await expect(page).toHaveURL('https://rinshiu.com/');
+  });
+}

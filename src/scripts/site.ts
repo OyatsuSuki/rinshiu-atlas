@@ -1,3 +1,4 @@
+import { deepStar, deepen } from '../lib/crossing';
 import { DEFAULT_LATITUDE, longitudeFromClock, skyPhaseAt } from '../lib/sky';
 import { activated } from './activated';
 
@@ -9,6 +10,9 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let memoryChoice: string | null = null;
 let turn = 0;
 let reset = 0;
+/** How long the stars take to leave the chart. The styles use the same time. */
+const DEPARTURE = 620;
+let pressed = 0, crossing = 0;
 
 function syncLinks(choice: string | null) {
   for (const link of bridge) {
@@ -63,6 +67,8 @@ function saveSky(mode: string) {
 
 function resetDeparture() {
   clearTimeout(reset);
+  clearTimeout(crossing);
+  crossing = 0;
   delete root.dataset.leaving;
 }
 
@@ -73,8 +79,16 @@ function plain(event: MouseEvent) {
 function depart(event: MouseEvent) {
   if (!plain(event) || reduced.matches) return resetDeparture();
   clearTimeout(reset);
-  root.dataset.leaving = '';
-  reset = window.setTimeout(resetDeparture, 2500);
+  if (!root.hasAttribute('data-leaving')) {
+    pressed = performance.now();
+    deepen(deepStar);
+    root.dataset.leaving = '';
+  }
+  reset = window.setTimeout(resetDeparture, 6000);
+  if (event.type !== 'click' || !home) return;
+  // The other site begins where the stars have gone, so wait for them.
+  event.preventDefault();
+  crossing ||= window.setTimeout(() => location.assign(home.href), Math.max(0, pressed + DEPARTURE - performance.now()));
 }
 
 home?.addEventListener('pointerdown', (event) => {
@@ -84,7 +98,7 @@ home?.addEventListener('click', depart);
 addEventListener('pointercancel', resetDeparture);
 addEventListener('dragend', resetDeparture);
 addEventListener('pointerup', () => {
-  if (root.hasAttribute('data-leaving')) {
+  if (root.hasAttribute('data-leaving') && !crossing) {
     clearTimeout(reset);
     reset = window.setTimeout(resetDeparture, 0);
   }

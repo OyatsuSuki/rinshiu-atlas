@@ -163,6 +163,12 @@ main:focus, [tabindex='-1']:focus { outline: none; }
 .band {
   position: relative; padding: 104px var(--edge) 72px; color: var(--on-sky);
   background: linear-gradient(in oklab, var(--sky-high), var(--sky-mid) calc(100% - 60px), var(--sky-low));
+  isolation: isolate;
+}
+/* The sky of the home page of rinshiu.com, for the crossing. It fills the window there and shrinks to the band here. */
+.band::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; transform-origin: top; pointer-events: none;
+  background: linear-gradient(in oklab, var(--sky-high), var(--sky-mid) 58%, color-mix(in oklab, var(--sky-mid) 72%, var(--sky-low)) 76%, var(--sky-low));
 }
 .band h1 { max-width: 24em; font-size: clamp(1.875rem, 4vw, 2.875rem); line-height: 1.25; }
 .band-lead { margin-top: 10px; max-width: 42em; }
@@ -530,29 +536,47 @@ main { flex: 1; min-width: 0; }
 }
 
 [data-prerendering] *, [data-prerendering] ::before { animation-play-state: paused !important; }
-@keyframes arc { from { translate: calc((var(--k) - 3.5) * 5px) calc((9 - var(--l)) * 5px); } }
+@keyframes gather { from { translate: var(--deep, 0 0); } }
+@keyframes point { from { scale: var(--point, 0); } }
+@keyframes horizon { from { scale: 1 var(--whole, 1); opacity: 1; } 75% { opacity: 1; } }
+@keyframes paper { from { translate: 0 var(--fall, 0); } }
 @keyframes rise { from { translate: 0 var(--shift); } }
 @keyframes drop { from { scale: 1 0; } }
-@keyframes inscribe { from { opacity: 0.8; } }
-@keyframes recede { from { opacity: 1; } }
 
 @media (prefers-reduced-motion: no-preference) {
   [data-arriving] .star i { animation: kindle 480ms calc((1 - var(--s)) * 420ms) var(--ease) backwards; }
-  [data-arriving='crossing'] .star { animation: arc 900ms var(--ease) backwards; }
   [data-arriving] .has-chart .band-text { animation: rise 420ms var(--ease) backwards; }
   [data-arriving] .has-chart :is(.query, .chart-note) { animation: settle 420ms 80ms var(--ease) backwards; }
   [data-arriving] :is(.chart-kind, .chart-lang) { animation: arrive 260ms 180ms linear backwards; }
   [data-arriving] .meridians a { animation: arrive 240ms calc(var(--l, var(--k)) * 16ms + 220ms) linear backwards; }
   [data-arriving] .meridians a::before { animation: drop 240ms calc(var(--l, var(--k)) * 16ms + 220ms) var(--ease) backwards; }
-  [data-arriving='crossing'] .wordmark a:first-child { animation: recede 240ms var(--ease) backwards; }
-  [data-arriving='crossing'] .wordmark a:last-child { animation: inscribe 240ms var(--ease) backwards; }
 
-  [data-leaving] .star i { animation: none; scale: 0; transition: scale 300ms calc(var(--s) * 120ms) var(--ease); }
-  [data-leaving] :is(.band-text, .chart-note, .chart-lang, .chart-kind, .meridians) {
-    animation: none; opacity: 0; transition: opacity 120ms linear;
+  /* From rinshiu.com: the whole window is deep sky. The stars fall into the chart, the horizon rises, then the words come. */
+  [data-arriving='crossing'], [data-leaving] { --cross: cubic-bezier(0.55, 0, 0.15, 1); }
+  :is([data-arriving='crossing'], [data-leaving]) .band { z-index: 1; }
+  [data-arriving='crossing'] .star { animation: gather 1000ms calc((1 - var(--s)) * 160ms) var(--cross) backwards; }
+  [data-arriving='crossing'] .star i { animation: point 1000ms calc((1 - var(--s)) * 160ms) var(--cross) backwards; }
+  [data-arriving='crossing'] .band::before { animation: horizon 1000ms 100ms var(--cross) backwards; }
+  [data-arriving='crossing'] :is(.meridians, .page) { animation: paper 1000ms 100ms var(--cross) backwards; }
+  [data-arriving='crossing'] .masthead { animation: arrive 320ms 640ms linear backwards; }
+  [data-arriving='crossing'] .band .band-text { animation: settle 420ms 700ms var(--ease) backwards; }
+  [data-arriving='crossing'] .band :is(.query, .chart-note) { animation: settle 420ms 780ms var(--ease) backwards; }
+  [data-arriving='crossing'] :is(.chart-kind, .chart-lang) { animation: arrive 260ms 900ms linear backwards; }
+  [data-arriving='crossing'] .meridians a { animation: arrive 240ms calc(var(--l, var(--k)) * 16ms + 900ms) linear backwards; }
+  [data-arriving='crossing'] .meridians a::before { animation: drop 240ms calc(var(--l, var(--k)) * 16ms + 900ms) var(--ease) backwards; }
+
+  /* Back to it, the other way round. The time is DEPARTURE in src/scripts/site.ts. */
+  .band::before { transition: scale 620ms cubic-bezier(0.55, 0, 0.15, 1), opacity 160ms linear; }
+  :is(.meridians, .page) { transition: translate 620ms cubic-bezier(0.55, 0, 0.15, 1); }
+
+  [data-leaving] .band::before { scale: 1 var(--whole, 1); opacity: 1; }
+  [data-leaving] :is(.meridians, .page) { translate: 0 var(--fall, 0); }
+  [data-leaving] .star { animation: none; translate: var(--deep, 0 0); transition: translate 620ms var(--cross); }
+  [data-leaving] .star i { animation: none; opacity: 1 !important; outline: none; scale: var(--point, 0); transition: scale 620ms var(--cross); }
+  [data-leaving] .star::before, [data-leaving] .star::after { display: none; }
+  [data-leaving] :is(.masthead, .band-back, .band-text, .query, .chart-note, .chart-lang, .chart-kind, .meridians a) {
+    animation: none; opacity: 0; transition: opacity 160ms linear;
   }
-  [data-leaving] .wordmark a:first-child { animation: none; opacity: 1; transition: opacity 120ms linear; }
-  [data-leaving] .wordmark a:last-child { animation: none; opacity: 0.8; transition: opacity 120ms linear; }
 
   [data-switching]::view-transition-group(entries) { animation: none; }
   [data-switching]::view-transition-old(entries) { animation: leave 110ms linear both; }

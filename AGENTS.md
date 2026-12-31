@@ -21,6 +21,7 @@ pnpm test:browser   # 端到端测试，先 build
 - **投稿**：`/api/submit` 经 Turnstile 和 Durable Object 限流后，以站长账号在公开仓库开 Issue。访客写的内容一律放进代码块，避免借站长之名发链接、图片或 @ 他人。不收集邮箱。
 - 天色键 `rinshiu:sky` 与主站同名，两站分别存储。跨站链接只携带读者选过的 `#sky=<mode>`，目标页激活后保存并清理片段。
 - 预渲染只面向站内和 `https://rinshiu.com/*`，在线人数与投稿验证等副作用须等待 `src/scripts/activated.ts`。每页保留一个 `#horizon`，标题与截图的跨文档配对由页头内联的 `src/lib/carry.ts` 负责。
+- 与主站往来的飞行由 `src/lib/crossing.ts` 衔接：`deepStar` 规定每颗星在深空里的位置，主站有同名文件和同样的函数，须同时改动。
 
 ## 高风险操作边界
 
